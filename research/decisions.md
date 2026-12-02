@@ -108,3 +108,13 @@
 - **Priority effect:** T03 priority and track scores are unchanged. The result narrows the mechanobiology rationale and supports measuring cell state alongside direct collagen V endpoints.
 - **Review:** Independent AI review verified the source, sample mapping, calculations, and interpretation. It prompted clarifications about sample labels, recovery timing, and donor pairing; all were incorporated. Raw FASTQs and figure sample provenance remain unverified. No laboratory work or compound ranking was performed. Qualified specialist review remains pending.
 - **Next review:** Reassess after GEO metadata are clarified or a genotype-confirmed cEDS mechanobiology dataset becomes available.
+
+## D011: Keep integrin blockade as a context-specific wound hypothesis, 2026-12-02
+
+- **Decision:** Retain αv-integrin blockade as a preclinical wound hypothesis, not a cEDS treatment candidate or collagen V restoration strategy.
+- **Evidence:** The [assessment](integrin-blockade-survival-assessment.md) compares αvβ3-dependent anoikis rescue in matrix-defective EDS fibroblasts (E46), cilengitide-associated closure in acute fibroblast-specific Col5a1 conditional knockout mice (E47), and cilengitide's αvβ3/αvβ5 pharmacology (E48).
+- **Uncertainty:** The accessible primary abstract does not identify survival-study variants. The mouse result does not isolate αvβ3, assess fibroblast survival, or test a post-injury start. The results can coexist because models, targets, cell populations, timing, and outcomes differ.
+- **Alternatives and dependencies:** Benefit could involve αvβ5 or non-fibroblast populations. Harm to matrix-defective fibroblast survival could coexist with improved acute wound closure. Advancement needs genotype-appropriate models, target engagement, survival, matrix, and wound-function endpoints.
+- **Priority effect:** T03 allocation and portfolio scores are unchanged. Issue #40 is complete as a bounded literature appraisal. No experimental or clinical work was performed.
+- **Review:** A separate AI reviewer confirmed the interpretation and corrected wording that could imply fibroblast depletion. No other material issues were identified. Qualified specialist review remains necessary before experimental protocol adoption or efficacy claims.
+- **Next review:** After independent review or new direct target-specific evidence in cEDS-relevant models.
