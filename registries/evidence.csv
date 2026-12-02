@@ -26,3 +26,4 @@ E24,ADAMTS14-deficient lung fibroblast matrix accumulated collagen V signal with
 E25,TGF beta changed COL5A1 exon 64 ratio in one human skin fibroblast model,experimental observation,C,S29,Human skin fibroblast culture,Two external datasets nonsignificant; not cEDS,verified source
 E26,A COL5A1 splice-site variant produced an expressed abnormal transcript,experimental observation,B,S30,Human EDS fibroblasts,Single variant; not all splice variants are null,verified source
 E29,Col5a2 null embryos retained fibrils unlike Col5a1 null embryos,experimental observation,C,S34,Distinct embryonic mouse knockouts,Partial homotrimer compensation inferred; not direct rescue,verified source
+E30,Post-injury Col5a1 deletion showed timing-associated tendon mechanics,experimental observation,B,S35,Male mouse patellar tendon injury,Injection timing differs; control genotype description conflicts; no restoration tested,verified source
