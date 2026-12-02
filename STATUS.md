@@ -20,6 +20,8 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Issue #10 assessment](research/col5a1-regulation.md) identifies a testable miR-29b hypothesis and an RNA–protein counterexample. No functional rescue in cEDS has been established. A separate AI reviewer checked key claims. Specialist review remains necessary before validated efficacy claims or clinical work.
 
+Follow-up primary studies identify isoform-specific splicing and a protein-processing counterexample. A separate AI reviewer checked these additions; functional effects in cEDS remain unknown.
+
 ## Dataset audit
 
 [Sample curation](research/geo-sample-curation.md) found perfect case and scan-date confounding in GSE117680. GSE264169 has unresolved treatment labels and count mappings. Do not use the human contrast as an unqualified cEDS drug-ranking signature.
