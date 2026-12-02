@@ -6,7 +6,9 @@ Checked 2026-12-02. This targeted review is not systematic and needs independent
 
 **Experimental observation.** A heterozygous inactivating Col5a1 mouse model showed reduced type V collagen and altered fibril assembly. This supports studying dosage and fibrillogenesis, but it does not demonstrate that later restoration repairs established tissue. [Wenstrup et al., 2006](https://pubmed.ncbi.nlm.nih.gov/16492673/)
 
-**Important counterexample.** In homozygous Col5a2-mutant mice, Col5a1 upregulation accompanied deposition of alpha1(V) homotrimers. These did not compensate for loss of the normal heterotrimer in fibril formation. This distinct model does not prove the same outcome in COL5A1 haploinsufficiency. It shows why COL5A1 RNA alone is an inadequate endpoint. [Chanut-Delalande et al., 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/)
+**Important counterexample.** In homozygous Col5a2-mutant mice, Col5a1 upregulation accompanied deposition of alpha1(V) homotrimers. In developing skin, they did not compensate for loss of the normal heterotrimer in heterotypic fibril formation. This distinct model does not prove the same outcome in COL5A1 haploinsufficiency. It shows why COL5A1 RNA alone is an inadequate endpoint. [Chanut-Delalande et al., 2004](https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/)
+
+**Contextual counterevidence.** In a separate constitutive Col5a2-null model, embryos formed detectable fibrils, unlike Col5a1-null embryos. The authors proposed partial compensation by α1(V) homotrimers. This was an inference from different knockout models, not a direct rescue experiment. Both homozygous models were embryonic lethal. It does not overturn the skin-specific pN/pN observation. [Park et al., 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483463/)
 
 **Testable hypothesis.** Increasing output from the intact COL5A1 allele could improve assembled, secreted collagen V and matrix function. Alternatively, chain availability, post-translational processing, secretion or pre-existing matrix could limit benefit. Assays should measure both chains, trimer assembly, deposition, fibril ultrastructure and mechanics.
 
