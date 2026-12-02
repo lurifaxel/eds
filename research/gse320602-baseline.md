@@ -1,0 +1,25 @@
+# GSE320602: baseline fibroblast transcript measurement
+
+Checked 2026-12-02. This dataset is a baseline coverage resource, not a cEDS or treatment-response study.
+
+## Verified content
+
+[GEO GSE320602](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602) contains RNA-seq from three dermal, three oral, and three lung fibroblast cell lines. Each line has two sequencing replicate columns, for 18 total libraries. GEO sample characteristics identify line and tissue, but do not provide donor-level genotype, age, or sex in those fields. Samples were cultured in serum-free DMEM.
+
+The deposited file [GSE320602_fb_raw_counts_all_samples.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE320nnn/GSE320602/suppl/GSE320602_fb_raw_counts_all_samples.txt.gz) directly measures COL5A1 and COL5A2. Parsed gene rows are ENSG00000130635_COL5A1 and ENSG00000204262_COL5A2. Both have nonzero integer counts in all 18 libraries. Across libraries, COL5A1 counts range from 5,360 to 43,560; COL5A2 ranges from 8,237 to 44,521. These are raw counts and should not be compared as normalized expression or interpreted across genes.
+
+The publication uses three independent fibroblast cell lines per tissue. Duplicate sequencing runs per line do not increase biological sample size. GEO matrix columns place tissue and line unevenly across the file, so any future contrast must be built from sample metadata and paired by cell line before aggregation. This study's main question is tissue-specific fibroblast lipid biology in squamous cell carcinoma, not collagen V or EDS.
+
+## Research value and limitations
+
+This dataset confirms that the two collagen genes are directly quantified in a recent human fibroblast RNA-seq dataset and provides useful normal dermal baseline coverage. It can help check assay detectability and tissue-origin effects. It cannot establish donor-to-donor precision from technical replicates, cEDS haploinsufficiency, intervention response, functional collagen V assembly, or treatment efficacy.
+
+A small exploratory comparison across the three tissue groups could test whether baseline COL5A1/COL5A2 counts vary by fibroblast origin. It has only three biological lines per group and a study design selected for cancer lipid research. The result would not validate disease or treatment inference. Do not use the technical replicate columns as independent samples. Any such analysis should be blocked until sample mapping is reproducibly parsed and the original publication's line identity and replicate semantics are confirmed.
+
+## Provenance
+
+GEO series and supplementary count matrix accessed 2026-12-02. GEO lists PMID 42045479, Budden et al., *Nature Metabolism* 2026, [doi:10.1038/s42255-026-01514-y](https://doi.org/10.1038/s42255-026-01514-y). NCBI GEO permits bulk access; redistribution rights for source data and annotations should be checked before copying files. No raw data were committed. The initial local inspection used the GEO supplementary integer matrix and SOFT family metadata; no normalization or inferential analysis was performed.
+
+## Decision
+
+Treat GSE320602 as an optional baseline and assay-coverage resource, not a prioritized cEDS perturbation dataset. No issue is warranted for a tissue comparison alone. Revisit only if a defined question needs a normal fibroblast tissue-origin benchmark or the study's processed data support a well-controlled comparison relevant to an already specified experiment.
