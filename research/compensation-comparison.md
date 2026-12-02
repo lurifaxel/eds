@@ -8,7 +8,7 @@ Functional collagen V restoration remains the primary disease-mechanism objectiv
 
 ## Evidence available
 
-The [human fibroblast appraisal](fibroblast-compensation-appraisal.md) reports exogenous collagen V improving migration or fibronectin organization in small studies. The studies differ in genotypes and may share donors. Exogenous collagen does not demonstrate endogenous protein restoration.
+The [human fibroblast appraisal](fibroblast-compensation-appraisal.md) reports exogenous collagen V improving migration or fibronectin organization in small studies. A same-author short report provides qualitative details but appears to refer to the primary scratch-assay study. Donor overlap remains unresolved, so do not count it as independent replication. The studies differ in genotypes. Exogenous collagen does not demonstrate endogenous protein restoration.
 
 The [mouse wound appraisal](wound-intervention-appraisal.md) reports faster closure following cilengitide in an inducible knockout model, with treatment beginning before injury. Conditional knockout is not lifelong human haploinsufficiency. Reporting discrepancies and nested measurements limit interpretation.
 
