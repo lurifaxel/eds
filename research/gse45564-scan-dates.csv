@@ -1,0 +1,7 @@
+sample,url,scan_date,header_sha256
+GSM1109793,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109793/suppl/GSM1109793_CtrmiR1.CEL.gz,2011-05-27T16:05:13Z,a1d729013adb86581cbb742a4758e693b05b7d2db86e979171d215da6d729306
+GSM1109794,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109794/suppl/GSM1109794_CtrmiR2.CEL.gz,2011-05-27T16:13:57Z,ad5661d2d515beef6e99ded64ee9c2a8104fec4629d5e8efd09fc1aa8757281d
+GSM1109795,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109795/suppl/GSM1109795_CtrmiR3.CEL.gz,2011-05-27T15:21:08Z,74747bc23f4eeace53234c7a721b03fcb06d2ca621b0ce8c0fcdf618f2bba72e
+GSM1109796,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109796/suppl/GSM1109796_miR29-1.CEL.gz,2011-05-27T16:22:42Z,ad3329338ed1bf87c13cba495245861df1550cc6d57cd75c3dc6182cb46a9f8a
+GSM1109797,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109797/suppl/GSM1109797_miR29-2.CEL.gz,2011-05-27T16:40:07Z,79d507d89643521852a4bbb0f87c3c7ea5df44ba5a38af6e29654bfc940a86c9
+GSM1109798,https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM1109nnn/GSM1109798/suppl/GSM1109798_miR29-3.CEL.gz,2011-05-27T15:46:59Z,626056662a4cd1d6e4fc50e39bf7654609e2ef44dc68a9b6f089b79ef9427a9a
