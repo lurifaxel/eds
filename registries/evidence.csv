@@ -15,3 +15,4 @@ E13,miR-29b inhibition increased COL5A1 RNA and intracellular alpha1 V signal,ex
 E14,Mouse cell line miR-29b inhibition increased Col5a1 expression,experimental observation,C,S19,Mouse cultured fibroblast and osteoblast lines,Abstract reviewed; not cEDS or functional collagen rescue,verified source
 E15,Substance P increased COL5A1 RNA without significant collagen V secretion increase,experimental observation,C,S22,Human corneal fibrosis model,Figure-specific result; abstract differs; not cEDS,verified source
 E16,Cycloheximide exposed otherwise nearly silent COL5A1 allele RNA,experimental observation,B,S18,Informative cEDS fibroblast strains,Diagnostic translation inhibition; no functional rescue established,verified source
+E17,GSE117680 case status is perfectly confounded with CEL scan date,computational observation,C,S1,Original CEL headers,Scan date does not prove causal batch effects,verified source

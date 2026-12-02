@@ -20,9 +20,13 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Issue #10 assessment](research/col5a1-regulation.md) identifies a testable miR-29b hypothesis and an RNA–protein counterexample. No functional rescue in cEDS has been established. A separate AI reviewer checked key claims. Specialist review remains necessary before validated efficacy claims or clinical work.
 
+## Dataset audit
+
+[Sample curation](research/geo-sample-curation.md) found perfect case and scan-date confounding in GSE117680. GSE264169 has unresolved treatment labels and count mappings. Do not use the human contrast as an unqualified cEDS drug-ranking signature.
+
 ## Next actions
 
-Complete independent review of [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10). Prioritize #1, #2, and #6 alongside follow-up assay design.
+Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
 
 1. [Curate sample metadata and mutation classifications](https://github.com/lurifaxel/eds/issues/1). Verify accession-to-variant mappings and mouse count columns.
 2. [Audit perturbation resources and fibroblast coverage](https://github.com/lurifaxel/eds/issues/2). Verify data access, release-specific annotations, and terms.
@@ -33,6 +37,6 @@ Complete independent review of [COL5A1 regulation](https://github.com/lurifaxel/
 
 ## Open limitations and review
 
-Human cases are few and include different genetic mechanisms. Mouse wounds differ from human cultured fibroblasts. Sample-level mappings and potential batches need verification.
+Human cases are few and include different genetic mechanisms. Mouse wounds differ from human cultured fibroblasts. Some mouse treatment and count mappings need clarification.
 
 Qualified human review is required before validated efficacy claims or clinical work. Exploratory research can proceed while specialist review is pending. No project license has been chosen. Check each source's terms before redistribution.
