@@ -102,8 +102,8 @@
 ## D010: Treat GSE305928 as a mechanobiology context, 2026-12-02
 
 - **Decision:** Complete the bounded GSE305928 reanalysis. Retain the dataset as non-cEDS context and do not rank LatA or infer functional type V collagen restoration.
-- **Evidence:** [The assessment](gse305928-recovery-assessment.md) directly reanalyzed COL5A1 and COL5A2 counts. Their CPM remained below matched DMSO samples in all three GEO labels, including `rec8h` labels. The 2026 primary paper reports partial global RNA recovery and recovery of type I collagen markers, but not collagen V.
-- **Uncertainty:** GEO recovery labels conflict with its generic treatment protocol. The article links GSE305928 to its RNA-seq, but donor identity and biological replication remain unresolved. CPM is vulnerable to compositional changes.
+- **Evidence:** [The assessment](gse305928-recovery-assessment.md) directly reanalyzed COL5A1 and COL5A2 counts. Within-label CPM ratios remained below DMSO across all three GEO labels, including `rec8h`. The 2026 paper reports partial global RNA recovery and type I collagen marker recovery, but not type V collagen.
+- **Uncertainty:** GEO's `rec8h` label agrees in duration with the paper's eight-hour global RNA recovery, but sample-level correspondence is unverified. The `rec2h` label conflicts with GEO's generic protocol. Donor identity and biological pairing remain unresolved. CPM is vulnerable to compositional changes.
 - **Alternatives and dependencies:** This may reflect incomplete recovery, label-specific cell differences, normalization, or true divergence between type I and type V regulation. A cEDS test depends on genotype-confirmed cells and qualified matrix assays in #36.
 - **Priority effect:** T03 priority and track scores are unchanged. The result narrows the mechanobiology rationale and supports measuring cell state alongside direct collagen V endpoints.
 - **Review:** Independent AI scientific review is pending. No laboratory work or compound ranking was performed.
