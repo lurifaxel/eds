@@ -20,6 +20,8 @@
 
 ## Collaboration and handover
 
+- The mission defines the objective. GitHub issues are the operational queue, not the boundary of permitted research.
+- Autonomously identify, prioritize, and pursue new research directions when evidence warrants them. Prefer investigations that reduce consequential scientific uncertainty relative to their resource cost.
 - Use research task, experiment, and track templates. Keep registries current and link evidence to hypotheses and tasks.
 - Use track labels on GitHub issues. Reassess priorities at least quarterly and after material evidence or resource changes.
 - Log priority decisions, alternatives, evidence, scores, uncertainty, owner, and review date. Scores are provisional judgments.
