@@ -2,7 +2,7 @@
 
 The initial allocation prioritizes T01, T02, and T03. T04 and T05 receive limited exploratory attention. This allocation is a working decision, not a finding of efficacy.
 
-Read [the evidence assessment](research/portfolio-evidence.md), [prioritization framework](research/prioritization.md), [track registry](registries/tracks.csv), and [decision log](research/decisions.md). GitHub issues are the operational queue.
+Read [the evidence assessment](research/portfolio-evidence.md), [prioritization framework](research/prioritization.md), [track registry](registries/tracks.csv), and [decision log](research/decisions.md). GitHub issues are the operational queue. Their priority labels determine task selection, not the initial track scores. See D003 for the current tactical shift.
 
 ## T01: Functional collagen V restoration
 
@@ -13,7 +13,7 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Allelic response, chain stoichiometry, tissue specificity, assay sensitivity, and attainable expression remain unresolved.
 - **Falsification:** In prespecified, adequately sensitive independent donor experiments, increased functional protein fails to improve the selected matrix endpoint versus matched controls.
 - **Impact and feasibility:** Potentially addresses a primary defect. Assay design is feasible; validated donor cells, protein measurements, and expert laboratories are needed.
-- **Next tasks:** Investigate [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) independently of [#1](https://github.com/lurifaxel/eds/issues/1). Design functional assays in [#5](https://github.com/lurifaxel/eds/issues/5).
+- **Next tasks:** The initial [COL5A1 regulation survey](https://github.com/lurifaxel/eds/issues/10) is complete. Its follow-ups include [#32](https://github.com/lurifaxel/eds/issues/32), [#33](https://github.com/lurifaxel/eds/issues/33), and [#34](https://github.com/lurifaxel/eds/issues/34). Assess laboratory feasibility in [#5](https://github.com/lurifaxel/eds/issues/5) independently of historical mouse metadata.
 - **Decisions:** Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.
 
 ## T02: Computational drug repurposing
@@ -25,7 +25,7 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Fibroblast coverage, variant-specific signatures, dose, controls, licensing, and independent validation remain open.
 - **Falsification:** Prespecified benchmarking fails against appropriate null controls, or independent direct measurements fail to confirm prioritized effects.
 - **Impact and feasibility:** Potentially accelerates candidate selection, but predictions alone cannot establish therapeutic activity. Initial metadata work needs modest computing resources.
-- **Next tasks:** Audit perturbation data in [#2](https://github.com/lurifaxel/eds/issues/2); specify feasible analysis in [#3](https://github.com/lurifaxel/eds/issues/3).
+- **Next tasks:** Use direct perturbation measurements in [#32](https://github.com/lurifaxel/eds/issues/32). Further broad auditing in [#2](https://github.com/lurifaxel/eds/issues/2) is parked; disease-signature work in [#3](https://github.com/lurifaxel/eds/issues/3) is blocked pending a defensible contrast.
 - **Decisions:** Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.
 
 ## T03: Downstream biological compensation
@@ -49,7 +49,7 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Allele specificity, durability, off-target effects, delivery, and tissue access are unresolved.
 - **Falsification:** A candidate fails to improve functional collagen or matrix endpoints in validated models despite verified target engagement.
 - **Impact and feasibility:** Potentially substantial but variant-specific; experimental development and delivery demand specialized resources.
-- **Next tasks:** Perform the bounded [allele-specific survey](https://github.com/lurifaxel/eds/issues/7), informed by T01 assay definitions.
+- **Next tasks:** Compare [selective COL5A1 upregulation strategies](https://github.com/lurifaxel/eds/issues/7), the [elastin precedent](https://github.com/lurifaxel/eds/issues/33), and [intervention candidates](https://github.com/lurifaxel/eds/issues/34). Use T01 assay definitions.
 - **Decisions:** Advance when a defined mechanism and feasible validation exist. Suspend while delivery or model access blocks assessment. Discontinue a candidate after replicated failure or unacceptable harm.
 
 ## T05: Epigenetic rejuvenation and regenerative medicine
