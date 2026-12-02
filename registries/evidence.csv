@@ -3,7 +3,7 @@ E1,GSE117680 profiles four cEDS cases and nine controls,experimental observation
 E2,GSE264169 includes wounded conditional Col5a1 knockout mice and interventions,experimental observation,B,S2,Mouse skin,Model differs from human haploinsufficiency,verified
 E3,COL5A1 and COL5A2 are best inferred in LINCS 2020,computational annotation,C,S6,L1000 release,Other releases require independent verification,verified
 E4,Mouse interventions improved wound repair in a conditional model,experimental observation,B,S2;S5,Mouse wound model,Not evidence of human benefit or safety,verified
-E5,Col5a2 pN mutant mouse skin homotrimers did not restore normal heterotypic fibril formation,experimental observation,B,S10,Mouse skin,Distinct from COL5A1 haploinsufficiency; expert review pending,verified source
+E5,Col5a2 pN mutant mouse skin contained homotrimers and abnormal fibrils,experimental observation,B,S10;S34,Mouse skin,Mechanism disputed; distinct from COL5A1 haploinsufficiency; expert review pending,verified source
 E6,Extracellular collagen V supplementation restored fibronectin organization in cEDS fibroblasts,experimental observation,B,S11,Human cultured fibroblasts,No clinical benefit established; expert review pending,verified source
 E7,Col5a1 heterozygous mice show altered fibril assembly,experimental observation,B,S9,Mouse connective tissue,Does not show rescue of established tissue,verified source
 E8,L1000 recovered expected connections for 909 of 1143 external queries,experimental observation,C,S14,External perturbation benchmark,Not a cEDS treatment validation,verified source
