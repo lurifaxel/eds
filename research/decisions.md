@@ -52,3 +52,12 @@
 - **Scores:** Track scores remain provisional and unchanged. This decision allocates tasks, not therapeutic efficacy.
 - **Owner and review:** Research portfolio maintainers. The configured AI scientific reviewer checked sources and calculations and prompted two corrections. Specialist review remains pending.
 - **Next review:** Reassess after #33 or when donor-level metadata or independent experimental results become available.
+
+## D005: Gate collagen restoration on assay feasibility, 2026-12-02
+
+- **Decision:** Complete #33 as a bounded assessment. Prioritize #5 among P1 tasks, followed by selective-strategy comparison in #7.
+- **Evidence:** [The elastin appraisal](mir29-elastin-precedent.md) supports regulatory testing but not collagen V rescue. Broad miR-29 inhibition lacks demonstrated selectivity and has context-dependent adverse evidence.
+- **Alternatives:** Continue candidate selection in #34 after identifying measurable assembly and matrix endpoints. A target-site blocker remains an untested hypothesis.
+- **Scores:** Track scores remain provisional and unchanged. The decision reflects expected information gain, not therapeutic efficacy.
+- **Owner and review:** Research portfolio maintainers. The configured AI scientific reviewer checked primary studies and identified a registry clarification. Specialist review remains pending.
+- **Next review:** After the assay feasibility brief or material new donor or laboratory evidence.
