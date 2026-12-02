@@ -27,3 +27,11 @@
 - **Disposition:** Both corrections are reflected in [portfolio evidence](portfolio-evidence.md). No treatment claim was adopted.
 - **Conflicts:** No known financial conflicts; AI reviewer credentials and independence from shared model limitations cannot be established.
 - **Outstanding:** Qualified human review remains required before validated efficacy claims or clinical work. Exploratory research can proceed.
+
+## D002: Deprioritize unqualified GSE117680 signature matching, 2026-12-02
+
+- **Decision:** Do not use this case-control contrast alone as a disease-specific drug-ranking signature. Continue exploratory metadata and alternative dataset work.
+- **Evidence:** Original CEL headers show perfect case and scan-date confounding. See [the sample audit](geo-sample-curation.md). This does not prove a causal batch effect.
+- **Scores:** Track scores remain provisional and unchanged. T02 retains priority because data suitability and alternative datasets have high information value.
+- **Alternatives:** Modeling scan date as an independent covariate cannot identify both effects in this cohort. Independent contemporaneous samples may resolve the limitation.
+- **Owner:** Research portfolio maintainers. **Review:** A separate AI reviewer reproduced the header and count checks. **Next review:** When independent samples or clarifying evidence become available.

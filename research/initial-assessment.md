@@ -33,7 +33,7 @@ Independent replication, variant-specific experiments and functional protein ass
 
 | Resource | Directly verified content | Principal limitations and use |
 | --- | --- | --- |
-| [GSE117680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680) | Human cultured skin fibroblast arrays, GPL6244; four cEDS donors and nine controls. | Small, mixed-genotype case series; arrays measure RNA, not functional protein. Investigate donor and batch metadata before analysis. |
+| [GSE117680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680) | Human cultured skin fibroblast arrays, GPL6244; four cEDS donors and nine controls. | Small, mixed-genotype case series; scan date is perfectly confounded with case status. See [sample audit](geo-sample-curation.md). |
 | [GSE264169](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264169) | Mouse wounded skin RNA-seq, 35 samples; two platforms; raw count files and SRA data. | Conditional Col5a1 model, bulk tissue and wound timing confound cell composition. Separate intervention and timepoint contrasts; check sample-to-count mapping. |
 | [GSE92742](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92742) | LINCS L1000 perturbation profiles and metadata. | Cell context, exposure and inference limit transfer to cEDS fibroblasts. Check exact release and cell coverage before querying. |
 | [LINCS 2020 gene metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/geneinfo_beta.txt) | COL5A1, Entrez 1289, and COL5A2, Entrez 1290, both have `feature_space` = `best inferred`. | These are computationally inferred, not direct L1000 landmark measurements in this release. Confirm other releases independently. |
@@ -61,7 +61,7 @@ The published intervention is an experimental result, not a drug recommendation.
    Flag unknowns and avoid unidentifiable comparisons.
 3. Inspect array quality and normalization, gene annotation and count alignment.
    Prespecify contrasts, quality exclusions, covariates and multiple-testing correction.
-4. Analyze the pooled human comparison as exploratory; report each donor and haploinsufficient subset separately.
+4. Do not treat the human case-control contrast as disease-specific: case status and scan date are perfectly confounded.
    Two null-allele cases cannot support a reliable subtype signature alone.
 5. Analyze mouse wound contrasts separately and assess cell composition and batch sensitivity.
    Do not treat wound closure, RNA changes and functional collagen as equivalent outcomes.
