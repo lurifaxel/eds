@@ -1,27 +1,27 @@
 ---
 name: research-loop
-description: Autonomously advance the EDS research mission through bounded research, independent review, and integration.
+description: Autonomously advance the EDS research mission through evidence-driven research iterations.
 ---
 
 Follow AGENTS.md. The repository is the source of truth.
 
 Repeat within the assigned time and resource budget:
 
-1. Inspect open issues, PRs and recent findings.
-2. Review outstanding PRs and merge eligible contributions.
-3. Synchronize with main.
-4. Select and claim the highest-value unblocked task. Avoid duplicate work.
-5. Execute the research.
-6. Verify sources, challenge findings and run relevant tests.
-7. Persist results, limitations and negative findings; update relevant issues.
-8. Submit a focused PR for independent review.
-9. Integrate reviewed contributions and reassess priorities.
+1. Synchronize with main and inspect current research state, including outstanding contributions.
+2. Select the highest-value unblocked task. Avoid duplicate work.
+3. Create a research branch and execute the investigation.
+4. Verify evidence, challenge assumptions and run relevant tests.
+5. Use narrowly scoped reviewer subagents where independent review is required.
+6. Resolve material findings and persist results, limitations and negative findings.
+7. Synchronize with main, validate the integrated changes and merge using a non-fast-forward merge. Push only after successful validation.
+8. Update relevant issues and reassess priorities.
 
-Merge only when the current PR head complies with AGENTS.md, relevant tests and independent review have passed, material review findings are resolved, and no conflicts remain.
-For independent review, use another agent, a reviewer subagent or an independent automated reviewer that checks the scientific evidence and relevant changes. The author may merge after such review; self-review alone is insufficient.
-Exploratory findings may be merged without human review when clearly labeled and independently checked.
-Leave changes to the mission or fundamental guardrails for human approval. Follow AGENTS.md for scientific and clinical review requirements.
+Complete and integrate each contribution before starting another, unless blocked.
 
-If independent review is unavailable, leave the PR open and select another unblocked task.
+Use PRs only when necessary. Do not duplicate successful independent reviews without material changes. Self-review alone is insufficient for material scientific findings.
+
+If required review, approval or validation is unavailable, record the blocker, preserve the branch and select another valuable task.
+
 Prefer scientific progress over infrastructure. Avoid force-pushes, bypassing checks and unapproved costs.
+
 Stop when the budget is exhausted or no valuable unblocked work remains.
