@@ -74,9 +74,22 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 [Issue #40 assessment](research/integrin-blockade-survival-assessment.md) compares αvβ3-dependent anoikis rescue in matrix-defective EDS fibroblasts with cilengitide-associated closure in an acute conditional mouse model. The findings differ in genotype, context, target, timing, and outcome. They are not a direct contradiction. Cilengitide antagonizes αvβ3 and αvβ5. The mouse study did not establish fibroblast-specific survival or receptor-specific causality. Retain this as a context-specific preclinical wound hypothesis. Independent AI review is complete. Qualified specialist review remains necessary before protocol adoption or efficacy claims.
 
+## Matrix supplementation
+
+The [issue #43 assessment](research/matrix-compensation-assessment.md) found cell-level fibronectin reorganization after collagen III or cellular fibronectin supplementation. It found no demonstrated functional rescue in COL5A1 haploinsufficiency. Mixed or incompletely reported genotypes, endpoint differences, and EDA-positive fibronectin tradeoffs limit interpretation. THBS1 findings do not establish that increasing THBS1 would normalize matrix crosslinking. No dataset analysis or laboratory work was performed. Independent AI review found no material errors. Qualified specialist review remains pending.
+
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. The current P0 investigations are [#39](https://github.com/lurifaxel/eds/issues/39) and [#41](https://github.com/lurifaxel/eds/issues/41). Compare unblocked P1 dosage/function [#42](https://github.com/lurifaxel/eds/issues/42), matrix compensation [#43](https://github.com/lurifaxel/eds/issues/43), protein maturation/preservation [#44](https://github.com/lurifaxel/eds/issues/44), and downstream cell-state rescue [#45](https://github.com/lurifaxel/eds/issues/45) by expected information gain. [#8](https://github.com/lurifaxel/eds/issues/8) is an active bounded P2 regeneration assessment; routine monitoring remains parked. Experimental investigations [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked pending donor access, laboratory resources and qualified review. Other parked audits retain their issue-specific triggers. See D012.
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
+
+- [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
+- [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
+- Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
+- Unblocked P1 tasks #44 and #45 remain. Compare their expected information gain before selection.
+- [#8](https://github.com/lurifaxel/eds/issues/8) remains an active bounded P2 regeneration assessment.
+- Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
+
+See D012 and D015.
 
 The bounded T03 appraisal in [#40](https://github.com/lurifaxel/eds/issues/40) and its independent AI review are complete. Resume this line after direct evidence distinguishes αvβ3 from αvβ5 or resolves fibroblast survival in cEDS-relevant conditions. Avoid another broad survey without a concrete evidence trigger.
 

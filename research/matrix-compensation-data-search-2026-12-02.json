@@ -1,0 +1,24 @@
+{
+  "retrieved": "2026-12-02",
+  "database": "NCBI GEO DataSets (GDS)",
+  "endpoint": "NCBI E-utilities esearch.fcgi",
+  "retmax": 100,
+  "queries": [
+    {
+      "term": "Col5a1 haploinsufficiency",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=Col5a1+haploinsufficiency&retmode=xml&retmax=100",
+      "result_ids": []
+    },
+    {
+      "term": "Col5a1+/Neo",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=Col5a1%2B%2FNeo&retmode=xml&retmax=100",
+      "result_ids": []
+    },
+    {
+      "term": "\"Molecular alterations due to Col5a1 haploinsufficiency\"",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22Molecular+alterations+due+to+Col5a1+haploinsufficiency%22&retmode=xml&retmax=100",
+      "result_ids": []
+    }
+  ],
+  "interpretation": "These exact GEO DataSets searches returned no records. They do not prove that data are absent from supplements or other repositories."
+}

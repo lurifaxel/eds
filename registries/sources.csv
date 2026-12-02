@@ -13,7 +13,7 @@ S11,article,Collagen supplementation and fibronectin in EDS fibroblasts,https://
 S12,article,Allele specific siRNA in vascular EDS fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC3290443/,2026-12-02,Different gene and EDS subtype
 S13,article,Transient reprogramming of human fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC9023058/,2026-12-02,Not studied in cEDS
 S14,article,L1000 Connectivity Map platform,https://pmc.ncbi.nlm.nih.gov/articles/PMC5990023/,2026-12-02,Subramanian et al.
-S15,article,Molecular alterations in Col5a1 haploinsufficient mouse skin,https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232/,2026-12-02,Machol et al.
+S15,article,Molecular alterations due to Col5a1 haploinsufficiency in a mouse model of classic Ehlers-Danlos syndrome,https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232/,2026-12-02,"Machol et al.; male mouse skin and Achilles tendon transcriptomics; THBS1 and LOX pathway observations"
 S16,article,TGF beta activation after corneal injury in cEDS model,https://pmc.ncbi.nlm.nih.gov/articles/PMC10996040/,2026-12-02,Sun et al.
 S17,article,Human COL5A1 promoter analysis,https://pmc.ncbi.nlm.nih.gov/articles/PMC1135848/,2026-12-02,Lee and Greenspan
 S18,article,COL5A1 haploinsufficiency and allele expression,https://pmc.ncbi.nlm.nih.gov/articles/PMC1378044/,2026-12-02,Wenstrup et al.
@@ -79,3 +79,8 @@ S78,article,Collapsed fibroblasts in aged human skin,https://pubmed.ncbi.nlm.nih
 S79,article,αvβ3 and EGFR survival signaling in matrix-defective EDS fibroblasts,https://pubmed.ncbi.nlm.nih.gov/18405669/,2026-12-02,Primary abstract; exact fibroblast genotypes and full text not verified
 S80,article,αvβ3 roles in EDS and arterial tortuosity syndrome fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC5979373/,2026-12-02,Author review; CC BY; summarizes cEDS and vEDS survival findings; not independent replication
 S82,article,Cilengitide pharmacology and disposition,https://pmc.ncbi.nlm.nih.gov/articles/PMC4804314/,2026-12-02,Primary disposition study describes cilengitide as an αvβ3 and αvβ5 antagonist
+S94,article,Phenotypic correction of the defective fibronectin extracellular matrix of Ehlers-Danlos syndrome fibroblasts,https://pubmed.ncbi.nlm.nih.gov/1802403/,2026-12-02,"Barlati et al.; cellular but not plasma fibronectin restored apparent matrix in broadly classified EDS fibroblasts"
+S95,article,Human fibroblasts with mutations in COL5A1 and COL3A1 genes do not organize collagens and fibronectin in the extracellular matrix,https://pubmed.ncbi.nlm.nih.gov/14970208/,2026-12-02,"Zoppi et al.; COL5A1 G1181C type I EDS and COL3A1 G769S type IV EDS fibroblasts; added fibronectin alone did not restore full phenotype"
+S97,article,Thrombospondin-1 promotes matrix homeostasis by interacting with collagen and lysyl oxidase precursors and collagen cross-linking sites,https://pubmed.ncbi.nlm.nih.gov/29844053/,2026-12-02,"Rosini et al.; Thbs1-null mouse skin and human dermal fibroblast mechanisms; not a cEDS rescue study"
+S98,article,The fibronectin domain ED-A is crucial for myofibroblastic phenotype induction by transforming growth factor-beta1,https://pubmed.ncbi.nlm.nih.gov/9700173/,2026-12-02,"Serini et al.; EDA-positive fibronectin in TGF-beta1-driven myofibroblast induction"
+S99,article,Regulated splicing of the fibronectin EDA exon is essential for proper skin wound healing and normal lifespan,https://pubmed.ncbi.nlm.nih.gov/12847088/,2026-12-02,"Muro et al.; mouse models of EDA exon exclusion and constitutive inclusion"
