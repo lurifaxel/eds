@@ -50,4 +50,4 @@ Primary articles and PubMed records were verified on 2026-12-02. Full-text facts
 
 Registry entries S83–S87 and E49–E53 catalogue the mouse studies and findings. Existing source S27 was corrected: PMID 26713685 describes in-vitro fibroblast repair assays, not an in-vivo wound study. E22 was narrowed accordingly.
 
-An initial independent review memo identified the RNA/protein distinction, mature female counterexample, and nested-fibril limitation. Final report review remains pending. The reviewer has no verified clinical or laboratory credentials. Qualified specialist review remains pending.
+Independent review identified cohort-attribution and CSV-quoting corrections, which are incorporated. The reviewer also verified the RNA/protein distinctions, mature female counterexample, and limits on pooling nested fibrils. The reviewer has no verified clinical or laboratory credentials. Qualified specialist review remains pending.
