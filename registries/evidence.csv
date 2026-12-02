@@ -1,0 +1,5 @@
+id,claim,category,grade,source_ids,context,limitations,status
+E1,GSE117680 profiles four cEDS cases and nine controls,experimental observation,B,S1;S3,Cultured human skin fibroblasts,Small cohort and subtype uncertainty,verified
+E2,GSE264169 includes wounded conditional Col5a1 knockout mice and interventions,experimental observation,B,S2,Mouse skin,Model differs from human haploinsufficiency,verified
+E3,COL5A1 and COL5A2 are best inferred in LINCS 2020,computational annotation,C,S6,L1000 release,Other releases require independent verification,verified
+E4,Mouse interventions improved wound repair in a conditional model,experimental observation,B,S2;S5,Mouse wound model,Not evidence of human benefit or safety,verified
