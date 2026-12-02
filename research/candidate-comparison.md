@@ -53,4 +53,4 @@ The configured AI scientific reviewer checked the key sources and identified the
 
 ## Direct protein data follow-up
 
-The PXD010747 analysis is documented in [the proteomics note](pxd010747-proteomics.md). Independent AI review is pending. The analysis does not establish efficacy or replace expert review.
+The PXD010747 analysis is documented in [the proteomics note](pxd010747-proteomics.md). The configured AI reviewer checked the source and calculations; its requested normalization and replicate caveats are incorporated. Qualified human review remains pending.

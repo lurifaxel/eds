@@ -83,8 +83,8 @@
 ## D008: Retain PDGF-BB only as a conditional comparator, 2026-12-02
 
 - **Decision:** Do not advance PDGF-BB as a collagen V restoration candidate based on RNA or wound findings alone. Retain it only as a conditional laboratory comparator.
-- **Evidence:** The [PXD010747 reanalysis](pxd010747-proteomics.md) found no increase in mean cell-lysate COL5A1 or COL5A2 abundance in PDGF-only samples versus untreated controls. The data came from one non-EDS fibroblast line and three biological cultures per condition. Published skin-equivalent RNA and staining evidence remains limited and internally inconsistent for collagen V.
+- **Evidence:** The [PXD010747 reanalysis](pxd010747-proteomics.md) found no higher mean normalized cell-lysate COL5A1 or COL5A2 peak-area fraction in PDGF-only samples versus untreated controls. The data came from one non-EDS fibroblast line and three biological cultures per condition. Published skin-equivalent RNA and staining evidence remains limited and internally inconsistent for collagen V.
 - **Alternative interpretation:** The PXD result may be specific to the cell line, time point, assay, or cell-lysate compartment. It neither falsifies a cEDS response nor tests secreted or assembled collagen V.
 - **Priority effect:** Track priorities and issue labels remain unchanged. The finding narrows the PDGF-BB claim and strengthens the need for direct protein and matrix endpoints in qualified cEDS cells.
-- **Review:** Independent AI scientific review is pending. Qualified human specialist review also remains pending.
+- **Review:** The configured AI reviewer reproduced the data checksum and calculations. It requested explicit normalization and culture-level limitations, which are now documented. Qualified human specialist review remains pending.
 - **Next review:** Reassess after donor-level cEDS protein data or an adequately controlled functional assay becomes available.
