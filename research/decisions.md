@@ -98,3 +98,13 @@
 - **Priority effect:** Track priorities and issue labels remain unchanged. The finding narrows the PDGF-BB claim and strengthens the need for direct protein and matrix endpoints in qualified cEDS cells.
 - **Review:** The configured AI reviewer reproduced the data checksum and calculations. It requested explicit normalization and culture-level limitations, which are now documented. Qualified human specialist review remains pending.
 - **Next review:** Reassess after donor-level cEDS protein data or an adequately controlled functional assay becomes available.
+
+## D010: Treat GSE305928 as a mechanobiology context, 2026-12-02
+
+- **Decision:** Complete the bounded GSE305928 reanalysis. Retain the dataset as non-cEDS context and do not rank LatA or infer functional type V collagen restoration.
+- **Evidence:** [The assessment](gse305928-recovery-assessment.md) directly reanalyzed COL5A1 and COL5A2 counts. Within-label CPM ratios remained below DMSO across all three GEO labels, including `rec8h`. The 2026 paper reports partial global RNA recovery and type I collagen marker recovery, but not type V collagen.
+- **Uncertainty:** GEO's `rec8h` label agrees in duration with the paper's eight-hour global RNA recovery, but sample-level correspondence is unverified. The `rec2h` label conflicts with GEO's generic protocol. Donor identity and biological pairing remain unresolved. CPM is vulnerable to compositional changes.
+- **Alternatives and dependencies:** This may reflect incomplete recovery, label-specific cell differences, normalization, or true divergence between type I and type V regulation. A cEDS test depends on genotype-confirmed cells and qualified matrix assays in #36.
+- **Priority effect:** T03 priority and track scores are unchanged. The result narrows the mechanobiology rationale and supports measuring cell state alongside direct collagen V endpoints.
+- **Review:** Independent AI review verified the source, sample mapping, calculations, and interpretation. It prompted clarifications about sample labels, recovery timing, and donor pairing; all were incorporated. Raw FASTQs and figure sample provenance remain unverified. No laboratory work or compound ranking was performed. Qualified specialist review remains pending.
+- **Next review:** Reassess after GEO metadata are clarified or a genotype-confirmed cEDS mechanobiology dataset becomes available.
