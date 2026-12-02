@@ -18,3 +18,6 @@ E16,Cycloheximide exposed otherwise nearly silent COL5A1 allele RNA,experimental
 E17,GSE117680 case status is perfectly confounded with CEL scan date,computational observation,C,S1,Original CEL headers,Scan date does not prove causal batch effects,verified source
 E18,Selected LINCS 2020 fibroblast compound signatures are not labeled exemplar,computational observation,C,S24;S25,Four selected cell IDs,Cell identity and suitability remain uncertain,verified source
 E19,Dermal fibroblast latrunculin A counts contain both COL5A1 and COL5A2,experimental dataset,C,S26,Human dermal fibroblasts,Not cEDS; recovery labels conflict; donor independence unknown,verified source
+E20,Conditional knockout fibroblast transfer did not improve conditional knockout mouse wounds,experimental observation,B,S5,Acute mouse wound model,Negative control; not proof of mechanism,verified source
+E21,Systemic cilengitide administration began before wounding,experimental observation,B,S5,Acute mouse wound model,Does not establish post-injury treatment benefit,verified source
+E22,Col5a1 heterozygous mice exhibited slower wound healing than controls,experimental observation,B,S27,Mouse model of haploinsufficiency,Not an intervention study,verified source
