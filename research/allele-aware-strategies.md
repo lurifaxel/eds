@@ -12,7 +12,7 @@ The initial context is confirmed COL5A1 loss of function with a usable intact al
 
 [Splice modulation in COL7A1](https://pmc.ncbi.nlm.nih.gov/articles/PMC11363305/) reduced abnormal intronic inclusion and increased type VII collagen protein in cells from two patients. The studied variants and collagen type differ from cEDS. This precedent does not establish correction of any COL5A1 variant or functional collagen V.
 
-A [COL3A1 exon-skipping study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11354334/) reported efficient skipping without apparent phenotype rescue in its tested cells. The study did not support skipping the two investigated exons. This is a material negative result for assuming that frame-preserving collagen exon skipping restores function. It does not show that all exon skipping fails.
+A [COL3A1 exon-skipping study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11354334/) reported efficient skipping without apparent phenotype rescue in its tested cells. Intracellular collagen III increased, while patient-cell matrix deposition decreased. The study did not support skipping the two investigated exons. This is a material negative result for assuming that frame-preserving collagen exon skipping restores function. It does not show that all exon skipping fails.
 
 [EYA1 CRISPR activation](https://pmc.ncbi.nlm.nih.gov/articles/PMC11101721/) increased EYA1 transcript in patient-derived fibroblasts. Separate editing corrected an inversion in that model. EYA1 is not collagen; neither result establishes COL5A1 activation, allele selectivity, or cEDS rescue.
 
@@ -28,9 +28,9 @@ Ranking reflects near-term information gain, not therapeutic effectiveness. No C
 | 4 | Variant correction by DNA or RNA editing. Requires a correctable sequence and measured allele selectivity. | Measure both alleles and unintended edits, then test functional protein and matrix. | Individual variants, editing outcomes, delivery, durability, and safety govern feasibility. DNA edits can be permanent. |
 | Park | Broad miR-29 inhibition. Useful as a mechanistic comparator only. | Compare response and broader matrix markers with a site-directed approach. | It affects multiple genes and has context-dependent adverse preclinical evidence. |
 
-This order can change with donor genotype, assay readiness, or direct COL5A1 results. It does not imply that a blocker is already available or validated.
+The first rank assumes a blocker and endogenous site assay can be qualified. Both are currently unavailable or unvalidated here. Promoter activation or variant-specific correction can move first when donor data and reagents favor them.
 
-A [2026 COL5A1 report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/) found pseudoexon inclusion for c.1774-95C>T in a minigene assay. Patient fibroblast RNA and protein were unavailable, and an ASO was not tested. This variant makes splice correction a concrete conditional lead, not a validated patient-cell target. It could outrank the general site-blocker experiment if an eligible donor and assays become available.
+A [2026 COL5A1 report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/) found normal and 139-base pseudoexon-containing products for c.1774-95C>T in a mutant minigene. A frameshift was predicted. Patient fibroblast RNA and protein were unavailable, so a null mechanism is unconfirmed. An ASO was not tested. This variant makes splice correction a concrete conditional lead, not a validated patient-cell target. It could outrank the general site-blocker experiment if an eligible donor and assays become available.
 
 An [independent COL7A1 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/) found an unintended out-of-frame splice product after an exon-targeting oligonucleotide in normal fibroblasts. Check unexpected isoforms and both alleles rather than only the intended product.
 
@@ -48,7 +48,7 @@ For confirmed haploinsufficiency, blocking the remaining allele or globally supp
 
 First validate patient genotype and null mechanism, COL5A1 isoforms, endogenous site use, and allele-informative markers. Establish the assay qualification gates in the [feasibility brief](assay-feasibility.md). If a blocker and specific controls can be designed, compare site blockade, matched mismatch control, broad inhibitor, and vehicle in paired cultures. Include several independent patient and control donors when available, and analyze donor-level contrasts.
 
-Prespecify target engagement, viable cell counts, intact and mutant RNA, assembly, secretion, deposition, and matrix function. Measure collagen I and III and activation markers as competing outcomes. Confirm site dependence with an independently justified orthogonal perturbation where feasible. Sequence and quantify unintended effects on the intact allele.
+Prespecify detectable effect thresholds, donor-level uncertainty, target engagement, viable cell counts, intact and mutant RNA, assembly, secretion, deposition, and matrix function. Measure collagen I and III and activation markers as competing outcomes. Confirm site dependence with an independently justified orthogonal perturbation where feasible. Sequence and quantify unintended effects on the intact allele.
 
 No site engagement or no reproducible increase in intact-allele RNA with adequate sensitivity challenges the site-blocking hypothesis. Increased RNA without assembled protein challenges restoration at the protein stage. Matrix failure despite confirmed protein improvement challenges functional rescue. If no blocker can be qualified, test promoter activation as an independent gene-directed comparator rather than declaring the first hypothesis false.
 
@@ -57,3 +57,7 @@ This experiment is proposed, not performed. Donor access, reagents, thresholds, 
 ## Search limitations
 
 This was a bounded search of primary literature and existing repository assessments, not a systematic review. The evidence includes related collagen disorders and different genes. Published interventions may have been missed. Neither direct patient-cell COL5A1 rescue nor negative proof of all possible strategies was established.
+
+## Independent review
+
+The configured AI scientific reviewer checked the direct variant, comparator studies, ranking, and falsification criteria. Its requested clarifications are incorporated. The review did not verify raw data or delivery feasibility and does not replace qualified specialist review.
