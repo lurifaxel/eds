@@ -18,6 +18,8 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 ## Next actions
 
+Prioritize [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) alongside #1, #2, and #6. It can start without sample curation.
+
 1. [Curate sample metadata and mutation classifications](https://github.com/lurifaxel/eds/issues/1). Verify accession-to-variant mappings and mouse count columns.
 2. [Audit perturbation resources and fibroblast coverage](https://github.com/lurifaxel/eds/issues/2). Verify data access, release-specific annotations, and terms.
 3. [Design expression feasibility analysis](https://github.com/lurifaxel/eds/issues/3). Prespecify contrasts and assess confounding before analysis.
@@ -29,4 +31,4 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 Human cases are few and include different genetic mechanisms. Mouse wounds differ from human cultured fibroblasts. Sample-level mappings and potential batches need verification.
 
-Expert review by collagen biology, clinical genetics, and statistical specialists is needed before interpreting translational relevance. No project license has been chosen. Check each source's terms before redistribution.
+Qualified human review is required before validated efficacy claims or clinical work. Exploratory research can proceed while specialist review is pending. No project license has been chosen. Check each source's terms before redistribution.

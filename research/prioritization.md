@@ -13,7 +13,9 @@ Scores are provisional judgments, not scientific measurements. Assess each dimen
 
 Sum the six unweighted ratings for a 6–18 discussion aid. Equal weighting is a transparent starting assumption, not a validated model. Do not use the total as an automatic funding rule. Scores reflect information-gathering feasibility as well as intervention potential. Evidence quality, safety, dependencies, and strategic allocation can override the numerical ordering.
 
-Reassess at least quarterly and when material evidence, feasibility, safety, or resources change. Record what changed, sources, alternatives, scores, decision, owner, and review date. Escalate significant scientific conclusions for independent critical review before advancement.
+Choose the unblocked task most likely to change a research decision for the least effort, accounting for dependencies and therapeutic relevance.
+
+Reassess at least quarterly and when material evidence, feasibility, safety, or resources change. Record what changed, sources, alternatives, scores, decision, owner, and review date. Seek independent critical review for material provisional conclusions; qualified human review is required before validated efficacy claims or clinical work.
 
 | Track | Impact | Plausibility | Computation | Information | Testability | Resources | Total | Rationale |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -13,4 +13,4 @@
 - **Suspension criteria:**
 - **Discontinuation criteria:**
 - **Priority assessment:** Record six scores, justification, decision ID, owner, and next review.
-- **Independent critical review:** Record reviewer, conflicts, findings, and disposition before relying on significant conclusions.
+- **Critical review:** Record review of material provisional conclusions and any outstanding qualified human review.

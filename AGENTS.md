@@ -23,8 +23,7 @@
 - Use research task, experiment, and track templates. Keep registries current and link evidence to hypotheses and tasks.
 - Use track labels on GitHub issues. Reassess priorities at least quarterly and after material evidence or resource changes.
 - Log priority decisions, alternatives, evidence, scores, uncertainty, owner, and review date. Scores are provisional judgments.
-- Before adopting or advancing significant scientific conclusions, obtain independent critical review by a qualified reviewer uninvolved in producing them.
-- Record reviewer identity, expertise, conflicts, findings, and disposition. If review is unavailable, mark conclusions pending and do not advance them.
+- Investigate and report labeled exploratory hypotheses autonomously. Seek independent critical review for material provisional conclusions. Require qualified human review before claiming validated efficacy or starting patient-facing or experimental clinical work.
 - Use GitHub issues for actionable work, acceptance criteria, and dependencies. Avoid duplicate issues.
 - Use a separate branch and a pull request. Describe changes, verification, limitations, and expert review needs.
 - Before ending a session, persist findings and negative results, update STATUS.md, and list concrete next actions and blockers.
