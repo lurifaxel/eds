@@ -38,6 +38,8 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [A bounded GEO search](research/independent-dataset-search.md) did not find a second genotype-verified human cEDS expression series. Search coverage is incomplete. Automated review checked the archived search provenance.
 
+[GSE320602](research/gse320602-baseline.md) directly measures COL5A1 and COL5A2 in fibroblast RNA-seq, but includes no cEDS or intervention samples. Reproducible within-line QC confirms pair mapping and gene-level differences. Whether paired samples reflect independent preparations remains unresolved.
+
 ## Functional assays
 
 [Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. The [feasibility brief](research/assay-feasibility.md) identifies historical patient-cell leads and a proposed pilot. Actual cell access, assay performance, and total cost remain unknown. Independent AI reviews corrected design gates; qualified specialist review remains necessary.
