@@ -16,6 +16,10 @@
       "control_mean_log2": 12.54223,
       "control_sd_log2": 0.09547731824889125,
       "gene": "ACTA2",
+      "leave_one_per_group_range_log2": [
+        -0.548705,
+        -0.32361499999999843
+      ],
       "mean_difference_log2": -0.4439633333333326,
       "probe": "7934906",
       "ratio_of_geometric_means": 0.7351123511290674,
@@ -36,6 +40,10 @@
       "control_mean_log2": 13.431706666666667,
       "control_sd_log2": 0.026420799256141526,
       "gene": "COL1A1",
+      "leave_one_per_group_range_log2": [
+        0.37263999999999875,
+        0.4117249999999988
+      ],
       "mean_difference_log2": 0.3907933333333329,
       "probe": "8016646",
       "ratio_of_geometric_means": 1.3111141831086468,
@@ -56,6 +64,10 @@
       "control_mean_log2": 13.441516666666667,
       "control_sd_log2": 0.03449855697465296,
       "gene": "COL1A2",
+      "leave_one_per_group_range_log2": [
+        0.20913499999999985,
+        0.25979500000000044
+      ],
       "mean_difference_log2": 0.23154000000000075,
       "probe": "8134263",
       "ratio_of_geometric_means": 1.174087556405627,
@@ -76,6 +88,10 @@
       "control_mean_log2": 11.748346666666666,
       "control_sd_log2": 0.043435538828628946,
       "gene": "COL3A1",
+      "leave_one_per_group_range_log2": [
+        0.514899999999999,
+        0.6156100000000002
+      ],
       "mean_difference_log2": 0.5737199999999998,
       "probe": "8046922",
       "ratio_of_geometric_means": 1.488356365128298,
@@ -96,6 +112,10 @@
       "control_mean_log2": 9.349358,
       "control_sd_log2": 0.03415864751420888,
       "gene": "COL5A1",
+      "leave_one_per_group_range_log2": [
+        0.12091250000000109,
+        0.2191130000000001
+      ],
       "mean_difference_log2": 0.1748839999999987,
       "probe": "8159142",
       "ratio_of_geometric_means": 1.1288736339900756,
@@ -116,6 +136,10 @@
       "control_mean_log2": 10.031464999999999,
       "control_sd_log2": 0.08739012376121191,
       "gene": "COL5A2",
+      "leave_one_per_group_range_log2": [
+        0.6602405000000005,
+        0.7692824999999992
+      ],
       "mean_difference_log2": 0.7009783333333335,
       "probe": "8057620",
       "ratio_of_geometric_means": 1.6256067901154438,
@@ -136,6 +160,10 @@
       "control_mean_log2": 11.04284,
       "control_sd_log2": 0.16163163706403466,
       "gene": "CTGF",
+      "leave_one_per_group_range_log2": [
+        -0.2882100000000012,
+        0.1499499999999987
+      ],
       "mean_difference_log2": -0.06346000000000096,
       "probe": "8129562",
       "ratio_of_geometric_means": 0.9569662830444322,
@@ -156,6 +184,10 @@
       "control_mean_log2": 14.171853333333333,
       "control_sd_log2": 0.006527099917523421,
       "gene": "FN1",
+      "leave_one_per_group_range_log2": [
+        -0.07354999999999912,
+        -0.05797999999999881
+      ],
       "mean_difference_log2": -0.0676099999999984,
       "probe": "8058765",
       "ratio_of_geometric_means": 0.954217466812309,
@@ -176,6 +208,10 @@
       "control_mean_log2": 8.081264666666666,
       "control_sd_log2": 0.0584391964809009,
       "gene": "TET1",
+      "leave_one_per_group_range_log2": [
+        0.567734999999999,
+        0.7608254999999993
+      ],
       "mean_difference_log2": 0.6771860000000007,
       "probe": "7927876",
       "ratio_of_geometric_means": 1.599017801386887,
@@ -196,6 +232,10 @@
       "control_mean_log2": 8.154545333333333,
       "control_sd_log2": 0.14797210362880323,
       "gene": "TET2",
+      "leave_one_per_group_range_log2": [
+        0.4279880000000027,
+        0.6348395000000018
+      ],
       "mean_difference_log2": 0.525443000000001,
       "probe": "8096669",
       "ratio_of_geometric_means": 1.4393754928451754,
@@ -216,6 +256,10 @@
       "control_mean_log2": 8.538373666666667,
       "control_sd_log2": 0.2192065903031508,
       "gene": "TET2",
+      "leave_one_per_group_range_log2": [
+        0.6074245000000005,
+        0.9550609999999988
+      ],
       "mean_difference_log2": 0.7981413333333336,
       "probe": "8096675",
       "ratio_of_geometric_means": 1.7388594588580668,
@@ -236,6 +280,10 @@
       "control_mean_log2": 7.810990333333334,
       "control_sd_log2": 0.06672051933500954,
       "gene": "TET3",
+      "leave_one_per_group_range_log2": [
+        0.5679439999999998,
+        0.7197999999999993
+      ],
       "mean_difference_log2": 0.6480896666666665,
       "probe": "8042811",
       "ratio_of_geometric_means": 1.5670917690686343,
