@@ -30,6 +30,10 @@ Ranking reflects near-term information gain, not therapeutic effectiveness. No C
 
 This order can change with donor genotype, assay readiness, or direct COL5A1 results. It does not imply that a blocker is already available or validated.
 
+A [2026 COL5A1 report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/) found pseudoexon inclusion for c.1774-95C>T in a minigene assay. Patient fibroblast RNA and protein were unavailable, and an ASO was not tested. This variant makes splice correction a concrete conditional lead, not a validated patient-cell target. It could outrank the general site-blocker experiment if an eligible donor and assays become available.
+
+An [independent COL7A1 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/) found an unintended out-of-frame splice product after an exon-targeting oligonucleotide in normal fibroblasts. Check unexpected isoforms and both alleles rather than only the intended product.
+
 ## What the evidence can and cannot distinguish
 
 The [human COL5A1 miR-29 reporter](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2022.837581/full) supports sequence-dependent reporter regulation in HEK293T cells. It does not demonstrate endogenous site occupancy or blocker activity in dermal fibroblasts. The paper has [two](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2025.1657780/full) [corrections](https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1995652/full). The [GSE45564 analysis](gse45564-assessment.md) gives exploratory RNA signals after a broad family-reactive inhibitor, with unresolved donor independence.
