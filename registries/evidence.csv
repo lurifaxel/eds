@@ -21,3 +21,7 @@ E19,Dermal fibroblast latrunculin A counts contain both COL5A1 and COL5A2,experi
 E20,Conditional knockout fibroblast transfer did not improve conditional knockout mouse wounds,experimental observation,B,S5,Acute mouse wound model,Negative control; not proof of mechanism,verified source
 E21,Systemic cilengitide administration began before wounding,experimental observation,B,S5,Acute mouse wound model,Does not establish post-injury treatment benefit,verified source
 E22,Col5a1 heterozygous mice exhibited slower wound healing than controls,experimental observation,B,S27,Mouse model of haploinsufficiency,Not an intervention study,verified source
+E23,Both exon 64 isoforms occur in haploinsufficient COL5A1 fibroblasts,experimental observation,B,S28,Human cEDS fibroblasts,Isoform effects on functional collagen not established,verified source
+E24,ADAMTS14-deficient lung fibroblast matrix accumulated collagen V signal with reduced cleavage,experimental observation,C,S31,Human lung fibroblasts,Different disease context; processed collagen function uncertain,verified source
+E25,TGF beta changed COL5A1 exon 64 ratio in one human skin fibroblast model,experimental observation,C,S29,Human skin fibroblast culture,Two external datasets nonsignificant; not cEDS,verified source
+E26,A COL5A1 splice-site variant produced an expressed abnormal transcript,experimental observation,B,S30,Human EDS fibroblasts,Single variant; not all splice variants are null,verified source
