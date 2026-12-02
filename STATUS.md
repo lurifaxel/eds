@@ -58,7 +58,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## T04 readthrough feasibility
 
-[The bounded assessment](research/col5a1-readthrough-assessment.md) found one COL5A1 CGA-to-TGA variant in a historical cEDS cohort. A separate ClinVar variant is interpreted as undergoing NMD. No COL5A1-specific readthrough study was identified in the bounded search. Readthrough remains untested and variant-dependent. No issue was opened because a model and functional assay are unavailable. Reassess if genotype-confirmed fibroblasts or direct COL5A1 readthrough data become available. Independent critical review is pending.
+[The bounded assessment](research/col5a1-readthrough-assessment.md) found one COL5A1 CGA-to-TGA variant in a historical cEDS cohort. A ClinVar submitter asserts NMD for a separate variant, but allele-specific RNA decay is unverified. No COL5A1-specific readthrough study was identified in the bounded search. Readthrough remains untested and variant-dependent. No issue was opened because a model and functional assay are unavailable. Reassess if genotype-confirmed fibroblasts or direct COL5A1 readthrough data become available. Independent AI review is complete; qualified specialist review remains pending.
 
 ## Candidate comparison
 

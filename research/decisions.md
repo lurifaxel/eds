@@ -83,11 +83,11 @@
 ## D009: Do not advance COL5A1 readthrough as a candidate, 2026-12-02
 
 - **Decision:** Complete a bounded T04 readthrough feasibility assessment. Do not rank or shortlist readthrough agents and do not open a compound-testing issue.
-- **Evidence:** [The assessment](col5a1-readthrough-assessment.md) verifies COL5A1 nonsense mechanisms but found no direct COL5A1 readthrough experiment. A historical cohort identified one CGA-to-TGA variant; one ClinVar record describes a separate p.(Lys929Ter) variant as NMD-associated.
+- **Evidence:** [The assessment](col5a1-readthrough-assessment.md) verifies COL5A1 nonsense mechanisms but found no direct COL5A1 readthrough experiment. A historical cohort identified one CGA-to-TGA variant. A ClinVar submitter asserts NMD for separate p.(Lys929Ter), but allele-specific decay is unverified.
 - **Uncertainty:** Eligible-variant prevalence, transcript availability, codon-context response, amino-acid incorporation, secretion, assembly, and matrix function remain unknown. The literature search was bounded.
 - **Alternatives and dependencies:** Revisit if genotype-confirmed nonsense-variant fibroblasts, variant-specific transcript data, or direct COL5A1 readthrough results become available. Existing issue #37 concerns splice correction and is not a duplicate.
 - **Priority effect:** T04 remains exploratory. No track scores changed. The evidence does not justify adding a speculative task without a model and functional assay.
-- **Review:** Independent critical review is pending. No human or laboratory work was performed.
+- **Review:** Independent AI review corrected NMD and falsification wording and required allele-specific product detection. No human or laboratory work was performed. Qualified specialist review remains pending.
 - **Next review:** On availability of a suitable model or direct COL5A1 readthrough evidence.
 
 ## D008: Retain PDGF-BB only as a conditional comparator, 2026-12-02
