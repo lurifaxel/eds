@@ -10,6 +10,7 @@ import statistics
 from pathlib import Path
 
 TARGETS = {'8159142': 'COL5A1', '8057620': 'COL5A2'}
+CONTEXT = {'COL1A1', 'COL1A2', 'COL3A1', 'ACTA2', 'FN1', 'CTGF', 'TET1', 'TET2', 'TET3'}
 CONTROL = ('GSM1109793', 'GSM1109794', 'GSM1109795')
 TREATED = ('GSM1109796', 'GSM1109797', 'GSM1109798')
 
@@ -23,12 +24,18 @@ def table(lines, marker):
 
 def describe(matrix, annotations):
     mappings = {}
+    context = {}
     for row in table(annotations, '!platform_table_begin'):
         probe = row['ID']
         if probe in TARGETS:
             if probe in mappings:
                 raise ValueError('Duplicate target annotation')
             mappings[probe] = row['Gene symbol']
+        symbols = set(row['Gene symbol'].split('///'))
+        if len(symbols) == 1 and next(iter(symbols)) in CONTEXT:
+            if probe in context:
+                raise ValueError('Duplicate context annotation')
+            context[probe] = next(iter(symbols))
     if mappings != TARGETS:
         raise ValueError('Missing or changed target annotations')
 
@@ -39,17 +46,19 @@ def describe(matrix, annotations):
     results = {}
     for row in reader:
         probe = row['ID_REF']
-        if probe not in TARGETS:
+        if probe not in TARGETS and probe not in context:
             continue
-        gene = TARGETS[probe]
-        if gene in results:
+        gene = TARGETS.get(probe, context.get(probe))
+        key = gene if probe in TARGETS else f'{gene}:{probe}'
+        if key in results:
             raise ValueError('Duplicate target row')
         groups = [[float(row[sample]) for sample in samples] for samples in (CONTROL, TREATED)]
         if not all(math.isfinite(value) for group in groups for value in group):
             raise ValueError('Non-finite signal')
         means = [statistics.mean(group) for group in groups]
         delta = means[1] - means[0]
-        results[gene] = {
+        results[key] = {
+            'gene': gene,
             'probe': probe,
             'control_log2': groups[0],
             'treated_log2': groups[1],
@@ -60,8 +69,10 @@ def describe(matrix, annotations):
             'mean_difference_log2': delta,
             'ratio_of_geometric_means': 2 ** delta,
         }
-    if set(results) != set(TARGETS.values()):
+    if not set(TARGETS.values()).issubset(results):
         raise ValueError('Missing target rows')
+    if not set(context).issubset({row['probe'] for row in results.values()}):
+        raise ValueError('Missing context rows')
     return results
 
 
