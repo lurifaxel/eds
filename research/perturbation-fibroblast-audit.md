@@ -14,6 +14,12 @@ The [gene metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/
 
 The [cell metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/cellinfo_beta.txt) labels `1HAE` a normal fibroblast sample but leaves lineage and donor fields unknown. Its provenance requires verification. `HA1E` is a distinct identifier labeled kidney; do not conflate them. WI38, HFL1, and IMR90 are fetal lung fibroblast lines, not dermal cEDS cultures. See Cellosaurus for [WI38](https://www.cellosaurus.org/CVCL_0579), [HFL1](https://www.cellosaurus.org/CVCL_0298), and [IMR90](https://www.cellosaurus.org/CVCL_0347).
 
+### 1HAE name collision
+
+A [2025 L1000 analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12266757/) also describes its `1HAE` signatures as normal fibroblasts. A separate [airway-cell experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC4521469/) abbreviates transformed bronchial epithelial `1HAEo−` as `1HAE`. The shared abbreviation does not establish that these samples are the same cell line. Neither citation independently establishes the source or tissue of the LINCS sample.
+
+Exclude `1HAE` from a skin-fibroblast-specific interpretation until provenance is verified. Request a source identifier or documented lineage from the data provider. If accessible, compare independently authenticated lineage markers with appropriate controls. Gene-expression resemblance alone would not prove identity.
+
 The [signature metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/siginfo_beta.txt) contains 1,201,944 records. The [full summary](lincs-fibroblast-metadata-2026-12-02.json) records the run. The following counts filter exact `cell_iname` and `pert_type=trt_cp`.
 
 | Cell | Compound signatures | Unique perturbagen IDs | `qc_pass=1` | `is_hiq=1` | `is_exemplar_sig=1` |
