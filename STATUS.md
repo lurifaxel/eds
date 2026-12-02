@@ -62,7 +62,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Compensation comparison
 
-[Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. A full-text same-author report adds qualitative assay details but is not independent replication. The primary journal report remains abstract-only. Cell availability, qualified assays, and specialist review remain open.
+[Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. A full-text same-author report presents qualitative assay details but is not independent replication. The primary journal report remains abstract-only. Cell availability, qualified assays, and specialist review remain open.
 
 ## Next actions
 
