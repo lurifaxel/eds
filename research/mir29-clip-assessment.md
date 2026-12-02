@@ -4,7 +4,7 @@ Issue [#39](https://github.com/lurifaxel/eds/issues/39). Checked 2026-12-02. Thi
 
 ## Finding
 
-Thiagarajan et al. used primary neonatal foreskin dermal fibroblasts at passages 3–4. They transfected a psoralen-biotin modified miRNA-29 precursor at 5 nM for 24 hours, then performed Ago2 and probe-dependent RNA capture. A mock transfection was the control. This is experimental evidence that the introduced miRNA-29 probe can capture associated RNAs in this fibroblast context. It does not establish endogenous native miRNA-29 occupancy at physiological abundance.
+Thiagarajan et al. used primary neonatal foreskin dermal fibroblasts at passages 3–4. They transfected a psoralen-biotin modified miRNA-29 family precursor at 5 nM for 24 hours, then performed Ago2 and probe-dependent RNA capture. A mock transfection was the control. The shared seed means this is not evidence specific to miR-29b. It is experimental evidence that the introduced probe can capture associated RNAs in this fibroblast context. It does not establish endogenous native miRNA-29 occupancy at physiological abundance.
 
 The article reports FERMT2, SPARC, COL4A1, and COL4A2 as selected direct fibroblast targets. It validates their expression response after miRNA-29 inhibition. The accessible article text does not name COL5A1 or COL5A2. This does not show that either gene was absent from the complete targetome.
 
@@ -42,4 +42,4 @@ The data dependency is external. No author contact was made. Resume computationa
 
 ## Independent review
 
-Independent critical review is pending. This assessment is provisional until that review is recorded. Qualified specialist review remains necessary before experimental protocol adoption or efficacy claims.
+A separate AI reviewer verified the article conditions, selected targets, data-access statement, and interpretation. The reviewer clarified that the probe supports family-level, not miR-29b-specific, inference. That correction is incorporated above. The review did not access raw target data and is not qualified specialist review. Specialist review remains necessary before experimental protocol adoption or efficacy claims.
