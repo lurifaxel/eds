@@ -4,15 +4,17 @@ Issue [#43](https://github.com/lurifaxel/eds/issues/43). Bounded primary-literat
 
 ## Decision
 
-Published cell studies show that extracellular matrix supplementation can reorganize selected fibroblast matrix readouts. They do not establish functional compensation for COL5A1 haploinsufficiency.
+The reviewed cell studies show that extracellular matrix supplementation can reorganize selected fibroblast matrix readouts. They do not establish functional compensation for COL5A1 haploinsufficiency.
 
 Type III collagen is a limited comparator. In cEDS fibroblasts, it restored total fibronectin fibrils in one study, but not the EDA-positive network. The cell strains had mixed or incompletely reported COL5A1/COL5A2 variants. No mechanical or tissue-function endpoint was measured.
+
+Do not attribute the collagen-V arm's EDA-positive fibronectin and integrin findings to the heterologous collagen-III arm in cEDS. The former addresses the deficient matrix component. It does not show that increasing endogenous collagen III would improve cEDS.
 
 Cellular fibronectin also restored apparent matrix in older, broadly classified EDS fibroblasts. A separate study found fibronectin alone did not restore the full collagen and integrin phenotype in a COL5A1 structural-variant strain. Donor and genotype context may explain the difference. Neither study demonstrates functional rescue in COL5A1 haploinsufficiency.
 
 The THBS1–LOX axis is mechanistically relevant but directionally unresolved. THBS1 was reduced in a Col5a1 haploinsufficient mouse model. Its crosslink profile differed from Thbs1-null mice. Increasing THBS1 cannot be presumed to normalize the cEDS matrix.
 
-Do not advance a matrix-component treatment candidate. Retain cellular fibronectin and collagen III as conditional comparators for a qualified donor-cell study after issue #36. The most informative screen would measure matrix organization and a prespecified functional endpoint, while tracking EDA-positive fibronectin, collagen V, viability, and adverse remodeling.
+The reviewed evidence does not justify advancing a matrix-component treatment candidate. Retain cellular fibronectin and collagen III as conditional comparators for a qualified donor-cell study after issue #36. The screen should measure matrix organization and a prespecified functional endpoint, while tracking EDA-positive fibronectin, collagen V, proliferation, viability, and adverse remodeling.
 
 ## Verified evidence
 
@@ -32,13 +34,13 @@ Do not advance a matrix-component treatment candidate. Retain cellular fibronect
 - The collagen III result suggests that total fibronectin fibrils can improve while EDA-positive assembly remains abnormal.
 - EDA-positive fibronectin is not an unqualified success marker. It participates in wound repair and TGF-β-dependent myofibroblast differentiation.
 - THBS1 loss and Col5a1 haploinsufficiency share selected matrix features, but their crosslink measurements differ. This argues against assuming one shared deficiency mechanism.
-- No result supports increasing total collagen, fibronectin, crosslinking, or THBS1 without measuring composition and function.
+- In the reviewed studies, no result supports increasing total collagen, fibronectin, crosslinking, or THBS1 without measuring composition and function.
 
 ## Dataset and computational feasibility
 
 The Machol et al. study profiled skin and Achilles tendon from four-week-old male Col5a1-haploinsufficient mice. It reports RNA sequencing and targeted THBS1 measurements. The published record supplies no GEO accession that we could verify.
 
-A bounded NCBI GEO DataSets search on 2026-12-02 returned no records for `Col5a1 haploinsufficiency`, `Col5a1+/Neo`, or the article title. This search does not exclude data in supplements or other repositories. We found no reusable raw matrix for independent analysis.
+A bounded NCBI GEO DataSets search on 2026-12-02 returned no records for three exact queries. The [search record](matrix-compensation-data-search-2026-12-02.json) preserves query URLs and empty result sets. This does not exclude supplementary data or other repositories.
 
 No expression analysis or drug ranking was performed. The public cEDS expression dataset remains unsuitable for unqualified disease-signature ranking because case and scan date are confounded. GSE305928 is non-cEDS and lacks verified donor pairing. Neither dataset can establish a functional compensation effect.
 
@@ -46,7 +48,7 @@ No expression analysis or drug ranking was performed. The public cEDS expression
 
 After #36 qualifies donors and assays, compare vehicle with cellular fibronectin and collagen III separately in genotype-confirmed COL5A1-haploinsufficient fibroblasts. Include structural-variant cEDS as a separate stratum when available.
 
-Prespecify a functional endpoint, such as donor-level migration or a qualified matrix-mechanics assay. Measure total and EDA-positive fibronectin, cell viability, endogenous collagen V, and added-protein persistence. Track myofibroblast markers and matrix accumulation as adverse remodeling signals.
+Prespecify a functional endpoint, such as donor-level migration or a qualified matrix-mechanics assay. Control migration measurements for proliferation and viability. Measure total and EDA-positive fibronectin, endogenous collagen V, and added-protein persistence. Track myofibroblast markers and matrix accumulation as adverse remodeling signals.
 
 Advance a route only if independent donors show reproducible functional improvement with verified exposure and acceptable adverse outcomes. Improved staining alone is insufficient. A null result without exposure or assay sensitivity is inconclusive.
 
@@ -54,6 +56,6 @@ For THBS1, first resolve the cEDS-model protein and crosslink profile against ma
 
 ## Priority effect and review
 
-T03 allocation and track scores are unchanged. Issue #43 can close as a bounded assessment. Keep H3 exploratory; retain cellular fibronectin and collagen III as mechanistic comparators, not treatment candidates.
+T03 allocation and track scores are unchanged. Issue #43 can close as a bounded assessment. Keep H3 exploratory. Retain cellular fibronectin and collagen III as mechanistic comparators, not treatment candidates.
 
-Primary sources and identifiers were checked directly. No raw study files were copied. The GEO search queries and negative result are recorded above. Independent critical review is pending. Qualified human review remains necessary before experimental protocol adoption or efficacy claims.
+Primary sources and identifiers were checked directly. No raw study files were copied. An independent AI reviewer found no material errors and requested clarifications, now incorporated. Qualified human review remains necessary before experimental protocol adoption or efficacy claims.

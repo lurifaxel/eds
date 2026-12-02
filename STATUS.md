@@ -76,7 +76,7 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 ## Matrix supplementation
 
-The provisional [issue #43 assessment](research/matrix-compensation-assessment.md) found cell-level fibronectin reorganization after collagen III or cellular fibronectin supplementation. It found no demonstrated functional rescue in COL5A1 haploinsufficiency. Mixed or incompletely reported genotypes, endpoint differences, and EDA-positive fibronectin tradeoffs limit interpretation. THBS1 findings do not establish that increasing THBS1 would normalize matrix crosslinking. No dataset analysis or laboratory work was performed. Independent critical review is pending.
+The [issue #43 assessment](research/matrix-compensation-assessment.md) found cell-level fibronectin reorganization after collagen III or cellular fibronectin supplementation. It found no demonstrated functional rescue in COL5A1 haploinsufficiency. Mixed or incompletely reported genotypes, endpoint differences, and EDA-positive fibronectin tradeoffs limit interpretation. THBS1 findings do not establish that increasing THBS1 would normalize matrix crosslinking. No dataset analysis or laboratory work was performed. Independent AI review found no material errors. Qualified specialist review remains pending.
 
 ## Next actions
 
@@ -84,7 +84,7 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 
 - [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
-- Issue #43 has a provisional assessment pending independent review.
+- Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - Unblocked P1 tasks #44 and #45 remain. Compare their expected information gain before selection.
 - [#8](https://github.com/lurifaxel/eds/issues/8) remains an active bounded P2 regeneration assessment.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
