@@ -1,10 +1,10 @@
 # Roadmap
 
-Prioritize T01, T02, and T03. Monitor T04 and T05 with lighter exploratory effort. See [TRACKS.md](TRACKS.md) and [prioritization](research/prioritization.md).
+These are scientific milestones, not the execution queue. See [TRACKS.md](TRACKS.md) and [prioritization](research/prioritization.md) for the portfolio. Follow priority labels and dependencies in [GitHub issues](https://github.com/lurifaxel/eds/issues) for operational task selection.
 
-1. Investigate [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) alongside sample and dataset work. This task does not depend on sample curation.
-2. Curate human and mouse sample metadata, variants, experimental contrasts, and raw-data availability. Obtain expert review of subtype classification.
-3. Verify platform annotations and LINCS gene-space versions. Inventory relevant fibroblast perturbations, controls, doses, and access terms.
+1. Investigate COL5A1 regulation and relevant intervention mechanisms independently of historical dataset curation.
+2. Curate the sample metadata, variants, experimental contrasts, and raw-data availability required for selected analyses. Obtain expert review of subtype classification.
+3. Verify platform annotations, perturbation data, controls, doses, and access terms for selected analyses. Prefer direct measurements where available.
 4. Preregister a feasible, adequately controlled analysis. Quantify confounding, sensitivity to small samples, and cross-species limitations.
 5. Reproduce expression analysis with archived inputs, environments, quality control, uncertainty, and negative results.
 6. Independently validate prioritized hypotheses using relevant human cells and functional collagen and matrix assays.
