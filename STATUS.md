@@ -50,9 +50,13 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [Issue #33](research/mir29-elastin-precedent.md) supports a testable regulatory analogy, not collagen V rescue. Broad miR-29 inhibition has context-dependent adverse evidence. A gene-specific blocker remains untested. An independent AI reviewer checked the primary evidence.
 
+## Allele-aware strategies
+
+[Issue #7](research/allele-aware-strategies.md) compares gene-directed and variant-specific approaches. A COL5A1 pseudoexon variant is supported by a minigene, not patient-cell rescue. The unvalidated site blocker and assay remain conditional. An independent AI reviewer checked the comparison; specialist review remains needed.
+
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Compare selective strategies in [#7](https://github.com/lurifaxel/eds/issues/7). Follow the assay brief when authorized collaborators and resources become available.
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Assess candidate interventions in [#34](https://github.com/lurifaxel/eds/issues/34). Follow the assay brief when authorized collaborators and resources become available.
 
 ## Open limitations and review
 

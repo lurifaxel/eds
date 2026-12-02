@@ -56,3 +56,10 @@ S54,article,Remlarsen miR-29 mimic in skin wounds,https://pubmed.ncbi.nlm.nih.go
 S55,catalog,Coriell GM21459 cell product,https://www.coriell.org/0/sections/Search/Sample_Detail.aspx?Ref=GM21459&product=CC,2026-12-02,COL5A1 frameshift; transformed B cells; not fibroblasts
 S56,catalog,Coriell EDS disease browser,https://www.coriell.org/0/Sections/BrowseCatalog/DiseaseDetail.aspx?PgId=403&coll=&omim=EHL90000,2026-12-02,Unclassified EDS fibroblast entries
 S57,documentation,UAB microscopy core rates,https://bb.uab.edu/cores/ircp/hrif-rates-fees,2026-12-02,Published external academic rates; not a quote
+S58,article,Splice modulation in COL7A1 patient cells,https://pmc.ncbi.nlm.nih.gov/articles/PMC11363305/,2026-12-02,Two patients; different gene and disease
+S59,article,COL3A1 exon skipping without phenotype rescue,https://pmc.ncbi.nlm.nih.gov/articles/PMC11354334/,2026-12-02,Two exons investigated; different collagen
+S60,article,CRISPR approaches in EYA1 haploinsufficiency,https://pmc.ncbi.nlm.nih.gov/articles/PMC11101721/,2026-12-02,Patient cells; different gene
+S61,article,Dominant COL6A1 allele disruption,https://pubmed.ncbi.nlm.nih.gov/35457228/,2026-12-02,Four patient fibroblast lines; dominant-negative mechanism
+S62,article,COL6A1 editing and wild-type allele activity,https://pmc.ncbi.nlm.nih.gov/articles/PMC10996683/,2026-12-02,Preprint; initial guides edited wild-type allele
+S63,article,COL5A1 deep intronic variant minigene study,https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/,2026-12-02,Minigene only; patient RNA and ASO unavailable
+S64,article,Oligonucleotide induced cryptic splicing,https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/,2026-12-02,COL7A1 and other genes; unexpected splice products
