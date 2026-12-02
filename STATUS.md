@@ -64,7 +64,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Reassess the open issue queue after #34. Laboratory qualification and variant-specific follow-ups are tracked in [#36](https://github.com/lurifaxel/eds/issues/36) and [#37](https://github.com/lurifaxel/eds/issues/37).
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. The currently open P1 investigations are blocked: [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38). Reassess when donor access, laboratory resources, or qualified review become available. Remaining open P2 audits and monitoring are parked until their issue-specific triggers change.
 
 ## Open limitations and review
 
