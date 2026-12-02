@@ -1,0 +1,38 @@
+[
+  {
+    "accession": "GSE117680",
+    "target": "self",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680&targ=self&view=full&form=text",
+    "file": "GSE117680_self.soft",
+    "bytes": 2187,
+    "sha256": "1a3d58214c03a659698e053bfc8083a23b66574420ac6fe5dff7993f927a7bec",
+    "retrieved_utc": "2026-12-02T01:50:04.334789+00:00"
+  },
+  {
+    "accession": "GSE117680",
+    "target": "gsm",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680&targ=gsm&view=full&form=text",
+    "file": "GSE117680_gsm.soft",
+    "bytes": 7356679,
+    "sha256": "0959974d3762c90d13ff86fe6b4a9427e022fe82d9309c15549ae6acc36088c7",
+    "retrieved_utc": "2026-12-02T01:50:07.253686+00:00"
+  },
+  {
+    "accession": "GSE264169",
+    "target": "self",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264169&targ=self&view=full&form=text",
+    "file": "GSE264169_self.soft",
+    "bytes": 4757,
+    "sha256": "ed23a1f8fcb3f524a3fe8bbfbc776db1f1746136f7eb86ad60100c96286d0854",
+    "retrieved_utc": "2026-12-02T01:50:07.706786+00:00"
+  },
+  {
+    "accession": "GSE264169",
+    "target": "gsm",
+    "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264169&targ=gsm&view=full&form=text",
+    "file": "GSE264169_gsm.soft",
+    "bytes": 78733,
+    "sha256": "053ab3dab0615f9ec4d515027c5c1e4b320135e4c531ee791ba0e8408fd8b4b6",
+    "retrieved_utc": "2026-12-02T01:50:09.759026+00:00"
+  }
+]

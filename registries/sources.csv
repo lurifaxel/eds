@@ -1,0 +1,9 @@
+id,type,title,url,accessed,notes
+S1,geo,GSE117680,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680,2026-12-02,Human cEDS fibroblasts
+S2,geo,GSE264169,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE264169,2026-12-02,Mouse wound treatment
+S3,article,Human cEDS fibroblast expression study,https://pmc.ncbi.nlm.nih.gov/articles/PMC6361458/,2026-12-02,Primary study
+S4,documentation,LINCS GEO L1000 release,https://clue.io/connectopedia/guide_to_geo_l1000_data,2026-12-02,Assay and data descriptions
+S5,article,Mouse wound repair study,https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/,2026-12-02,Primary study
+S6,dataset,LINCS 2020 gene metadata,https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/geneinfo_beta.txt,2026-12-02,Feature space labels
+S7,database,Every Cure MATRIX releases,https://docs.dev.everycure.org/releases/public_data_releases/,2026-12-02,Public release documentation
+S8,database,Open Targets Platform,https://platform.opentargets.org/,2026-12-02,Target disease evidence resource
