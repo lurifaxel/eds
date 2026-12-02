@@ -11,7 +11,7 @@ Could translational readthrough restore functional COL5A1 output in cEDS haploin
 ## Verified evidence
 
 - In a primary cohort, 8 of 28 probands with classical EDS and informative COL5A1 polymorphisms showed complete or near-complete loss of one allele. The authors identified a CGA-to-TGA nonsense mutation in one proband. Cultured fibroblast RNA was analyzed after cycloheximide treatment; the study did not test translational readthrough agents. [Wenstrup et al., 2000](https://pubmed.ncbi.nlm.nih.gov/10777716/), PMID 10777716.
-- ClinVar lists NM_000093.5(COL5A1):c.2785A>T, p.(Lys929Ter), as pathogenic based on one submitter. Its interpretation states that this premature stop in exon 34 of 66 leads to nonsense-mediated decay. This supports a genotype-specific NMD mechanism, not treatment responsiveness. [ClinVar VCV003068643.1](https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV003068643.1), accessed 2026-12-02.
+- ClinVar lists NM_000093.5(COL5A1):c.2785A>T, p.(Lys929Ter), as pathogenic based on one submitter. The submitter asserts NMD for this premature stop in exon 34 of 66. The record does not show variant-specific RNA measurements, so allele-specific decay remains unverified. [ClinVar VCV003068643.1](https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV003068643.1), accessed 2026-12-02.
 - Readthrough outcomes depend on stop-codon identity and surrounding sequence, and require sufficient PTC-containing transcript. Readthrough may insert a near-cognate amino acid, so full-length protein does not establish native sequence or function. These are general mechanistic constraints, not COL5A1-specific results. [González et al., 2025](https://academic.oup.com/nar/article/53/6/gkaf216/8099985), DOI 10.1093/nar/gkaf216.
 - The European Commission did not renew ataluren's EU conditional authorization on 28 March 2025. EMA stated that effectiveness was not confirmed for its authorized indication. This is not a cEDS efficacy assessment. [EMA Translarna EPAR](https://www.ema.europa.eu/en/medicines/human/EPAR/translarna), accessed 2026-12-02.
 
@@ -27,7 +27,7 @@ Do not conflate this hypothesis with dominant-negative COL5A1 or COL5A2 variants
 
 Before testing a readthrough agent, establish a specific variant, transcript accession, and stop-codon identity and context. Measure allele-specific transcript abundance and confirm that mutant transcript remains available. Then test full-length chain identity, abundance, secretion, assembly, matrix deposition, and function against matched controls.
 
-For a tested variant, the hypothesis is falsified if adequate exposure and assay sensitivity produce no reproducible full-length COL5A1 product. It is also falsified if verified readthrough fails to improve assembled, secreted collagen V and the prespecified matrix endpoint. RNA or protein-band increases alone do not satisfy the endpoint.
+For a tested agent–variant–exposure combination, adequate target engagement and assay sensitivity must precede interpretation. Failure to detect a reproducible readthrough-specific product challenges that combination. Because the intact allele produces full-length COL5A1, distinguish readthrough-derived product using allele-specific or stop-site peptide evidence. If confirmed readthrough fails to improve assembled, secreted collagen V and the prespecified matrix endpoint, that combination fails the functional hypothesis. RNA or protein-band increases alone do not satisfy the endpoint.
 
 ## Search and limitations
 
@@ -39,4 +39,4 @@ No new GitHub issue was opened. Existing evidence does not yet support a bounded
 
 ## Provenance and review
 
-Sources were accessed online on 2026-12-02 and are linked above. No datasets were downloaded or analyzed. Source licensing was not reviewed for redistribution; this note contains summaries and citations only. Independent critical review is pending. This assessment is provisional and does not replace qualified human review.
+Sources were accessed online on 2026-12-02 and are linked above. No datasets were downloaded or analyzed. Source licensing was not reviewed for redistribution; this note contains summaries and citations only. An independent AI reviewer checked the source claims and experimental logic. The reviewer requested allele-specific product detection and narrower falsification language; both changes are incorporated. The review does not replace qualified human review.

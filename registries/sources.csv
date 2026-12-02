@@ -72,7 +72,6 @@ S70,article,Tissue-specific fibroblast lipid cues and SCC invasion,https://doi.o
 S71,dataset,PXD010747 SWATH-MS peak-area data,https://www.ebi.ac.uk/pride/archive/projects/PXD010747,2026-12-02,Human fibroblast lysates; four conditions include PDGF-BB and DTT; directly measured COL5A1 and COL5A2
 S72,article,Carne et al. reductive stress in human dermal fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC6553930/,2026-12-02,Primary SWATH-MS study; three biological cultures and three technical LC-MS runs per condition
 S73,article,Viglio et al. qualitative EDS fibroblast scratch-repair report,https://pmc.ncbi.nlm.nih.gov/articles/PMC5849222/,2026-12-02,CC BY short report; same authors cite the primary study; donor and culture overlap not documented
-S74,article,COL5A1 haploinsufficiency and a nonsense variant in cEDS,https://pubmed.ncbi.nlm.nih.gov/10777716/,2026-12-02,Primary cohort; one CGA-to-TGA nonsense variant; no readthrough intervention
 S75,database,COL5A1 p.Lys929Ter ClinVar record,https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV003068643.1,2026-12-02,Single submitter; interpretation reports NMD
 S76,article,Context-dependent premature termination codon readthrough,https://doi.org/10.1093/nar/gkaf216,2026-12-02,General mechanism and stop-context dependence; not COL5A1-specific
 S77,regulatory,EMA Translarna EPAR,https://www.ema.europa.eu/en/medicines/human/EPAR/translarna,2026-12-02,EU authorization not renewed 2025; indication was Duchenne muscular dystrophy
