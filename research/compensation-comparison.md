@@ -16,4 +16,25 @@ The [assay feasibility brief](assay-feasibility.md) identifies missing cell acce
 
 ## Discriminating experiment
 
-Further comparison, controls, and decision thresholds are in progress.
+## Provisional comparison
+
+| Approach | What was observed | What remains unresolved | Decision |
+| --- | --- | --- | --- |
+| Exogenous collagen V | Small fibroblast studies report improved migration and fibronectin organization. | Donor independence, genotype applicability, matrix specificity, durability, and tissue mechanics remain uncertain. | Retain as a mechanistic matrix comparator, conditional on qualified donor cells. |
+| Exogenous collagen III | One study reported a total fibronectin matrix response in several cEDS strains, but not the EDA-positive network. | Strains include mixed mechanisms. The observed readout does not prove functional compensation. | Retain as a contrasting matrix control if material and assay specificity permit. |
+| Cilengitide | A conditional-knockout mouse wound study reported faster closure after pre-injury dosing. | Post-injury onset, mouse-level reproducibility, tissue strength, and applicability to heterozygous models remain unknown. | Park translational advancement. A future study must address post-injury dosing and independent replication. |
+| Endogenous restoration | No intervention has demonstrated functional collagen V rescue in genotype-confirmed cEDS in the bounded [candidate review](candidate-comparison.md). | Suitable cells, measured assembly, and a validated intervention are missing. | Develop assays first. Use a genuine restoration intervention as a positive comparator only after independent qualification. |
+
+The apparent stronger clinical relevance of wound closure does not make the mouse study a direct comparison. The human studies and mouse experiments use different models and interventions. The [tendon study](tendon-healing-timing.md) concerns removal of collagen V after injury, not restoration, and does not resolve treatment timing.
+
+## Discriminating experiment
+
+First qualify independent genotype-confirmed null-allele fibroblasts and control donors under [#36](https://github.com/lurifaxel/eds/issues/36). In each donor, compare vehicle, exogenous collagen V, and collagen III. Match protein preparation, concentration, vehicle, and relevant substrate controls where feasible. Include a validated endogenous-restoration condition only when one exists. Randomize paired cultures and blind outcome assessment.
+
+Prespecify donor-level estimates, effect thresholds, assay sensitivity, viability, cell proliferation, migration, total and EDA-positive fibronectin organization, and matrix mechanical endpoints. Assess fibril organization and endogenous collagen V assembly with methods that distinguish added from newly produced protein. If that distinction is not validated, do not claim endogenous restoration. Record negative controls, exclusions, batch and culture passage. Fields and culture wells are not independent donors.
+
+Improved migration or matrix organization without increased endogenous functional collagen supports a limited compensation hypothesis. It does not show durable tissue rescue. Failure to improve despite confirmed exposure and adequate sensitivity challenges that specific compensation hypothesis. Matrix improvement without mechanical improvement challenges functional relevance. Inadequate sensitivity or exposure makes a null result inconclusive.
+
+A separate, later animal experiment should use a validated heterozygous model and start treatment after injury. Prespecify controls, both sexes, randomization, blinding, exposure, wound closure, tissue strength, and mouse-level analysis. It must not be presented as a consequence of the cell study. Animal work requires expert review and appropriate oversight.
+
+No intervention, assay, or experiment was performed. Cell access, protein controls, orthogonal measurements, costs, and specialist review remain open. The bounded desk assessment can finish without implying laboratory readiness.
