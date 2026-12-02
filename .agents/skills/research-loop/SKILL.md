@@ -14,7 +14,7 @@ Repeat within the assigned time and resource budget:
 5. Push outstanding checkpoints. Spawn the `scientific_reviewer` subagent where independent scientific review is required. Provide the research question, relevant changes, sources and conclusions. Wait for its review before integration.
 6. Resolve material findings and persist results, limitations and negative findings. Commit and push corrections to the research branch.
 7. Synchronize with main, validate the reviewed contribution and integrate using a non-fast-forward merge. Push main only after successful validation.
-8. Update relevant issues, close completed tasks (including documented null or infeasibility results), and reassess priorities after material findings. Record the rationale for significant changes. Park low-return work with a resumption trigger.
+8. Update relevant issues, close completed tasks (including documented null or infeasibility results), and reassess priorities after material findings. Record the rationale for significant changes. Park low-return work with a resumption trigger. When findings reveal a valuable research question, unresolved dependency, or actionable follow-up, autonomously create or update an issue. Record priority, supporting evidence, completion criteria, and blockers. Keep actionable work in the issue queue. Avoid duplicates and speculative backlog growth.
 
 Complete and integrate each contribution before starting another, unless blocked.
 
