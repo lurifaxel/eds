@@ -40,13 +40,21 @@ These studies make a COL5A1 site-blocking experiment plausible, not established.
 
 The sample records describe 90 nM inhibitor for 15 hours, followed by 48 hours in fresh medium before harvest. The [associated paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC3767426/) describes the microarray as a 48-hour treatment. It reported increased TET1 and TET3 expression and broader effects on DNA-demethylation pathways. Three donors were used for separate qPCR validation; their relationship to the array samples is not established.
 
-These arrays directly measure transcripts rather than assembled collagen V. Results require probe annotation, quality control, uncertainty analysis, and independent validation. They cannot establish endogenous target-site binding, allele-specific expression, matrix function, or benefit in cEDS.
+[The reviewed exploratory analysis](gse45564-assessment.md) found higher COL5A1 and COL5A2 array signals, with mixed context-marker directions. Donor independence and pairing remain unknown. The inhibitor also affects other miR-29 family members. The data cannot establish endogenous target-site binding, allele-specific expression, functional collagen V, or benefit in cEDS.
 
 ## Competing explanations and risks
 
 A broad miR-29 inhibitor may alter multiple collagen genes and cell states. Increased COL5A1 RNA could arise from the mutant allele, broad fibroblast activation, or indirect regulation. It may fail to yield properly assembled or deposited protein.
 
 In [Schellinger et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7957025/), repeated miR-29b inhibition in non-diabetic mice was associated with aortic fibrosis, elastin fragmentation, and stiffness. A [different pressure-overload model](https://pmc.ncbi.nlm.nih.gov/articles/PMC5696364/) reported reduced cardiac dysfunction and fibrosis after antimiR-29. Different disease models and interventions prevent a single assumed direction of effect. Neither establishes effects in people with cEDS.
+
+## Transferability and decision
+
+Elastin and collagen V are distinct matrix proteins. Increased elastin and desmosine do not show that collagen V chains assemble into appropriate heterotrimers or organize collagen I fibrils. Human cEDS fibroblast [protein measurements](https://pubmed.ncbi.nlm.nih.gov/11278977/) illustrate why secretion and chain composition need separate assessment.
+
+Park therapeutic advancement of broad miR-29 inhibition. Retain a target-site blocker as an exploratory comparator, not a validated intervention. First establish its endogenous site dependence and specificity in relevant cells. A blocker could act on both intact and mutant transcripts. Delivery, persistence, off-target effects, and tissue access remain unresolved.
+
+The most informative next decision is whether allele-specific RNA and assembled-collagen measurements are feasible in independent, genotype-confirmed donors. Coordinate the experimental requirements with [issue #5](https://github.com/lurifaxel/eds/issues/5). Do not infer safety from a normal result in one cell or tissue model.
 
 ## Falsifiable next experiment
 
