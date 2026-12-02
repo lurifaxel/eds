@@ -1,0 +1,61 @@
+{
+  "inputs": {
+    "GPL6244": {
+      "bytes": 7193437,
+      "file": "data/geo/GPL6244.annot.gz",
+      "retrieved_utc": "2026-12-02T21:06:50.073679+00:00",
+      "sha256": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6244/annot/GPL6244.annot.gz"
+    },
+    "GPL6480": {
+      "bytes": 7380104,
+      "file": "data/geo/GPL6480.annot.gz",
+      "retrieved_utc": "2026-12-02T21:06:49.864514+00:00",
+      "sha256": "aacec81b2d95f183f0827b43e769388a92917811b81920c13ecc8fe148c5a3ab",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPL6nnn/GPL6480/annot/GPL6480.annot.gz"
+    },
+    "GSE18651_matrix": {
+      "bytes": 1203531,
+      "file": "data/geo/GSE18651_series_matrix.txt.gz",
+      "retrieved_utc": "2026-12-02T21:06:41.863257+00:00",
+      "sha256": "31bbcd5126ae289ceab95d5feeabca163611415b4acc9638f9f62eadbeeb65bb",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE18nnn/GSE18651/matrix/GSE18651_series_matrix.txt.gz"
+    },
+    "GSE42613_series": {
+      "bytes": 3683,
+      "file": "data/geo/GSE42613_series.soft",
+      "retrieved_utc": "2026-12-02T21:20:33.613576+00:00",
+      "sha256": "5765c25d4a47c07ca140000c823355483a1efebf2d0abdc24733d8201290b80e",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE42613&targ=self&form=text&view=full"
+    },
+    "GSM1045801": {
+      "bytes": 210895,
+      "file": "data/geo/GSM1045801.soft",
+      "retrieved_utc": "2026-12-02T21:18:33.418551+00:00",
+      "sha256": "41b84c3ddb95e6108f9d42b59e3b355d9a1a1335eed14548ff64e10f128ed303",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1045801&targ=self&form=text&view=full"
+    },
+    "GSM1045802": {
+      "bytes": 210858,
+      "file": "data/geo/GSM1045802.soft",
+      "retrieved_utc": "2026-12-02T21:18:34.884523+00:00",
+      "sha256": "f200f7fe5f6075c8d7115d415c39236d52e064ecb6dcc52d2f15a517d9a0fa7d",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1045802&targ=self&form=text&view=full"
+    },
+    "GSM1045803": {
+      "bytes": 211020,
+      "file": "data/geo/GSM1045803.soft",
+      "retrieved_utc": "2026-12-02T21:18:35.831719+00:00",
+      "sha256": "59ebc50c25e990438092e166cd271b7c0b9a5ac4278e988a8d8b34d3d6f0ec8d",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1045803&targ=self&form=text&view=full"
+    },
+    "GSM1045804": {
+      "bytes": 211031,
+      "file": "data/geo/GSM1045804.soft",
+      "retrieved_utc": "2026-12-02T21:18:36.962244+00:00",
+      "sha256": "658d336fa9c346a579c07b414bdb7abcdc4eb2261ddfbff615b9fad83628804b",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM1045804&targ=self&form=text&view=full"
+    }
+  },
+  "retrieval_policy": "Local snapshots are reused; missing files are retrieved from the recorded URL."
+}

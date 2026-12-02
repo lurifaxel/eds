@@ -24,7 +24,7 @@ Use the GEO platform annotations archived for each platform. Retain every probe 
 
 ## Analysis and decision limits
 
-For GSE42613, retain the submitter's processed Cy5/Cy3 log2 ratios if sample metadata confirms channel assignments and control pairing. Summarize probe-level log2 ratios within each cell line. Collapse the duplicate hybridization only if metadata confirms it represents the same biological sample. Report cell-line values and descriptive across-line summaries.
+For GSE42613, retrieve the GEO sample records and use their processed 10,963-probe Cy5/Cy3 log2 ratio tables. Confirm channel assignments and control pairing from sample metadata. Map probe IDs to GPL6480 annotations, retaining all unambiguous probes. GEO reports that identical-sequence probes were averaged and low-signal or flagged probes were removed. Collapse the duplicated sample only at the cell-line level. Report values for each of the three cell lines and descriptive across-line summaries.
 
 For GSE18651, use GEO's processed sample-level expression data only after verifying its normalization and sample mapping. Report each treatment sample, the within-dose group mean, standard deviation, and mean difference for each panel probe. Keep doses separate. Do not pool with the dermal study.
 
