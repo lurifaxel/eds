@@ -1,0 +1,256 @@
+{
+  "annotation_sha256": "99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc",
+  "control_samples": [
+    "GSM1109793",
+    "GSM1109794",
+    "GSM1109795"
+  ],
+  "matrix_sha256": "3420bbe818e5aad5aee0395db3b04b39051b692af1433d6dfc42973645ec3c79",
+  "results": {
+    "ACTA2:7934906": {
+      "control_log2": [
+        12.50554,
+        12.65061,
+        12.47054
+      ],
+      "control_mean_log2": 12.54223,
+      "control_sd_log2": 0.09547731824889125,
+      "gene": "ACTA2",
+      "mean_difference_log2": -0.4439633333333326,
+      "probe": "7934906",
+      "ratio_of_geometric_means": 0.7351123511290674,
+      "treated_log2": [
+        12.23606,
+        12.09279,
+        11.96595
+      ],
+      "treated_mean_log2": 12.098266666666667,
+      "treated_sd_log2": 0.13513825673484703
+    },
+    "COL1A1:8016646": {
+      "control_log2": [
+        13.42508,
+        13.46081,
+        13.40923
+      ],
+      "control_mean_log2": 13.431706666666667,
+      "control_sd_log2": 0.026420799256141526,
+      "gene": "COL1A1",
+      "mean_difference_log2": 0.3907933333333329,
+      "probe": "8016646",
+      "ratio_of_geometric_means": 1.3111141831086468,
+      "treated_log2": [
+        13.83633,
+        13.82143,
+        13.80974
+      ],
+      "treated_mean_log2": 13.8225,
+      "treated_sd_log2": 0.013327254030744968
+    },
+    "COL1A2:8134263": {
+      "control_log2": [
+        13.42196,
+        13.48135,
+        13.42124
+      ],
+      "control_mean_log2": 13.441516666666667,
+      "control_sd_log2": 0.03449855697465296,
+      "gene": "COL1A2",
+      "mean_difference_log2": 0.23154000000000075,
+      "probe": "8134263",
+      "ratio_of_geometric_means": 1.174087556405627,
+      "treated_log2": [
+        13.69759,
+        13.65638,
+        13.6652
+      ],
+      "treated_mean_log2": 13.673056666666668,
+      "treated_sd_log2": 0.021699341771890715
+    },
+    "COL3A1:8046922": {
+      "control_log2": [
+        11.7713,
+        11.77549,
+        11.69825
+      ],
+      "control_mean_log2": 11.748346666666666,
+      "control_sd_log2": 0.043435538828628946,
+      "gene": "COL3A1",
+      "mean_difference_log2": 0.5737199999999998,
+      "probe": "8046922",
+      "ratio_of_geometric_means": 1.488356365128298,
+      "treated_log2": [
+        12.38961,
+        12.26543,
+        12.31116
+      ],
+      "treated_mean_log2": 12.322066666666666,
+      "treated_sd_log2": 0.06280433610295774
+    },
+    "COL5A1": {
+      "control_log2": [
+        9.317038,
+        9.385098,
+        9.345938
+      ],
+      "control_mean_log2": 9.349358,
+      "control_sd_log2": 0.03415864751420888,
+      "gene": "COL5A1",
+      "mean_difference_log2": 0.1748839999999987,
+      "probe": "8159142",
+      "ratio_of_geometric_means": 1.1288736339900756,
+      "treated_log2": [
+        9.599865,
+        9.501337,
+        9.471524
+      ],
+      "treated_mean_log2": 9.524242,
+      "treated_sd_log2": 0.06716645248187478
+    },
+    "COL5A2": {
+      "control_log2": [
+        9.971836,
+        10.13178,
+        9.990779
+      ],
+      "control_mean_log2": 10.031464999999999,
+      "control_sd_log2": 0.08739012376121191,
+      "gene": "COL5A2",
+      "mean_difference_log2": 0.7009783333333335,
+      "probe": "8057620",
+      "ratio_of_geometric_means": 1.6256067901154438,
+      "treated_log2": [
+        10.69615,
+        10.75429,
+        10.74689
+      ],
+      "treated_mean_log2": 10.732443333333332,
+      "treated_sd_log2": 0.031647978345122556
+    },
+    "CTGF:8129562": {
+      "control_log2": [
+        10.97279,
+        11.22768,
+        10.92805
+      ],
+      "control_mean_log2": 11.04284,
+      "control_sd_log2": 0.16163163706403466,
+      "gene": "CTGF",
+      "mean_difference_log2": -0.06346000000000096,
+      "probe": "8129562",
+      "ratio_of_geometric_means": 0.9569662830444322,
+      "treated_log2": [
+        11.31409,
+        10.7374,
+        10.88665
+      ],
+      "treated_mean_log2": 10.979379999999999,
+      "treated_sd_log2": 0.29931919200078083
+    },
+    "FN1:8058765": {
+      "control_log2": [
+        14.16813,
+        14.17939,
+        14.16804
+      ],
+      "control_mean_log2": 14.171853333333333,
+      "control_sd_log2": 0.006527099917523421,
+      "gene": "FN1",
+      "mean_difference_log2": -0.0676099999999984,
+      "probe": "8058765",
+      "ratio_of_geometric_means": 0.954217466812309,
+      "treated_log2": [
+        14.11231,
+        14.09252,
+        14.1079
+      ],
+      "treated_mean_log2": 14.104243333333335,
+      "treated_sd_log2": 0.01038939042164352
+    },
+    "TET1:7927876": {
+      "control_log2": [
+        8.02089,
+        8.08535,
+        8.137554
+      ],
+      "control_mean_log2": 8.081264666666666,
+      "control_sd_log2": 0.0584391964809009,
+      "gene": "TET1",
+      "mean_difference_log2": 0.6771860000000007,
+      "probe": "7927876",
+      "ratio_of_geometric_means": 1.599017801386887,
+      "treated_log2": [
+        8.647461,
+        8.916978,
+        8.710913
+      ],
+      "treated_mean_log2": 8.758450666666667,
+      "treated_sd_log2": 0.14090679769384234
+    },
+    "TET2:8096669": {
+      "control_log2": [
+        8.021227,
+        8.313754,
+        8.128655
+      ],
+      "control_mean_log2": 8.154545333333333,
+      "control_sd_log2": 0.14797210362880323,
+      "gene": "TET2",
+      "mean_difference_log2": 0.525443000000001,
+      "probe": "8096669",
+      "ratio_of_geometric_means": 1.4393754928451754,
+      "treated_log2": [
+        8.620404,
+        8.677981,
+        8.74158
+      ],
+      "treated_mean_log2": 8.679988333333334,
+      "treated_sd_log2": 0.06061293413400595
+    },
+    "TET2:8096675": {
+      "control_log2": [
+        8.318769,
+        8.75718,
+        8.539172
+      ],
+      "control_mean_log2": 8.538373666666667,
+      "control_sd_log2": 0.2192065903031508,
+      "gene": "TET2",
+      "mean_difference_log2": 0.7981413333333336,
+      "probe": "8096675",
+      "ratio_of_geometric_means": 1.7388594588580668,
+      "treated_log2": [
+        9.269719,
+        9.241482,
+        9.498344
+      ],
+      "treated_mean_log2": 9.336515,
+      "treated_sd_log2": 0.1408573781276648
+    },
+    "TET3:8042811": {
+      "control_log2": [
+        7.792594,
+        7.755398,
+        7.884979
+      ],
+      "control_mean_log2": 7.810990333333334,
+      "control_sd_log2": 0.06672051933500954,
+      "gene": "TET3",
+      "mean_difference_log2": 0.6480896666666665,
+      "probe": "8042811",
+      "ratio_of_geometric_means": 1.5670917690686343,
+      "treated_log2": [
+        8.389648,
+        8.423813,
+        8.563779
+      ],
+      "treated_mean_log2": 8.45908,
+      "treated_sd_log2": 0.09226712446478454
+    }
+  },
+  "treated_samples": [
+    "GSM1109796",
+    "GSM1109797",
+    "GSM1109798"
+  ]
+}

@@ -17,7 +17,7 @@ class GeneSignalTests(unittest.TestCase):
                        '124\t4\t1\t1\t1\t4\t4\n')
         self.annotation = ('!platform_table_begin\nID\tGene symbol\n'
                            '8159142\tCOL5A1\n8057620\tCOL5A2\n'
-                           '123\tCOL1A2///COL1A2\n124\tPNLIP///COL1A2\n')
+                           '123\tCOL1A2///COL1A2\n124\tPNLIP///COL1A2\n!platform_table_end\n')
 
     def test_orders_samples_and_computes_log_ratio(self):
         result = describe(io.StringIO(self.matrix), io.StringIO(self.annotation))
