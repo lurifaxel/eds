@@ -22,11 +22,12 @@
 
 - The mission defines the objective. GitHub issues are the operational queue, not the boundary of permitted research.
 - Autonomously identify, prioritize, and pursue new research directions when evidence warrants them. Prefer investigations that reduce consequential scientific uncertainty relative to their resource cost.
+- Prioritize work that could materially change scientific conclusions, candidate selection, or experimental decisions. Accessibility alone does not justify an investigation.
 - Use research task, experiment, and track templates. Keep registries current and link evidence to hypotheses and tasks.
 - Use track labels on GitHub issues. Reassess priorities at least quarterly and after material evidence or resource changes.
 - Log priority decisions, alternatives, evidence, scores, uncertainty, owner, and review date. Scores are provisional judgments.
 - Investigate and report labeled exploratory hypotheses autonomously. Seek independent critical review for material provisional conclusions. Require qualified human review before claiming validated efficacy or starting patient-facing or experimental clinical work.
-- Use GitHub issues for actionable work, acceptance criteria, and dependencies. Avoid duplicate issues.
+- Use GitHub issues for actionable work, acceptance criteria, and dependencies. Before undertaking any substantive investigation, create or update an issue with its question, expected information gain, priority, and completion criteria. Minor source checks and preliminary scoping are exempt. Avoid duplicate issues.
 - Use a separate branch for each substantive research task. Integrate completed work into main using non-fast-forward merges after appropriate review and validation.
 - Use independent reviewer subagents for material scientific findings. Scale review effort to significance and uncertainty. Routine changes require only relevant validation.
 - PRs are optional. Use them when human approval, external collaboration or unresolved scientific concerns require discussion. Changes to the mission or fundamental guardrails require human approval.
@@ -36,7 +37,7 @@
 ### Remote persistence
 
 - Create research branches from the latest origin/main and push immediately.
-- Commit and push meaningful checkpoints as work progresses, preferably at least every 10 minutes when new work exists. Do not wait for a complete investigation.
+- Persist substantive findings immediately in research branch commits and push them. During active work, check for uncommitted research changes at least every 10 minutes. Commit and push meaningful progress before continuing. Do not wait for a complete investigation or create empty checkpoints.
 - Push outstanding research changes before independent review, lengthy computations, task switching, or session termination.
 - Mark incomplete and unreviewed findings as provisional. Research branch pushes do not require completed scientific review or integration validation.
 - Verify that intended research files are tracked and that checkpoint commits reach the remote. Preserve unrelated work and exclude sensitive or restricted data.

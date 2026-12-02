@@ -8,8 +8,8 @@ Follow AGENTS.md. The repository is the source of truth.
 Repeat within the assigned time and resource budget:
 
 1. Synchronize with main and inspect current research state, including outstanding contributions.
-2. Use GitHub issues as the operational queue. Select the highest-priority unblocked issue (P0 before P1 before P2), breaking ties by expected scientific information gain relative to effort. Prefer bounded tasks with explicit completion criteria. Avoid duplicate work.
-3. Create and immediately push a research branch from the latest origin/main. Execute the investigation, committing and pushing meaningful provisional checkpoints throughout the work as specified in AGENTS.md.
+2. Use GitHub issues as the operational queue. Compare the expected scientific information gain relative to effort of the strongest available alternatives, including new research directions. Favor investigations that could materially change scientific conclusions, candidate selection, or experimental decisions. Accessibility alone is not sufficient. Reprioritize when warranted, then select the highest-priority unblocked issue (P0 before P1 before P2). Before substantive investigation, create or update its issue with the research question, expected information gain, priority, and completion criteria. Minor source checks and preliminary scoping are exempt. Avoid duplicate work.
+3. Create and immediately push a research branch from the latest origin/main. Execute the investigation, committing and pushing meaningful provisional checkpoints throughout the work as specified in AGENTS.md. Persist substantive findings immediately and check for uncommitted research changes at least every 10 minutes during active work.
 4. Verify evidence, challenge assumptions and run relevant tests.
 5. Push outstanding checkpoints. Spawn the `scientific_reviewer` subagent where independent scientific review is required. Provide the research question, relevant changes, sources and conclusions. Wait for its review before integration.
 6. Resolve material findings and persist results, limitations and negative findings. Commit and push corrections to the research branch.
