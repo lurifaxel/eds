@@ -31,13 +31,13 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 ## T03: Downstream biological compensation
 
 - **Objective and scope:** Test whether matrix organization or wound repair can improve without correcting the causal variant.
-- **Evidence:** A conditional Col5a1 mouse wound study reported responses to distinct interventions. Human translation and collagen restoration remain unproven. See E4.
+- **Evidence:** A conditional Col5a1 mouse wound study reported responses to distinct interventions (E4, E47). Matrix-defective EDS fibroblast findings raise a survival concern (E46). Human translation and collagen restoration remain unproven.
 - **Hypothesis:** Modulating downstream cell-matrix responses improves a relevant function. **Alternative:** Effects reflect wound context, cell composition, or nonspecific changes.
 - **Dependencies:** T01 provides collagen and matrix endpoints; T02 can prioritize mechanisms; #1 and #3 clarify datasets and contrasts.
-- **Uncertainties:** Model relevance, specificity, durability, adverse effects, and tissue-dependent responses are unknown.
-- **Falsification:** Prespecified functional benefit fails replication in relevant controls and genotype-verified models, despite confirmed intervention exposure.
+- **Uncertainties:** Model relevance, specificity, durability, adverse effects, cell survival, and tissue-dependent responses are unknown. The αvβ3 survival findings in matrix-defective EDS fibroblasts and cilengitide wound result use different contexts. Cilengitide also antagonizes αvβ5 (E46–E48).
+- **Falsification:** Prespecified functional benefit fails replication in relevant controls and genotype-verified models, despite confirmed intervention exposure. For integrin blockade, assess cell survival and matrix outcomes alongside wound function.
 - **Impact and feasibility:** Potentially addresses a clinically relevant downstream phenotype. Mouse evidence permits critical appraisal; human validation requires experimental partners.
-- **Next tasks:** Appraise the mouse intervention study in [#6](https://github.com/lurifaxel/eds/issues/6); curate its data in [#1](https://github.com/lurifaxel/eds/issues/1).
+- **Next tasks:** The integrin survival-versus-wound appraisal is complete in [#40](https://github.com/lurifaxel/eds/issues/40). Appraise the mouse study in [#6](https://github.com/lurifaxel/eds/issues/6); curate its data in [#1](https://github.com/lurifaxel/eds/issues/1). Experimental advancement remains blocked by model, assay, resource, and expert-review needs in [#36](https://github.com/lurifaxel/eds/issues/36).
 - **Decisions:** Advance with replicated, mechanistically interpretable functional rescue. Suspend when model transferability cannot be assessed. Discontinue an approach after reproducible lack of benefit or unacceptable harm.
 
 ## T04: Genetic and RNA medicine
