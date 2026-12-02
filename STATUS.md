@@ -24,6 +24,10 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Sample curation](research/geo-sample-curation.md) found perfect case and scan-date confounding in GSE117680. GSE264169 has unresolved treatment labels and count mappings. Do not use the human contrast as an unqualified cEDS drug-ranking signature.
 
+## Perturbation data
+
+[Issue #2 audit](research/perturbation-fibroblast-audit.md) identifies limited LINCS fibroblast coverage and a directly measured dermal RNA dataset. Both have substantial context and metadata limitations. A separate AI reviewer checked the results; specialist review remains appropriate for biological interpretation.
+
 ## Next actions
 
 Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
