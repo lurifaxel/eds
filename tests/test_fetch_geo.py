@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from fetch_geo import fetch
+from fetch_geo import fetch, main
 
 
 class Response:
@@ -38,6 +38,24 @@ class FetchTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 fetch("GSE117680", "self", Path(directory))
             self.assertEqual(path.read_text(), "previous")
+
+    def test_failed_refresh_preserves_manifest_and_referenced_file(self):
+        import json
+
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory)
+            original = b"^SERIES = GSE117680\noriginal"
+            with patch("fetch_geo.urlopen", return_value=Response(original)):
+                record = fetch("GSE117680", "self", destination)
+            manifest = destination / "manifest.json"
+            manifest.write_text(json.dumps([record]))
+            refreshed = Response(b"^SERIES = GSE117680\nchanged")
+            with patch("sys.argv", ["fetch_geo.py", "--output", directory]), \
+                    patch("fetch_geo.urlopen", side_effect=[refreshed, TimeoutError()]):
+                with self.assertRaises(TimeoutError):
+                    main()
+            saved = json.loads(manifest.read_text())[0]
+            self.assertEqual(hashlib.sha256((destination / saved["file"]).read_bytes()).hexdigest(), saved["sha256"])
 
     def test_rejects_unknown_accession(self):
         with self.assertRaises(ValueError):

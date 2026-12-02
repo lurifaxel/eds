@@ -23,7 +23,8 @@ def fetch(accession, target, destination):
     if marker not in content:
         raise ValueError(f"GEO response lacks expected {target} record")
     destination.mkdir(parents=True, exist_ok=True)
-    path = destination / f"{accession}_{target}.soft"
+    digest = hashlib.sha256(content).hexdigest()
+    path = destination / f"{accession}_{target}_{digest}.soft"
     with tempfile.NamedTemporaryFile(dir=destination, delete=False) as output:
         temporary = Path(output.name)
         try:
@@ -32,7 +33,7 @@ def fetch(accession, target, destination):
         finally:
             temporary.unlink(missing_ok=True)
     return {"accession": accession, "target": target, "url": url, "file": path.name,
-            "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest(),
+            "bytes": len(content), "sha256": digest,
             "retrieved_utc": datetime.datetime.now(datetime.timezone.utc).isoformat()}
 
 
@@ -41,7 +42,14 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("data/geo"))
     args = parser.parse_args()
     records = [fetch(accession, target, args.output) for accession in ACCESSIONS for target in ("self", "gsm")]
-    (args.output / "manifest.json").write_text(json.dumps(records, indent=2) + "\n")
+    with tempfile.NamedTemporaryFile(mode="w", dir=args.output, delete=False) as output:
+        temporary = Path(output.name)
+        try:
+            output.write(json.dumps(records, indent=2) + "\n")
+            output.close()
+            temporary.replace(args.output / "manifest.json")
+        finally:
+            temporary.unlink(missing_ok=True)
     print(f"Downloaded {len(records)} records to {args.output}")
 
 

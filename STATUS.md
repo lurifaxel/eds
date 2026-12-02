@@ -8,7 +8,7 @@ Updated 2026-12-02. Bootstrap research is exploratory and has not produced treat
 - Reviewed primary studies and public dataset records in [the initial assessment](research/initial-assessment.md).
 - Retrieved GEO series and sample records for GSE117680 and GSE264169. [The manifest](research/geo-acquisition-2026-12-02.json) records the executed run.
 - Verified that COL5A1 and COL5A2 are inferred in LINCS 2020, not directly measured landmark genes.
-- Implemented and tested a standard-library GEO acquisition script. No differential expression or connectivity analysis was run.
+- Implemented and tested a standard-library GEO acquisition script. Failed refreshes preserve the previous manifest and referenced files. No differential expression or connectivity analysis was run.
 
 ## Next actions
 
