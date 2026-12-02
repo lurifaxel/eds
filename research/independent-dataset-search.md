@@ -10,7 +10,7 @@ The searches below did not identify a second, genotype-verified human cEDS expre
 
 ## Reproducible search
 
-NCBI E-utilities `esearch` used database `gds`, JSON output, and `retmax=100`. The following exact queries returned these counts on 2026-12-02:
+NCBI E-utilities `esearch` used database `gds`, JSON output, and `retmax=100`. A repeated search returned the following counts on 2026-12-02. The earlier responses were not preserved. The repeated responses and accession summaries are [archived with timestamps and checksums](geo-search-2026-12-02/manifest.json):
 
 | Query | Series count | Result |
 | --- | ---: | --- |
@@ -22,6 +22,8 @@ NCBI E-utilities `esearch` used database `gds`, JSON output, and `retmax=100`. T
 Reproduce the exact disease query using [NCBI ESearch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22classical+Ehlers+Danlos%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100). Counts and indexing can change. Replace the `term` parameter to repeat the other queries.
 
 The broad EDS query returned GSE341764, GSE241724, GSE277910, GSE270410, GSE270199, GSE239914, GSE239908, GSE218012, GSE190786, and GSE181180. It also returned GSE137108, GSE137107, GSE117680, GSE102042, GSE77758, GSE77756, GSE77753, GSE58312, and GSE5180.
+
+The COL5A1 query returned GSE297061, GSE307802, GSE317056, GSE216843, GSE149917, GSE58312, and GSE57767.
 
 The separate-word query also returned GSE190786, GSE117680, GSE28079, GSE21254, GSE21253, GSE21252, GSE21251, and GSE8388. Its lymphoma records demonstrate that broad keyword matches need manual screening.
 
@@ -40,4 +42,4 @@ Next, seek contemporaneously processed genotype-defined cEDS fibroblasts and con
 
 ## Review
 
-Independent critical review is pending. No new differential expression, connectivity analysis, or drug ranking was performed.
+An independent automated reviewer identified missing search-response provenance. The search was repeated and the new responses were archived. Review of the revised version remains pending. No new differential expression, connectivity analysis, or drug ranking was performed.
