@@ -35,7 +35,7 @@ These observations strengthen the case for measuring isoform balance, protein pr
 
 [Gatti et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7794291/) report increased COL5A1 RNA and cellular α1(V) immunoblot signal after IL-33 siRNA treatment. The comparator was scrambled siRNA in cytokine-activated normal human dermal fibroblasts. Figure 5 reports four independent experiments. The methods state that cells from at least two donors were pooled. Independent donor responses cannot be inferred.
 
-This is a genetic perturbation in non-cEDS cells, not evidence that an IL-33 drug restores functional collagen V. The protein assay used cell lysates and does not establish trimer assembly, secretion, deposition, or matrix rescue. The observed broader myofibroblast-associated shift raises a competing fibrosis concern.
+This is a molecular perturbation in non-cEDS cells, not evidence that an IL-33 drug restores functional collagen V. The protein assay used cell lysates and does not establish trimer assembly, secretion, deposition, or matrix rescue. The observed broader myofibroblast-associated shift raises a competing fibrosis concern.
 
 The results describe 24 hours of cytokine activation, while the gene-silencing methods describe 12 hours before harvest. Resolve that timing discrepancy before replication. A mouse neutralizing-antibody experiment did not reproduce a particular kidney collagen transcription result. It does not establish that extracellular blockade mimics intracellular siRNA depletion.
 
