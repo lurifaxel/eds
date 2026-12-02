@@ -40,7 +40,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Functional assays
 
-[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. Independent AI review identified and corrected an overbroad RNA gate.
+[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. The [feasibility brief](research/assay-feasibility.md) identifies historical patient-cell leads and a proposed pilot. Actual cell access, assay performance, and total cost remain unknown. Independent AI reviews corrected design gates; qualified specialist review remains necessary.
 
 ## GSE45564
 
@@ -52,7 +52,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Proceed to [#5](https://github.com/lurifaxel/eds/issues/5) for assay feasibility. Then compare selective strategies in [#7](https://github.com/lurifaxel/eds/issues/7).
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Compare selective strategies in [#7](https://github.com/lurifaxel/eds/issues/7). Follow the assay brief when authorized collaborators and resources become available.
 
 ## Open limitations and review
 
