@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize collagen V protein abundance from PRIDE project PXD010747."""
+"""Summarize collagen V peak areas from PRIDE project PXD010747."""
 
 from __future__ import annotations
 
@@ -19,8 +19,10 @@ BIOLOGICAL_REPLICATES = ("1", "2", "3")
 TECHNICAL_REPLICATES = ("A", "B", "C")
 
 
-def summarize(source: TextIO) -> tuple[dict[str, dict[str, list[float]]], dict[str, dict[str, float]]]:
-    """Normalize peak areas and average technical runs within each culture."""
+def summarize(source: TextIO) -> tuple[
+    dict[str, dict[str, list[float]]], dict[str, dict[str, float]], dict[str, float]
+]:
+    """Calculate relative peak areas and average technical runs within each culture."""
     reader = csv.DictReader(source)
     if not reader.fieldnames:
         raise ValueError("Missing CSV header")
@@ -35,6 +37,7 @@ def summarize(source: TextIO) -> tuple[dict[str, dict[str, list[float]]], dict[s
         raise ValueError("Expected 36 samples across four conditions and three replicates")
 
     totals = {column: 0.0 for column in sample_columns}
+    calibrant: dict[str, float] = {}
     target_rows: dict[str, dict[str, float]] = {}
     for row in reader:
         if row.get("Use", "").upper() != "TRUE":
@@ -54,9 +57,13 @@ def summarize(source: TextIO) -> tuple[dict[str, dict[str, list[float]]], dict[s
             if accession in target_rows:
                 raise ValueError(f"Duplicate protein accession: {accession}")
             target_rows[accession] = values
+        elif accession == "[ RT-Cal protein ]":
+            calibrant = values
 
     if set(target_rows) != set(PROTEINS):
         raise ValueError("Missing a directly measured collagen V protein")
+    if set(calibrant) != set(sample_columns):
+        raise ValueError("Missing RT-Cal protein values needed to report denominator composition")
     if any(total <= 0 for total in totals.values()):
         raise ValueError("A sample has no included peak area")
 
@@ -79,7 +86,13 @@ def summarize(source: TextIO) -> tuple[dict[str, dict[str, list[float]]], dict[s
             condition: statistics.mean(values) / control_mean
             for condition, values in groups.items()
         }
-    return abundance, fold_change
+    metadata = {
+        "included_total_min": min(totals.values()),
+        "included_total_max": max(totals.values()),
+        "rt_cal_fraction_min": min(calibrant[column] / totals[column] for column in sample_columns),
+        "rt_cal_fraction_max": max(calibrant[column] / totals[column] for column in sample_columns),
+    }
+    return abundance, fold_change, metadata
 
 
 def main() -> None:
@@ -87,19 +100,23 @@ def main() -> None:
     parser.add_argument("peak_areas", type=Path, help="PXD010747 ProteinPeakareas.csv")
     args = parser.parse_args()
     with args.peak_areas.open(newline="", encoding="utf-8") as source:
-        abundance, fold_change = summarize(source)
+        abundance, fold_change, metadata = summarize(source)
 
-    print("Mean sample-total-normalized abundance by biological culture")
+    print("Relative included-peak-area fraction by biological culture")
     print("gene\tcondition\tculture_1\tculture_2\tculture_3\tgroup_mean")
     for gene, conditions in abundance.items():
         for condition, values in conditions.items():
             print(f"{gene}\t{condition}\t" + "\t".join(f"{value:.8g}" for value in values)
                   + f"\t{statistics.mean(values):.8g}")
-    print("Group mean abundance ratio relative to untreated control")
+    print("Relative group-mean ratio to untreated control")
     print("gene\tcondition\tratio\tlog2_ratio")
     for gene, conditions in fold_change.items():
         for condition, ratio in conditions.items():
             print(f"{gene}\t{condition}\t{ratio:.6f}\t{math.log2(ratio):+.6f}")
+    print("Included peak-area total range\t" + f"{metadata['included_total_min']:.3f}"
+          + "\t" + f"{metadata['included_total_max']:.3f}")
+    print("RT-Cal fraction of included total range\t"
+          + f"{metadata['rt_cal_fraction_min']:.6f}\t{metadata['rt_cal_fraction_max']:.6f}")
 
 
 if __name__ == "__main__":
