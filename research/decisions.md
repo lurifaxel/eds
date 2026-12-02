@@ -35,3 +35,11 @@
 - **Scores:** Track scores remain provisional and unchanged. T02 retains priority because data suitability and alternative datasets have high information value.
 - **Alternatives:** Modeling scan date as an independent covariate cannot identify both effects in this cohort. Independent contemporaneous samples may resolve the limitation.
 - **Owner:** Research portfolio maintainers. **Review:** A separate AI reviewer reproduced the header and count checks. **Next review:** When independent samples or clarifying evidence become available.
+
+## D003: Prioritize bounded regulatory investigations, 2026-12-02
+
+- **Decision:** Prioritize direct miR-29 perturbation analysis and the elastin precedent. Promote selective COL5A1 strategies and laboratory feasibility; retain targeted compensation work. Park low-return historical audits and routine regenerative monitoring. Block disease-signature analysis until an identifiable contrast is available.
+- **Evidence and uncertainty:** H6, E13–E16, D002, and the functional-assay assessment motivate this shift. The proposed perturbation dataset and elastin analogy require verification; neither establishes cEDS rescue. LINCS inference, limited controls and confounding constrain broad screening.
+- **Alternatives and dependencies:** Continue broad LINCS or mouse metadata auditing only when a specific decision requires it. Assay feasibility does not depend on resolving unrelated historical mouse records.
+- **Scores:** No new numerical scoring system. Existing track scores remain provisional; issue labels determine tactical execution. This is a task-level allocation decision, not a finding of efficacy.
+- **Owner and review:** User-approved operational prioritization. Material scientific findings still require independent scientific review. Reassess after the P0 results or sooner if new evidence or resources materially change expected information gain.
