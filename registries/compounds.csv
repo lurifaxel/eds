@@ -1,1 +1,2 @@
 id,name,identifier,mechanism,evidence_ids,model,limitations,status
+C1,Recombinant human PDGF-BB,PDGF-BB,PDGFR signaling,E41,Normal human fibroblasts and skin equivalent,Not the tested prescription formulation; staining discrepancy; no cEDS rescue,research comparator
