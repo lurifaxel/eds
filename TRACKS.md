@@ -7,13 +7,13 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 ## T01: Functional collagen V restoration
 
 - **Objective and scope:** Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency. Characterize fibrils and matrix function.
-- **Evidence:** Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See [portfolio evidence](research/portfolio-evidence.md) and E1.
+- **Evidence:** Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See E6 and E7 in [the evidence registry](registries/evidence.csv). E5 illustrates a relevant counterexample.
 - **Hypothesis:** Increasing functional collagen V improves fibril organization. **Alternative:** More RNA or protein fails to assemble, deposit, or restore function.
 - **Dependencies:** T02 may nominate perturbations; T04 may provide allele-specific strategies. T03 supplies downstream phenotypes.
 - **Uncertainties:** Allelic response, chain stoichiometry, tissue specificity, assay sensitivity, and attainable expression remain unresolved.
 - **Falsification:** In prespecified, adequately sensitive independent donor experiments, increased functional protein fails to improve the selected matrix endpoint versus matched controls.
 - **Impact and feasibility:** Potentially addresses a primary defect. Assay design is feasible; validated donor cells, protein measurements, and expert laboratories are needed.
-- **Next tasks:** Reconcile genotype metadata in [#1](https://github.com/lurifaxel/eds/issues/1); design functional assays in [#5](https://github.com/lurifaxel/eds/issues/5).
+- **Next tasks:** Investigate [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) independently of [#1](https://github.com/lurifaxel/eds/issues/1). Design functional assays in [#5](https://github.com/lurifaxel/eds/issues/5).
 - **Decisions:** Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.
 
 ## T02: Computational drug repurposing

@@ -26,4 +26,4 @@
 - **Findings:** Narrow the second siRNA result to matrix appearance. Identify collagen I and IV in the reprogramming study.
 - **Disposition:** Both corrections are reflected in [portfolio evidence](portfolio-evidence.md). No treatment claim was adopted.
 - **Conflicts:** No known financial conflicts; AI reviewer credentials and independence from shared model limitations cannot be established.
-- **Outstanding:** Qualified independent collagen biology, clinical genetics, and statistical review remains required before scientific advancement.
+- **Outstanding:** Qualified human review remains required before validated efficacy claims or clinical work. Exploratory research can proceed.
