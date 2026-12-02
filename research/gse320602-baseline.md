@@ -4,11 +4,11 @@ Checked 2026-12-02. This dataset is a baseline coverage resource, not a cEDS or 
 
 ## Verified content
 
-[GEO GSE320602](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602) contains RNA-seq from three dermal, three oral, and three lung fibroblast cell lines. Each line has two sequencing replicate columns, for 18 total libraries. GEO sample characteristics identify line and tissue, but do not provide donor-level genotype, age, or sex in those fields. Samples were cultured in serum-free DMEM.
+[GEO GSE320602](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602) contains RNA-seq from three dermal, three oral, and three lung fibroblast cell lines. Each line has two within-line replicate columns, for 18 total libraries. The reviewed records do not establish whether these represent separate culture preparations, separate libraries, or repeat sequencing. GEO sample characteristics identify line and tissue, but do not provide donor-level genotype, age, or sex in those fields. Samples were cultured in serum-free DMEM.
 
 The deposited file [GSE320602_fb_raw_counts_all_samples.txt.gz](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE320nnn/GSE320602/suppl/GSE320602_fb_raw_counts_all_samples.txt.gz) directly measures COL5A1 and COL5A2. Parsed gene rows are ENSG00000130635_COL5A1 and ENSG00000204262_COL5A2. Both have nonzero integer counts in all 18 libraries. Across libraries, COL5A1 counts range from 5,360 to 43,560; COL5A2 ranges from 8,237 to 44,521. These are raw counts and should not be compared as normalized expression or interpreted across genes.
 
-The publication uses three independent fibroblast cell lines per tissue. Duplicate sequencing runs per line do not increase biological sample size. GEO matrix columns place tissue and line unevenly across the file, so any future contrast must be built from sample metadata and paired by cell line before aggregation. This study's main question is tissue-specific fibroblast lipid biology in squamous cell carcinoma, not collagen V or EDS.
+The publication uses three independent fibroblast cell lines per tissue. The two within-line replicates do not count as additional biological lines; preparation independence remains unresolved. GEO matrix columns place tissue and line unevenly across the file, so any future contrast must be built from sample metadata and paired by cell line before aggregation. This study's main question is tissue-specific fibroblast lipid biology in squamous cell carcinoma, not collagen V or EDS.
 
 ## Research value and limitations
 
@@ -32,4 +32,8 @@ As a descriptive QC check, I converted each count column to counts per million (
 
 For the directly measured collagen genes, within-pair log2 differences in normalized CPM ranged from -0.381 to +0.241 for COL5A1 and -0.251 to +0.139 for COL5A2. Oral fibroblast line 2 had the largest pair differences for both genes. With only three lines per tissue, this is a QC observation, not an estimate of donor variation or evidence of tissue-specific biology. The six libraries per tissue must not be treated as six independent biological samples.
 
-The calculation used the GEO supplementary integer matrix, its header, and the SOFT sample titles and characteristics downloaded on 2026-12-02. Pairing is traceable through line labels and replicate suffixes. No hypothesis test, normalization across tissues, or biological inference was performed.
+The calculation used the GEO supplementary matrix and SOFT metadata downloaded on 2026-12-02. Its compressed matrix SHA-256 is `68506284088fa89fc23bb9bfd78dddfedd918455689f41514d409d2d95fa903b`. Pairing uses line labels and replicate suffixes.
+
+Each count was divided by its library total and multiplied by one million. I applied log2(CPM + 0.5). Pair differences are replicate 2 minus replicate 1. Run `python3 scripts/summarize_gse320602.py /path/to/GSE320602_fb_raw_counts_all_samples.txt.gz` to reproduce them.
+
+No hypothesis test, tissue-level differential analysis, or biological inference was performed. Whole-transcript correlations are descriptive only. They are not sequencing-quality metrics.
