@@ -2,7 +2,7 @@
 
 ## Start every session
 
-- Read MISSION.md, STATUS.md, ROADMAP.md, and relevant research documents and registries. Do not rely on conversation history.
+- Read MISSION.md, STATUS.md, ROADMAP.md, TRACKS.md, the decision log, and relevant research documents and registries. Do not rely on conversation history.
 - Inspect repository state and existing files before editing. Follow applicable instructions and preserve unrelated work.
 - Select a bounded task and record assumptions, dependencies, and expected outputs.
 
@@ -20,7 +20,10 @@
 
 ## Collaboration and handover
 
-- Use research task and experiment templates. Keep registries current and link evidence to hypotheses and tasks.
+- Use research task, experiment, and track templates. Keep registries current and link evidence to hypotheses and tasks.
+- Use track labels on GitHub issues. Reassess priorities at least quarterly and after material evidence or resource changes.
+- Log priority decisions, alternatives, evidence, scores, uncertainty, owner, and review date. Scores are provisional judgments.
+- Investigate and report labeled exploratory hypotheses autonomously. Seek independent critical review for material provisional conclusions. Require qualified human review before claiming validated efficacy or starting patient-facing or experimental clinical work.
 - Use GitHub issues for actionable work, acceptance criteria, and dependencies. Avoid duplicate issues.
 - Use a separate branch and a pull request. Describe changes, verification, limitations, and expert review needs.
 - Before ending a session, persist findings and negative results, update STATUS.md, and list concrete next actions and blockers.

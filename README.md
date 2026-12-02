@@ -2,7 +2,7 @@
 
 Open, reproducible preclinical research into classical Ehlers-Danlos syndrome, starting with COL5A1 haploinsufficiency. This project does not provide medical advice.
 
-Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
+Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
 ## Reproduce the initial acquisition
 
