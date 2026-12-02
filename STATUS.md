@@ -58,6 +58,10 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [Issue #34](research/candidate-comparison.md) identifies PDGF-BB and a miR-29 inhibitor as conditional research comparators. No candidate has demonstrated functional collagen V rescue in cEDS. PDGF-BB staining reports conflict between article sections. Independent AI review identified the discrepancy; specialist review remains needed.
 
+## Compensation comparison
+
+[Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. Exogenous protein can directly replace matrix material. Cell availability, qualified assays, and specialist review remain open. An independent AI reviewer checked the interpretation.
+
 ## Next actions
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Reassess the open issue queue after #34. Laboratory qualification and variant-specific follow-ups are tracked in [#36](https://github.com/lurifaxel/eds/issues/36) and [#37](https://github.com/lurifaxel/eds/issues/37).
