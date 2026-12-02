@@ -14,7 +14,7 @@ The publication uses three independent fibroblast cell lines per tissue. Duplica
 
 This dataset confirms that the two collagen genes are directly quantified in a recent human fibroblast RNA-seq dataset and provides useful normal dermal baseline coverage. It can help check assay detectability and tissue-origin effects. It cannot establish donor-to-donor precision from technical replicates, cEDS haploinsufficiency, intervention response, functional collagen V assembly, or treatment efficacy.
 
-A small exploratory comparison across the three tissue groups could test whether baseline COL5A1/COL5A2 counts vary by fibroblast origin. It has only three biological lines per group and a study design selected for cancer lipid research. The result would not validate disease or treatment inference. Do not use the technical replicate columns as independent samples. Any such analysis should be blocked until sample mapping is reproducibly parsed and the original publication's line identity and replicate semantics are confirmed.
+A small exploratory comparison across the three tissue groups could test whether baseline COL5A1/COL5A2 counts vary by fibroblast origin. It has only three biological lines per group and a study design selected for cancer lipid research. The result would not validate disease or treatment inference. Do not use the technical replicate columns as independent samples. Any such analysis should first preserve the verified sample mapping and original publication's line identity and replicate semantics. Current data are sufficient for exploratory assay-coverage QC, but a tissue comparison remains low-powered and secondary to the cEDS mission.
 
 ## Provenance
 
