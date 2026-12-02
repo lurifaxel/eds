@@ -18,9 +18,9 @@ Further source review, development-status checks, and independent scientific rev
 
 ## PDGF-BB and becaplermin
 
-A [human skin-equivalent study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8764085/) reported increased COL5A1, COL1A1, and COL3A1 RNA after recombinant human PDGF-BB in fibroblasts from two age-distinct donors. It also reported greater collagen III and V staining in a skin equivalent. The reported three experiments are not three independent donors. The study did not use cEDS cells or establish native type V heterotrimer assembly or functional rescue.
+A [human skin-equivalent study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8764085/) reported increased COL5A1, COL1A1, and COL3A1 RNA after recombinant human PDGF-BB in fibroblasts from two age-distinct donors. The results report greater collagen III and V staining in a skin equivalent. The discussion instead refers to collagen III and IV. Supplementary images were not inspected, so the collagen V staining remains unresolved. The reported three experiments are not three independent donors. The study did not use cEDS cells or establish native type V heterotrimer assembly or functional rescue.
 
-Becaplermin is a recombinant human platelet-derived growth factor in the prescription product REGRANEX. The [US label](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display) describes a specific diabetic neuropathic ulcer indication. The skin-equivalent experiment did not test that formulation. The label reports malignancies and contraindicates application to known neoplasms. It does not establish cEDS benefit.
+Becaplermin is a recombinant human platelet-derived growth factor in the prescription product REGRANEX. The [US label](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display) describes a specific diabetic neuropathic ulcer indication. The skin-equivalent experiment did not test that formulation. The label reports malignancies without establishing causation, and contraindicates application to known neoplasms. It does not establish cEDS benefit.
 
 PDGF-BB is a plausible research comparator, not an intervention advanced for use. Its broad collagen response and proliferative signaling complicate selectivity and safety. First establish donor-resolved responses, functional type V assembly, viability, and broader matrix effects in qualified assays. Delivery to joints and other affected tissues remains unresolved.
 
@@ -41,6 +41,10 @@ The [CENTRIC trial](https://pubmed.ncbi.nlm.nih.gov/25163906/) reported no overa
 
 ## Next discriminating experiment
 
-Use the qualified donor-paired design in the [assay brief](assay-feasibility.md). Compare PDGF-BB and a broad miR-29 inhibitor only if suitable reagents, matched controls, and independent donor cells are available. Confirm target engagement and measure allele-resolved RNA, assembled secreted collagen V, deposition, fibril features, viability, collagen I/III, and activation markers. Prespecify sensitivity, donor-level uncertainty, and unacceptable broader responses. No experiment was performed.
+Use the qualified donor-paired design in the [assay brief](assay-feasibility.md). Compare PDGF-BB and a broad miR-29 inhibitor only if suitable reagents and independent donor cells are available. Pair each treatment within donor with matched vehicle or negative-control oligonucleotide as appropriate. Confirm target engagement and measure allele-resolved RNA, assembled secreted collagen V, deposition, fibril features, viability, collagen I/III, and activation markers. Prespecify minimum effect, sensitivity, donor-level uncertainty, exposure, and toxicity criteria. Use an orthogonal perturbation where feasible to test causal specificity. No experiment was performed.
 
-A lack of improved assembled collagen despite target engagement and sufficient assay sensitivity would challenge restoration. A matrix or viability deficit despite higher RNA would favor an adverse or nonspecific response. The assay and donor dependencies are tracked in [#36](https://github.com/lurifaxel/eds/issues/36). Independent AI review and qualified specialist review remain necessary.
+A lack of improved assembled collagen despite target engagement and sufficient assay sensitivity would challenge restoration. A matrix or viability deficit despite higher RNA would favor an adverse or nonspecific response. The assay and donor dependencies are tracked in [#36](https://github.com/lurifaxel/eds/issues/36). Qualified specialist review remains necessary.
+
+## Independent review
+
+The configured AI scientific reviewer checked the key sources and identified the collagen staining discrepancy. The revised pilot specifies matched controls and quantitative gates. Supplementary images and raw data remain unchecked. This is not a qualified specialist review.
