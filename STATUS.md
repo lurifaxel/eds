@@ -70,9 +70,15 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 [Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. A full-text same-author report presents qualitative assay details but is not independent replication. The primary journal report remains abstract-only. Cell availability, qualified assays, and specialist review remain open.
 
+## Integrin blockade and survival
+
+[Issue #40 assessment](research/integrin-blockade-survival-assessment.md) compares αvβ3-dependent anoikis rescue in matrix-defective EDS fibroblasts with cilengitide-associated closure in an acute conditional mouse model. The findings differ in genotype, context, target, timing, and outcome. They are not a direct contradiction. Cilengitide antagonizes αvβ3 and αvβ5. The mouse study did not establish fibroblast-specific survival or receptor-specific causality. Retain this as a context-specific preclinical wound hypothesis. Independent AI review is complete. Qualified specialist review remains necessary before protocol adoption or efficacy claims.
+
 ## Next actions
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. The currently open P1 investigations are blocked: [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38). Reassess when donor access, laboratory resources, or qualified review become available. Remaining open P2 audits and monitoring are parked until their issue-specific triggers change.
+
+The bounded T03 appraisal in [#40](https://github.com/lurifaxel/eds/issues/40) and its independent AI review are complete. Resume this line after direct evidence distinguishes αvβ3 from αvβ5 or resolves fibroblast survival in cEDS-relevant conditions. Avoid another broad survey without a concrete evidence trigger.
 
 ## Open limitations and review
 

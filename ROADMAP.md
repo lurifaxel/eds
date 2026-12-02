@@ -7,7 +7,7 @@ These are scientific milestones, not the execution queue. See [TRACKS.md](TRACKS
 3. Verify platform annotations, perturbation data, controls, doses, and access terms for selected analyses. Prefer direct measurements where available.
 4. Preregister a feasible, adequately controlled analysis. Quantify confounding, sensitivity to small samples, and cross-species limitations.
 5. Reproduce expression analysis with archived inputs, environments, quality control, uncertainty, and negative results.
-6. Independently validate prioritized hypotheses using relevant human cells and functional collagen and matrix assays.
+6. Independently validate prioritized hypotheses using relevant human cells and functional collagen and matrix assays. For integrin blockade, resolve target specificity and measure cell survival alongside matrix and wound function.
 7. Develop collaborations and ethical protocols before laboratory or patient-facing work.
 
 No candidate shortlist should precede the relevant evidence and analysis.
