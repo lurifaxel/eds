@@ -36,3 +36,6 @@ S32,article,COL5A1 null allele and secreted collagen V,https://pubmed.ncbi.nlm.n
 S33,article,Collagen matrix deposition in COL5A1 haploinsufficiency,https://pubmed.ncbi.nlm.nih.gov/15095409/,2026-12-02,Wenstrup et al.; abstract reviewed
 S36,article,L1000 transcriptional age analysis,https://pmc.ncbi.nlm.nih.gov/articles/PMC12266757/,2026-12-02,Describes LINCS 1HAE as normal fibroblasts
 S37,article,Airway epithelial 1HAE abbreviation,https://pmc.ncbi.nlm.nih.gov/articles/PMC4521469/,2026-12-02,Different experimental context; identity with LINCS sample unverified
+S39,article,Nuclear IL-33 and fibroblast matrix phenotype,https://pmc.ncbi.nlm.nih.gov/articles/PMC7794291/,2026-12-02,Gatti et al.; pooled dermal fibroblasts
+S40,geo,GSE149917 human fibroblast IL-33 perturbation,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149917,2026-12-02,Cytokine-activated fibroblast microarrays
+S38,article,Fibroblast scratch repair and collagen V supplementation,https://pubmed.ncbi.nlm.nih.gov/18305566/,2026-12-02,Viglio et al.; abstract reviewed
