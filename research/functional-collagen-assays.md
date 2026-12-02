@@ -6,7 +6,7 @@ Issue [#5](https://github.com/lurifaxel/eds/issues/5). Checked 2026-12-02. This 
 
 A tiered design can reject an ineffective mechanism before committing to expensive matrix assays. No assay costs, donor-cell availability, or detection limits have been established here. Laboratory partners must validate the actual sequence and sensitivity.
 
-The first informative stage is target engagement and allele-specific COL5A1 RNA in matched, genotype-confirmed fibroblasts. A positive RNA result is only a screen. Advancement requires independent evidence of assembled, secreted collagen V and matrix function.
+Start with target engagement and mechanism-appropriate endpoints in matched, genotype-confirmed fibroblasts. Allele-specific COL5A1 RNA is informative for RNA-targeted mechanisms. A positive RNA result is only a screen. Advancement requires independent evidence of assembled, secreted collagen V and matrix function.
 
 ## Primary evidence and limitations
 
@@ -22,15 +22,15 @@ The first informative stage is target engagement and allele-specific COL5A1 RNA 
 
 1. Establish access to genotype-confirmed COL5A1-haploinsufficient fibroblasts and suitable control donors. Record passage, culture conditions, and biological replicate identity.
 2. Compare a defined perturbation with a matched control. Measure target engagement, viability, and allele-specific RNA where informative markers permit.
-3. If the screen is promising, validate both type V chains and assembled secreted material using orthogonal methods. Prespecify detection limits, recovery controls, and a type V-specific standard.
+3. Evaluate both type V chains and assembled secreted material using orthogonal methods. Protein-directed mechanisms should reach this stage even when RNA is unchanged. Prespecify detection limits, recovery controls, and a type V-specific standard.
 4. Quantify deposited collagen V and broader matrix composition. Avoid relying on a single altered protein or an unstable normalization denominator.
 5. Assess fibril organization and a relevant functional endpoint with blinded sampling. Treat donors, not fields or technical wells, as biological replicates.
 6. Prespecify a meaningful effect size, uncertainty, sample exclusions, and stopping rules after pilot assay variability is known. Report null and harmful effects.
 
-A candidate fails the screen when target engagement is established but a sufficiently sensitive assay shows no meaningful intact-allele response. An RNA response without increased functional assembled protein is not restoration. Protein changes without matrix or functional improvement do not establish downstream rescue.
+For a prespecified RNA-increasing hypothesis, confirm target engagement before applying an RNA gate. A sufficiently sensitive assay must show a meaningful intact-allele response. For protein-directed mechanisms, apply a prespecified protein or matrix gate instead. An RNA response without increased functional assembled protein is not restoration. Protein changes without matrix or functional improvement do not establish downstream rescue.
 
 The proposed sequence does not establish feasibility, efficacy, or safety. No donor recruitment, laboratory assay, or intervention has been performed. Qualified collaborators and appropriate oversight are needed before experiments.
 
 ## Review
 
-Independent critical review is pending. The 2004 fibroblast study was assessed from its indexed abstract. This review is targeted, not systematic.
+An independent automated reviewer identified the overly broad RNA gate. The sequence now distinguishes RNA-directed and protein-directed mechanisms. Review of the revised version remains pending. The 2004 fibroblast study was assessed from its indexed abstract. This review is targeted, not systematic.
