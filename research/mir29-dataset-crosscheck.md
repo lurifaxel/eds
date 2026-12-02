@@ -53,4 +53,8 @@ Inputs were retrieved from NCBI GEO on 2026-12-02. Sources: [GSE42613](https://w
 
 ## Review and limitations
 
-Independent scientific review is pending. The analysis uses submitted processed values and current GEO platform annotations. Probe specificity, underlying raw arrays, and assay performance were not independently validated. Sample numbers are small, and culture or cell-line replication does not substitute for donor replication. Neither dataset includes cEDS cells or functional collagen V endpoints. Specialist review remains necessary before experimental protocol adoption or efficacy claims.
+An independent AI reviewer re-parsed the GEO sample tables and annotations, reproduced probe mappings and values, and confirmed the technical-duplicate handling. No material scientific or computational errors were found. The reviewer did not validate raw arrays or assay performance. This review is not qualified specialist assessment.
+
+The analysis uses submitted processed values and current GEO platform annotations. Probe specificity and underlying raw arrays were not independently validated. Sample numbers are small, and culture or cell-line replication does not substitute for donor replication. Neither dataset includes cEDS cells or functional collagen V endpoints. Specialist review remains necessary before experimental protocol adoption or efficacy claims.
+
+The inputs are public GEO records and annotations. They are not redistributed. The project's broader data-use policy notes that submitters may assert rights; verify those terms before redistribution. See the [NCBI policy](https://www.ncbi.nlm.nih.gov/home/about/policies/).

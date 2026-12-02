@@ -25,7 +25,7 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Fibroblast coverage, variant-specific signatures, dose, controls, licensing, and independent validation remain open.
 - **Falsification:** Prespecified benchmarking fails against appropriate null controls, or independent direct measurements fail to confirm prioritized effects.
 - **Impact and feasibility:** Potentially accelerates candidate selection, but predictions alone cannot establish therapeutic activity. Initial metadata work needs modest computing resources.
-- **Next tasks:** The direct perturbation analysis [#32](https://github.com/lurifaxel/eds/issues/32) is complete; cross-check independent miR-29 datasets in [#41](https://github.com/lurifaxel/eds/issues/41). Further broad auditing in [#2](https://github.com/lurifaxel/eds/issues/2) is parked; disease-signature work in [#3](https://github.com/lurifaxel/eds/issues/3) is blocked pending a defensible contrast.
+- **Next tasks:** The direct perturbation analysis [#32](https://github.com/lurifaxel/eds/issues/32) and independent dataset cross-check [#41](https://github.com/lurifaxel/eds/issues/41) are complete. See the [cross-check report](research/mir29-dataset-crosscheck.md). Broad auditing in [#2](https://github.com/lurifaxel/eds/issues/2) is parked; disease-signature work in [#3](https://github.com/lurifaxel/eds/issues/3) remains blocked pending a defensible contrast.
 - **Decisions:** Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.
 
 ## T03: Downstream biological compensation

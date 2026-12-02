@@ -32,6 +32,8 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 A later primary paper linked GSE305928 to fibroblast-spreading and collagen-homeostasis experiments. The [descriptive reanalysis](research/gse305928-recovery-assessment.md) found within-label COL5A1 and COL5A2 CPM ratios below DMSO across the three GEO labels, including both recovery labels. Donor pairing is unverified, and the study is not cEDS. This result is neither inferential nor a collagen V function assay. Issue #2 records the completed subtask; its broader LINCS work remains parked.
 
+The [issue #41 cross-check](research/mir29-dataset-crosscheck.md) found directionally coherent COL5A1/COL5A2 RNA changes after miR-29 mimic and knockdown in non-cEDS fibroblast models. It used direct array probes and three neonatal dermal lines with one technical duplicate, plus one fetal lung fibroblast line. Independent AI review reproduced mappings and values and found no material errors. No functional collagen V or cEDS rescue was measured. H6 remains untested and H7 remains exploratory.
+
 ## Mouse wound intervention
 
 [Issue #6 appraisal](research/wound-intervention-appraisal.md) identifies pre-injury drug dosing, reporting inconsistencies, and a negative cell-transfer control. A separate AI reviewer checked the interpretation and corrected an overbroad timing statement.

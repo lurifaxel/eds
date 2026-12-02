@@ -127,3 +127,13 @@
 - **Scores:** No new numerical scores or quotas; initial track allocations remain historical provisional judgments. Prioritize dynamically by expected consequential information gain and resource cost.
 - **Review:** User-approved strategic change, not new scientific evidence or an experimental protocol. Material scientific findings still require independent review; qualified specialist review and authorization remain necessary.
 - **Next review:** After the P0 investigations or material evidence, diminishing returns or resource changes alter relative priorities.
+
+## D014: Complete the miR-29 perturbation dataset cross-check, 2026-12-02
+
+- **Decision:** Complete the bounded #41 analysis. Retain miR-29 regulation as a testable RNA-level mechanism, without advancing functional collagen V rescue or a candidate ranking.
+- **Evidence:** The [cross-check](mir29-dataset-crosscheck.md) found lower COL5A1/COL5A2 array signals after miR-29b mimic in three neonatal dermal fibroblast lines. It found higher signals after miR-29 knockdown in three IMR-90 cultures. The data are descriptive and context-specific (E55–E56).
+- **Uncertainty:** Neither dataset includes cEDS cells or functional collagen V endpoints. One mimic-study line has a technical duplicate. IMR-90 cultures are not independent donors. The CLIP targetome still does not resolve COL5A1 binding.
+- **Alternatives and dependencies:** Reagent, tissue, cell state, platform, and sample units differ. Expression changes could be indirect. H6 remains untested and H7 remains exploratory. H8 remains conditional. Experimental validation depends on qualified cells and assays in #36.
+- **Priority effect:** Close #41 after recording its completion. No track scores or candidate rankings change. Keep #39 blocked at P1 until target data become accessible.
+- **Review:** An independent AI reviewer re-parsed source tables and annotations, reproduced values and mappings, verified duplicate handling, and found no material errors. Qualified specialist review remains pending.
+- **Next review:** Reassess unblocked P1 tasks by information gain and resource cost; revisit miR-29 after targetome access or genotype-verified functional data.
