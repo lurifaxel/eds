@@ -58,7 +58,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Candidate comparison
 
-[Issue #34](research/candidate-comparison.md) identifies PDGF-BB and a miR-29 inhibitor as conditional research comparators. No candidate has demonstrated functional collagen V rescue in cEDS. PDGF-BB staining reports conflict between article sections. Independent AI review identified the discrepancy; specialist review remains needed.
+[Issue #34](research/candidate-comparison.md) identifies PDGF-BB and a miR-29 inhibitor as conditional research comparators. New PXD010747 analysis found no higher mean cell-lysate COL5A1 or COL5A2 signal under PDGF-BB alone in one normal fibroblast line. This weakens a protein-restoration assumption but does not establish a cEDS effect. No candidate has demonstrated functional collagen V rescue in cEDS. Specialist review remains needed.
 
 ## Compensation comparison
 

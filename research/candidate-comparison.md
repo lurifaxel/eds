@@ -24,6 +24,8 @@ Becaplermin is a recombinant human platelet-derived growth factor in the prescri
 
 PDGF-BB is a plausible research comparator, not an intervention advanced for use. Its broad collagen response and proliferative signaling complicate selectivity and safety. First establish donor-resolved responses, functional type V assembly, viability, and broader matrix effects in qualified assays. Delivery to joints and other affected tissues remains unresolved.
 
+A separate [BJ fibroblast SWATH-MS study](https://pmc.ncbi.nlm.nih.gov/articles/PMC6553930/) directly quantified COL5A1 and COL5A2 protein signals in cell lysates. Its [PRIDE files](https://www.ebi.ac.uk/pride/archive/projects/PXD010747) include PDGF-BB-only and untreated conditions. In a post hoc descriptive reanalysis, three LC-MS runs were averaged within each biological culture. The PDGF-only to untreated group-mean ratios were 0.953 for COL5A1 and 0.834 for COL5A2. No inferential test was performed. The source is one non-EDS fibroblast line with three biological cultures per condition. It measured cell-associated protein, not secreted, assembled, deposited, or functional collagen V. This is negative context for assuming PDGF-BB increases collagen V protein. It does not settle the effect in cEDS cells.
+
 Five authors of the PDGF-BB study reported Shiseido employment. The paper declared no competing interests under the journal definition. Independent replication in genotype-confirmed donors is needed.
 
 ## Comparison and disposition
@@ -48,3 +50,7 @@ A lack of improved assembled collagen despite target engagement and sufficient a
 ## Independent review
 
 The configured AI scientific reviewer checked the key sources and identified the collagen staining discrepancy. The revised pilot specifies matched controls and quantitative gates. Supplementary images and raw data remain unchecked. This is not a qualified specialist review.
+
+## Direct protein data follow-up
+
+The PXD010747 analysis is documented in [the proteomics note](pxd010747-proteomics.md). Independent AI review is pending. The analysis does not establish efficacy or replace expert review.
