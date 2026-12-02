@@ -43,3 +43,12 @@
 - **Alternatives and dependencies:** Continue broad LINCS or mouse metadata auditing only when a specific decision requires it. Assay feasibility does not depend on resolving unrelated historical mouse records.
 - **Scores:** No new numerical scoring system. Existing track scores remain provisional; issue labels determine tactical execution. This is a task-level allocation decision, not a finding of efficacy.
 - **Owner and review:** User-approved operational prioritization. Material scientific findings still require independent scientific review. Reassess after the P0 results or sooner if new evidence or resources materially change expected information gain.
+
+## D004: Complete GSE45564 as exploratory, 2026-12-02
+
+- **Decision:** Complete #32 with descriptive results and explicit inferential infeasibility. Prioritize #33 next under the existing P0 queue.
+- **Evidence:** [GSE45564 assessment](gse45564-assessment.md) found higher collagen V transcript signals but mixed context-marker directions. Donor independence and pairing are unknown. The named inhibitor also affects other miR-29 family members.
+- **Alternatives:** GSE42613 provides donor-resolved mimic perturbation, not a same-direction inhibitor replication. Independent donor-resolved inhibition and functional assays remain necessary.
+- **Scores:** Track scores remain provisional and unchanged. This decision allocates tasks, not therapeutic efficacy.
+- **Owner and review:** Research portfolio maintainers. The configured AI scientific reviewer checked sources and calculations and prompted two corrections. Specialist review remains pending.
+- **Next review:** Reassess after #33 or when donor-level metadata or independent experimental results become available.

@@ -8,7 +8,7 @@ Updated 2026-12-02. Bootstrap research is exploratory and has not produced treat
 - Reviewed primary studies and public dataset records in [the initial assessment](research/initial-assessment.md).
 - Retrieved GEO series and sample records for GSE117680 and GSE264169. [The manifest](research/geo-acquisition-2026-12-02.json) records the executed run.
 - Verified that COL5A1 and COL5A2 are inferred in LINCS 2020, not directly measured landmark genes.
-- Implemented and tested a standard-library GEO acquisition script. Failed refreshes preserve the previous manifest and referenced files. No differential expression or connectivity analysis was run.
+- Implemented and tested a standard-library GEO acquisition script. Failed refreshes preserve the previous manifest and referenced files. No disease-signature connectivity analysis was run.
 
 ## Portfolio
 
@@ -36,15 +36,19 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Independent datasets
 
-[A bounded GEO search](research/independent-dataset-search.md) did not find a second genotype-verified human cEDS expression series. Search coverage is incomplete. Independent review is pending.
+[A bounded GEO search](research/independent-dataset-search.md) did not find a second genotype-verified human cEDS expression series. Search coverage is incomplete. Automated review checked the archived search provenance.
 
 ## Functional assays
 
-[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. Independent review is pending.
+[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. Independent AI review identified and corrected an overbroad RNA gate.
+
+## GSE45564
+
+[Issue #32](research/gse45564-assessment.md) found exploratory higher collagen V RNA signals after a miR-29a-labelled inhibitor. The reagent also affects other family members. Donor independence is unknown, and formal inference is infeasible. An independent AI reviewer reproduced the analysis. Functional collagen and cEDS rescue remain untested.
 
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Select the highest-priority unblocked work and skip parked issues until their resumption triggers are met.
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Proceed to [#33](https://github.com/lurifaxel/eds/issues/33), the elastin precedent. Select subsequent work from the highest-priority unblocked issues.
 
 ## Open limitations and review
 
