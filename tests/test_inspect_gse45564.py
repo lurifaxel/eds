@@ -23,6 +23,7 @@ class GeneSignalTests(unittest.TestCase):
         result = describe(io.StringIO(self.matrix), io.StringIO(self.annotation))
         self.assertEqual(result['COL5A1']['control_log2'], [1, 1, 1])
         self.assertEqual(result['COL5A2']['ratio_of_geometric_means'], 4)
+        self.assertEqual(result['COL5A2']['leave_one_per_group_range_log2'], [2, 2])
         self.assertEqual(result['COL1A2:123']['ratio_of_geometric_means'], 2)
         self.assertNotIn('COL1A2:124', result)
 

@@ -57,6 +57,9 @@ def describe(matrix, annotations):
             raise ValueError('Non-finite signal')
         means = [statistics.mean(group) for group in groups]
         delta = means[1] - means[0]
+        sensitivity = [statistics.mean([v for j, v in enumerate(groups[1]) if j != t])
+                       - statistics.mean([v for j, v in enumerate(groups[0]) if j != c])
+                       for c in range(len(groups[0])) for t in range(len(groups[1]))]
         results[key] = {
             'gene': gene,
             'probe': probe,
@@ -67,6 +70,7 @@ def describe(matrix, annotations):
             'control_sd_log2': statistics.stdev(groups[0]),
             'treated_sd_log2': statistics.stdev(groups[1]),
             'mean_difference_log2': delta,
+            'leave_one_per_group_range_log2': [min(sensitivity), max(sensitivity)],
             'ratio_of_geometric_means': 2 ** delta,
         }
     if not set(TARGETS.values()).issubset(results):

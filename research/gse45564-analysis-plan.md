@@ -18,6 +18,8 @@ Use the current GEO GPL6244 gene-symbol annotation. Retain transcript clusters o
 
 Report each sample, group means, group standard deviations, log2 mean difference, and the ratio of geometric means. Standard deviations describe observed arrays, not between-donor uncertainty. No paired analysis is justified.
 
+As an additional post hoc sensitivity check, omit one array per group in every combination. Report its range without treating it as a confidence interval.
+
 Do not report p-values, confidence intervals, false-discovery rates, or adjusted significance without verified experimental independence and design. Therefore the requested inferential multiple-testing control is infeasible here. This limitation also prevents a statistically defensible null or positive donor-level conclusion.
 
 Evaluate signal direction and broad co-response descriptively. Preserve zero, opposite, and ambiguous results. Independently validate the annotation mapping and calculations. Prespecify targets, exclusions, multiplicity, and decision thresholds in an independent donor-resolved experiment before accessing its outcomes.
