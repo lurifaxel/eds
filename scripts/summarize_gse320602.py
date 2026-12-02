@@ -27,7 +27,7 @@ def pearson(left: list[float], right: list[float]) -> float:
     return numerator / math.sqrt(left_ss * right_ss)
 
 
-def summarize(source: TextIO) -> tuple[dict[str, float], dict[str, float]]:
+def summarize(source: TextIO, expected_rows: int = 62754) -> tuple[dict[str, float], dict[str, float]]:
     """Return per-line whole-transcript correlations and collagen pair differences."""
     header = next(source).rstrip("\r\n").split("\t")
     if len(header) != 19 or header[0] != "geneID":
@@ -64,8 +64,8 @@ def summarize(source: TextIO) -> tuple[dict[str, float], dict[str, float]]:
                 raise ValueError(f"Duplicate target row: {gene}")
             target_values[gene] = counts
 
-    if row_count != 62754:
-        raise ValueError(f"Expected 62,754 gene rows; found {row_count}")
+    if row_count != expected_rows:
+        raise ValueError(f"Expected {expected_rows:,} gene rows; found {row_count}")
     if any(total == 0 for total in library_totals):
         raise ValueError("Encountered an empty library")
     if any(counts is None for counts in target_values.values()):
