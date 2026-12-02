@@ -61,3 +61,12 @@
 - **Scores:** Track scores remain provisional and unchanged. The decision reflects expected information gain, not therapeutic efficacy.
 - **Owner and review:** Research portfolio maintainers. The configured AI scientific reviewer checked primary studies and identified a registry clarification. Specialist review remains pending.
 - **Next review:** After the assay feasibility brief or material new donor or laboratory evidence.
+
+## D006: Prioritize candidate-level comparison, 2026-12-02
+
+- **Decision:** Complete the bounded #7 comparison and assess #34 next. Capture separately the laboratory-dependent validation of assay and splice leads.
+- **Evidence:** [The strategy assessment](allele-aware-strategies.md) identifies a COL5A1 pseudoexon minigene lead. Endogenous patient RNA, intervention activity, and functional rescue remain untested.
+- **Alternatives:** The first-ranked target-site blocker depends on unqualified reagents and assays. Promoter activation or splice correction may become preferable with suitable models and data.
+- **Scores:** Track scores remain provisional and unchanged. Rankings reflect information gain, not established therapeutic benefit.
+- **Review:** The configured AI scientific reviewer checked key source claims and requested clarifications. Qualified specialist review remains pending.
+- **Next review:** Reassess after #34 or new donor, assay, or variant-specific evidence.
