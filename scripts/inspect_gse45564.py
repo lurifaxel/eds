@@ -31,7 +31,7 @@ def describe(matrix, annotations):
             if probe in mappings:
                 raise ValueError('Duplicate target annotation')
             mappings[probe] = row['Gene symbol']
-        symbols = set(row['Gene symbol'].split('///'))
+        symbols = set((row.get('Gene symbol') or '').split('///'))
         if len(symbols) == 1 and next(iter(symbols)) in CONTEXT:
             if probe in context:
                 raise ValueError('Duplicate context annotation')

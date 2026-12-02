@@ -19,6 +19,27 @@ The GEO [sample table](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM110
 
 Within-group sample standard deviations are 0.034 and 0.067 log2 units for COL5A1 controls and inhibitor samples, respectively. For COL5A2 they are 0.087 and 0.032. These describe the six arrays, not uncertainty across independent donors. The small group sizes and unknown donor relationships prevent reliable generalization.
 
+## Exploratory context panel
+
+The [context plan](gse45564-analysis-plan.md) was recorded after the two target rows were inspected. The additional panel was selected before its rows were inspected. Ratios compare geometric means of processed signals, not measured protein or donor-level effects.
+
+| Transcript cluster | Inhibitor/control ratio |
+| --- | ---: |
+| COL1A1 8016646 | 1.311 |
+| COL1A2 8134263 | 1.174 |
+| COL3A1 8046922 | 1.488 |
+| ACTA2 7934906 | 0.735 |
+| FN1 8058765 | 0.954 |
+| CTGF 8129562 | 0.957 |
+| TET1 7927876 | 1.599 |
+| TET2 8096669 | 1.439 |
+| TET2 8096675 | 1.739 |
+| TET3 8042811 | 1.567 |
+
+COL1A2 cluster 7930777 also maps to PNLIP and was excluded by the annotation rule. TET2 clusters are separate measurements, not independent donors. The results show mixed marker directions. They do not establish fibrosis or its absence. The [full results](gse45564-results.json) retain each array value and group standard deviation.
+
+Unknown donor independence, pairing, and allocation prevent defensible p-values and false-discovery control. No formal null or treatment effect has been established. A donor-resolved experiment is required for inferential analysis.
+
 All six original CEL headers record a scan date of 2011-05-27. The [header audit](gse45564-scan-dates.csv) includes exact times and header hashes. Same-day scanning does not exclude other batch or donor confounding. Scan times do not establish preparation dates.
 
 The paper focuses on TET and TDG regulation. Neither collagen gene was found in its main text, figures, or tables. Its supplementary PDF was not inspected. Increased RNA signal does not show chain synthesis, trimer assembly, secretion, deposition, or improved matrix function. These cells are not established as COL5A1-haploinsufficient cEDS cells.
@@ -30,10 +51,12 @@ Download the [series matrix](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE45nnn/GS
 - Matrix: `3420bbe818e5aad5aee0395db3b04b39051b692af1433d6dfc42973645ec3c79`
 - Annotation: `99ee70f87e02c75ff1c8dc57b6c40c0482c7ef2760e004301315ac34344ac6dc`
 
-Run `python3 scripts/inspect_gse45564.py MATRIX.gz ANNOTATION.gz`. The script checks sample IDs and target annotations and reports individual signals, means, standard deviations, and ratios. It does not perform significance testing.
+Run `python3 scripts/inspect_gse45564.py MATRIX.gz ANNOTATION.gz`. The script checks sample IDs and annotations and reports individual signals, means, standard deviations, and ratios. It does not perform significance testing. The recorded run used Python 3.14.5. The results JSON SHA-256 is `8ca91f01c27bf0055b199fa88bd47a425b5963fd68aa49e0a5df8be89a2d98f3`.
 
-To reproduce the CEL header audit, save the [GEO sample records](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45564&targ=gsm&form=text&view=full) as a SOFT file. Run `python3 scripts/geo_cel_scan_dates.py SAMPLES.soft`. Header hashes cover only the first 32,768 decompressed bytes, not complete CEL files. GEO hosts the original CEL files; they are not redistributed here.
+To reproduce the CEL header audit, save the [GEO sample records](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45564&targ=gsm&form=text&view=full) as a SOFT file. Run `python3 scripts/geo_cel_scan_dates.py SAMPLES.soft`. Header hashes cover only the first 32,768 decompressed bytes, not complete CEL files. GEO hosts the original CEL files; they are not redistributed here. [NCBI policy](https://www.ncbi.nlm.nih.gov/home/about/policies/) places no NCBI restrictions on molecular data use. Submitters may assert rights; verify those before redistribution.
 
 ## Next decision
 
 Treat these signals as hypotheses, not a prespecified test. Before an independent experiment, prespecify donor-resolved controls, target engagement, meaningful effects, and uncertainty. Measure both collagen V chains, assembled secreted material, matrix deposition, and relevant function. Include broader extracellular matrix and fibrosis markers. Verify genotype, culture conditions, and probe specificity before interpreting replication.
+
+The first context-panel run failed on the annotation end marker. The parser was corrected and a regression test added. The successful run and all 15 tests are recorded above.
