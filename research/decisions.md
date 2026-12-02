@@ -175,3 +175,13 @@
 - **Priority effect:** No track scores changed. Keep #47 complete as a literature assessment; #36 remains blocked by validated cells and assays.
 - **Alternative:** Adult matrix remodeling may still improve selected functions without restoring developmental architecture.
 - **Review:** Independent AI review corrected wording for the inducible biallelic-deletion group and found no other material errors. Qualified specialist review remains needed before experimental interpretation.
+
+## D013: Do not infer a collagen V restoration threshold from loss models, 2026-12-02
+
+- **Decision:** Complete the bounded #42 review. Do not assign a therapeutic restoration percentage from current human fibroblast or animal tendon studies.
+- **Evidence:** The [dose-function assessment](collagen-v-dose-function.md) compares human haploinsufficient fibroblast findings with constitutive and inducible mouse tendon models. Only one cited mouse study directly quantified collagen V protein, and it tested lifelong loss rather than restoration.
+- **Uncertainty:** Mouse mechanics vary by tissue, sex, timing, and endpoint. RNA, genotype, secreted protein, matrix deposition, and function are not interchangeable. No dose-ranging restoration study was identified in genotype-confirmed cEDS models.
+- **Alternatives and dependencies:** Retain the T01 restoration hypothesis. Set assay thresholds after measuring assay variance and directly relating assembled/deposited collagen V to prespecified matrix outcomes. Issues #36 and #38 capture model, assay, donor, and laboratory dependencies.
+- **Priority effect:** T01 priority and track scores are unchanged. The result strengthens assay feasibility as a prerequisite; it does not rank a treatment.
+- **Review:** Independent review findings on cohort attribution and CSV field quoting were corrected. No restoration experiment or dose-response was identified. Human and qualified specialist review remain pending. No laboratory work was performed.
+- **Next review:** Reassess when genotype-confirmed cells, validated protein assays, or direct restoration dose-response data become available.
