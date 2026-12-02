@@ -23,3 +23,24 @@ A [human skin-equivalent study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8764085
 Becaplermin is a recombinant human platelet-derived growth factor in the prescription product REGRANEX. The [US label](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display) describes a specific diabetic neuropathic ulcer indication. The skin-equivalent experiment did not test that formulation. The label reports malignancies and contraindicates application to known neoplasms. It does not establish cEDS benefit.
 
 PDGF-BB is a plausible research comparator, not an intervention advanced for use. Its broad collagen response and proliferative signaling complicate selectivity and safety. First establish donor-resolved responses, functional type V assembly, viability, and broader matrix effects in qualified assays. Delivery to joints and other affected tissues remains unresolved.
+
+Five authors of the PDGF-BB study reported Shiseido employment. The paper declared no competing interests under the journal definition. Independent replication in genotype-confirmed donors is needed.
+
+## Comparison and disposition
+
+| Intervention | Observed context and development | Disposition | Key uncertainty |
+| --- | --- | --- | --- |
+| miR-29b-3p LNA inhibitor YI04101843-DDA | Research reagent in pooled vascular EDS fibroblasts; transfected in vitro. | Retain only as a mechanistic comparator. | Broad miR-29 effects, donor independence, cEDS activity, tissue delivery, and functional type V remain untested. |
+| Recombinant PDGF-BB | Normal fibroblasts and skin equivalent; becaplermin is a separately formulated prescription product for specified diabetic ulcers. | Retain as a conditional laboratory comparator, not a cEDS treatment candidate. | Independent cEDS response, assembly, broader matrix effects, and tissue delivery are untested. |
+| Cilengitide | Experimental αvβ3/αvβ5 inhibitor; mouse wound study and unrelated phase III cancer trial. | Park for collagen restoration. Consider only under the separate compensation question. | Pre-wounding exposure and conditional knockout limit transfer. No type V restoration or cEDS safety was established. |
+| Remlarsen | miR-29 mimic tested in healthy volunteer wounds. | Park for the intact-allele upregulation question. | Its direction opposes miR-29 inhibition; clinical relevance to cEDS is unestablished. |
+| IL-33 siRNA | Experimental intracellular depletion in cytokine-activated pooled normal fibroblasts. | Park due to nonspecific activation and lack of relevant functional evidence. | The observed myofibroblast shift and higher collagen I/III complicate interpretation. |
+| Itepekimab | Clinical anti-IL-33 antibody in other conditions. | Do not infer activity from the intracellular siRNA experiment. | Antibody neutralization of IL-33 signaling does not establish depletion of nuclear IL-33 or the same fibroblast response. |
+
+The [CENTRIC trial](https://pubmed.ncbi.nlm.nih.gov/25163906/) reported no overall survival improvement with cilengitide in glioblastoma. That result does not determine its effect on cEDS wounds. The [itepekimab trial protocol](https://cdn.clinicaltrials.gov/large-docs/87/NCT04751487/Prot_002.pdf) describes an IL-33-binding antibody, not an intracellular siRNA. Current commercial development status and cEDS approvals were not established by this bounded review.
+
+## Next discriminating experiment
+
+Use the qualified donor-paired design in the [assay brief](assay-feasibility.md). Compare PDGF-BB and a broad miR-29 inhibitor only if suitable reagents, matched controls, and independent donor cells are available. Confirm target engagement and measure allele-resolved RNA, assembled secreted collagen V, deposition, fibril features, viability, collagen I/III, and activation markers. Prespecify sensitivity, donor-level uncertainty, and unacceptable broader responses. No experiment was performed.
+
+A lack of improved assembled collagen despite target engagement and sufficient assay sensitivity would challenge restoration. A matrix or viability deficit despite higher RNA would favor an adverse or nonspecific response. The assay and donor dependencies are tracked in [#36](https://github.com/lurifaxel/eds/issues/36). Independent AI review and qualified specialist review remain necessary.
