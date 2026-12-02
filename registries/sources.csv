@@ -67,3 +67,5 @@ S65,article,PDGF-BB and collagen in human fibroblasts,https://pmc.ncbi.nlm.nih.g
 S66,label,REGRANEX becaplermin prescribing information,https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display,2026-12-02,US indication and safety; label revised May 2026
 S67,article,CENTRIC cilengitide glioblastoma trial,https://pubmed.ncbi.nlm.nih.gov/25163906/,2026-12-02,Unrelated phase III trial
 S68,documentation,Itepekimab trial protocol,https://cdn.clinicaltrials.gov/large-docs/87/NCT04751487/Prot_002.pdf,2026-12-02,Clinical anti-IL-33 antibody in COPD
+S69,dataset,GSE320602 fibroblast RNA-seq,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602,2026-12-02,Three cell lines per tissue with duplicate sequencing libraries; COL5A1 and COL5A2 directly measured
+S70,article,Tissue-specific fibroblast lipid cues and SCC invasion,https://doi.org/10.1038/s42255-026-01514-y,2026-12-02,Primary study associated with GSE320602; cancer lipid biology not cEDS
