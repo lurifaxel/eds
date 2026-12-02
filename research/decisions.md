@@ -127,3 +127,13 @@
 - **Scores:** No new numerical scores or quotas; initial track allocations remain historical provisional judgments. Prioritize dynamically by expected consequential information gain and resource cost.
 - **Review:** User-approved strategic change, not new scientific evidence or an experimental protocol. Material scientific findings still require independent review; qualified specialist review and authorization remain necessary.
 - **Next review:** After the P0 investigations or material evidence, diminishing returns or resource changes alter relative priorities.
+
+## D015: Retain matrix supplementation as a comparator, 2026-12-02
+
+- **Decision:** Complete the bounded #43 assessment after independent review. Do not advance collagen III or fibronectin supplementation as a treatment candidate.
+- **Evidence:** Human cEDS fibroblast work reports total fibronectin fibril reorganization after collagen III supplementation, but not EDA-positive network restoration. Genotypes are mixed, and functional tissue endpoints are absent. Older fibronectin supplementation findings differ by cohort and endpoint. THBS1 expression changes do not establish that increasing THBS1 would normalize matrix crosslinking.
+- **Uncertainty:** No cited non-collagen-V route demonstrates mechanical or durable tissue rescue in COL5A1 haploinsufficiency. Data coverage for the cEDS mouse transcriptome could not be verified in GEO.
+- **Alternatives and dependencies:** Retain cellular fibronectin and collagen III as separate mechanistic comparators in a qualified donor-cell study after #36. Track matrix composition, EDA-positive fibronectin, viability, and adverse remodeling alongside a prespecified functional endpoint. Do not infer success from staining alone.
+- **Priority effect:** T03 allocation and portfolio scores are unchanged. H3 remains exploratory; H10 records a specific, untested comparator hypothesis. No new issue is needed because #38 already covers extracellular matrix supplementation and remains blocked on #36.
+- **Review:** Independent critical review is pending. No laboratory work, efficacy claim, or treatment recommendation was made. Qualified specialist review remains necessary before experimental protocol adoption.
+- **Next review:** After independent review and when #36 provides qualified cells and assays, or new cEDS-relevant functional evidence changes the decision.
