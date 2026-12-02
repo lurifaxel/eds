@@ -25,3 +25,5 @@ E23,Both exon 64 isoforms occur in haploinsufficient COL5A1 fibroblasts,experime
 E24,ADAMTS14-deficient lung fibroblast matrix accumulated collagen V signal with reduced cleavage,experimental observation,C,S31,Human lung fibroblasts,Different disease context; processed collagen function uncertain,verified source
 E25,TGF beta changed COL5A1 exon 64 ratio in one human skin fibroblast model,experimental observation,C,S29,Human skin fibroblast culture,Two external datasets nonsignificant; not cEDS,verified source
 E26,A COL5A1 splice-site variant produced an expressed abnormal transcript,experimental observation,B,S30,Human EDS fibroblasts,Single variant; not all splice variants are null,verified source
+E27,A COL5A1 splice-null proband secreted less type V collagen relative to type I,experimental observation,B,S32,Human cultured fibroblasts,One proband; relative normalization; functional rescue untested,verified source
+E28,COL5A1 haploinsufficient fibroblast cultures showed reduced collagen deposition and fewer fibrils,experimental observation,B,S33,Human dermal fibroblasts,Abstract reviewed; broad collagen endpoint; not intervention evidence,verified source

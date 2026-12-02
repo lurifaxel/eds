@@ -34,6 +34,10 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [Issue #6 appraisal](research/wound-intervention-appraisal.md) identifies pre-injury drug dosing, reporting inconsistencies, and a negative cell-transfer control. A separate AI reviewer checked the interpretation and corrected an overbroad timing statement.
 
+## Functional assays
+
+[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. Independent review is pending.
+
 ## Next actions
 
 Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
