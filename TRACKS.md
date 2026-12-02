@@ -1,19 +1,19 @@
 # Research portfolio
 
-The initial allocation prioritizes T01, T02, and T03. T04 and T05 receive limited exploratory attention. This allocation is a working decision, not a finding of efficacy.
+The initial allocation prioritizes T01, T02, and T03. T04 and T05 receive limited exploratory attention. This allocation is a working decision, not a finding of efficacy. Functional connective tissue improvement is the shared objective. Restoration and compensation are independent hypotheses; compare them using mechanism-appropriate functional endpoints. See D012 for the broadened tactical portfolio.
 
 Read [the evidence assessment](research/portfolio-evidence.md), [prioritization framework](research/prioritization.md), [track registry](registries/tracks.csv), and [decision log](research/decisions.md). GitHub issues are the operational queue. Their priority labels determine task selection, not the initial track scores. See D003 for the current tactical shift.
 
 ## T01: Functional collagen V restoration
 
-- **Objective and scope:** Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency. Characterize fibrils and matrix function.
+- **Objective and scope:** Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency, including through productive maturation or preservation rather than transcription alone. Characterize fibrils and matrix function.
 - **Evidence:** Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See E6 and E7 in [the evidence registry](registries/evidence.csv). E5 illustrates a relevant counterexample.
 - **Hypothesis:** Increasing functional collagen V improves fibril organization. **Alternative:** More RNA or protein fails to assemble, deposit, or restore function.
 - **Dependencies:** T02 may nominate perturbations; T04 may provide allele-specific strategies. T03 supplies downstream phenotypes.
 - **Uncertainties:** Allelic response, chain stoichiometry, tissue specificity, assay sensitivity, and attainable expression remain unresolved.
 - **Falsification:** In prespecified, adequately sensitive independent donor experiments, increased functional protein fails to improve the selected matrix endpoint versus matched controls.
 - **Impact and feasibility:** Potentially addresses a primary defect. Assay design is feasible; validated donor cells, protein measurements, and expert laboratories are needed.
-- **Next tasks:** The initial [COL5A1 regulation survey](https://github.com/lurifaxel/eds/issues/10) is complete. Its follow-ups include [#32](https://github.com/lurifaxel/eds/issues/32), [#33](https://github.com/lurifaxel/eds/issues/33), and [#34](https://github.com/lurifaxel/eds/issues/34). Assess laboratory feasibility in [#5](https://github.com/lurifaxel/eds/issues/5) independently of historical mouse metadata.
+- **Next tasks:** The initial [COL5A1 regulation survey](https://github.com/lurifaxel/eds/issues/10) is complete. Its follow-ups include [#32](https://github.com/lurifaxel/eds/issues/32), [#33](https://github.com/lurifaxel/eds/issues/33), and [#34](https://github.com/lurifaxel/eds/issues/34). The laboratory feasibility assessment [#5](https://github.com/lurifaxel/eds/issues/5) is complete; qualification is tracked in blocked [#36](https://github.com/lurifaxel/eds/issues/36). Assess dosage/function in [#42](https://github.com/lurifaxel/eds/issues/42) and maturation/preservation in [#44](https://github.com/lurifaxel/eds/issues/44).
 - **Decisions:** Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.
 
 ## T02: Computational drug repurposing
@@ -25,19 +25,19 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Fibroblast coverage, variant-specific signatures, dose, controls, licensing, and independent validation remain open.
 - **Falsification:** Prespecified benchmarking fails against appropriate null controls, or independent direct measurements fail to confirm prioritized effects.
 - **Impact and feasibility:** Potentially accelerates candidate selection, but predictions alone cannot establish therapeutic activity. Initial metadata work needs modest computing resources.
-- **Next tasks:** Use direct perturbation measurements in [#32](https://github.com/lurifaxel/eds/issues/32). Further broad auditing in [#2](https://github.com/lurifaxel/eds/issues/2) is parked; disease-signature work in [#3](https://github.com/lurifaxel/eds/issues/3) is blocked pending a defensible contrast.
+- **Next tasks:** The direct perturbation analysis [#32](https://github.com/lurifaxel/eds/issues/32) is complete; cross-check independent miR-29 datasets in [#41](https://github.com/lurifaxel/eds/issues/41). Further broad auditing in [#2](https://github.com/lurifaxel/eds/issues/2) is parked; disease-signature work in [#3](https://github.com/lurifaxel/eds/issues/3) is blocked pending a defensible contrast.
 - **Decisions:** Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.
 
 ## T03: Downstream biological compensation
 
-- **Objective and scope:** Test whether matrix organization or wound repair can improve without correcting the causal variant.
+- **Objective and scope:** Test whether matrix architecture, cell state, or wound and tissue function can improve without correcting the causal variant or increasing endogenous functional collagen V.
 - **Evidence:** A conditional Col5a1 mouse wound study reported responses to distinct interventions (E4, E47). Matrix-defective EDS fibroblast findings raise a survival concern (E46). Human translation and collagen restoration remain unproven.
 - **Hypothesis:** Modulating downstream cell-matrix responses improves a relevant function. **Alternative:** Effects reflect wound context, cell composition, or nonspecific changes.
 - **Dependencies:** T01 provides collagen and matrix endpoints; T02 can prioritize mechanisms; #1 and #3 clarify datasets and contrasts.
 - **Uncertainties:** Model relevance, specificity, durability, adverse effects, cell survival, and tissue-dependent responses are unknown. The αvβ3 survival findings in matrix-defective EDS fibroblasts and cilengitide wound result use different contexts. Cilengitide also antagonizes αvβ5 (E46–E48).
 - **Falsification:** Prespecified functional benefit fails replication in relevant controls and genotype-verified models, despite confirmed intervention exposure. For integrin blockade, assess cell survival and matrix outcomes alongside wound function.
 - **Impact and feasibility:** Potentially addresses a clinically relevant downstream phenotype. Mouse evidence permits critical appraisal; human validation requires experimental partners.
-- **Next tasks:** The integrin survival-versus-wound appraisal is complete in [#40](https://github.com/lurifaxel/eds/issues/40). Appraise the mouse study in [#6](https://github.com/lurifaxel/eds/issues/6); curate its data in [#1](https://github.com/lurifaxel/eds/issues/1). Experimental advancement remains blocked by model, assay, resource, and expert-review needs in [#36](https://github.com/lurifaxel/eds/issues/36).
+- **Next tasks:** The integrin survival-versus-wound appraisal is complete in [#40](https://github.com/lurifaxel/eds/issues/40). The mouse comparison [#6](https://github.com/lurifaxel/eds/issues/6) is complete; its historical curation [#1](https://github.com/lurifaxel/eds/issues/1) remains parked. Assess alternative matrix compensation in [#43](https://github.com/lurifaxel/eds/issues/43) and downstream cell-state rescue in [#45](https://github.com/lurifaxel/eds/issues/45). Experimental advancement remains blocked by model, assay, resource, and expert-review needs in [#36](https://github.com/lurifaxel/eds/issues/36).
 - **Decisions:** Advance with replicated, mechanistically interpretable functional rescue. Suspend when model transferability cannot be assessed. Discontinue an approach after reproducible lack of benefit or unacceptable harm.
 
 ## T04: Genetic and RNA medicine
@@ -49,7 +49,7 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Allele specificity, durability, off-target effects, delivery, and tissue access are unresolved.
 - **Falsification:** A candidate fails to improve functional collagen or matrix endpoints in validated models despite verified target engagement.
 - **Impact and feasibility:** Potentially substantial but variant-specific; experimental development and delivery demand specialized resources.
-- **Next tasks:** Compare [selective COL5A1 upregulation strategies](https://github.com/lurifaxel/eds/issues/7), the [elastin precedent](https://github.com/lurifaxel/eds/issues/33), and [intervention candidates](https://github.com/lurifaxel/eds/issues/34). Use T01 assay definitions.
+- **Next tasks:** Compare [selective COL5A1 upregulation strategies](https://github.com/lurifaxel/eds/issues/7), the [elastin precedent](https://github.com/lurifaxel/eds/issues/33), and [intervention candidates](https://github.com/lurifaxel/eds/issues/34). These comparisons are complete. Assess endogenous COL5A1–miR-29 binding in [#39](https://github.com/lurifaxel/eds/issues/39); variant-specific validation [#37](https://github.com/lurifaxel/eds/issues/37) remains blocked. Use T01 assay definitions.
 - **Decisions:** Advance when a defined mechanism and feasible validation exist. Suspend while delivery or model access blocks assessment. Discontinue a candidate after replicated failure or unacceptable harm.
 
 ## T05: Epigenetic rejuvenation and regenerative medicine
@@ -61,5 +61,5 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 - **Uncertainties:** Mechanism, persistence, cell identity, tumorigenic risk, and relevance to COL5A1 haploinsufficiency are unresolved.
 - **Falsification:** A candidate fails prespecified functional endpoints in relevant models despite verified target engagement and adequate controls.
 - **Impact and feasibility:** Impact is speculative; direct cEDS evidence and practical assays are limited. Specialized studies carry substantial resource and safety requirements.
-- **Next tasks:** Monitor primary studies in [#8](https://github.com/lurifaxel/eds/issues/8), distinguishing cell transfer from epigenetic interventions.
+- **Next tasks:** Complete a bounded functional regeneration comparison in [#8](https://github.com/lurifaxel/eds/issues/8), distinguishing healthy-cell transfer from endogenous regeneration and epigenetic interventions. Return to parked monitoring if no actionable lead emerges.
 - **Decisions:** Advance only with a specific mechanism and relevant independent evidence. Suspend when evidence or safety evaluation is inadequate. Discontinue a candidate after replicated failure or unacceptable harm.

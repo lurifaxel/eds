@@ -12,7 +12,7 @@ Updated 2026-12-02. Bootstrap research is exploratory and has not produced treat
 
 ## Portfolio
 
-T01, T02, and T03 are prioritized. T04 and T05 remain exploratory. See [tracks](TRACKS.md), [scores](research/prioritization.md), and [decision D001](research/decisions.md).
+T01, T02, and T03 retain their initial portfolio allocation. T04 and T05 were initially exploratory. The clarified mission treats functional improvement through restoration or compensation as the shared objective; the current issue queue determines execution. See [tracks](TRACKS.md), [scores](research/prioritization.md), and [decision D001](research/decisions.md).
 
 A targeted primary-source review is documented in [portfolio evidence](research/portfolio-evidence.md). A separate AI agent critically reviewed selected claims. Qualified independent expert review remains pending. Reassess by 2027-03-02 or sooner after material changes.
 
@@ -76,7 +76,7 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 ## Next actions
 
-Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. The currently open P1 investigations are blocked: [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38). Reassess when donor access, laboratory resources, or qualified review become available. Remaining open P2 audits and monitoring are parked until their issue-specific triggers change.
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. The current P0 investigations are [#39](https://github.com/lurifaxel/eds/issues/39) and [#41](https://github.com/lurifaxel/eds/issues/41). Compare unblocked P1 dosage/function [#42](https://github.com/lurifaxel/eds/issues/42), matrix compensation [#43](https://github.com/lurifaxel/eds/issues/43), protein maturation/preservation [#44](https://github.com/lurifaxel/eds/issues/44), and downstream cell-state rescue [#45](https://github.com/lurifaxel/eds/issues/45) by expected information gain. [#8](https://github.com/lurifaxel/eds/issues/8) is an active bounded P2 regeneration assessment; routine monitoring remains parked. Experimental investigations [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked pending donor access, laboratory resources and qualified review. Other parked audits retain their issue-specific triggers. See D012.
 
 The bounded T03 appraisal in [#40](https://github.com/lurifaxel/eds/issues/40) and its independent AI review are complete. Resume this line after direct evidence distinguishes αvβ3 from αvβ5 or resolves fibroblast survival in cEDS-relevant conditions. Avoid another broad survey without a concrete evidence trigger.
 

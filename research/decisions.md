@@ -118,3 +118,12 @@
 - **Priority effect:** T03 allocation and portfolio scores are unchanged. Issue #40 is complete as a bounded literature appraisal. No experimental or clinical work was performed.
 - **Review:** A separate AI reviewer confirmed the interpretation and corrected wording that could imply fibroblast depletion. No other material issues were identified. Qualified specialist review remains necessary before experimental protocol adoption or efficacy claims.
 - **Next review:** After independent review or new direct target-specific evidence in cEDS-relevant models.
+
+## D012: Prioritize functional improvement across mechanisms, 2026-12-02
+
+- **Decision:** User-approved clarification of the mission. Functional connective tissue improvement is the common objective; functional collagen V restoration is one important route, not a mandatory mechanism. Retain the five-track portfolio and existing safety and review requirements.
+- **Evidence:** Existing compensation, regulation, mechanobiology and integrin appraisals identify distinct leads and limitations; no route has established disease-modifying efficacy in cEDS. The collagen III supplementation result, ADAMTS14-related processing observations and cell-state evidence motivate bounded alternatives.
+- **Alternatives:** Continue P0 direct binding (#39) and independent perturbation checks (#41). Compare #42 with new P1 matrix compensation (#43), maturation/preservation (#44), and cell-state rescue (#45). Expand #8 into a finite P2 regeneration assessment. Do not duplicate completed #40 or bypass blocked #36–#38.
+- **Scores:** No new numerical scores or quotas; initial track allocations remain historical provisional judgments. Prioritize dynamically by expected consequential information gain and resource cost.
+- **Review:** User-approved strategic change, not new scientific evidence or an experimental protocol. Material scientific findings still require independent review; qualified specialist review and authorization remain necessary.
+- **Next review:** After the P0 investigations or material evidence, diminishing returns or resource changes alter relative priorities.
