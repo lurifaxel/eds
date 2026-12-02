@@ -1,0 +1,62 @@
+[
+  {
+    "query": "\"classical Ehlers Danlos\" AND Homo sapiens[Organism] AND gse[Entry Type]",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22classical+Ehlers+Danlos%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100",
+    "retrieved_utc": "2026-12-02T06:32:36.635990+00:00",
+    "file": "classical_phrase.json",
+    "sha256": "d9047d799d3eb091f6b42c5e624e7c5bc6dfc6029466c7a313b332110071e104",
+    "count": "1"
+  },
+  {
+    "query": "ESummary for classical_phrase",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200117680&retmode=json",
+    "retrieved_utc": "2026-12-02T06:32:37.209525+00:00",
+    "file": "classical_phrase-summaries.json",
+    "sha256": "0a00a7b6a8c2f4d6786366d691493fe9c0c7d66576718af0016b22862d15b417"
+  },
+  {
+    "query": "\"Ehlers-Danlos\" AND Homo sapiens[Organism] AND gse[Entry Type]",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22Ehlers-Danlos%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100",
+    "retrieved_utc": "2026-12-02T06:32:37.788387+00:00",
+    "file": "broad_eds.json",
+    "sha256": "3dbab60ad78e5fa49defc9c23a9fd24be694e160c6e89041418e42d8744ace6a",
+    "count": "19"
+  },
+  {
+    "query": "ESummary for broad_eds",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200341764%2C200241724%2C200277910%2C200270410%2C200270199%2C200239914%2C200239908%2C200218012%2C200190786%2C200181180%2C200137108%2C200137107%2C200117680%2C200102042%2C200077758%2C200077756%2C200077753%2C200058312%2C200005180&retmode=json",
+    "retrieved_utc": "2026-12-02T06:32:38.603152+00:00",
+    "file": "broad_eds-summaries.json",
+    "sha256": "9ce8bfeb09df8bc99688a163cc6bd10998618a809a3a11edb05b1cd6aa8b4eea"
+  },
+  {
+    "query": "\"COL5A1\" AND Homo sapiens[Organism] AND gse[Entry Type]",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22COL5A1%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100",
+    "retrieved_utc": "2026-12-02T06:32:39.180527+00:00",
+    "file": "col5a1.json",
+    "sha256": "596e77f6748a0ac5c05980604b168eb57f03373423a9790f3a99b7b05f2baa14",
+    "count": "7"
+  },
+  {
+    "query": "ESummary for col5a1",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200297061%2C200307802%2C200317056%2C200216843%2C200149917%2C200058312%2C200057767&retmode=json",
+    "retrieved_utc": "2026-12-02T06:32:39.861353+00:00",
+    "file": "col5a1-summaries.json",
+    "sha256": "25532aa07bba8e5420fa8500643284af105c1b8f2d27ac95b7d58ea66adc8f88"
+  },
+  {
+    "query": "\"classical\" AND \"Ehlers\" AND Homo sapiens[Organism] AND gse[Entry Type]",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22classical%22+AND+%22Ehlers%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100",
+    "retrieved_utc": "2026-12-02T06:32:40.434599+00:00",
+    "file": "separate_words.json",
+    "sha256": "37ffe93c31a2c48a9e65955c842ba2439088a6ace6413d0d5812978b0229e67a",
+    "count": "8"
+  },
+  {
+    "query": "ESummary for separate_words",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gds&id=200190786%2C200117680%2C200028079%2C200021254%2C200021253%2C200021252%2C200021251%2C200008388&retmode=json",
+    "retrieved_utc": "2026-12-02T06:32:41.123948+00:00",
+    "file": "separate_words-summaries.json",
+    "sha256": "2f52a80be03b91e23743c5df3ec30c26da2457eef260d9c548cdad8abcac016f"
+  }
+]
