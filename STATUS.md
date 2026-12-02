@@ -30,6 +30,8 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [Issue #2 audit](research/perturbation-fibroblast-audit.md) identifies limited LINCS fibroblast coverage and a directly measured dermal RNA dataset. Both have substantial context and metadata limitations. A separate AI reviewer checked the results; specialist review remains appropriate for biological interpretation.
 
+A later primary paper linked GSE305928 to fibroblast-spreading and collagen-homeostasis experiments. The [matched descriptive reanalysis](research/gse305928-recovery-assessment.md) found COL5A1 and COL5A2 CPM below DMSO in all three GEO labels, including both recovery labels. Recovery metadata conflict, sample independence is unresolved, and the study is not cEDS. This result is neither inferential nor a collagen V function assay. Issue #2 records the completed subtask; its broader LINCS work remains parked.
+
 ## Mouse wound intervention
 
 [Issue #6 appraisal](research/wound-intervention-appraisal.md) identifies pre-injury drug dosing, reporting inconsistencies, and a negative cell-transfer control. A separate AI reviewer checked the interpretation and corrected an overbroad timing statement.

@@ -75,3 +75,4 @@ S73,article,Viglio et al. qualitative EDS fibroblast scratch-repair report,https
 S75,database,COL5A1 p.Lys929Ter ClinVar record,https://www.ncbi.nlm.nih.gov/clinvar/variation/VCV003068643.1,2026-12-02,Single submitter; interpretation reports NMD
 S76,article,Context-dependent premature termination codon readthrough,https://doi.org/10.1093/nar/gkaf216,2026-12-02,General mechanism and stop-context dependence; not COL5A1-specific
 S77,regulatory,EMA Translarna EPAR,https://www.ema.europa.eu/en/medicines/human/EPAR/translarna,2026-12-02,EU authorization not renewed 2025; indication was Duchenne muscular dystrophy
+S78,article,Collapsed fibroblasts in aged human skin,https://pubmed.ncbi.nlm.nih.gov/42586406/,2026-12-02,Primary human aging and dermal fibroblast study; links RNA-seq to GSE305928; collagen V not functionally assessed
