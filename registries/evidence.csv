@@ -4,7 +4,7 @@ E2,GSE264169 includes wounded conditional Col5a1 knockout mice and interventions
 E3,COL5A1 and COL5A2 are best inferred in LINCS 2020,computational annotation,C,S6,L1000 release,Other releases require independent verification,verified
 E4,Mouse interventions improved wound repair in a conditional model,experimental observation,B,S2;S5,Mouse wound model,Not evidence of human benefit or safety,verified
 E5,Col5a2 pN mutant mouse skin contained homotrimers and abnormal fibrils,experimental observation,B,S10;S34,Mouse skin,Mechanism disputed; distinct from COL5A1 haploinsufficiency; expert review pending,verified source
-E6,Extracellular collagen V supplementation restored fibronectin organization in cEDS fibroblasts,experimental observation,B,S11,Human cultured fibroblasts,No clinical benefit established; expert review pending,verified source
+E6,Extracellular collagen V supplementation restored fibronectin organization in cEDS fibroblasts,experimental observation,B,S11,Human cultured fibroblasts,Principal strain has a structural COL5A1 variant; mixed variants; no clinical benefit established,verified source
 E7,Col5a1 heterozygous mice show altered fibril assembly,experimental observation,B,S9,Mouse connective tissue,Does not show rescue of established tissue,verified source
 E8,L1000 recovered expected connections for 909 of 1143 external queries,experimental observation,C,S14,External perturbation benchmark,Not a cEDS treatment validation,verified source
 E9,Col5a1 haploinsufficient mice showed increased TGF beta signaling markers,experimental observation,B,S15,Unwounded mouse skin,Tissue and assay specific,verified source
@@ -30,3 +30,5 @@ E29,Col5a2 null embryos retained fibrils unlike Col5a1 null embryos,experimental
 E27,A COL5A1 splice-null proband secreted less type V collagen relative to type I,experimental observation,B,S32,Human cultured fibroblasts,One proband; relative normalization; functional rescue untested,verified source
 E28,COL5A1 haploinsufficient fibroblast cultures showed reduced collagen deposition and fewer fibrils,experimental observation,B,S33,Human dermal fibroblasts,Abstract reviewed; broad collagen endpoint; not intervention evidence,verified source
 E31,The abbreviation 1HAE appears in fibroblast and airway epithelial contexts,experimental observation,C,S24;S36;S37,LINCS metadata and independent airway study,Shared abbreviation does not establish shared cell identity,verified source
+E33,IL-33 siRNA increased COL5A1 RNA and cellular protein signal,experimental observation,C,S39;S40,Cytokine-activated normal human dermal fibroblasts,Pooled donors; fibrosis-related shift; no assembled collagen rescue,verified source
+E32,Exogenous collagen V improved scratch migration in reported cEDS fibroblasts,experimental observation,B,S38,Three COL5A1 haploinsufficient fibroblast strains,Abstract only; no human wound outcome; independent replication unclear,verified source
