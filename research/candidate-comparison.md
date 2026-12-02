@@ -15,3 +15,11 @@ The [vascular EDS fibroblast study](https://pmc.ncbi.nlm.nih.gov/articles/PMC117
 The [mouse wound study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/) examined cilengitide, an integrin inhibitor. Its conditional mouse model and wound endpoint do not demonstrate collagen V restoration. See the [appraisal](wound-intervention-appraisal.md) for dosing and reporting limitations. A [glioblastoma trial](https://pubmed.ncbi.nlm.nih.gov/25163906/) provides unrelated clinical research context, not evidence of cEDS efficacy or safety.
 
 Further source review, development-status checks, and independent scientific review remain pending.
+
+## PDGF-BB and becaplermin
+
+A [human skin-equivalent study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8764085/) reported increased COL5A1, COL1A1, and COL3A1 RNA after recombinant human PDGF-BB in fibroblasts from two age-distinct donors. It also reported greater collagen III and V staining in a skin equivalent. The reported three experiments are not three independent donors. The study did not use cEDS cells or establish native type V heterotrimer assembly or functional rescue.
+
+Becaplermin is a recombinant human platelet-derived growth factor in the prescription product REGRANEX. The [US label](https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display) describes a specific diabetic neuropathic ulcer indication. The skin-equivalent experiment did not test that formulation. The label reports malignancies and contraindicates application to known neoplasms. It does not establish cEDS benefit.
+
+PDGF-BB is a plausible research comparator, not an intervention advanced for use. Its broad collagen response and proliferative signaling complicate selectivity and safety. First establish donor-resolved responses, functional type V assembly, viability, and broader matrix effects in qualified assays. Delivery to joints and other affected tissues remains unresolved.
