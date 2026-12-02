@@ -23,3 +23,13 @@ GEO series and supplementary count matrix accessed 2026-12-02. GEO lists PMID 42
 ## Decision
 
 Treat GSE320602 as an optional baseline and assay-coverage resource, not a prioritized cEDS perturbation dataset. No issue is warranted for a tissue comparison alone. Revisit only if a defined question needs a normal fibroblast tissue-origin benchmark or the study's processed data support a well-controlled comparison relevant to an already specified experiment.
+
+## Verified replicate pairing
+
+The GEO SOFT sample titles and `cell line` characteristics resolve every count column into an explicit cell-line pair, despite the matrix's tissue-mixed column order. I matched libraries by the GEO line label and replicate number, not adjacent column position.
+
+As a descriptive QC check, I converted each count column to counts per million (CPM), applied log2(CPM + 0.5), and calculated Pearson correlation across all 62,754 gene rows within each paired cell line. The nine correlations ranged from 0.9977 to 0.9990. These high whole-transcript correlations do not prove biological replication or validate a treatment assay.
+
+For the directly measured collagen genes, within-pair log2 differences in normalized CPM ranged from -0.381 to +0.241 for COL5A1 and -0.251 to +0.139 for COL5A2. Oral fibroblast line 2 had the largest pair differences for both genes. With only three lines per tissue, this is a QC observation, not an estimate of donor variation or evidence of tissue-specific biology. The six libraries per tissue must not be treated as six independent biological samples.
+
+The calculation used the GEO supplementary integer matrix, its header, and the SOFT sample titles and characteristics downloaded on 2026-12-02. Pairing is traceable through line labels and replicate suffixes. No hypothesis test, normalization across tissues, or biological inference was performed.
