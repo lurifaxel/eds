@@ -56,6 +56,10 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [Issue #7](research/allele-aware-strategies.md) compares gene-directed and variant-specific approaches. A COL5A1 pseudoexon variant is supported by a minigene, not patient-cell rescue. The unvalidated site blocker and assay remain conditional. An independent AI reviewer checked the comparison; specialist review remains needed.
 
+## T04 readthrough feasibility
+
+[The bounded assessment](research/col5a1-readthrough-assessment.md) found one COL5A1 CGA-to-TGA variant in a historical cEDS cohort. A separate ClinVar variant is interpreted as undergoing NMD. No COL5A1-specific readthrough study was identified in the bounded search. Readthrough remains untested and variant-dependent. No issue was opened because a model and functional assay are unavailable. Reassess if genotype-confirmed fibroblasts or direct COL5A1 readthrough data become available. Independent critical review is pending.
+
 ## Candidate comparison
 
 [Issue #34](research/candidate-comparison.md) identifies PDGF-BB and a miR-29 inhibitor as conditional research comparators. The [PXD010747 analysis](research/pxd010747-proteomics.md) found no higher mean relative cell-lysate COL5A1 or COL5A2 peak-area fraction under PDGF-BB alone. This weakens a protein-restoration assumption but cannot exclude a meaningful effect or establish cEDS relevance. No candidate has demonstrated functional collagen V rescue in cEDS. Specialist review remains needed.
