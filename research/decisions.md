@@ -70,3 +70,12 @@
 - **Scores:** Track scores remain provisional and unchanged. Rankings reflect information gain, not established therapeutic benefit.
 - **Review:** The configured AI scientific reviewer checked key source claims and requested clarifications. Qualified specialist review remains pending.
 - **Next review:** Reassess after #34 or new donor, assay, or variant-specific evidence.
+
+## D007: Park resource-dependent experimental follow-ups, 2026-12-02
+
+- **Decision:** Complete the bounded #6 and #34 assessments. Track the next experimental steps in blocked issues #36, #37, and #38.
+- **Evidence:** [Candidate](candidate-comparison.md) and [compensation](compensation-comparison.md) reviews do not establish functional collagen V rescue. Donor access, qualified assays, and specialist review remain unresolved.
+- **Alternatives:** Historical audits and routine monitoring remain parked under their existing resumption triggers. Reopen them if a specific analysis or new evidence makes them valuable.
+- **Scores:** Track scores remain provisional and unchanged. The queue is a resource and information-gain decision, not an efficacy ranking.
+- **Review:** Configured AI scientific reviews checked both assessments. Human specialists have not approved experimental plans.
+- **Next review:** When issue blockers or parked-task triggers change.
