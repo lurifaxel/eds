@@ -127,3 +127,13 @@
 - **Scores:** No new numerical scores or quotas; initial track allocations remain historical provisional judgments. Prioritize dynamically by expected consequential information gain and resource cost.
 - **Review:** User-approved strategic change, not new scientific evidence or an experimental protocol. Material scientific findings still require independent review; qualified specialist review and authorization remain necessary.
 - **Next review:** After the P0 investigations or material evidence, diminishing returns or resource changes alter relative priorities.
+
+## D013: Keep the COL5A1 miRNA-29 site hypothesis conditional, 2026-12-02
+
+- **Decision:** Retain H8 as untested. Do not advance the COL5A1 target-site blocker as a validated lead or claim endogenous binding in dermal fibroblasts.
+- **Evidence:** The [bounded CLIP assessment](mir29-clip-assessment.md) verified probe-dependent miRNA-29 CLIP in healthy neonatal dermal fibroblasts. The accessible article names four selected targets but does not resolve COL5A1 or COL5A2 membership. Full NGS data are available upon request; the advertised supplementary archive returned HTTP 403 in this audit.
+- **Uncertainty:** The full targetome, raw reads, gene-level enrichment, isoform use, binding regions, and endogenous occupancy remain unresolved. No cEDS cell or functional collagen V experiment was reported.
+- **Alternatives and dependencies:** The corrected COL5A1 reporter supports sequence-dependent regulation in HEK293T cells. GSE45564 shows exploratory RNA changes in normal fibroblasts. Neither demonstrates endogenous binding, site-blocker activity, or functional rescue. Computational reassessment depends on access to target tables or raw reads; experimental follow-up depends on genotype-confirmed cells and qualified assays in #36.
+- **Priority effect:** No track score changes. Issue #39 is externally data-limited and should not retain P0 execution priority until target data become accessible. This changes task timing, not the biological hypothesis.
+- **Review:** Independent AI scientific review is pending. No author contact or laboratory work was performed. Qualified specialist review remains pending.
+- **Next review:** When the target data are released or provided, or when validated COL5A1 site occupancy is reported in human dermal fibroblasts.

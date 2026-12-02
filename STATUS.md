@@ -20,6 +20,8 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Issue #10 assessment](research/col5a1-regulation.md) identifies a testable miR-29b hypothesis and an RNA–protein counterexample. No functional rescue in cEDS has been established. A separate AI reviewer checked key claims. Specialist review remains necessary before validated efficacy claims or clinical work.
 
+[Issue #39 assessment](research/mir29-clip-assessment.md) verified probe-dependent miRNA-29 CLIP in healthy neonatal dermal fibroblasts. The full targetome could not be inspected: the article makes NGS data available upon request, and the listed supplement returned HTTP 403. COL5A1 and COL5A2 membership therefore remains unresolved, not negative. H8 remains conditional; independent review is pending. Reassess after target data become accessible.
+
 Follow-up primary studies identify isoform-specific splicing and a protein-processing counterexample. A separate AI reviewer checked these additions; functional effects in cEDS remain unknown.
 
 ## Dataset audit
