@@ -20,10 +20,14 @@ Complete and integrate each contribution before starting another, unless blocked
 
 P0 means immediate work; P1 means important subsequent work; P2 means exploratory backlog. Keep only a few P0 issues. Skip issues labeled Blocked or explicitly parked until their documented blockers or resumption criteria change. Reprioritize when evidence warrants it; track scores are not an execution order.
 
+A blocked laboratory experiment does not necessarily block computational investigation of its underlying hypothesis. Seek complementary evidence, independent datasets, mechanistic predictions, and alternative approaches that could materially influence future experimental decisions. Respect existing authorization requirements and do not bypass external dependencies.
+
 Use PRs only when necessary. Do not duplicate successful independent reviews without material changes. Self-review alone is insufficient for material scientific findings.
 
 If required review, approval or validation is unavailable, record the blocker, commit and push the provisional research branch, and select another valuable task.
 
 Prefer scientific progress over infrastructure. Avoid force-pushes, bypassing checks and unapproved costs.
 
-Stop when the budget is exhausted or no valuable unblocked work remains. Before stopping, commit and push outstanding research checkpoints and handover notes; verify remote persistence.
+When the active queue is exhausted or blocked and budget remains, reassess the mission, unresolved hypotheses, recent findings, alternative datasets, and unexplored mechanisms. Identify valuable investigations that can proceed with available resources. Create appropriately scoped issues, prioritize them, and continue the loop. Avoid repeated surveys or speculative tasks without a credible path to consequential information gain.
+
+Stop only when the resource budget is exhausted or a bounded reassessment finds no worthwhile unblocked investigation. Record the rationale and remaining external dependencies. Before stopping, commit and push outstanding research checkpoints and handover notes; verify remote persistence.
