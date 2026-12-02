@@ -38,6 +38,10 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 [A bounded GEO search](research/independent-dataset-search.md) did not find a second genotype-verified human cEDS expression series. Search coverage is incomplete. Independent review is pending.
 
+## Functional assays
+
+[Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. Independent review is pending.
+
 ## Next actions
 
 Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
