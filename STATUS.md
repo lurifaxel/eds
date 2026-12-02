@@ -28,6 +28,10 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Issue #2 audit](research/perturbation-fibroblast-audit.md) identifies limited LINCS fibroblast coverage and a directly measured dermal RNA dataset. Both have substantial context and metadata limitations. A separate AI reviewer checked the results; specialist review remains appropriate for biological interpretation.
 
+## Mouse wound intervention
+
+[Issue #6 appraisal](research/wound-intervention-appraisal.md) identifies pre-injury drug dosing, reporting inconsistencies, and a negative cell-transfer control. A separate AI reviewer checked the interpretation and corrected an overbroad timing statement.
+
 ## Next actions
 
 Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
