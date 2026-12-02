@@ -1,0 +1,49 @@
+dataset,accession,title,platform,submission_date,cel_scan_date_utc,group_or_genotype,treatment_reported,time_reported,gene,variant,mechanism,sex,age_years,count_column,match_status,caveat
+GSE117680,GSM2722325,Fibroblasts_Healthy_Control_1,GPL6244,Jul 31 2017,2012-10-05T10:00:04Z,healthy,,,,,,,,,,
+GSE117680,GSM2722326,Fibroblasts_Healthy_Control_2,GPL6244,Jul 31 2017,2012-10-05T10:08:57Z,healthy,,,,,,,,,,
+GSE117680,GSM2722327,Fibroblasts_Healthy_Control_3,GPL6244,Jul 31 2017,2012-10-05T10:17:42Z,healthy,,,,,,,,,,
+GSE117680,GSM2722328,Fibroblasts_Healthy_Control_4,GPL6244,Jul 31 2017,2014-09-02T10:16:47Z,healthy,,,,,,,,,,
+GSE117680,GSM2722329,Fibroblasts_Healthy_Control_5,GPL6244,Jul 31 2017,2014-09-02T10:26:00Z,healthy,,,,,,,,,,
+GSE117680,GSM2722330,Fibroblasts_Healthy_Control_6,GPL6244,Jul 31 2017,2014-09-02T10:34:53Z,healthy,,,,,,,,,,
+GSE117680,GSM2722331,Fibroblasts_Healthy_Control_7,GPL6244,Jul 31 2017,2014-09-02T10:43:45Z,healthy,,,,,,,,,,
+GSE117680,GSM2722332,Fibroblasts_Healthy_Control_8,GPL6244,Jul 31 2017,2014-09-02T10:52:24Z,healthy,,,,,,,,,,
+GSE117680,GSM2722333,Fibroblasts_Healthy_Control_9,GPL6244,Jul 31 2017,2014-09-02T11:01:08Z,healthy,,,,,,,,,,
+GSE117680,GSM3307186,Fibroblasts_cEDS_P1,GPL6244,Jul 26 2018,2016-06-08T09:48:22Z,cEDS patients,,,COL5A1,c.2988del,haploinsufficiency,F,34,,,
+GSE117680,GSM3307187,Fibroblasts_cEDS_P2,GPL6244,Jul 26 2018,2016-06-08T09:57:41Z,cEDS patients,,,COL5A1,c.1165-2A>G,haploinsufficiency,M,40,,,
+GSE117680,GSM3307188,Fibroblasts_cEDS_P3,GPL6244,Jul 26 2018,2016-06-08T10:06:27Z,cEDS patients,,,COL5A1,c.4178G>A,dominant negative,M,46,,,
+GSE117680,GSM3307189,Fibroblasts_cEDS_P4,GPL6244,Jul 26 2018,2016-06-08T09:39:16Z,cEDS patients,,,COL5A2,c.2499+2T>C,dominant negative,F,39,,,
+GSE264169,GSM8213364,WT_a_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-a_D14,punctuation normalized,
+GSE264169,GSM8213365,WT_b_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-b_D14,punctuation normalized,
+GSE264169,GSM8213366,WT_c_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-c_D14,punctuation normalized,
+GSE264169,GSM8213367,WT_d_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-d_D14,punctuation normalized,
+GSE264169,GSM8213368,WT_e_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-e_D14,punctuation normalized,
+GSE264169,GSM8213369,WT_f_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-f_D14,punctuation normalized,
+GSE264169,GSM8213370,WT_g_D14,GPL21493,Apr 16 2024,,WT,wounded,Day 14,,,,,,WT-g_D14,punctuation normalized,
+GSE264169,GSM8213371,CKO_a_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-a_D14,punctuation normalized,
+GSE264169,GSM8213372,CKO_b_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-b_D14,punctuation normalized,
+GSE264169,GSM8213373,CKO_c_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-c_D14,punctuation normalized,
+GSE264169,GSM8213374,CKO_d_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-d_D14,punctuation normalized,
+GSE264169,GSM8213375,CKO_e_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-e_D14,punctuation normalized,
+GSE264169,GSM8213376,CKO_f_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO1-f_D14,provisional,Count column contains unexplained digit; mapping requires confirmation
+GSE264169,GSM8213377,CKO_g_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO2-g_D14,provisional,Count column contains unexplained digit; mapping requires confirmation
+GSE264169,GSM8213378,CKO_a_fibro_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO_a_fibro_D14,exact,Title suggests fibroblast transfer; characteristics only say wounded
+GSE264169,GSM8213379,CKO_b_fibro_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-b_fibro_D14,punctuation normalized,Title suggests fibroblast transfer; characteristics only say wounded
+GSE264169,GSM8213380,CKO_c_fibro_D14,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded,Day 14,,,,,,CKO-c_fibro_D14,punctuation normalized,Title suggests fibroblast transfer; characteristics only say wounded
+GSE264169,GSM8213381,2a_WT_D19,GPL21493,Apr 16 2024,,WT,wounded,Day 19,,,,,,2a_WT_D19,exact,
+GSE264169,GSM8213382,2b_WT_D19,GPL21493,Apr 16 2024,,WT,wounded,Day 19,,,,,,2b_WT_D19,exact,
+GSE264169,GSM8213383,2c_WT_D19,GPL21493,Apr 16 2024,,WT,wounded,Day 19,,,,,,2c_WT_D19,exact,
+GSE264169,GSM8213384,2a_CKO_D19,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded+WT fibroblasts,Day 19,,,,,,2a_CKO_D19,exact,Characteristics say fibroblast transfer; day 19 title omits transfer
+GSE264169,GSM8213385,2b_CKO_D19,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded+WT fibroblasts,Day 19,,,,,,2b_CKO_D19,exact,Characteristics say fibroblast transfer; day 19 title omits transfer
+GSE264169,GSM8213386,2c_CKO_D19,GPL21493,Apr 16 2024,,Col5a1 CKO,wounded+WT fibroblasts,Day 19,,,,,,2c_CKO_D19,exact,Characteristics say fibroblast transfer; day 19 title omits transfer
+GSE264169,GSM8262245,3953-WT1,GPL24247,May 10 2024,,WT,vehicle treatment and wounded,Day 14,,,,,,3953-WT1,exact,
+GSE264169,GSM8262246,3959-WT2,GPL24247,May 10 2024,,WT,vehicle treatment and wounded,Day 14,,,,,,3959-WT2,exact,
+GSE264169,GSM8262247,4193-WT3,GPL24247,May 10 2024,,WT,vehicle treatment and wounded,Day 14,,,,,,4193-WT3,exact,
+GSE264169,GSM8262248,4194-WT1,GPL24247,May 10 2024,,WT,vehicle treatment and wounded,Day 14,,,,,,4194-WT1,exact,
+GSE264169,GSM8262249,3617plusCKO,GPL24247,May 10 2024,,Col5a1 CKO,vehicle treatment and wounded,Day 14,,,,,,3617plusCKO,exact,
+GSE264169,GSM8262250,4192plusCKO,GPL24247,May 10 2024,,Col5a1 CKO,vehicle treatment and wounded,Day 14,,,,,,4192plusCKO,exact,
+GSE264169,GSM8262251,4222plusCKO,GPL24247,May 10 2024,,Col5a1 CKO,vehicle treatment and wounded,Day 14,,,,,,4222plusCKO,exact,
+GSE264169,GSM8262252,4223plusCKO,GPL24247,May 10 2024,,Col5a1 CKO,vehicle treatment and wounded,Day 14,,,,,,4223plusCKO,exact,
+GSE264169,GSM8262253,3960plusCKO_cil,GPL24247,May 10 2024,,Col5a1 CKO,cilengitde treatment and wounded,,,,,,,3960plusCKO_cil,exact,Day absent from sample characteristics; series design says day 14
+GSE264169,GSM8262254,4220plusCKO_cil,GPL24247,May 10 2024,,Col5a1 CKO,cilengitde treatment and wounded,,,,,,,4220plusCKO_cil,exact,Day absent from sample characteristics; series design says day 14
+GSE264169,GSM8262255,4221plusCKO_cil,GPL24247,May 10 2024,,Col5a1 CKO,cilengitde treatment and wounded,,,,,,,4221plusCKO_cil,exact,Day absent from sample characteristics; series design says day 14
+GSE264169,GSM8262256,9257plusCKO_cil,GPL24247,May 10 2024,,Col5a1 CKO,cilengitde treatment and wounded,,,,,,,9257plusCKO_cil,exact,Day absent from sample characteristics; series design says day 14
