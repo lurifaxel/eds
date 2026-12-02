@@ -16,3 +16,5 @@ E14,Mouse cell line miR-29b inhibition increased Col5a1 expression,experimental 
 E15,Substance P increased COL5A1 RNA without significant collagen V secretion increase,experimental observation,C,S22,Human corneal fibrosis model,Figure-specific result; abstract differs; not cEDS,verified source
 E16,Cycloheximide exposed otherwise nearly silent COL5A1 allele RNA,experimental observation,B,S18,Informative cEDS fibroblast strains,Diagnostic translation inhibition; no functional rescue established,verified source
 E17,GSE117680 case status is perfectly confounded with CEL scan date,computational observation,C,S1,Original CEL headers,Scan date does not prove causal batch effects,verified source
+E18,Selected LINCS 2020 fibroblast compound signatures are not labeled exemplar,computational observation,C,S24;S25,Four selected cell IDs,Cell identity and suitability remain uncertain,verified source
+E19,Dermal fibroblast latrunculin A counts contain both COL5A1 and COL5A2,experimental dataset,C,S26,Human dermal fibroblasts,Not cEDS; recovery labels conflict; donor independence unknown,verified source
