@@ -44,14 +44,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Next actions
 
-Continue [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10), especially feedback and splicing. Prioritize #1, #2, and #6 alongside follow-up assay design.
-
-1. [Curate sample metadata and mutation classifications](https://github.com/lurifaxel/eds/issues/1). Verify accession-to-variant mappings and mouse count columns.
-2. [Audit perturbation resources and fibroblast coverage](https://github.com/lurifaxel/eds/issues/2). Verify data access, release-specific annotations, and terms.
-3. [Design expression feasibility analysis](https://github.com/lurifaxel/eds/issues/3). Prespecify contrasts and assess confounding before analysis.
-
-4. [Define functional collagen assays](https://github.com/lurifaxel/eds/issues/5) and [critically assess mouse wound compensation](https://github.com/lurifaxel/eds/issues/6).
-5. Maintain lighter exploratory work in [#7](https://github.com/lurifaxel/eds/issues/7) and [#8](https://github.com/lurifaxel/eds/issues/8).
+Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and its priority labels as the authoritative execution order. The initial regulatory survey (#10) is complete; its bounded follow-ups are linked in that issue. See decision D003 for the rationale. Select the highest-priority unblocked work and skip parked issues until their resumption triggers are met.
 
 ## Open limitations and review
 
