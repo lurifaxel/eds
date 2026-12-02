@@ -29,7 +29,13 @@ The [signature metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS
 | HFL1 | 347 | 322 | 334 | 229 | 0 |
 | IMR90 | 347 | 322 | 326 | 189 | 0 |
 
-All selected compound signatures have a 24-hour time label. Signature counts are not donor counts or distinct drug names. `nsample` counts contributing profiles, not independent donors. Metadata flags do not establish biological relevance or suitable matched controls. Dose coverage and plate-matched controls remain unassessed.
+All selected compound signatures have a 24-hour time label. Signature counts are not donor counts or distinct drug names. `nsample` counts contributing profiles, not independent donors. Metadata flags do not establish biological relevance or suitable matched controls. Plate-matched controls remain unassessed.
+
+### Dose coverage
+
+Each selected cell has only five compound IDs with six standardized dose labels. The remaining 318 IDs in 1HAE and 317 in each other cell have one dose label. Most signatures use the 10 µM label. See [the recorded run](lincs-fibroblast-dose-2026-12-02.json).
+
+These are signature metadata counts, not evidence that each compound has a valid dose-response curve. The release defines `pert_idose` as a standardized dose label. Biological replication, toxicity, plate-matched controls, and cell identity remain unresolved. The matching metadata hash is recorded below. Independent review is pending.
 
 The [field definitions](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/LINCS2020%20Release%20Metadata%20Field%20Definitions.xlsx) explain the flags. CLUE announced retirement of its site and tools on 2026-01-31; it states public data remains available through GEO. [CLUE notice](https://clue.io/)
 
