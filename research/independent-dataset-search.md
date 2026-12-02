@@ -17,10 +17,13 @@ NCBI E-utilities `esearch` used database `gds`, JSON output, and `retmax=100`. T
 | `"classical Ehlers Danlos" AND Homo sapiens[Organism] AND gse[Entry Type]` | 1 | GSE117680 |
 | `"Ehlers-Danlos" AND Homo sapiens[Organism] AND gse[Entry Type]` | 19 | See identifiers below. |
 | `"COL5A1" AND Homo sapiens[Organism] AND gse[Entry Type]` | 7 | GSE117680 was not returned. |
+| `"classical" AND "Ehlers" AND Homo sapiens[Organism] AND gse[Entry Type]` | 8 | Includes unrelated Hodgkin lymphoma records. |
 
 Reproduce the exact disease query using [NCBI ESearch](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=gds&term=%22classical+Ehlers+Danlos%22+AND+Homo+sapiens%5BOrganism%5D+AND+gse%5BEntry+Type%5D&retmode=json&retmax=100). Counts and indexing can change. Replace the `term` parameter to repeat the other queries.
 
 The broad EDS query returned GSE341764, GSE241724, GSE277910, GSE270410, GSE270199, GSE239914, GSE239908, GSE218012, GSE190786, and GSE181180. It also returned GSE137108, GSE137107, GSE117680, GSE102042, GSE77758, GSE77756, GSE77753, GSE58312, and GSE5180.
+
+The separate-word query also returned GSE190786, GSE117680, GSE28079, GSE21254, GSE21253, GSE21252, GSE21251, and GSE8388. Its lymphoma records demonstrate that broad keyword matches need manual screening.
 
 Titles and summaries were screened. This was not a complete sample-by-sample genotype audit of every result. In particular:
 
