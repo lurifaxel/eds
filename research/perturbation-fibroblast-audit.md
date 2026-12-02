@@ -14,6 +14,12 @@ The [gene metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/
 
 The [cell metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/cellinfo_beta.txt) labels `1HAE` a normal fibroblast sample but leaves lineage and donor fields unknown. Its provenance requires verification. `HA1E` is a distinct identifier labeled kidney; do not conflate them. WI38, HFL1, and IMR90 are fetal lung fibroblast lines, not dermal cEDS cultures. See Cellosaurus for [WI38](https://www.cellosaurus.org/CVCL_0579), [HFL1](https://www.cellosaurus.org/CVCL_0298), and [IMR90](https://www.cellosaurus.org/CVCL_0347).
 
+### 1HAE name collision
+
+A [2025 L1000 analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12266757/) also describes its `1HAE` signatures as normal fibroblasts. A separate [airway-cell experiment](https://pmc.ncbi.nlm.nih.gov/articles/PMC4521469/) abbreviates transformed bronchial epithelial `1HAEo−` as `1HAE`. The shared abbreviation does not establish that these samples are the same cell line. Neither citation independently establishes the source or tissue of the LINCS sample.
+
+Exclude `1HAE` from a skin-fibroblast-specific interpretation until provenance is verified. Request a source identifier or documented lineage from the data provider. If accessible, compare independently authenticated lineage markers with appropriate controls. Gene-expression resemblance alone would not prove identity.
+
 The [signature metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/siginfo_beta.txt) contains 1,201,944 records. The [full summary](lincs-fibroblast-metadata-2026-12-02.json) records the run. The following counts filter exact `cell_iname` and `pert_type=trt_cp`.
 
 | Cell | Compound signatures | Unique perturbagen IDs | `qc_pass=1` | `is_hiq=1` | `is_exemplar_sig=1` |
@@ -23,7 +29,17 @@ The [signature metadata](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS
 | HFL1 | 347 | 322 | 334 | 229 | 0 |
 | IMR90 | 347 | 322 | 326 | 189 | 0 |
 
-All selected compound signatures have a 24-hour time label. Signature counts are not donor counts or distinct drug names. `nsample` counts contributing profiles, not independent donors. Metadata flags do not establish biological relevance or suitable matched controls. Dose coverage and plate-matched controls remain unassessed.
+All selected compound signatures have a 24-hour time label. Signature counts are not donor counts or distinct drug names. `nsample` counts contributing profiles, not independent donors. Metadata flags do not establish biological relevance or suitable matched controls. Individual plate-matched controls remain unassessed.
+
+### Dose coverage
+
+Each selected cell has only five compound IDs with six standardized dose labels. The remaining 318 IDs in 1HAE and 317 in each other cell have one dose label. Most signatures use the 10 µM label. See [the recorded run](lincs-fibroblast-dose-2026-12-02.json).
+
+Each cell has one `ctl_vehicle` signature labeled DMSO. It pools 84 to 88 profiles across three detection plates. Every selected compound signature shares at least one detection plate label with that pooled signature. This overlap does not establish suitable per-plate matched controls or independently identify control wells.
+
+The dose and control summaries came from two full streams with the same SHA-256. The control calculation used filtered rows from the second stream. Rerunning the script reproduces both summaries from the full file.
+
+These are signature metadata counts, not evidence that each compound has a valid dose-response curve. The release defines `pert_idose` as a standardized dose label. Biological replication, toxicity, plate-matched controls, and cell identity remain unresolved. The matching metadata hash is recorded below. Independent review is pending.
 
 The [field definitions](https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/LINCS2020%20Release%20Metadata%20Field%20Definitions.xlsx) explain the flags. CLUE announced retirement of its site and tools on 2026-01-31; it states public data remains available through GEO. [CLUE notice](https://clue.io/)
 
