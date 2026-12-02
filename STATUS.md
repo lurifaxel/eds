@@ -16,9 +16,13 @@ T01, T02, and T03 are prioritized. T04 and T05 remain exploratory. See [tracks](
 
 A targeted primary-source review is documented in [portfolio evidence](research/portfolio-evidence.md). A separate AI agent critically reviewed selected claims. Qualified independent expert review remains pending. Reassess by 2027-03-02 or sooner after material changes.
 
+## COL5A1 regulation
+
+[Issue #10 assessment](research/col5a1-regulation.md) identifies a testable miR-29b hypothesis and an RNA–protein counterexample. No functional rescue in cEDS has been established. A separate AI reviewer checked key claims. Specialist review remains necessary before validated efficacy claims or clinical work.
+
 ## Next actions
 
-Prioritize [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) alongside #1, #2, and #6. It can start without sample curation.
+Complete independent review of [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10). Prioritize #1, #2, and #6 alongside follow-up assay design.
 
 1. [Curate sample metadata and mutation classifications](https://github.com/lurifaxel/eds/issues/1). Verify accession-to-variant mappings and mouse count columns.
 2. [Audit perturbation resources and fibroblast coverage](https://github.com/lurifaxel/eds/issues/2). Verify data access, release-specific annotations, and terms.
