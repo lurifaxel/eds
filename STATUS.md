@@ -120,7 +120,7 @@ See D012 and D015.
 
 The bounded T03 appraisal in [#40](https://github.com/lurifaxel/eds/issues/40) and its independent AI review are complete. Resume this line after direct evidence distinguishes αvβ3 from αvβ5 or resolves fibroblast survival in cEDS-relevant conditions. Avoid another broad survey without a concrete evidence trigger.
 
-Issue #42's bounded review concludes that mouse and human data cannot calibrate a therapeutic dose. Its next step depends on assay and donor feasibility in #36 and #38. No restoration study, figure digitization, or laboratory experiment was performed.
+Issue #42's bounded review concludes that mouse and human data cannot calibrate a therapeutic dose. Its next step depends on assay and donor feasibility in #36 and #38. [PR #46](https://github.com/lurifaxel/eds/pull/46) is open and mergeable for human review; issue #42 remains open pending integration. No restoration study, figure digitization, or laboratory experiment was performed.
 
 ## Open limitations and review
 
