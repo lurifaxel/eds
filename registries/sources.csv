@@ -7,3 +7,8 @@ S5,article,Mouse wound repair study,https://pmc.ncbi.nlm.nih.gov/articles/PMC113
 S6,dataset,LINCS 2020 gene metadata,https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/geneinfo_beta.txt,2026-12-02,Feature space labels
 S7,database,Every Cure MATRIX releases,https://docs.dev.everycure.org/releases/public_data_releases/,2026-12-02,Public release documentation
 S8,database,Open Targets Platform,https://platform.opentargets.org/,2026-12-02,Target disease evidence resource
+S9,article,Col5a1 haploinsufficient mouse fibrils,https://pubmed.ncbi.nlm.nih.gov/16492673/,2026-12-02,Primary mouse study
+S10,article,Collagen V heterotrimer skin matrix,https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/,2026-12-02,Col5a2 mutant mouse study
+S11,article,Collagen supplementation and fibronectin in EDS fibroblasts,https://pubmed.ncbi.nlm.nih.gov/22705941/,2026-12-02,Human fibroblast study
+S12,article,Allele specific siRNA in vascular EDS fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC3290443/,2026-12-02,Different gene and EDS subtype
+S13,article,Transient reprogramming of human fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC9023058/,2026-12-02,Not studied in cEDS
