@@ -10,14 +10,25 @@ Updated 2026-12-02. Bootstrap research is exploratory and has not produced treat
 - Verified that COL5A1 and COL5A2 are inferred in LINCS 2020, not directly measured landmark genes.
 - Implemented and tested a standard-library GEO acquisition script. Failed refreshes preserve the previous manifest and referenced files. No differential expression or connectivity analysis was run.
 
+## Portfolio
+
+T01, T02, and T03 are prioritized. T04 and T05 remain exploratory. See [tracks](TRACKS.md), [scores](research/prioritization.md), and [decision D001](research/decisions.md).
+
+A targeted primary-source review is documented in [portfolio evidence](research/portfolio-evidence.md). A separate AI agent critically reviewed selected claims. Qualified independent expert review remains pending. Reassess by 2027-03-02 or sooner after material changes.
+
 ## Next actions
+
+Prioritize [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) alongside #1, #2, and #6. It can start without sample curation.
 
 1. [Curate sample metadata and mutation classifications](https://github.com/lurifaxel/eds/issues/1). Verify accession-to-variant mappings and mouse count columns.
 2. [Audit perturbation resources and fibroblast coverage](https://github.com/lurifaxel/eds/issues/2). Verify data access, release-specific annotations, and terms.
 3. [Design expression feasibility analysis](https://github.com/lurifaxel/eds/issues/3). Prespecify contrasts and assess confounding before analysis.
 
+4. [Define functional collagen assays](https://github.com/lurifaxel/eds/issues/5) and [critically assess mouse wound compensation](https://github.com/lurifaxel/eds/issues/6).
+5. Maintain lighter exploratory work in [#7](https://github.com/lurifaxel/eds/issues/7) and [#8](https://github.com/lurifaxel/eds/issues/8).
+
 ## Open limitations and review
 
 Human cases are few and include different genetic mechanisms. Mouse wounds differ from human cultured fibroblasts. Sample-level mappings and potential batches need verification.
 
-Expert review by collagen biology, clinical genetics, and statistical specialists is needed before interpreting translational relevance. No project license has been chosen. Check each source's terms before redistribution.
+Qualified human review is required before validated efficacy claims or clinical work. Exploratory research can proceed while specialist review is pending. No project license has been chosen. Check each source's terms before redistribution.

@@ -1,0 +1,65 @@
+# Research portfolio
+
+The initial allocation prioritizes T01, T02, and T03. T04 and T05 receive limited exploratory attention. This allocation is a working decision, not a finding of efficacy.
+
+Read [the evidence assessment](research/portfolio-evidence.md), [prioritization framework](research/prioritization.md), [track registry](registries/tracks.csv), and [decision log](research/decisions.md). GitHub issues are the operational queue.
+
+## T01: Functional collagen V restoration
+
+- **Objective and scope:** Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency. Characterize fibrils and matrix function.
+- **Evidence:** Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See E6 and E7 in [the evidence registry](registries/evidence.csv). E5 illustrates a relevant counterexample.
+- **Hypothesis:** Increasing functional collagen V improves fibril organization. **Alternative:** More RNA or protein fails to assemble, deposit, or restore function.
+- **Dependencies:** T02 may nominate perturbations; T04 may provide allele-specific strategies. T03 supplies downstream phenotypes.
+- **Uncertainties:** Allelic response, chain stoichiometry, tissue specificity, assay sensitivity, and attainable expression remain unresolved.
+- **Falsification:** In prespecified, adequately sensitive independent donor experiments, increased functional protein fails to improve the selected matrix endpoint versus matched controls.
+- **Impact and feasibility:** Potentially addresses a primary defect. Assay design is feasible; validated donor cells, protein measurements, and expert laboratories are needed.
+- **Next tasks:** Investigate [COL5A1 regulation](https://github.com/lurifaxel/eds/issues/10) independently of [#1](https://github.com/lurifaxel/eds/issues/1). Design functional assays in [#5](https://github.com/lurifaxel/eds/issues/5).
+- **Decisions:** Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.
+
+## T02: Computational drug repurposing
+
+- **Objective and scope:** Evaluate whether perturbation data can nominate testable mechanisms for T01 or T03.
+- **Evidence:** GSE117680 contains four cases; COL5A1 and COL5A2 are inferred in LINCS 2020. See E1 and E3.
+- **Hypothesis:** Reproducible, context-matched perturbation signatures identify useful testable leads. **Alternative:** Cell context, inference, or confounding drives apparent matches.
+- **Dependencies:** T01 defines protein endpoints; T03 supplies phenotypes; #1 establishes sample metadata.
+- **Uncertainties:** Fibroblast coverage, variant-specific signatures, dose, controls, licensing, and independent validation remain open.
+- **Falsification:** Prespecified benchmarking fails against appropriate null controls, or independent direct measurements fail to confirm prioritized effects.
+- **Impact and feasibility:** Potentially accelerates candidate selection, but predictions alone cannot establish therapeutic activity. Initial metadata work needs modest computing resources.
+- **Next tasks:** Audit perturbation data in [#2](https://github.com/lurifaxel/eds/issues/2); specify feasible analysis in [#3](https://github.com/lurifaxel/eds/issues/3).
+- **Decisions:** Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.
+
+## T03: Downstream biological compensation
+
+- **Objective and scope:** Test whether matrix organization or wound repair can improve without correcting the causal variant.
+- **Evidence:** A conditional Col5a1 mouse wound study reported responses to distinct interventions. Human translation and collagen restoration remain unproven. See E4.
+- **Hypothesis:** Modulating downstream cell-matrix responses improves a relevant function. **Alternative:** Effects reflect wound context, cell composition, or nonspecific changes.
+- **Dependencies:** T01 provides collagen and matrix endpoints; T02 can prioritize mechanisms; #1 and #3 clarify datasets and contrasts.
+- **Uncertainties:** Model relevance, specificity, durability, adverse effects, and tissue-dependent responses are unknown.
+- **Falsification:** Prespecified functional benefit fails replication in relevant controls and genotype-verified models, despite confirmed intervention exposure.
+- **Impact and feasibility:** Potentially addresses a clinically relevant downstream phenotype. Mouse evidence permits critical appraisal; human validation requires experimental partners.
+- **Next tasks:** Appraise the mouse intervention study in [#6](https://github.com/lurifaxel/eds/issues/6); curate its data in [#1](https://github.com/lurifaxel/eds/issues/1).
+- **Decisions:** Advance with replicated, mechanistically interpretable functional rescue. Suspend when model transferability cannot be assessed. Discontinue an approach after reproducible lack of benefit or unacceptable harm.
+
+## T04: Genetic and RNA medicine
+
+- **Objective and scope:** Explore allele-aware genetic or RNA strategies for functional COL5A1 restoration.
+- **Evidence:** Null alleles and structural dominant-negative variants have distinct mechanisms. Existing cEDS evidence does not establish an effective genetic therapy. See E1 and [initial assessment](research/initial-assessment.md).
+- **Hypothesis:** An allele-specific intervention can increase functional collagen. **Alternative:** Delivery, variant context, or altered protein quality prevents rescue.
+- **Dependencies:** T01 defines functional assays; #1 establishes variant classifications. T02 and T03 may supply supportive context.
+- **Uncertainties:** Allele specificity, durability, off-target effects, delivery, and tissue access are unresolved.
+- **Falsification:** A candidate fails to improve functional collagen or matrix endpoints in validated models despite verified target engagement.
+- **Impact and feasibility:** Potentially substantial but variant-specific; experimental development and delivery demand specialized resources.
+- **Next tasks:** Perform the bounded [allele-specific survey](https://github.com/lurifaxel/eds/issues/7), informed by T01 assay definitions.
+- **Decisions:** Advance when a defined mechanism and feasible validation exist. Suspend while delivery or model access blocks assessment. Discontinue a candidate after replicated failure or unacceptable harm.
+
+## T05: Epigenetic rejuvenation and regenerative medicine
+
+- **Objective and scope:** Survey whether epigenetic or regenerative interventions can improve relevant matrix function without presuming reversal of inherited variants.
+- **Evidence:** Fibroblast transfer improved wound outcomes in a conditional mouse model. This does not establish epigenetic rejuvenation or human efficacy. See E4.
+- **Hypothesis:** A defined regenerative mechanism improves matrix function. **Alternative:** Effects arise from donor cells, transient wound changes, or unrelated culture conditions.
+- **Dependencies:** T01 and T03 define functional endpoints and controls; T04 informs genetic constraints.
+- **Uncertainties:** Mechanism, persistence, cell identity, tumorigenic risk, and relevance to COL5A1 haploinsufficiency are unresolved.
+- **Falsification:** A candidate fails prespecified functional endpoints in relevant models despite verified target engagement and adequate controls.
+- **Impact and feasibility:** Impact is speculative; direct cEDS evidence and practical assays are limited. Specialized studies carry substantial resource and safety requirements.
+- **Next tasks:** Monitor primary studies in [#8](https://github.com/lurifaxel/eds/issues/8), distinguishing cell transfer from epigenetic interventions.
+- **Decisions:** Advance only with a specific mechanism and relevant independent evidence. Suspend when evidence or safety evaluation is inadequate. Discontinue a candidate after replicated failure or unacceptable harm.
