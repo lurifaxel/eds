@@ -40,7 +40,7 @@ COL1A2 cluster 7930777 also maps to PNLIP and was excluded by the annotation rul
 
 Unknown donor independence, pairing, and allocation prevent defensible p-values and false-discovery control. No formal null or treatment effect has been established. A donor-resolved experiment is required for inferential analysis.
 
-All six original CEL headers record a scan date of 2011-05-27. The [header audit](gse45564-scan-dates.csv) includes exact times and header hashes. Same-day scanning does not exclude other batch or donor confounding. Scan times do not establish preparation dates.
+All six original CEL headers record a scan date of 2011-05-27. The [header audit](gse45564-scan-dates.csv) includes exact times and header hashes. Same-day scanning does not exclude other batch or donor confounding. Scan times do not establish preparation dates. Raw CEL files were not reprocessed, and array-level expression quality metrics were not assessed.
 
 The paper focuses on TET and TDG regulation. Neither collagen gene was found in its main text, figures, or tables. Its supplementary PDF was not inspected. Increased RNA signal does not show chain synthesis, trimer assembly, secretion, deposition, or improved matrix function. These cells are not established as COL5A1-haploinsufficient cEDS cells.
 
