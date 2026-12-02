@@ -2,6 +2,7 @@
   "bytes": 465242319,
   "cells": {
     "1HAE": {
+      "compound_signatures_sharing_vehicle_plate": 348,
       "dose_counts_per_perturbagen": {
         "1": 318,
         "6": 5
@@ -37,9 +38,14 @@
         "ctl_vehicle": 1,
         "trt_cp": 348
       },
-      "unique_pert_ids": 323
+      "unique_pert_ids": 323,
+      "vehicle_detection_plates": 3,
+      "vehicle_nsamples": [
+        "88"
+      ]
     },
     "HFL1": {
+      "compound_signatures_sharing_vehicle_plate": 347,
       "dose_counts_per_perturbagen": {
         "1": 317,
         "6": 5
@@ -76,9 +82,14 @@
         "ctl_vehicle": 1,
         "trt_cp": 347
       },
-      "unique_pert_ids": 322
+      "unique_pert_ids": 322,
+      "vehicle_detection_plates": 3,
+      "vehicle_nsamples": [
+        "87"
+      ]
     },
     "IMR90": {
+      "compound_signatures_sharing_vehicle_plate": 347,
       "dose_counts_per_perturbagen": {
         "1": 317,
         "6": 5
@@ -115,9 +126,14 @@
         "ctl_vehicle": 1,
         "trt_cp": 347
       },
-      "unique_pert_ids": 322
+      "unique_pert_ids": 322,
+      "vehicle_detection_plates": 3,
+      "vehicle_nsamples": [
+        "84"
+      ]
     },
     "WI38": {
+      "compound_signatures_sharing_vehicle_plate": 347,
       "dose_counts_per_perturbagen": {
         "1": 317,
         "6": 5
@@ -154,7 +170,11 @@
         "ctl_vehicle": 1,
         "trt_cp": 347
       },
-      "unique_pert_ids": 322
+      "unique_pert_ids": 322,
+      "vehicle_detection_plates": 3,
+      "vehicle_nsamples": [
+        "88"
+      ]
     }
   },
   "sha256": "1a38d7ea2a804be79804af4a27aff9f2537af8f13d3c8af1fdc1fef780f40201",
