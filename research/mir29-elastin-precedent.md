@@ -1,6 +1,6 @@
 # miR-29, elastin haploinsufficiency, and COL5A1
 
-Checked 2026-12-02. This targeted assessment is exploratory. Independent scientific review is pending. No treatment is recommended.
+Checked 2026-12-02. This targeted assessment is exploratory. A separate AI scientific reviewer checked the key primary sources and the transferability decision. No treatment is recommended.
 
 ## Decision
 
@@ -63,3 +63,7 @@ First validate human COL5A1 transcript isoforms and candidate miR-29 binding sit
 Prespecify target engagement, viability, intact- and mutant-allele RNA, and assay sensitivity. Measure both collagen V chains, assembled secreted material, matrix deposition, fibril organization, and a relevant mechanical endpoint. Also measure collagen I and III, fibroblast activation, and relevant fibrotic and TET/TDG responses.
 
 Advance only after reproducible improvement in functional collagen and a prespecified matrix endpoint without an unacceptable broader response. No meaningful functional improvement despite confirmed target engagement and adequately sensitive assays would challenge the approach. Laboratory feasibility, delivery, durability, and qualified expert review remain unresolved.
+
+## Independent review
+
+The configured scientific reviewer checked the patient-cell and vessel experiments, opposing mouse results, reporter evidence, and registry entries. It clarified that mutant transcript was assessed in the SVAS line. Raw experimental data, all corrected references, and independent replication were not verified. Qualified human review remains necessary before efficacy or clinical claims.
