@@ -25,3 +25,4 @@ S23,article supplement,cEDS patient variants and phenotypes,https://doi.org/10.1
 S24,dataset,LINCS 2020 cell metadata,https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/cellinfo_beta.txt,2026-12-02,Beta release
 S25,dataset,LINCS 2020 signature metadata,https://s3.amazonaws.com/macchiato.clue.io/builds/LINCS2020/siginfo_beta.txt,2026-12-02,Beta release
 S26,dataset,Human dermal fibroblast perturbation RNA seq,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305928,2026-12-02,Recovery time discrepancy
+S27,article,Wound repair in Col5a1 haploinsufficient mice,https://pubmed.ncbi.nlm.nih.gov/26713685/,2026-12-02,DeNigris et al.
