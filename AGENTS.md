@@ -30,3 +30,13 @@
 - PRs are optional. Use them when human approval, external collaboration or unresolved scientific concerns require discussion. Changes to the mission or fundamental guardrails require human approval.
 - Record review outcomes, verification, material limitations and expert review needs alongside the relevant findings or in the merge commit.
 - Before ending a session, persist findings and negative results, update STATUS.md, and list concrete next actions and blockers.
+
+### Remote persistence
+
+- Create research branches from the latest origin/main and push immediately.
+- Commit and push meaningful checkpoints as work progresses, preferably at least every 10 minutes when new work exists. Do not wait for a complete investigation.
+- Push outstanding research changes before independent review, lengthy computations, task switching, or session termination.
+- Mark incomplete and unreviewed findings as provisional. Research branch pushes do not require completed scientific review or integration validation.
+- Verify that intended research files are tracked and that checkpoint commits reach the remote. Preserve unrelated work and exclude sensitive or restricted data.
+- Never leave meaningful research results exclusively in the local working tree. If pushing fails, record the blocker and attempt recovery before continuing.
+- Only integrate into main after required review and validation.
