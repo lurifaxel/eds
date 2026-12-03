@@ -1,0 +1,35 @@
+{
+  "accession": "GSE167128",
+  "validation": {
+    "samples": 576,
+    "genes": 63677,
+    "repaired_split_rows": 1
+  },
+  "files": [
+    {
+      "accession": "GSE167128",
+      "file": "GSE167128_demultiplexed_sample_data.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167128/suppl/GSE167128_demultiplexed_sample_data.txt.gz",
+      "bytes": 52196,
+      "sha256": "338c97b4a5ee5751c45fc5c3dc0d72c6cece6e462414fc7866d6c385f9e49f6c",
+      "retrieved_utc": "2026-12-03T16:14:52.331677+00:00"
+    },
+    {
+      "accession": "GSE167128",
+      "file": "GSE167128_demultiplexed_mapped_counts.csv.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167128/suppl/GSE167128_demultiplexed_mapped_counts.csv.gz",
+      "bytes": 11314186,
+      "sha256": "e0cf20642f53988a699461db0c3f488a0a738ff2241127b4acd01e5bb88cd8a7",
+      "retrieved_utc": "2026-12-03T16:14:52.337373+00:00"
+    }
+  ],
+  "derived_files": [
+    {
+      "file": "GSE167128_analysis_counts.csv.gz",
+      "bytes": 10899077,
+      "sha256": "40a0d7d62bf8cea3e94d46c54b3091b9449c86b6faddc8911a9910c33efe1a1d",
+      "derived_from": "GSE167128_demultiplexed_mapped_counts.csv.gz",
+      "transformation": "CSV reserialization; repaired 1 split physical row(s)"
+    }
+  ]
+}
