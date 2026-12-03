@@ -1,0 +1,133 @@
+{
+  "dataset": "GSE246298",
+  "method": "Descriptive difference in mean log2(normalized count + 0.5); no inferential model refit",
+  "groups": {
+    "control": "1",
+    "fibrosis_dmso": "2",
+    "fibrosis_azd4547": "3"
+  },
+  "replicate_independence": "GEO labels three samples per group; independent donors or matched replicates are not established",
+  "input_sha256": {
+    "series_matrix": "4f8bc528f70420f279eb34ccbc67a6b97fc0ec4e02c0bd79dd1410236fc3b05a",
+    "raw_counts": "db57ba44f1c455f20add50c4b6c73acf34902eda3becd2353ee0f59053076c18",
+    "normalized_counts": "a423b87fd6874061936174543128dcef05c9bceb368842f94a600a2eb6c37e4e"
+  },
+  "results": {
+    "COL5A1": {
+      "control": {
+        "samples": [
+          "SF520-1",
+          "SF521-1",
+          "SF558-1"
+        ],
+        "raw_counts": [
+          11195.0,
+          13414.0,
+          17433.0
+        ],
+        "normalized_counts": [
+          10833.7306640769,
+          18831.553649895,
+          18660.3621246763
+        ],
+        "mean_log2_normalized_plus_0_5": 13.930646608511209
+      },
+      "fibrosis_dmso": {
+        "samples": [
+          "SF520-2",
+          "SF521-2",
+          "SF558-2"
+        ],
+        "raw_counts": [
+          48744.0,
+          42693.0,
+          41808.0
+        ],
+        "normalized_counts": [
+          36716.5201521521,
+          38607.6312889806,
+          41416.4916357674
+        ],
+        "mean_log2_normalized_plus_0_5": 15.246237869860694,
+        "difference_vs_control_log2": 1.3155912613494856
+      },
+      "fibrosis_azd4547": {
+        "samples": [
+          "SF520-3",
+          "SF521-3",
+          "SF558-3"
+        ],
+        "raw_counts": [
+          16304.0,
+          17302.0,
+          20115.0
+        ],
+        "normalized_counts": [
+          16198.2643153196,
+          17662.8035627364,
+          18920.0397543216
+        ],
+        "mean_log2_normalized_plus_0_5": 14.099909781356383,
+        "difference_vs_fibrosis_dmso_log2": -1.146328088504312
+      }
+    },
+    "COL5A2": {
+      "control": {
+        "samples": [
+          "SF520-1",
+          "SF521-1",
+          "SF558-1"
+        ],
+        "raw_counts": [
+          5324.0,
+          6163.0,
+          7746.0
+        ],
+        "normalized_counts": [
+          5152.1913403792,
+          8652.06986315067,
+          8291.35346857926
+        ],
+        "mean_log2_normalized_plus_0_5": 12.809167444923446
+      },
+      "fibrosis_dmso": {
+        "samples": [
+          "SF520-2",
+          "SF521-2",
+          "SF558-2"
+        ],
+        "raw_counts": [
+          16907.0,
+          15474.0,
+          14878.0
+        ],
+        "normalized_counts": [
+          12735.2331817749,
+          13993.2655602953,
+          14738.675912671
+        ],
+        "mean_log2_normalized_plus_0_5": 13.75215308196716,
+        "difference_vs_control_log2": 0.942985637043714
+      },
+      "fibrosis_azd4547": {
+        "samples": [
+          "SF520-3",
+          "SF521-3",
+          "SF558-3"
+        ],
+        "raw_counts": [
+          6919.0,
+          6620.0,
+          7881.0
+        ],
+        "normalized_counts": [
+          6874.12848366634,
+          6758.04875652033,
+          7412.81796190943
+        ],
+        "mean_log2_normalized_plus_0_5": 12.775155829621193,
+        "difference_vs_fibrosis_dmso_log2": -0.9769972523459671
+      }
+    }
+  }
+}
