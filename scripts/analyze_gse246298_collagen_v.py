@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import math
+import statistics
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,6 +77,28 @@ def read_expression(path, targets):
     return samples, found
 
 
+def median_ratio_size_factors(path):
+    with gzip.open(path, "rt", newline="") as source:
+        reader = csv.reader(source, delimiter="\t")
+        samples = next(reader)[1:]
+        ratios = [[] for _ in samples]
+        positive_genes = 0
+        for row in reader:
+            if not row:
+                continue
+            counts = [float(value) for value in row[1:]]
+            if len(counts) != len(samples):
+                raise ValueError(f"Unexpected sample count for {row[0]}")
+            if all(value > 0 for value in counts):
+                geometric_mean = math.exp(sum(math.log(value) for value in counts) / len(counts))
+                for index, value in enumerate(counts):
+                    ratios[index].append(value / geometric_mean)
+                positive_genes += 1
+    if not positive_genes or any(not values for values in ratios):
+        raise ValueError("Cannot estimate median-of-ratios size factors")
+    return samples, [statistics.median(values) for values in ratios], positive_genes
+
+
 def summarize(samples, raw, normalized):
     sample_groups = {}
     for sample in samples:
@@ -125,12 +148,38 @@ def main():
     normalized_samples, normalized = read_expression(args.data_dir / FILES["normalized_counts"], TARGETS)
     if raw_samples != normalized_samples:
         raise ValueError("Raw and normalized sample columns differ")
+    factor_samples, size_factors, positive_genes = median_ratio_size_factors(
+        args.data_dir / FILES["raw_counts"]
+    )
+    if factor_samples != raw_samples:
+        raise ValueError("Size-factor sample columns differ")
+    normalization_check = {}
+    for gene in TARGETS:
+        differences = [
+            abs(raw[gene][index] / size_factors[index] - normalized[gene][index])
+            for index in range(len(raw_samples))
+        ]
+        relative_differences = [
+            differences[index] / normalized[gene][index]
+            for index in range(len(raw_samples))
+        ]
+        normalization_check[gene] = {
+            "max_absolute_difference": max(differences),
+            "max_relative_difference": max(relative_differences),
+            "matches_nine_sample_median_ratio_within_1e-6_relative_error": max(relative_differences) < 1e-6,
+        }
     output = {
         "dataset": "GSE246298",
         "method": "Descriptive difference in mean log2(normalized count + 0.5); no inferential model refit",
         "groups": GROUPS,
         "replicate_independence": "GEO labels three samples per group; independent donors or matched replicates are not established",
         "input_sha256": {key: value["sha256"] for key, value in manifest["files"].items()},
+        "normalization_check": {
+            "method": "DESeq2-style median of ratios using genes positive in all nine organoid samples",
+            "positive_genes_used": positive_genes,
+            "targets": normalization_check,
+            "annotation_note": "GEO sample records state size factors came from 58 DCM and 12 control samples; this conflicts with the nine-sample reconstruction",
+        },
         "results": summarize(raw_samples, raw, normalized),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
