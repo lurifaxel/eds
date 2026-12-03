@@ -246,3 +246,21 @@
 - **Priority effect:** This user-prioritized task is P0. No scientific track score changes. Existing blocked or parked issues remain unchanged.
 - **Alternatives and limitations:** Do not create a drug or supplement shortlist. Avoid generic exercise or medication instructions. The user did not specify subtype, age, county, or current symptoms.
 - **Review:** The guide is general information, not individualized clinical care. Independent AI review corrected source-ID mismatches and confirmed the revised citations. The reviewer identified one unsupported temperature warning, which was removed. Qualified clinical review remains necessary before patient-specific recommendations.
+
+## D026: Expand issue #65 to include the full treatment landscape, 2026-12-03
+
+- **Decision:** Reopen issue #65 as a P0 evidence review of available symptom treatments and supports, including prescribed, off-label, procedural, and experimental options.
+- **Rationale:** The first guide focused on free self-management and did not answer the broader user question. Cost is relevant to access but should not restrict the evidence review.
+- **Scope:** Cover major symptom domains, subtype differences, Swedish care access, treatment evidence, adverse effects, uncertainty, and clinical-trial availability. Separate EDS-specific evidence from extrapolated comorbidity care.
+- **Priority effect:** Keep #65 at P0 and T03. No portfolio track scores change; this is a supportive-care review, not disease-modification evidence.
+- **Limitations:** No diagnosis, personal treatment recommendations, prescribing, or clinical intervention. Experimental approaches are not recommendations for personal use.
+- **Next actions:** Review primary clinical evidence and current Swedish care pathways. Build a symptom-by-treatment evidence matrix, verify trial status, and obtain independent critical review.
+
+## D027: Complete independent review of the expanded symptom-treatment synthesis, 2026-12-03
+
+- **Decision:** Complete the bounded evidence review in issue #65 after its PR merges. Keep the report provisional and request qualified Swedish clinical review before clinical translation.
+- **Evidence:** The [expanded landscape](eds-symptom-treatment-landscape-sweden.md) separates cEDS, hEDS/HSD, and vEDS evidence; it includes prescription, off-label, procedural, and experimental options. Sources and claims are linked in registries.
+- **Independent review:** No material treatment or access errors were found. Review identified wording that could imply vEDS prevention trials treated pain or function. That wording was corrected. Primary ARCADE results were added: 8/29 versus 15/28 composite events, HR 0.42 (95% CI 0.17–0.99), with 11 hypotension episodes and dose reduction in four participants.
+- **Priority effect:** No track or issue priority changes. vEDS vascular-event prevention is distinct from cEDS/hEDS symptom care and does not demonstrate pain/function treatment.
+- **Limitations:** The review is bounded and not a systematic guideline review. Evidence is subtype-skewed; many symptom treatments are extrapolated. No clinical advice or treatment was provided.
+- **Next actions:** The bounded synthesis is complete. Seek qualified Swedish clinical review before adapting its access summary into local clinical guidance.
