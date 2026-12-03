@@ -4,7 +4,7 @@ Issue [#48](https://github.com/lurifaxel/eds/issues/48). Desk review checked 202
 
 ## Decision
 
-The bounded checks of Coriell/NIGMS and ATCC catalogs, plus the GSE117680 study, did not verify a currently obtainable dermal fibroblast line with confirmed COL5A1 haploinsufficiency. Several useful expert and service leads exist, but none confirms access to such cells or a qualified collagen V assembly assay. Keep experimental work in [#36](https://github.com/lurifaxel/eds/issues/36) blocked until those dependencies are resolved. No outreach, purchase, or funding application was made.
+The bounded review checked Coriell/NIGMS and ATCC catalogs and the GSE117680 study. It did not verify a currently obtainable dermal fibroblast line with confirmed COL5A1 haploinsufficiency. Several useful expert and service leads exist, but none confirms access to such cells or a qualified collagen V assembly assay. Keep experimental work in [#36](https://github.com/lurifaxel/eds/issues/36) blocked until those dependencies are resolved. No outreach, purchase, or funding application was made.
 
 ## Cell access leads
 
@@ -66,5 +66,7 @@ This draft is not sent. Do not contact researchers or repositories without expli
 - **#5:** assay design remains in its existing brief; use that document for endpoints and pilot gates.
 
 This is a public-source feasibility assessment. Qualified cEDS, collagen-biochemistry, and laboratory reviewers must assess the model and assay plan before experimental claims or work. The availability search is bounded and does not prove that no private or unindexed cells exist.
+
+An independent AI review found the initial availability statement too broad. It now names the repositories and records checked. This is not qualified scientific or laboratory review.
 
 No candidate treatment was selected, no experiment or data analysis was run, and no new efficacy evidence was generated.
