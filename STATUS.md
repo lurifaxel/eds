@@ -144,6 +144,6 @@ The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github
 
 Issue [#65](https://github.com/lurifaxel/eds/issues/65) is a P0 supportive-care task, labeled T03 for cross-cutting functional support. The [first guide](research/eds-symptom-support-today-sweden.md) covers no-purchase ideas and public access. The user clarified that cost is not a limit. The expanded [symptom treatment landscape](research/eds-symptom-treatment-landscape-sweden.md) now covers prescription, off-label, procedural, and experimental care. It distinguishes cEDS, hEDS/HSD, and vEDS evidence. Independent AI review found no material access or treatment claim error. The report now states ARCADE's event counts and hypotension harms, and clarifies that vEDS prevention trials do not establish pain or function treatment. A qualified Swedish clinician has not reviewed it. It remains general research information, not an official care pathway or individual treatment plan.
 
-No patient contact, prescribing, or clinical intervention occurred. Trial status and Swedish access details are date-sensitive. Issue #65 awaits PR integration and closeout.
+No patient contact, prescribing, or clinical intervention occurred. Trial status and Swedish access details are date-sensitive. Any adaptation into local clinical guidance needs qualified Swedish review.
 
 Resume on authorized cell access, public targetome data, independent genotype-defined samples, or perturbation datasets with direct collagen V measurements and suitable metadata. Avoid broad searches without such a lead.
