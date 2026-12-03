@@ -10,6 +10,8 @@ These are scientific milestones, not the execution queue. See [TRACKS.md](TRACKS
 6. Validate prioritized hypotheses independently using relevant human cells. Choose mechanism-appropriate collagen, matrix, cellular, or tissue assays. Compensation need not increase collagen V, but must improve its prespecified functional endpoint. For adult restoration, distinguish prevention, maintenance, wound repair, and reversal after a measurable baseline defect. For integrin blockade, resolve target specificity. Measure cell survival alongside matrix and wound function.
 7. Develop collaborations and ethical protocols before laboratory or patient-facing work.
 
+For T01, do not set a restoration threshold from mouse loss-only studies. Quantify assay variance and assembled/deposited collagen V alongside fibril organization and function before selecting effect thresholds. See the [dosage assessment](research/collagen-v-dose-function.md) and issues [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38).
+
 No candidate shortlist should precede the relevant evidence and analysis.
 
 Reassess the portfolio at least quarterly and after material changes. Record decisions in [the decision log](research/decisions.md). Seek independent critical review for material provisional conclusions. Require qualified human review before validated efficacy claims or clinical work.

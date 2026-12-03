@@ -4,7 +4,7 @@ Issue [#5](https://github.com/lurifaxel/eds/issues/5). Checked 2026-12-02. This 
 
 ## Decision
 
-A tiered design can reject an ineffective mechanism before committing to expensive matrix assays. No assay costs, donor-cell availability, or detection limits have been established here. Laboratory partners must validate the actual sequence and sensitivity.
+A tiered design can reject an ineffective mechanism before committing to expensive matrix assays. No assay costs, donor-cell availability, or detection limits have been established here. Laboratory partners must validate the actual sequence and sensitivity. No transferable collagen V restoration threshold is established; see the [dose-function assessment](collagen-v-dose-function.md).
 
 Start with target engagement and mechanism-appropriate endpoints in matched, genotype-confirmed fibroblasts. Allele-specific COL5A1 RNA is informative for RNA-targeted mechanisms. A positive RNA result is only a screen. Advancement requires independent evidence of assembled, secreted collagen V and matrix function.
 
@@ -25,7 +25,7 @@ Start with target engagement and mechanism-appropriate endpoints in matched, gen
 3. Evaluate both type V chains and assembled secreted material using orthogonal methods. Protein-directed mechanisms should reach this stage even when RNA is unchanged. Prespecify detection limits, recovery controls, and a type V-specific standard.
 4. Quantify deposited collagen V and broader matrix composition. Avoid relying on a single altered protein or an unstable normalization denominator.
 5. Assess fibril organization and a relevant functional endpoint with blinded sampling. Treat donors, not fields or technical wells, as biological replicates.
-6. Prespecify a meaningful effect size, uncertainty, sample exclusions, and stopping rules after pilot assay variability is known. Report null and harmful effects.
+6. Estimate assay variability before selecting an effect threshold. Prespecify uncertainty, sample exclusions, and stopping rules. Report null and harmful effects.
 
 For a prespecified RNA-increasing hypothesis, confirm target engagement before applying an RNA gate. A sufficiently sensitive assay must show a meaningful intact-allele response. For protein-directed mechanisms, apply a prespecified protein or matrix gate instead. An RNA response without increased functional assembled protein is not restoration. Protein changes without matrix or functional improvement do not establish downstream rescue.
 
