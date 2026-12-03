@@ -1,0 +1,4 @@
+"experiment","same_run_controls","modeled_conditions","modeled_samples","pools","model_rank"
+"RNAtagTest4",17,19,67,"RNAtagTest4-pool1;RNAtagTest4-pool2;RNAtagTest4-pool3",21
+"RNAtagTest5",21,17,67,"RNAtagTest5-pool1;RNAtagTest5-pool2;RNAtagTest5-pool3",19
+"RNAtagTest6",21,22,81,"RNAtagTest6-pool1;RNAtagTest6-pool2;RNAtagTest6-pool3",24
