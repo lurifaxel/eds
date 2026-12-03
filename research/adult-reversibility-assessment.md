@@ -47,9 +47,9 @@ This supports adult modulation of a specific disease endpoint. It also shows tha
 
 ### Osteogenesis imperfecta: postnatal correction is not adult evidence
 
-An AAV gene-editing study corrected a Col1a2 frameshift in one-month-old OIM mice. At eight weeks, treated mice showed partial improvements in fractures, skeletal deformities, grip strength, and bone mass. The authors noted limited bone targeting, possible off-target concerns, and unresolved long-term durability. [S129](../registries/sources.csv)
+An AAV gene-editing study corrected the homozygous Col1a2 frameshift in one-month-old OIM mice. The model produces nonfunctional pro-COL1A2 and abnormal homotrimeric type I collagen accumulation. At eight weeks, treated mice showed partial improvements in fractures, skeletal deformities, grip strength, and bone mass. The authors noted limited bone targeting, possible off-target concerns, and unresolved long-term durability. [S129](../registries/sources.csv)
 
-The mice were young and still growing. Their dominant-negative type I collagen mechanism differs from COL5A1 haploinsufficiency. This study supports postnatal feasibility in one collagen disease model. It does not establish adult reversal or cEDS applicability.
+The mice were young and still growing. Their homozygous loss-of-function Col1a2 frameshift and abnormal type I collagen homotrimers differ from COL5A1 haploinsufficiency. This study supports postnatal feasibility in one collagen disease model. It does not establish adult reversal or cEDS applicability.
 
 ## Synthesis and uncertainty
 
