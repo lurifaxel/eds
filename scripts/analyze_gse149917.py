@@ -14,6 +14,7 @@ SERIES_URL = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149917/matrix
 PLATFORM_URL = "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL10904&targ=self&form=text&view=full"
 PANEL = ("COL5A1", "COL5A2", "IL33", "COL1A1", "COL3A1", "TAGLN", "ACTA2", "IL6", "CXCL8", "CCL7", "CCL8")
 GROUPS = ("ifng_si", "ifng_scr", "ifng_tgfb_si", "ifng_tgfb_scr")
+PLATFORM_ALIASES = {"CXCL8": {"CXCL8", "IL8"}}
 
 
 def sha256(path):
@@ -95,13 +96,13 @@ def read_platform(path):
     with path.open("rt", encoding="utf-8", errors="replace", newline="") as f:
         reader = csv.reader(f, delimiter="\t")
         for row in reader:
-            if row and row[0] == "ID" and any(x in row for x in ("Symbol", "Gene symbol")):
+            if row and row[0] == "ID" and any(x in row for x in ("Symbol", "Gene symbol", "ORF")):
                 header = row
                 break
         else:
             raise ValueError("GPL10904 annotation header not found")
         id_col = header.index("ID")
-        symbol_col = header.index("Symbol") if "Symbol" in header else header.index("Gene symbol")
+        symbol_col = next(header.index(x) for x in ("Symbol", "Gene symbol", "ORF") if x in header)
         return {row[id_col].strip(): row[symbol_col].strip() for row in reader
                 if len(row) > max(id_col, symbol_col)}
 
@@ -128,16 +129,20 @@ def run(data_dir=Path("data/geo"), output_dir=Path("research")):
     annotation = read_platform(data_dir / "GPL10904.soft")
     genes = {gene: [] for gene in PANEL}
     for probe, symbol in annotation.items():
-        if symbol in genes:
-            genes[symbol].append(probe)
+        for gene in PANEL:
+            accepted_symbols = PLATFORM_ALIASES.get(gene, {gene})
+            if symbol in accepted_symbols:
+                genes[gene].append((probe, symbol))
     sample_by_group = {group: [i for i, s in enumerate(samples)
                                if s["context"] == ("ifng_tgfb" if group.startswith("ifng_tgfb") else "ifng")
                                and s["treatment"] == group.rsplit("_", 1)[-1]] for group in GROUPS}
     features = []
     for gene in PANEL:
-        for probe in sorted(genes[gene]):
+        if not genes[gene]:
+            features.append({"gene": gene, "probe_id": None, "platform_symbol": None, "status": "no_unambiguous_platform_mapping"})
+        for probe, platform_symbol in sorted(genes[gene]):
             if probe not in matrix:
-                features.append({"gene": gene, "probe_id": probe, "status": "not_in_processed_matrix"})
+                features.append({"gene": gene, "probe_id": probe, "platform_symbol": platform_symbol, "status": "not_in_processed_matrix"})
                 continue
             vals = matrix[probe]
             contexts = {}
@@ -152,7 +157,7 @@ def run(data_dir=Path("data/geo"), output_dir=Path("research")):
                     "scr_mean": mean(scr), "scr_sd": sd(scr),
                     "mean_difference_si_minus_scr": mean(si) - mean(scr),
                 }
-            features.append({"gene": gene, "probe_id": probe, "status": "measured",
+            features.append({"gene": gene, "probe_id": probe, "platform_symbol": platform_symbol, "status": "measured",
                              "sample_values": {sid: value for sid, value in zip(sample_ids, vals)},
                              "context_summaries": contexts})
     results = {
@@ -161,7 +166,9 @@ def run(data_dir=Path("data/geo"), output_dir=Path("research")):
         "python_version": platform.python_version(),
         "dataset": "GSE149917",
         "platform": "GPL10904",
-        "processing_statements": processing,
+        "processing_statements": list(dict.fromkeys(statement for row in processing for statement in row)),
+        "platform_aliases": {"CXCL8": "GPL10904 symbol IL8; verified as a human CXCL8 synonym in NCBI Gene 3576."},
+        "value_scale": "GEO processed BeadStudio v2 quantile-normalized intensities; no log transform is stated in the series-matrix processing metadata.",
         "series_title": meta.get("!Series_title", [[]])[0][0],
         "sample_design": samples,
         "sample_counts": {group: len(indices) for group, indices in sample_by_group.items()},

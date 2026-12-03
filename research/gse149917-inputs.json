@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "GPL10904_platform": {
+      "bytes": 896292,
+      "file": "data/geo/GPL10904.soft",
+      "retrieved_utc": null,
+      "sha256": "278f72a45b36320134029b2bf824bb2b9f48fd93aa2ce9c9779d91e2c804d923",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL10904&targ=self&form=text&view=full"
+    },
+    "GSE149917_matrix": {
+      "bytes": 1788892,
+      "file": "data/geo/GSE149917_series_matrix.txt.gz",
+      "retrieved_utc": null,
+      "sha256": "41450a10e5464fd48ca8c8619171507b6ca7c1f4b90893a5b3747b6b4afd173f",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE149nnn/GSE149917/matrix/GSE149917_series_matrix.txt.gz"
+    }
+  },
+  "retrieval_policy": "Reuse local inputs; preserve prior retrieval time only when hashes match."
+}

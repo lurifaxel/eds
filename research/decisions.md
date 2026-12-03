@@ -218,3 +218,13 @@
 - **Priority effect:** No track score changes. H6 remains untested; H7 remains exploratory; H8 remains conditional. Issue #41 is complete.
 - **Review:** Independent review reproduced mappings, sample units, and conclusions. It flagged reused-file timestamps. The acquisition script preserves prior retrieval times only when input hashes match.
 - **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
+
+## D023: Preserve the GSE149917 result as bounded RNA evidence, 2026-12-03
+
+- **Decision:** Complete the targeted descriptive reanalysis and retain IL-33 as an exploratory T03 mechanism. Do not rank it as a treatment or alter track priorities.
+- **Evidence:** GEO-processed GSE149917 arrays directly measure COL5A1 and COL5A2. Their group-mean differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β (E82). Marker directions vary by context.
+- **Uncertainty:** Three arrays per condition come from pooled normal fibroblasts. Processing metadata omit a stated log transform. Variability is high. This analysis does not reproduce the paper's separate qPCR or intracellular protein experiments.
+- **Alternatives:** The descriptive context-specific differences may reflect sampling variation or broader fibroblast-state changes. More transcript is not evidence of assembled or functional collagen V.
+- **Priority effect:** None. No candidate ranking, disease-model inference, or portfolio reprioritization.
+- **Review:** Independent critical review is pending. Specialist review remains required before experimental advancement.
+- **Next review:** Reassess after review or after genotype-confirmed donor-level data include target engagement and functional matrix endpoints.

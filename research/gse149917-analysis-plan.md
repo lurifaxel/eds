@@ -20,6 +20,10 @@ Use the GEO series matrix as the primary input if its processing scale is docume
 
 Compare siRNA versus scrambled controls separately within IFN-γ and IFN-γ plus TGF-β. Report per-sample probe values, group means, sample standard deviations, and descriptive differences. Keep probes separate. Report the difference between context-specific effects as descriptive only. Do not pool cytokine contexts or infer donor-level uncertainty.
 
+## Mapping amendment
+
+The official GPL10904 SOFT table labels the CXCL8 feature as `IL8`. NCBI Gene 3576 lists IL8 as a synonym for human CXCL8. The analysis maps this verified alias and preserves the platform symbol in results. Other absent targets are retained with an explicit unmapped status.
+
 ## Interpretation limits
 
 The series is from one study using pooled normal human dermal fibroblasts. It has no cEDS genotype, assembled collagen V, secretion, deposition, matrix function, or clinical endpoint. RNA changes cannot establish functional collagen V restoration. Intracellular siRNA depletion is not equivalent to extracellular IL-33 neutralization or a drug.

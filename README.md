@@ -32,3 +32,7 @@ The script maps GEO sample records to matrix barcodes and requires three control
 ## Reproduce the miR-29 dataset cross-check
 
 Run `python3 scripts/analyze_mir29_datasets.py` to summarize prespecified probes in GSE42613 and GSE18651. The analysis uses processed GEO arrays and platform annotations. It downloads missing files to ignored `data/geo/` and records hashes in [the input manifest](research/mir29-dataset-crosscheck-inputs.json). See [the plan](research/mir29-dataset-crosscheck-plan.md), [results](research/mir29-dataset-crosscheck-results.json), and [limitations](research/mir29-dataset-crosscheck.md). The result is descriptive RNA evidence from non-cEDS cells.
+
+## Reproduce the GSE149917 IL-33 array summary
+
+Run `python3 scripts/analyze_gse149917.py` to summarize prespecified fibroblast probes by cytokine context. It records input hashes and outputs per-sample values and descriptive group summaries. See the [analysis plan](research/gse149917-analysis-plan.md) and [assessment](research/gse149917-assessment.md). Results are preliminary RNA evidence from pooled non-cEDS fibroblasts, not functional collagen rescue.
