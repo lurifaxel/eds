@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import posixpath
+import re
 import shutil
 import subprocess
 import tempfile
@@ -63,8 +64,14 @@ def read_sheet_rows(path: Path, sheet_name: str) -> list[dict[str, str]]:
 
         raw_rows: list[list[str]] = []
         for row in xml.findall(".//m:sheetData/m:row", NS):
-            values: list[str] = []
+            cells: dict[int, str] = {}
             for cell in row.findall("m:c", NS):
+                reference = re.match(r"([A-Z]+)", cell.attrib["r"])
+                if reference is None:
+                    raise ValueError(f"Invalid worksheet cell reference: {cell.attrib['r']!r}")
+                column = 0
+                for letter in reference.group(1):
+                    column = column * 26 + ord(letter) - ord("A") + 1
                 value = cell.find("m:v", NS)
                 text = value.text if value is not None and value.text else ""
                 if cell.attrib.get("t") == "s" and text:
@@ -73,13 +80,18 @@ def read_sheet_rows(path: Path, sheet_name: str) -> list[dict[str, str]]:
                     text = "".join(
                         node.text or "" for node in cell.findall(".//m:t", NS)
                     )
-                values.append(text)
-            raw_rows.append(values)
+                cells[column - 1] = text
+            width = max(cells, default=-1) + 1
+            raw_rows.append([cells.get(column, "") for column in range(width)])
 
     header_index = next(
         index for index, row in enumerate(raw_rows) if "Symbol" in row
     )
     header = raw_rows[header_index]
+    required = {"Symbol", "Accession", "peptide", "Cleavage_site", "nterm_rat_1", "substr_p_1", "qcf_1"}
+    missing = required.difference(header)
+    if missing:
+        raise ValueError(f"Worksheet is missing expected columns: {sorted(missing)}")
     result = []
     for row in raw_rows[header_index + 1 :]:
         padded = row + [""] * (len(header) - len(row))
