@@ -24,6 +24,20 @@ Use functional endpoints appropriate to each proposed mechanism. Do not require 
 
 A blocked laboratory experiment does not necessarily block computational investigation of its underlying hypothesis. Seek complementary evidence, independent datasets, mechanistic predictions, and alternative approaches that could materially influence future experimental decisions. Respect existing authorization requirements and do not bypass external dependencies.
 
+### Human-access queue
+
+When a consequential research dependency requires human action, first make one bounded, lawful public-access attempt. Reuse an existing issue where possible. If the original investigation is closed, create a narrowly scoped follow-up and link it.
+
+Apply `Needs human access` and the appropriate track and priority labels. Add `Blocked` when the remaining task cannot proceed autonomously. Record:
+- Exact resource, publication or dataset URL, and the missing material.
+- Access attempts, remaining barrier, and specific human action. Include a verified public contact or a draft request when useful.
+- Scientific question, expected information gain, and what would change the research decision.
+- State and date: action needed, awaiting external response, or access resolved. Record the resumption condition.
+
+Do not request routine access that would not materially affect a scientific decision. Avoid duplicate requests and repeated searches without a new lead. Do not send messages, accept agreements, purchase resources, or bypass access restrictions without explicit authorization. Never commit restricted papers, confidential correspondence, credentials, or identifiable patient data.
+
+Keep the label on outstanding requests, including those awaiting replies; distinguish their states in the issue. Continue valuable unblocked work. When access is resolved or the request is abandoned, record the outcome, remove `Needs human access`, and remove `Blocked` only if all blockers are resolved. Close completed requests and resume the linked investigation when warranted.
+
 Use PRs only when necessary. Do not duplicate successful independent reviews without material changes. Self-review alone is insufficient for material scientific findings.
 
 If required review, approval or validation is unavailable, record the blocker, commit and push the provisional research branch, and select another valuable task.
