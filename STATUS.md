@@ -46,6 +46,10 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 [Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. The [feasibility brief](research/assay-feasibility.md) identifies historical patient-cell leads and a proposed pilot. Actual cell access, assay performance, and total cost remain unknown. Independent AI reviews corrected design gates; qualified specialist review remains necessary.
 
+## Collaboration and resource access
+
+The [#48 collaboration brief](research/collaboration-resource-brief.md) found no publicly verified, currently obtainable COL5A1 haploinsufficient fibroblast line. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead; UW's collagen diagnostic laboratory offers relevant diagnostic expertise but reports no active laboratory research. Public EM core rates are partial cost anchors only. No outreach, purchase, funding application, or experiment occurred. Issue #48 remains open until its PR is reviewed and merged.
+
 ## GSE45564
 
 [Issue #32](research/gse45564-assessment.md) found exploratory higher collagen V RNA signals after a miR-29a-labelled inhibitor. The reagent also affects other family members. Donor independence is unknown, and formal inference is infeasible. An independent AI reviewer reproduced the analysis. Functional collagen and cEDS rescue remain untested.
@@ -98,8 +102,8 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
-- [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment in open [PR #51](https://github.com/lurifaxel/eds/pull/51). Close after merge.
-- [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) includes the exploratory T05 collaboration lead.
+- [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). Close the issue with its null-advancement decision.
+- [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) has a reviewed public-source collaboration brief; current cell access and assay capability remain unverified.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
 
 See D012 and D015.
