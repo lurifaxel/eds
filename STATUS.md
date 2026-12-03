@@ -64,13 +64,12 @@ The [#48 collaboration brief](research/collaboration-resource-brief.md) found no
 
 ## Allele-aware strategies
 
-[Issue #7](research/allele-aware-strategies.md) compares gene-directed and variant-specific approaches. A COL5A1 pseudoexon variant is supported by a minigene, not patient-cell rescue. The unvalidated site blocker and assay remain conditional. An independent AI reviewer checked the comparison; specialist review remains needed.
+[Issue #7](research/allele-aware-strategies.md) compares gene-directed and variant-specific approaches. A COL5A1 pseudoexon variant is supported by a minigene, not patient-cell rescue. The unvalidated site blocker and assay remain conditional. An independent AI reviewer checked the comparison; specialist review remains needed. The linked SRA reads are genomic amplicons, not RNA, so patient splicing remains unresolved. See [PR #57](https://github.com/lurifaxel/eds/pull/57); issue #37 remains blocked.
 
 ## T04 readthrough feasibility
 
 [The bounded assessment](research/col5a1-readthrough-assessment.md) found one COL5A1 CGA-to-TGA variant in a historical cEDS cohort. A ClinVar submitter asserts NMD for a separate variant, but allele-specific RNA decay is unverified. No COL5A1-specific readthrough study was identified in the bounded search. Readthrough remains untested and variant-dependent. No issue was opened because a model and functional assay are unavailable. Reassess if genotype-confirmed fibroblasts or direct COL5A1 readthrough data become available. Independent AI review is complete; qualified specialist review remains pending.
 
-The public SRA data linked to the c.1774-95C>T family study are genomic amplicons, not RNA. They do not resolve patient splicing; issue #37 remains blocked.
 
 ## Candidate comparison
 
