@@ -196,3 +196,4 @@ S204,dataset access,eQTL Catalogue data access,https://www.ebi.ac.uk/eqtl/Data_a
 S205,license,eQTL Catalogue data license,https://www.ebi.ac.uk/eqtl/License/,2026-12-03,eQTL Catalogue data are distributed under CC BY 4.0
 S206,dataset summary,GTEx V10 tissue sample summary,https://gtexportal.org/home/tissueSummaryPage,2026-12-03,Aggregate tissue sample counts; not gene-specific eQTL effective sample sizes
 S207,article methods,GENCORD primary paper methods and RNA sequencing analysis,https://elifesciences.org/articles/00523,2026-12-03,Tests genotype associations against merged-exon expression; reported source-table ID includes exon start and end coordinates
+S208,dataset schema,eQTL Catalogue tabix summary-statistics columns,https://github.com/eQTL-Catalogue/eQTL-Catalogue-resources/blob/master/tabix/Columns.md,2026-12-03,Nominal association positions and alleles are GRCh38; molecular traits may be gene exon transcript promoter or splicing units
