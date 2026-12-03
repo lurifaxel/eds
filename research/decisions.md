@@ -245,4 +245,4 @@
 - **Evidence:** 1177 provides publicly accessible EDS guidance, a care contact route, and short-term practical suggestions (E84). The clinical-trial base for rehabilitation is limited and concentrated in hEDS/HSD (E85). Fees vary by region (E89).
 - **Priority effect:** This user-prioritized task is P0. No scientific track score changes. Existing blocked or parked issues remain unchanged.
 - **Alternatives and limitations:** Do not create a drug or supplement shortlist. Avoid generic exercise or medication instructions. The user did not specify subtype, age, county, or current symptoms.
-- **Review:** The guide is general information, not individualized clinical care. Independent critical review is pending. Qualified clinical review remains necessary before patient-specific recommendations.
+- **Review:** The guide is general information, not individualized clinical care. Independent AI review corrected source-ID mismatches and confirmed the revised citations. The reviewer identified one unsupported temperature warning, which was removed. Qualified clinical review remains necessary before patient-specific recommendations.
