@@ -189,6 +189,8 @@
 
 ## D020: Restore issue #39 to blocked after PMC Cloud audit, 2026-12-03
 
+**Status:** Superseded by D021 after the preprint supplement lead was checked.
+
 - **Decision:** Keep H8 conditional and block further computational targetome analysis until the missing fibroblast CLIP target list or sequencing data become available.
 - **Evidence:** The official PMC Cloud listing exposed the publisher-supplied supplementary ZIP despite the publisher link returning HTTP 403. The ZIP contains a supporting-information DOCX and figure PDF, but no fibroblast CLIP target list, reads, gene-level enrichment table, or binding regions. The public bioRxiv `ABCvsNSA` workbook contains directly measured COL5A1/COL5A2 keratinocyte RNA-seq under inhibitor/control conditions, not CLIP membership. A Review Commons author response references nearly 170 CLIP targets not predicted by TargetScan or microT-CDS in “Suppl. File 1”; that table was not located in the workbook, and a separate public asset remains unverified. The article states CLIP NGS data are available upon request.
 - **Uncertainty:** The figure S7 targetome enrichment summary does not identify the genes in the dermal fibroblast targetome. A target gene may not be inferred from its GO categories. This access audit does not establish absence of COL5A1/COL5A2 binding.
@@ -201,7 +203,7 @@
 ## D021: Complete the bounded miR-29 public-access audit, 2026-12-03
 
 - **Decision:** Complete the public-access portion of #39 and close it after PR review. Keep H8 untested and conditional.
-- **Evidence:** The official bioRxiv v1 supplement tab lists one item, “Suppl.File1,” linked to `media-1.xlsx`. That workbook contains 57,992 keratinocyte RNA-seq rows, not fibroblast CLIP membership. The final PMC supplement contains no CLIP target table. The author response says nearly 170 non-canonical targets were added to “Suppl. File 1.” The current listed workbook does not contain that table.
+- **Evidence:** The official bioRxiv v1 supplement tab (S133) lists one item, “Suppl.File1,” linked to `media-1.xlsx`. That workbook contains 57,992 keratinocyte RNA-seq rows, not fibroblast CLIP membership. The final PMC supplement contains no CLIP target table. The author response says nearly 170 non-canonical targets were added to “Suppl. File 1.” The current listed workbook does not contain that table.
 - **Uncertainty:** The reason for the mismatch is unknown. It could reflect file replacement or another repository copy. Missing public data do not establish absent COL5A1/COL5A2 binding.
 - **Priority effect:** No track scores changed. Close #39 as a bounded access task, not as a negative binding result.
 - **Dependencies:** The article makes CLIP NGS data available upon request. A data-request draft is documented but unsent. Laboratory follow-up remains dependent on #36.
