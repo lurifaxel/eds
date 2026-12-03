@@ -12,6 +12,8 @@ These are scientific milestones, not the execution queue. See [TRACKS.md](TRACKS
 
 For T01, do not set a restoration threshold from mouse loss-only studies. Quantify assay variance and assembled/deposited collagen V alongside fibril organization and function before selecting effect thresholds. See the [dosage assessment](research/collagen-v-dose-function.md) and issues [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38).
 
+For sequence-based restoration claims, establish isoform use in the relevant cell type and direct target engagement. A canonical seed match alone does not establish a functional intervention.
+
 No candidate shortlist should precede the relevant evidence and analysis.
 
 Reassess the portfolio at least quarterly and after material changes. Record decisions in [the decision log](research/decisions.md). Seek independent critical review for material provisional conclusions. Require qualified human review before validated efficacy claims or clinical work.

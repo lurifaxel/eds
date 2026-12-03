@@ -1,0 +1,6231 @@
+{
+  "analysis": "Versioned COL5A1/COL5A2 transcript seed-site scan with PolyASite skin PAS context",
+  "ensembl_v108_release": 108,
+  "current_ensembl_release_at_access": 116,
+  "genome_assembly": "GRCh38",
+  "sequence_method": "Ensembl cDNA minus CDS; seed matches scanned in transcript orientation",
+  "seed": "hsa-miR-29a/b/c-3p positions 2-8: AGCACCA",
+  "polyasite": {
+    "atlas_url": "https://polyasite.unibas.ch/download/atlas/3.0/GRCh38.GENCODE_42/atlas.clusters.3.0.GRCh38.GENCODE_42.tsv.gz",
+    "atlas_sha256": "366dc2acb97b127c473ebafd81bd5391aecad5550a3e3145abf37d3dbfff61e6",
+    "sample_metadata": {
+      "url": "https://polyasite.unibas.ch/download/atlas/3.0/GRCh38.GENCODE_42/sample_metadata.3.0.GRCh38.GENCODE_42.tsv",
+      "sha256": "10b84f7cfc91b5ec5f5f982b4072b4b7d2821cc4f41e9fdede794c7d1a232786",
+      "bytes": 1033047,
+      "metadata_rows": 2835,
+      "unique_sample_labels": 813,
+      "skin_metadata_rows": 62,
+      "skin_unique_sample_labels": 31,
+      "skin_projects": {
+        "AgingSkinAtlas": 62
+      },
+      "skin_selected_cell_types": {
+        "(blank)": 62
+      }
+    },
+    "skin_supported_sites": {
+      "COL5A1": [
+        {
+          "representative_site_1based": 134842774,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0062230103863586,
+          "percent_tissues": 55.6,
+          "stringency_level": "39",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 471,
+              "site_relations": [
+                "before",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 471,
+              "site_relations": [
+                "before",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134842873,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.20884347453574,
+          "percent_tissues": 83.3,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 570,
+              "site_relations": [
+                "at_or_after_end",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 570,
+              "site_relations": [
+                "at_or_after_end",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134842908,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.8146992558584462,
+          "percent_tissues": 88.9,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 605,
+              "site_relations": [
+                "at_or_after_end",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 605,
+              "site_relations": [
+                "at_or_after_end",
+                "before",
+                "before",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134843356,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0414233599271401,
+          "percent_tissues": 55.6,
+          "stringency_level": "47",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 1053,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 1053,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134843665,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.7484358579972171,
+          "percent_tissues": 88.9,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 1362,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 1362,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134843708,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0146451833869489,
+          "percent_tissues": 72.2,
+          "stringency_level": "69",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 1405,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 1405,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134844547,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 2.3212913563981936,
+          "percent_tissues": 88.9,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 2244,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 2244,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 134844842,
+          "gene_name": "COL5A1",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.4431659192003715,
+          "percent_tissues": 83.3,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000371817": {
+              "utr3_position_1based": 2539,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000371820": {
+              "utr3_position_1based": 2539,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        }
+      ],
+      "COL5A2": [
+        {
+          "representative_site_1based": 189032222,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0760227867699043,
+          "percent_tissues": 83.3,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 1848,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 1848,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189032513,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 2.8937978093186554,
+          "percent_tissues": 100.0,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 1557,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 1557,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189032582,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.7839760105599713,
+          "percent_tissues": 83.3,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 1488,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 1488,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189032651,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0044554186951426,
+          "percent_tissues": 50.0,
+          "stringency_level": "47",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 1419,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 1419,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189032824,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.1534091835699777,
+          "percent_tissues": 83.3,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 1246,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 1246,
+              "site_relations": [
+                "at_or_after_end",
+                "at_or_after_end"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033131,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0089108373902853,
+          "percent_tissues": 55.6,
+          "stringency_level": "62",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 939,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 939,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033233,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0179678707885217,
+          "percent_tissues": 61.1,
+          "stringency_level": "47",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 837,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 837,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033479,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.05575207015692,
+          "percent_tissues": 88.9,
+          "stringency_level": "77",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 591,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 591,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033566,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.1266328319693086,
+          "percent_tissues": 72.2,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 504,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 504,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033627,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 0.0162037927097854,
+          "percent_tissues": 50.0,
+          "stringency_level": "47",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 443,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 443,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        },
+        {
+          "representative_site_1based": 189033777,
+          "gene_name": "COL5A2",
+          "annotation": "TE",
+          "skin_mean_rpm": 1.3584700269797956,
+          "percent_tissues": 94.4,
+          "stringency_level": "98",
+          "transcript_positions": {
+            "ENST00000374866": {
+              "utr3_position_1based": 293,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            },
+            "ENST00000618828": {
+              "utr3_position_1based": 293,
+              "site_relations": [
+                "before",
+                "before"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "ensembl_request_sha256": {
+    "https://oct2022.rest.ensembl.org/info/data?content-type=application/json": "59918934f4e4efaaac74a2a989144f89e447bc9ee789d0ca36bb00abdef0b098",
+    "https://oct2022.rest.ensembl.org/lookup/id/ENSG00000130635?expand=1;content-type=application/json": "31b6dcbe63ef45850d73e3d71d1b964543a7d0c9c85c195e31fb4766057e67ff",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000371817?type=cdna;object_type=transcript;content-type=application/json": "48190ff0b2496daa498cbab2abeeca6ddc8e67b7919835581575b425970c4a17",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000371817?type=cds;object_type=transcript;content-type=application/json": "6ca00a6883bc448247165de93a66d8bbb4896ce8af14e3fec04ac0b026f1d371",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000371820?type=cdna;object_type=transcript;content-type=application/json": "76679f22ca8fae40c8f040e57edc3c409e54f8d7e10b9bc4fe508d35060c8d87",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000371820?type=cds;object_type=transcript;content-type=application/json": "7a4d0307fbb28e742540d49ac7d3344a4877ec93edd1c146f88b9915598fc100",
+    "https://oct2022.rest.ensembl.org/lookup/id/ENSG00000204262?expand=1;content-type=application/json": "f327496f7bcedf73352e4edd45ea9770035c6a5c4ab7437fcf9eb649c8ce506d",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000374866?type=cdna;object_type=transcript;content-type=application/json": "b47011c7d153b884a25ac8021a6ca6c325a64f40b5e6fec1f293fec38998bf87",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000374866?type=cds;object_type=transcript;content-type=application/json": "f0a1a1036edf971baa07f186ea2549d440bd648447d9c1702a0f49f90a40c434",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000649966?type=cdna;object_type=transcript;content-type=application/json": "14afe40f1d8e64433807072a0de125b8e0a8ddd299f32d5ed193211039b85e7e",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000649966?type=cds;object_type=transcript;content-type=application/json": "008fb8ee0c17d89bc2c2025aad3582c6df502c986f3c076af447a122da9894d2",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000618828?type=cdna;object_type=transcript;content-type=application/json": "c44420476918897c1a5e0853a1b9e2d6a7af1866526f032fc2239be234a0688d",
+    "https://oct2022.rest.ensembl.org/sequence/id/ENST00000618828?type=cds;object_type=transcript;content-type=application/json": "ca847dbc0677e1d451fe2c28d14f23e06e4ce98d41402245c81a0ba0be2a3009",
+    "https://rest.ensembl.org/info/data?content-type=application/json": "86e87c46ae1a424702676493d024d0508ce60f6c951b0b2803ce10269e09c20c",
+    "https://rest.ensembl.org/lookup/id/ENSG00000130635?expand=1;content-type=application/json": "4ee05e1f98819a0f52fd60f5e4e3cb096b51aa831f332785f7c8f8237a0a84af",
+    "https://rest.ensembl.org/sequence/id/ENST00000371817?type=cdna;object_type=transcript;content-type=application/json": "9c999abac7b290fe7329cb9e8b07bfafdd4409918742b7095d554310d39ed140",
+    "https://rest.ensembl.org/sequence/id/ENST00000371817?type=cds;object_type=transcript;content-type=application/json": "9fc1dc82aade29c258c2409b11f6586381304f386ea58c700159005915f53590",
+    "https://rest.ensembl.org/sequence/id/ENST00000371820?type=cdna;object_type=transcript;content-type=application/json": "be34af5ef2530318ad022bff07656ca9c0d657d5a44f7610557ed185345aee38",
+    "https://rest.ensembl.org/sequence/id/ENST00000371820?type=cds;object_type=transcript;content-type=application/json": "329a0537a135599398bec7a0aa961bc961fd68356a9de4839237c4a98930ad6e",
+    "https://rest.ensembl.org/sequence/id/ENST00000950240?type=cdna;object_type=transcript;content-type=application/json": "bfab70777a3b637a7690cde6ab2c2ff7d76975b83bc9ff7e6af5640d47a4665f",
+    "https://rest.ensembl.org/sequence/id/ENST00000950240?type=cds;object_type=transcript;content-type=application/json": "9619ce75ad10dc728fdb08c1c695c73a440fe65b5ff8db45989f977b86d16b61",
+    "https://rest.ensembl.org/sequence/id/ENST00001122498?type=cdna;object_type=transcript;content-type=application/json": "b11f056c89abed4f8f99c2d1ee56cd15b80c74c5de907ec632349a90e6027bdf",
+    "https://rest.ensembl.org/sequence/id/ENST00001122498?type=cds;object_type=transcript;content-type=application/json": "a8bcd06efc3503af8d8386f0defb0b994dabe472e6cc98f14d99da6a40402532",
+    "https://rest.ensembl.org/sequence/id/ENST00001136603?type=cdna;object_type=transcript;content-type=application/json": "4ec4573c72febae7aea44b44f0f301417594b539fa418ab26d48e8ba4ed2605f",
+    "https://rest.ensembl.org/sequence/id/ENST00001136603?type=cds;object_type=transcript;content-type=application/json": "d206df89a58badae4b096860450846ee2da4f430517d5a78cabf3ffc4ed5e0af",
+    "https://rest.ensembl.org/lookup/id/ENSG00000204262?expand=1;content-type=application/json": "3a0f3e8f296e73df3387ac31b3761756d1cbd6dba28ea452e33e51a25968d553",
+    "https://rest.ensembl.org/sequence/id/ENST00000374866?type=cdna;object_type=transcript;content-type=application/json": "a53ce7e6f6969bf8a24744b18ae3371fafe6825ecd6cf7a7d3f9d9c29e403edb",
+    "https://rest.ensembl.org/sequence/id/ENST00000374866?type=cds;object_type=transcript;content-type=application/json": "3b133aedace3076fbdf4f13884bce5004c0d7bb0d3f17f97705461ff55dd588f",
+    "https://rest.ensembl.org/sequence/id/ENST00000618828?type=cdna;object_type=transcript;content-type=application/json": "5fd56ed5cddaf1ae929658cc3a8e23e01857d831c243554941d52eb1663108c2",
+    "https://rest.ensembl.org/sequence/id/ENST00000618828?type=cds;object_type=transcript;content-type=application/json": "da6064722bed0eb808927bc7516e7dba839cf5d35888ba119c1f1954da8d7351",
+    "https://rest.ensembl.org/sequence/id/ENST00000649966?type=cdna;object_type=transcript;content-type=application/json": "f729194f75d4fcec5823e37715ec13b20a492d28b85aef9f1bdcc1ffc85d1606",
+    "https://rest.ensembl.org/sequence/id/ENST00000649966?type=cds;object_type=transcript;content-type=application/json": "234d4001278f0b5a0c901a93af378e380e0981d45a134f20d78ccc5bc77e297b",
+    "https://rest.ensembl.org/sequence/id/ENST00000858728?type=cdna;object_type=transcript;content-type=application/json": "ae8e3292260f97588e7c881d774fe49c4e039a7ddfc4e4fe03f828351f03acd4",
+    "https://rest.ensembl.org/sequence/id/ENST00000858728?type=cds;object_type=transcript;content-type=application/json": "d4d82b6177ba987316545c866bebd00a394b1e3601d26dc9f05f27886cb53f18",
+    "https://rest.ensembl.org/sequence/id/ENST00000858729?type=cdna;object_type=transcript;content-type=application/json": "fea5a1d18bdda9310abe8622e2e4d54009ca1945bd004bdf9d6492b70ad90ae3",
+    "https://rest.ensembl.org/sequence/id/ENST00000858729?type=cds;object_type=transcript;content-type=application/json": "e0d06b19087f612cc9a59d7bf23e10cdd5c0dc995fe058a85e08638634656e71",
+    "https://rest.ensembl.org/sequence/id/ENST00001006349?type=cdna;object_type=transcript;content-type=application/json": "512336d3326e5c3f2bf857068f4adc8b75b86b70f4a62ced8d0ee465beb3a417",
+    "https://rest.ensembl.org/sequence/id/ENST00001006349?type=cds;object_type=transcript;content-type=application/json": "b91a03d43cdd4ca616df4298f1c56a5d0930dbdced07280596c28ebc36f36c7e",
+    "https://rest.ensembl.org/sequence/id/ENST00001105500?type=cdna;object_type=transcript;content-type=application/json": "ccbc880b69c76e175df04b05494c4cfdd24d9f2c23860063e1a8aa64736ffaec",
+    "https://rest.ensembl.org/sequence/id/ENST00001105500?type=cds;object_type=transcript;content-type=application/json": "0935d5ba8ee45bcd7f66ae234c1ce998788ada326a0e8d93950a54189d072566",
+    "https://rest.ensembl.org/sequence/id/ENST00001105501?type=cdna;object_type=transcript;content-type=application/json": "9d9305ae597e3469b117c99d8b4cec0e99185522f99aae10bb709405d67e8ff7",
+    "https://rest.ensembl.org/sequence/id/ENST00001105501?type=cds;object_type=transcript;content-type=application/json": "3b57d067484ed3c671aa353bb4d45111b1e3e46fd0285981bc6bb92b9d38b782",
+    "https://rest.ensembl.org/sequence/id/ENST00001115846?type=cdna;object_type=transcript;content-type=application/json": "6dab416999405832419a69fe7f034a8e1611b58936dd12f8bc62bca0ec0f835e",
+    "https://rest.ensembl.org/sequence/id/ENST00001115846?type=cds;object_type=transcript;content-type=application/json": "ade7cfbe3003621a361d8c0fcddecb2b5cd314183686ff3fc56bc03777b2963f",
+    "https://rest.ensembl.org/sequence/id/ENST00001119626?type=cdna;object_type=transcript;content-type=application/json": "6e511883ccca90582941bf1fd8b2064b3ca11662478718bb2611ab1ca27f2a2a",
+    "https://rest.ensembl.org/sequence/id/ENST00001119626?type=cds;object_type=transcript;content-type=application/json": "33b3869dd9e7358f356a8ca51feaeb8f6a8d5850a7069766fe874c9dcd2ce961",
+    "https://rest.ensembl.org/sequence/id/ENST00001140254?type=cdna;object_type=transcript;content-type=application/json": "ffbffa115a3547e6fc54d361ce98e9f73a5c641a77cd299c669061a6c2e91093",
+    "https://rest.ensembl.org/sequence/id/ENST00001140254?type=cds;object_type=transcript;content-type=application/json": "c31dd68dfc2fb584d0b5b8cc225bc1905fff2ae4a520bb5122122e67b07e4d47"
+  },
+  "gencode_42_genes": {
+    "COL5A1": {
+      "gene_id": "ENSG00000130635",
+      "genome_assembly": "GRCh38",
+      "chromosome": "9",
+      "strand": 1,
+      "gene_start_1based": 134641803,
+      "gene_end_1based": 134844843,
+      "transcript_count": 7,
+      "biotype_counts": {
+        "protein_coding": 2,
+        "protein_coding_CDS_not_defined": 2,
+        "retained_intron": 3
+      },
+      "transcripts": [
+        {
+          "transcript_id": "ENST00000371817",
+          "transcript_version": 8,
+          "biotype": "protein_coding",
+          "is_canonical": true,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8442,
+          "cds_start_0based": 385,
+          "cds_length": 5517,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641803,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134829976,
+              "end": 134830044
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6455,
+              "cdna_end_1based": 6460,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 6941,
+              "cdna_end_1based": 6947,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 6981,
+              "cdna_end_1based": 6988,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7315,
+              "cdna_end_1based": 7322,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7696,
+              "cdna_end_1based": 7702,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000371820",
+          "transcript_version": 4,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8442,
+          "cds_start_0based": 385,
+          "cds_length": 5517,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641803,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134830108,
+              "end": 134830176
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6455,
+              "cdna_end_1based": 6460,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 6941,
+              "cdna_end_1based": 6947,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 6981,
+              "cdna_end_1based": 6988,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7315,
+              "cdna_end_1based": 7322,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7696,
+              "cdna_end_1based": 7702,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000464187",
+          "transcript_version": 1,
+          "biotype": "protein_coding_CDS_not_defined",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 6
+        },
+        {
+          "transcript_id": "ENST00000469093",
+          "transcript_version": 1,
+          "biotype": "protein_coding_CDS_not_defined",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 2
+        },
+        {
+          "transcript_id": "ENST00000463925",
+          "transcript_version": 1,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 2
+        },
+        {
+          "transcript_id": "ENST00000460264",
+          "transcript_version": 5,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 5
+        },
+        {
+          "transcript_id": "ENST00000465877",
+          "transcript_version": 1,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 4
+        }
+      ]
+    },
+    "COL5A2": {
+      "gene_id": "ENSG00000204262",
+      "genome_assembly": "GRCh38",
+      "chromosome": "2",
+      "strand": -1,
+      "gene_start_1based": 189031898,
+      "gene_end_1based": 189225312,
+      "transcript_count": 4,
+      "biotype_counts": {
+        "protein_coding": 3,
+        "retained_intron": 1
+      },
+      "transcripts": [
+        {
+          "transcript_id": "ENST00000374866",
+          "transcript_version": 9,
+          "biotype": "protein_coding",
+          "is_canonical": true,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 54,
+          "cdna_length": 6829,
+          "cds_start_0based": 157,
+          "cds_length": 4500,
+          "utr3_length": 2172,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179761
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189031898,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5770,
+              "cdna_end_1based": 5776,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5847,
+              "cdna_end_1based": 5854,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000470524",
+          "transcript_version": 2,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 8
+        },
+        {
+          "transcript_id": "ENST00000649966",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 11,
+          "cdna_length": 856,
+          "cds_start_0based": 206,
+          "cds_length": 650,
+          "utr3_length": 0,
+          "exons": [
+            {
+              "start": 189225148,
+              "end": 189225312
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085170,
+              "end": 189085213
+            }
+          ],
+          "sites": []
+        },
+        {
+          "transcript_id": "ENST00000618828",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 47,
+          "cdna_length": 6399,
+          "cds_start_0based": 905,
+          "cds_length": 3339,
+          "utr3_length": 2155,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079080,
+              "end": 189079107
+            },
+            {
+              "start": 189066390,
+              "end": 189066433
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189031915,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5357,
+              "cdna_end_1based": 5363,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5434,
+              "cdna_end_1based": 5441,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current_ensembl_genes": {
+    "COL5A1": {
+      "gene_id": "ENSG00000130635",
+      "genome_assembly": "GRCh38",
+      "chromosome": "9",
+      "strand": 1,
+      "gene_start_1based": 134641724,
+      "gene_end_1based": 134844843,
+      "transcript_count": 10,
+      "biotype_counts": {
+        "protein_coding": 5,
+        "protein_coding_CDS_not_defined": 2,
+        "retained_intron": 3
+      },
+      "transcripts": [
+        {
+          "transcript_id": "ENST00000371817",
+          "transcript_version": 8,
+          "biotype": "protein_coding",
+          "is_canonical": true,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8442,
+          "cds_start_0based": 385,
+          "cds_length": 5517,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641803,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134829976,
+              "end": 134830044
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6455,
+              "cdna_end_1based": 6460,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 6941,
+              "cdna_end_1based": 6947,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 6981,
+              "cdna_end_1based": 6988,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7315,
+              "cdna_end_1based": 7322,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7696,
+              "cdna_end_1based": 7702,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000371820",
+          "transcript_version": 5,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8521,
+          "cds_start_0based": 464,
+          "cds_length": 5517,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641724,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134830108,
+              "end": 134830176
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6534,
+              "cdna_end_1based": 6539,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 7020,
+              "cdna_end_1based": 7026,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 7060,
+              "cdna_end_1based": 7067,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7394,
+              "cdna_end_1based": 7401,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7775,
+              "cdna_end_1based": 7781,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000464187",
+          "transcript_version": 1,
+          "biotype": "protein_coding_CDS_not_defined",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 6
+        },
+        {
+          "transcript_id": "ENST00000469093",
+          "transcript_version": 1,
+          "biotype": "protein_coding_CDS_not_defined",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 2
+        },
+        {
+          "transcript_id": "ENST00000463925",
+          "transcript_version": 1,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 2
+        },
+        {
+          "transcript_id": "ENST00000460264",
+          "transcript_version": 5,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 5
+        },
+        {
+          "transcript_id": "ENST00000465877",
+          "transcript_version": 1,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 4
+        },
+        {
+          "transcript_id": "ENST00000950240",
+          "transcript_version": 2,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8512,
+          "cds_start_0based": 464,
+          "cds_length": 5508,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641724,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728798
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134829976,
+              "end": 134830044
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6525,
+              "cdna_end_1based": 6530,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 7011,
+              "cdna_end_1based": 7017,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 7051,
+              "cdna_end_1based": 7058,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7385,
+              "cdna_end_1based": 7392,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7766,
+              "cdna_end_1based": 7772,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00001122498",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 26,
+          "cdna_length": 3035,
+          "cds_start_0based": 464,
+          "cds_length": 2472,
+          "utr3_length": 99,
+          "exons": [
+            {
+              "start": 134641724,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134769255,
+              "end": 134769539
+            }
+          ],
+          "sites": []
+        },
+        {
+          "transcript_id": "ENST00001136603",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 66,
+          "cdna_length": 8521,
+          "cds_start_0based": 464,
+          "cds_length": 5517,
+          "utr3_length": 2540,
+          "exons": [
+            {
+              "start": 134641724,
+              "end": 134642296
+            },
+            {
+              "start": 134690912,
+              "end": 134691079
+            },
+            {
+              "start": 134699909,
+              "end": 134700122
+            },
+            {
+              "start": 134701171,
+              "end": 134701333
+            },
+            {
+              "start": 134727266,
+              "end": 134727397
+            },
+            {
+              "start": 134728670,
+              "end": 134728807
+            },
+            {
+              "start": 134730236,
+              "end": 134730475
+            },
+            {
+              "start": 134731496,
+              "end": 134731663
+            },
+            {
+              "start": 134732071,
+              "end": 134732127
+            },
+            {
+              "start": 134738474,
+              "end": 134738515
+            },
+            {
+              "start": 134738746,
+              "end": 134738808
+            },
+            {
+              "start": 134750542,
+              "end": 134750616
+            },
+            {
+              "start": 134750790,
+              "end": 134750882
+            },
+            {
+              "start": 134752589,
+              "end": 134752645
+            },
+            {
+              "start": 134753850,
+              "end": 134753903
+            },
+            {
+              "start": 134754273,
+              "end": 134754326
+            },
+            {
+              "start": 134756765,
+              "end": 134756818
+            },
+            {
+              "start": 134758243,
+              "end": 134758296
+            },
+            {
+              "start": 134761925,
+              "end": 134761978
+            },
+            {
+              "start": 134763693,
+              "end": 134763737
+            },
+            {
+              "start": 134765681,
+              "end": 134765734
+            },
+            {
+              "start": 134766454,
+              "end": 134766498
+            },
+            {
+              "start": 134767000,
+              "end": 134767053
+            },
+            {
+              "start": 134767310,
+              "end": 134767354
+            },
+            {
+              "start": 134768410,
+              "end": 134768463
+            },
+            {
+              "start": 134772790,
+              "end": 134772834
+            },
+            {
+              "start": 134774859,
+              "end": 134774912
+            },
+            {
+              "start": 134780102,
+              "end": 134780146
+            },
+            {
+              "start": 134782667,
+              "end": 134782720
+            },
+            {
+              "start": 134784989,
+              "end": 134785096
+            },
+            {
+              "start": 134785995,
+              "end": 134786048
+            },
+            {
+              "start": 134789155,
+              "end": 134789208
+            },
+            {
+              "start": 134795082,
+              "end": 134795126
+            },
+            {
+              "start": 134795262,
+              "end": 134795315
+            },
+            {
+              "start": 134796374,
+              "end": 134796418
+            },
+            {
+              "start": 134796848,
+              "end": 134796901
+            },
+            {
+              "start": 134798408,
+              "end": 134798461
+            },
+            {
+              "start": 134801954,
+              "end": 134802007
+            },
+            {
+              "start": 134802888,
+              "end": 134802995
+            },
+            {
+              "start": 134804975,
+              "end": 134805064
+            },
+            {
+              "start": 134805161,
+              "end": 134805214
+            },
+            {
+              "start": 134806189,
+              "end": 134806296
+            },
+            {
+              "start": 134809183,
+              "end": 134809290
+            },
+            {
+              "start": 134810255,
+              "end": 134810308
+            },
+            {
+              "start": 134811339,
+              "end": 134811392
+            },
+            {
+              "start": 134811492,
+              "end": 134811599
+            },
+            {
+              "start": 134812449,
+              "end": 134812502
+            },
+            {
+              "start": 134812605,
+              "end": 134812712
+            },
+            {
+              "start": 134813983,
+              "end": 134814036
+            },
+            {
+              "start": 134814797,
+              "end": 134814904
+            },
+            {
+              "start": 134815576,
+              "end": 134815629
+            },
+            {
+              "start": 134815935,
+              "end": 134815988
+            },
+            {
+              "start": 134817026,
+              "end": 134817079
+            },
+            {
+              "start": 134817778,
+              "end": 134817831
+            },
+            {
+              "start": 134818656,
+              "end": 134818763
+            },
+            {
+              "start": 134818848,
+              "end": 134818901
+            },
+            {
+              "start": 134819000,
+              "end": 134819053
+            },
+            {
+              "start": 134820116,
+              "end": 134820223
+            },
+            {
+              "start": 134822097,
+              "end": 134822150
+            },
+            {
+              "start": 134822998,
+              "end": 134823033
+            },
+            {
+              "start": 134823416,
+              "end": 134823469
+            },
+            {
+              "start": 134824600,
+              "end": 134824855
+            },
+            {
+              "start": 134825792,
+              "end": 134825904
+            },
+            {
+              "start": 134829976,
+              "end": 134830044
+            },
+            {
+              "start": 134834971,
+              "end": 134835204
+            },
+            {
+              "start": 134842157,
+              "end": 134844843
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 553,
+              "utr_end_1based": 558,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 553,
+              "cdna_start_1based": 6534,
+              "cdna_end_1based": 6539,
+              "genomic_segments_1based": [
+                [
+                  134842856,
+                  134842861
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1039,
+              "utr_end_1based": 1045,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1039,
+              "cdna_start_1based": 7020,
+              "cdna_end_1based": 7026,
+              "genomic_segments_1based": [
+                [
+                  134843342,
+                  134843348
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1079,
+              "utr_end_1based": 1086,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1079,
+              "cdna_start_1based": 7060,
+              "cdna_end_1based": 7067,
+              "genomic_segments_1based": [
+                [
+                  134843382,
+                  134843389
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1413,
+              "utr_end_1based": 1420,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1413,
+              "cdna_start_1based": 7394,
+              "cdna_end_1based": 7401,
+              "genomic_segments_1based": [
+                [
+                  134843716,
+                  134843723
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1794,
+              "utr_end_1based": 1800,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1794,
+              "cdna_start_1based": 7775,
+              "cdna_end_1based": 7781,
+              "genomic_segments_1based": [
+                [
+                  134844097,
+                  134844103
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "COL5A2": {
+      "gene_id": "ENSG00000204262",
+      "genome_assembly": "GRCh38",
+      "chromosome": "2",
+      "strand": -1,
+      "gene_start_1based": 189030743,
+      "gene_end_1based": 189225312,
+      "transcript_count": 12,
+      "biotype_counts": {
+        "protein_coding": 8,
+        "retained_intron": 1,
+        "nonsense_mediated_decay": 3
+      },
+      "transcripts": [
+        {
+          "transcript_id": "ENST00000374866",
+          "transcript_version": 9,
+          "biotype": "protein_coding",
+          "is_canonical": true,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 54,
+          "cdna_length": 6829,
+          "cds_start_0based": 157,
+          "cds_length": 4500,
+          "utr3_length": 2172,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179761
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189031898,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5770,
+              "cdna_end_1based": 5776,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5847,
+              "cdna_end_1based": 5854,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000618828",
+          "transcript_version": 2,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 47,
+          "cdna_length": 7571,
+          "cds_start_0based": 905,
+          "cds_length": 3339,
+          "utr3_length": 3327,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079080,
+              "end": 189079107
+            },
+            {
+              "start": 189066390,
+              "end": 189066433
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189030743,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5357,
+              "cdna_end_1based": 5363,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5434,
+              "cdna_end_1based": 5441,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000470524",
+          "transcript_version": 2,
+          "biotype": "retained_intron",
+          "is_canonical": false,
+          "has_translation": false,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 8
+        },
+        {
+          "transcript_id": "ENST00000649966",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 11,
+          "cdna_length": 856,
+          "cds_start_0based": 206,
+          "cds_length": 650,
+          "utr3_length": 0,
+          "exons": [
+            {
+              "start": 189225148,
+              "end": 189225312
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085170,
+              "end": 189085213
+            }
+          ],
+          "sites": []
+        },
+        {
+          "transcript_id": "ENST00000858728",
+          "transcript_version": 2,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 54,
+          "cdna_length": 8099,
+          "cds_start_0based": 275,
+          "cds_length": 4497,
+          "utr3_length": 3327,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110446
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189030743,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5885,
+              "cdna_end_1based": 5891,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5962,
+              "cdna_end_1based": 5969,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00000858729",
+          "transcript_version": 2,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 53,
+          "cdna_length": 7994,
+          "cds_start_0based": 275,
+          "cds_length": 4392,
+          "utr3_length": 3327,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189030743,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5780,
+              "cdna_end_1based": 5786,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5857,
+              "cdna_end_1based": 5864,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00001006349",
+          "transcript_version": 1,
+          "biotype": "nonsense_mediated_decay",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 54,
+          "cdna_length": 6210,
+          "cds_start_0based": 162,
+          "cds_length": 1866,
+          "utr3_length": 4182,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179766
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063180,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189032514,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 482,
+              "utr_end_1based": 487,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 482,
+              "cdna_start_1based": 2510,
+              "cdna_end_1based": 2515,
+              "genomic_segments_1based": [
+                [
+                  189057003,
+                  189057008
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 841,
+              "utr_end_1based": 848,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 841,
+              "cdna_start_1based": 2869,
+              "cdna_end_1based": 2876,
+              "genomic_segments_1based": [
+                [
+                  189052219,
+                  189052225
+                ],
+                [
+                  189052749,
+                  189052749
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 1309,
+              "utr_end_1based": 1315,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 1309,
+              "cdna_start_1based": 3337,
+              "cdna_end_1based": 3343,
+              "genomic_segments_1based": [
+                [
+                  189048221,
+                  189048227
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1400,
+              "utr_end_1based": 1405,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1400,
+              "cdna_start_1based": 3428,
+              "cdna_end_1based": 3433,
+              "genomic_segments_1based": [
+                [
+                  189045830,
+                  189045835
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 3739,
+              "utr_end_1based": 3745,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 3739,
+              "cdna_start_1based": 5767,
+              "cdna_end_1based": 5773,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 3816,
+              "utr_end_1based": 3823,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 3816,
+              "cdna_start_1based": 5844,
+              "cdna_end_1based": 5851,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00001105500",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 40,
+          "cdna_length": 3403,
+          "cds_start_0based": 275,
+          "cds_length": 2754,
+          "utr3_length": 374,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052336,
+              "end": 189052802
+            }
+          ],
+          "sites": []
+        },
+        {
+          "transcript_id": "ENST00001105501",
+          "transcript_version": 1,
+          "biotype": "nonsense_mediated_decay",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 40,
+          "cdna_length": 3274,
+          "cds_start_0based": 161,
+          "cds_length": 906,
+          "utr3_length": 2207,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179765
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085708,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052362,
+              "end": 189052802
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 156,
+              "utr_end_1based": 161,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 156,
+              "cdna_start_1based": 1223,
+              "cdna_end_1based": 1228,
+              "genomic_segments_1based": [
+                [
+                  189078519,
+                  189078524
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 669,
+              "utr_end_1based": 674,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 669,
+              "cdna_start_1based": 1736,
+              "cdna_end_1based": 1741,
+              "genomic_segments_1based": [
+                [
+                  189065052,
+                  189065057
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 723,
+              "utr_end_1based": 728,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 723,
+              "cdna_start_1based": 1790,
+              "cdna_end_1based": 1795,
+              "genomic_segments_1based": [
+                [
+                  189064650,
+                  189064655
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 813,
+              "utr_end_1based": 818,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 813,
+              "cdna_start_1based": 1880,
+              "cdna_end_1based": 1885,
+              "genomic_segments_1based": [
+                [
+                  189064560,
+                  189064565
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1461,
+              "utr_end_1based": 1466,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1461,
+              "cdna_start_1based": 2528,
+              "cdna_end_1based": 2533,
+              "genomic_segments_1based": [
+                [
+                  189057003,
+                  189057008
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00001115846",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 33,
+          "cdna_length": 2576,
+          "cds_start_0based": 275,
+          "cds_length": 2259,
+          "utr3_length": 42,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058357,
+              "end": 189058527
+            }
+          ],
+          "sites": []
+        },
+        {
+          "transcript_id": "ENST00001119626",
+          "transcript_version": 1,
+          "biotype": "nonsense_mediated_decay",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 55,
+          "cdna_length": 5104,
+          "cds_start_0based": 157,
+          "cds_length": 141,
+          "utr3_length": 4806,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179761
+            },
+            {
+              "start": 189128250,
+              "end": 189128386
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189033760,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 506,
+              "utr_end_1based": 512,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 506,
+              "cdna_start_1based": 804,
+              "cdna_end_1based": 810,
+              "genomic_segments_1based": [
+                [
+                  189092361,
+                  189092367
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1047,
+              "utr_end_1based": 1052,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1047,
+              "cdna_start_1based": 1345,
+              "cdna_end_1based": 1350,
+              "genomic_segments_1based": [
+                [
+                  189078519,
+                  189078524
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1560,
+              "utr_end_1based": 1565,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1560,
+              "cdna_start_1based": 1858,
+              "cdna_end_1based": 1863,
+              "genomic_segments_1based": [
+                [
+                  189065052,
+                  189065057
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1614,
+              "utr_end_1based": 1619,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1614,
+              "cdna_start_1based": 1912,
+              "cdna_end_1based": 1917,
+              "genomic_segments_1based": [
+                [
+                  189064650,
+                  189064655
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 1704,
+              "utr_end_1based": 1709,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 1704,
+              "cdna_start_1based": 2002,
+              "cdna_end_1based": 2007,
+              "genomic_segments_1based": [
+                [
+                  189064560,
+                  189064565
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 2352,
+              "utr_end_1based": 2357,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 2352,
+              "cdna_start_1based": 2650,
+              "cdna_end_1based": 2655,
+              "genomic_segments_1based": [
+                [
+                  189057003,
+                  189057008
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 2711,
+              "utr_end_1based": 2718,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 2711,
+              "cdna_start_1based": 3009,
+              "cdna_end_1based": 3016,
+              "genomic_segments_1based": [
+                [
+                  189052219,
+                  189052225
+                ],
+                [
+                  189052749,
+                  189052749
+                ]
+              ]
+            },
+            {
+              "site_type": "7mer-m8",
+              "utr_start_1based": 3179,
+              "utr_end_1based": 3185,
+              "target_sequence": "TGGTGCT",
+              "seed_core_start_1based": 3179,
+              "cdna_start_1based": 3477,
+              "cdna_end_1based": 3483,
+              "genomic_segments_1based": [
+                [
+                  189048221,
+                  189048227
+                ]
+              ]
+            },
+            {
+              "site_type": "6mer",
+              "utr_start_1based": 3270,
+              "utr_end_1based": 3275,
+              "target_sequence": "GGTGCT",
+              "seed_core_start_1based": 3270,
+              "cdna_start_1based": 3568,
+              "cdna_end_1based": 3573,
+              "genomic_segments_1based": [
+                [
+                  189045830,
+                  189045835
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "transcript_id": "ENST00001140254",
+          "transcript_version": 1,
+          "biotype": "protein_coding",
+          "is_canonical": false,
+          "has_translation": true,
+          "transcript_support_level": null,
+          "tags": [],
+          "exon_count": 54,
+          "cdna_length": 8102,
+          "cds_start_0based": 275,
+          "cds_length": 4500,
+          "utr3_length": 3327,
+          "exons": [
+            {
+              "start": 189179508,
+              "end": 189179879
+            },
+            {
+              "start": 189110225,
+              "end": 189110449
+            },
+            {
+              "start": 189104264,
+              "end": 189104277
+            },
+            {
+              "start": 189100107,
+              "end": 189100139
+            },
+            {
+              "start": 189098727,
+              "end": 189098759
+            },
+            {
+              "start": 189097277,
+              "end": 189097330
+            },
+            {
+              "start": 189092310,
+              "end": 189092420
+            },
+            {
+              "start": 189088695,
+              "end": 189088772
+            },
+            {
+              "start": 189086726,
+              "end": 189086770
+            },
+            {
+              "start": 189085719,
+              "end": 189085772
+            },
+            {
+              "start": 189085160,
+              "end": 189085213
+            },
+            {
+              "start": 189083984,
+              "end": 189084037
+            },
+            {
+              "start": 189080990,
+              "end": 189081043
+            },
+            {
+              "start": 189079978,
+              "end": 189080031
+            },
+            {
+              "start": 189079063,
+              "end": 189079107
+            },
+            {
+              "start": 189078516,
+              "end": 189078569
+            },
+            {
+              "start": 189075393,
+              "end": 189075437
+            },
+            {
+              "start": 189072040,
+              "end": 189072093
+            },
+            {
+              "start": 189068786,
+              "end": 189068884
+            },
+            {
+              "start": 189068226,
+              "end": 189068270
+            },
+            {
+              "start": 189068015,
+              "end": 189068113
+            },
+            {
+              "start": 189066729,
+              "end": 189066782
+            },
+            {
+              "start": 189066390,
+              "end": 189066497
+            },
+            {
+              "start": 189065004,
+              "end": 189065057
+            },
+            {
+              "start": 189064557,
+              "end": 189064655
+            },
+            {
+              "start": 189063980,
+              "end": 189064033
+            },
+            {
+              "start": 189063172,
+              "end": 189063270
+            },
+            {
+              "start": 189063010,
+              "end": 189063063
+            },
+            {
+              "start": 189062865,
+              "end": 189062918
+            },
+            {
+              "start": 189061562,
+              "end": 189061615
+            },
+            {
+              "start": 189060730,
+              "end": 189060783
+            },
+            {
+              "start": 189058849,
+              "end": 189058893
+            },
+            {
+              "start": 189058429,
+              "end": 189058527
+            },
+            {
+              "start": 189057320,
+              "end": 189057427
+            },
+            {
+              "start": 189056973,
+              "end": 189057026
+            },
+            {
+              "start": 189054159,
+              "end": 189054212
+            },
+            {
+              "start": 189053895,
+              "end": 189053948
+            },
+            {
+              "start": 189053424,
+              "end": 189053477
+            },
+            {
+              "start": 189052911,
+              "end": 189053018
+            },
+            {
+              "start": 189052749,
+              "end": 189052802
+            },
+            {
+              "start": 189052172,
+              "end": 189052225
+            },
+            {
+              "start": 189051320,
+              "end": 189051481
+            },
+            {
+              "start": 189050569,
+              "end": 189050676
+            },
+            {
+              "start": 189049347,
+              "end": 189049454
+            },
+            {
+              "start": 189048209,
+              "end": 189048262
+            },
+            {
+              "start": 189045800,
+              "end": 189045907
+            },
+            {
+              "start": 189045179,
+              "end": 189045232
+            },
+            {
+              "start": 189043151,
+              "end": 189043258
+            },
+            {
+              "start": 189042720,
+              "end": 189042773
+            },
+            {
+              "start": 189041586,
+              "end": 189041693
+            },
+            {
+              "start": 189039272,
+              "end": 189039563
+            },
+            {
+              "start": 189036616,
+              "end": 189036803
+            },
+            {
+              "start": 189034916,
+              "end": 189035155
+            },
+            {
+              "start": 189030743,
+              "end": 189034216
+            }
+          ],
+          "sites": [
+            {
+              "site_type": "7mer-A1",
+              "utr_start_1based": 1113,
+              "utr_end_1based": 1119,
+              "target_sequence": "GGTGCTA",
+              "seed_core_start_1based": 1113,
+              "cdna_start_1based": 5888,
+              "cdna_end_1based": 5894,
+              "genomic_segments_1based": [
+                [
+                  189032951,
+                  189032957
+                ]
+              ]
+            },
+            {
+              "site_type": "8mer",
+              "utr_start_1based": 1190,
+              "utr_end_1based": 1197,
+              "target_sequence": "TGGTGCTA",
+              "seed_core_start_1based": 1190,
+              "cdna_start_1based": 5965,
+              "cdna_end_1based": 5972,
+              "genomic_segments_1based": [
+                [
+                  189032873,
+                  189032880
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
