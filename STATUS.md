@@ -176,6 +176,8 @@ An initial scanner draft reversed the target-oriented A1 motif. TargetScan defin
 
 ## Mechanism-first FGFR assessment: issue #76
 
+Issue #76 is closed as a bounded no-advance assessment.
+
 The [bounded assessment](research/issue-76-fgfr-context-assessment.md) found opposing collagen V RNA directions for AZD4547 across two non-cEDS contexts. GSE167128 showed a provisional increase in COL5A1 and COL5A2 RNA in one GM00942 dermal fibroblast run. GSE246298 directly measured both genes and showed lower raw and normalized counts in wild-type fibrotic cardiac organoids. The primary paper reports COL5A1 downregulation, reduced pFGFR1 staining, and cardiac antifibrotic effects.
 
 An independent reviewer reproduced normalized values from the nine raw organoid samples and found the no-advance decision justified. GEO's normalization annotation remains inconsistent with that recalculation. Sample matching and donor independence remain unknown. Neither dataset measured functional collagen V. No compound advances and no track scores change.
