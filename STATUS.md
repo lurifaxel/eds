@@ -48,7 +48,7 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 ## Collaboration and resource access
 
-The [#48 collaboration brief](research/collaboration-resource-brief.md) found no publicly verified, currently obtainable COL5A1 haploinsufficient fibroblast line. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead; UW's collagen diagnostic laboratory offers relevant diagnostic expertise but reports no active laboratory research. Public EM core rates are partial cost anchors only. No outreach, purchase, funding application, or experiment occurred. Issue #48 remains open until its PR is reviewed and merged.
+The [#48 collaboration brief](research/collaboration-resource-brief.md) found no currently obtainable COL5A1 haploinsufficient fibroblast line in the bounded Coriell/NIGMS, ATCC, and GSE117680 checks. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead; UW's collagen diagnostic laboratory offers relevant diagnostic expertise but reports no active laboratory research. Public EM core rates are partial cost anchors only. No outreach, purchase, funding application, or experiment occurred. Issue #48 remains open until its PR is reviewed and merged.
 
 ## GSE45564
 
