@@ -237,3 +237,12 @@
 - **Priority effect:** No track score or issue priority changes. The evidence does not justify ranking compounds. Keep #1 and #2 parked unless a specific, inspectable score release or traceable graph relationship becomes available.
 - **Alternatives and next actions:** Reopen after a public MATRIX score release, reliable exact filtering of KG edges, or a candidate relationship with traceable primary evidence. Require cEDS-relevant target engagement and functional matrix endpoints before experimental advancement.
 - **Review:** Independent critical review found no material errors. It prompted clarification that the gene-attributed Every Cure labels are not flagged MONDO or Orphanet subtypes, and a more precise Open Targets source citation. The KG edge search remains incomplete. No drug shortlist or experiment was made. Qualified specialist review remains necessary before experimental or clinical interpretation.
+
+## D025: Prioritize immediate, free symptom-support information, 2026-12-03
+
+- **Decision:** Start P0 issue #65 as a cross-cutting supportive-care assessment. Use T03 as its closest portfolio label, without classifying symptom management as disease modification.
+- **Rationale:** The request has immediate quality-of-life relevance. A bounded review can identify practical actions and accurate Swedish access and cost information at low resource cost.
+- **Evidence:** 1177 provides publicly accessible EDS guidance, a care contact route, and short-term practical suggestions (E84). The clinical-trial base for rehabilitation is limited and concentrated in hEDS/HSD (E85). Fees vary by region (E89).
+- **Priority effect:** This user-prioritized task is P0. No scientific track score changes. Existing blocked or parked issues remain unchanged.
+- **Alternatives and limitations:** Do not create a drug or supplement shortlist. Avoid generic exercise or medication instructions. The user did not specify subtype, age, county, or current symptoms.
+- **Review:** The guide is general information, not individualized clinical care. Independent critical review is pending. Qualified clinical review remains necessary before patient-specific recommendations.
