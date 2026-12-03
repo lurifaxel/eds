@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-02. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-03. Bootstrap research is exploratory and has not produced treatment recommendations.
 
 ## Completed
 
@@ -78,6 +78,10 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 The [issue #43 assessment](research/matrix-compensation-assessment.md) found cell-level fibronectin reorganization after collagen III or cellular fibronectin supplementation. It found no demonstrated functional rescue in COL5A1 haploinsufficiency. Mixed or incompletely reported genotypes, endpoint differences, and EDA-positive fibronectin tradeoffs limit interpretation. THBS1 findings do not establish that increasing THBS1 would normalize matrix crosslinking. No dataset analysis or laboratory work was performed. Independent AI review found no material errors. Qualified specialist review remains pending.
 
+## Collagen V maturation and preservation
+
+The [#44 assessment](research/collagen-maturation-preservation.md) retains processing as a baseline assay question. Mouse skin and IPF lung fibroblast data do not establish a processing defect or intervention direction in cEDS. Independent critical review found no material error and prompted subtype and ratio-attribution clarifications. The PXD022179 extraction handles sparse worksheet columns and still returns 29 COL5A1/COL5A2 records. [PR #49](https://github.com/lurifaxel/eds/pull/49) is ready for human review. No experiment or drug ranking was performed.
+
 ## Next actions
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
@@ -85,7 +89,7 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
-- Unblocked P1 tasks #44 and #45 remain. Compare their expected information gain before selection.
+- #44 has a reviewed assessment in draft [PR #49](https://github.com/lurifaxel/eds/pull/49); close it after merge. Unblocked P1 task [#45](https://github.com/lurifaxel/eds/issues/45) is next.
 - [#8](https://github.com/lurifaxel/eds/issues/8) remains an active bounded P2 regeneration assessment.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
 

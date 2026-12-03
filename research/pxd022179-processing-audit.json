@@ -1,0 +1,348 @@
+{
+  "dataset": "PXD022179",
+  "title": "TAILS on mouse skin deficient for ADAMTS2 and ADAMTS14",
+  "retrieved_utc": "2026-12-03T05:48:07.411830+00:00",
+  "api_urls": {
+    "project": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022179",
+    "files": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD022179/files"
+  },
+  "license": "Creative Commons Public Domain (CC0)",
+  "label_mapping": {
+    "L1": "114 WT",
+    "L2": "115 ADAMTS2-KO",
+    "L3": "116 ADAMTS14-KO",
+    "L4": "117 ADAMTS2/ADAMTS14 double KO"
+  },
+  "workbooks": [
+    {
+      "filename": "CLIPPER_ExpA_L1-L4.xls",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD022179/CLIPPER_ExpA_L1-L4.xls",
+      "bytes": 1867264,
+      "pride_sha1": "293427b3032e8b4b843cecf4273e1ecd1bdd3ed6",
+      "sha256": "578517db995bd715c7462cf446128b9de7e9602d49184572cb550764a2445ab4",
+      "sheet": "Full-list"
+    },
+    {
+      "filename": "CLIPPER_ExpB_L1-L4.xls",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD022179/CLIPPER_ExpB_L1-L4.xls",
+      "bytes": 4346880,
+      "pride_sha1": "63025e05d9ad13a916facc7fe179b1500472b7e8",
+      "sha256": "9b0d36c8cfc4c857c733b4d6edeac2ddcf075c6ba15ee2929c8e75008e9db80a",
+      "sheet": "Full-list"
+    },
+    {
+      "filename": "CLIPPER_ExpC_L1-L4.xls",
+      "url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2021/04/PXD022179/CLIPPER_ExpC_L1-L4.xls",
+      "bytes": 785920,
+      "pride_sha1": "14c08a09ab1c1d9513790e74ef8c7ac66457d7f7",
+      "sha256": "dbf245e549da952ed7271c82ebfa5afc81e9b0729387f926d421730fb69c8822",
+      "sheet": "Full-list"
+    }
+  ],
+  "processing": {
+    "software": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+    "command": "soffice --headless --convert-to xlsx",
+    "worksheet": "Full-list",
+    "fields": [
+      "gene",
+      "peptide",
+      "cleavage_site",
+      "nterm_ratio_l1_l4",
+      "substrate_p",
+      "quality_control_factor"
+    ],
+    "interpretation": "Extracted reported N-terminomics ratios; no inferential statistics or candidate ranking performed."
+  },
+  "records": [
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]ANQDTIFEGIGGPR",
+      "cleavage_site": "PGMP(435).(436)ANQDTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "8.699",
+      "substrate_p": "0",
+      "quality_control_factor": "6.5"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]GPMVSAQESQAQAILQQAR",
+      "cleavage_site": "AGSK(535).(536)GPMVSAQESQAQAILQQAR",
+      "nterm_ratio_l1_l4": "4.533",
+      "substrate_p": "0",
+      "quality_control_factor": "-3.06"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]QDTIFEGIGGPR",
+      "cleavage_site": "MPAN(437).(438)QDTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "4.359",
+      "substrate_p": "0",
+      "quality_control_factor": "-7.41"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]FEGIGGPR",
+      "cleavage_site": "QDTI(441).(442)FEGIGGPR",
+      "nterm_ratio_l1_l4": "3.774",
+      "substrate_p": "0",
+      "quality_control_factor": "9.83"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]SAQM[147.04]AGLDEK[272.20]SGLGSQVGLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "SRPF(189).(190)SAQMAGLDEKSGLGSQVGLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "3.533",
+      "substrate_p": "0",
+      "quality_control_factor": "0.77"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GLQGM[147.04]PGER",
+      "cleavage_site": "TGPP(756).(757)GLQGMPGER",
+      "nterm_ratio_l1_l4": "2.255",
+      "substrate_p": "0.001",
+      "quality_control_factor": "-0.13"
+    },
+    {
+      "file": "CLIPPER_ExpA_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]DTIFEGIGGPR",
+      "cleavage_site": "PANQ(438).(439)DTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "0.322",
+      "substrate_p": "0",
+      "quality_control_factor": "3.78"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]ANQDTIFEGIGGPR",
+      "cleavage_site": "PGMP(435).(436)ANQDTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "11.142",
+      "substrate_p": "0",
+      "quality_control_factor": "6.56"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]NEQGIQQLGLELGR",
+      "cleavage_site": "VSIY(120).(121)NEQGIQQLGLELGR",
+      "nterm_ratio_l1_l4": "5.441",
+      "substrate_p": "0",
+      "quality_control_factor": "-4.5"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]FEGIGGPR",
+      "cleavage_site": "QDTI(441).(442)FEGIGGPR",
+      "nterm_ratio_l1_l4": "4.495",
+      "substrate_p": "0",
+      "quality_control_factor": "9.71"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]VSAQESQAQAILQQAR",
+      "cleavage_site": "KGPM(538).(539)VSAQESQAQAILQQAR",
+      "nterm_ratio_l1_l4": "4.312",
+      "substrate_p": "0",
+      "quality_control_factor": "-1.19"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]QESQAQAILQQAR",
+      "cleavage_site": "MVSA(541).(542)QESQAQAILQQAR",
+      "nterm_ratio_l1_l4": "4.264",
+      "substrate_p": "0",
+      "quality_control_factor": "-0.13"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "GSQV(206).(207)GLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "3.583",
+      "substrate_p": "0",
+      "quality_control_factor": "-1.59"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]QDTIFEGIGGPR",
+      "cleavage_site": "MPAN(437).(438)QDTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "3.418",
+      "substrate_p": "0",
+      "quality_control_factor": "-5.27"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GAVGPLGPR",
+      "cleavage_site": "PGEP(699).(700)GAVGPLGPR",
+      "nterm_ratio_l1_l4": "3.411",
+      "substrate_p": "0",
+      "quality_control_factor": "-0.9"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]GPAGPMGLTGR",
+      "cleavage_site": "LALR(558).(559)GPAGPMGLTGR",
+      "nterm_ratio_l1_l4": "3.214",
+      "substrate_p": "0",
+      "quality_control_factor": "-0.44"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]GPMVSAQESQAQAILQQAR",
+      "cleavage_site": "AGSK(535).(536)GPMVSAQESQAQAILQQAR",
+      "nterm_ratio_l1_l4": "3.093",
+      "substrate_p": "0",
+      "quality_control_factor": "-0.04"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]TGFPGSAGR",
+      "cleavage_site": "PPGA(905).(906)TGFPGSAGR",
+      "nterm_ratio_l1_l4": "2.865",
+      "substrate_p": "0",
+      "quality_control_factor": "5.42"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]SGLGSQVGLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "LDEK(199).(200)SGLGSQVGLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "2.8",
+      "substrate_p": "0",
+      "quality_control_factor": "-3.23"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]SQVGLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "SGLG(203).(204)SQVGLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "2.781",
+      "substrate_p": "0",
+      "quality_control_factor": "-1.42"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GLQGM[147.04]PGER",
+      "cleavage_site": "TGPP(756).(757)GLQGMPGER",
+      "nterm_ratio_l1_l4": "2.729",
+      "substrate_p": "0",
+      "quality_control_factor": "0.67"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GLVPVVTGIR",
+      "cleavage_site": "KGEP(116).(117)GLVPVVTGIR",
+      "nterm_ratio_l1_l4": "2.609",
+      "substrate_p": "0.001",
+      "quality_control_factor": "-4.42"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]SAQM[147.04]AGLDEK[272.20]SGLGSQVGLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "SRPF(189).(190)SAQMAGLDEKSGLGSQVGLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "2.35",
+      "substrate_p": "0.002",
+      "quality_control_factor": "2.95"
+    },
+    {
+      "file": "CLIPPER_ExpB_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]DTIFEGIGGPR",
+      "cleavage_site": "PANQ(438).(439)DTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "0.531",
+      "substrate_p": "0.018",
+      "quality_control_factor": "3.76"
+    },
+    {
+      "file": "CLIPPER_ExpC_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GATGFPGSAGR",
+      "cleavage_site": "QGPP(903).(904)GATGFPGSAGR",
+      "nterm_ratio_l1_l4": "8.07",
+      "substrate_p": "0",
+      "quality_control_factor": "6.91"
+    },
+    {
+      "file": "CLIPPER_ExpC_L1-L4.xls",
+      "gene": "CO5A1_MOUSE",
+      "accession": "O88207",
+      "peptide": "n[145.11]ANQDTIFEGIGGPR",
+      "cleavage_site": "PGMP(435).(436)ANQDTIFEGIGGPR",
+      "nterm_ratio_l1_l4": "8.016",
+      "substrate_p": "0",
+      "quality_control_factor": "6.46"
+    },
+    {
+      "file": "CLIPPER_ExpC_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]TGFPGSAGR",
+      "cleavage_site": "PPGA(905).(906)TGFPGSAGR",
+      "nterm_ratio_l1_l4": "3.046",
+      "substrate_p": "0",
+      "quality_control_factor": "7.09"
+    },
+    {
+      "file": "CLIPPER_ExpC_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]GFPGSAGR",
+      "cleavage_site": "PGAT(906).(907)GFPGSAGR",
+      "nterm_ratio_l1_l4": "2.955",
+      "substrate_p": "0",
+      "quality_control_factor": "-0.2"
+    },
+    {
+      "file": "CLIPPER_ExpC_L1-L4.xls",
+      "gene": "CO5A2_MOUSE",
+      "accession": "Q3U962",
+      "peptide": "n[145.11]SAQMAGLDEK[272.20]SGLGSQVGLM[147.04]PGSVGPVGPR",
+      "cleavage_site": "SRPF(189).(190)SAQMAGLDEKSGLGSQVGLMPGSVGPVGPR",
+      "nterm_ratio_l1_l4": "2.501",
+      "substrate_p": "0.002",
+      "quality_control_factor": "2.24"
+    }
+  ]
+}
