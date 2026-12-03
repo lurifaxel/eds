@@ -3,7 +3,7 @@
 **Issue:** [#63](https://github.com/lurifaxel/eds/issues/63)  
 **Track:** T02  
 **Access date:** 2026-12-03  
-**Status:** Bounded feasibility assessment; independent review pending
+**Status:** Bounded feasibility assessment; independent critical review complete
 
 ## Question and decision
 
@@ -37,7 +37,7 @@ ORDER BY id;
 | MONDO:0019567 | Ehlers-Danlos syndrome, classic type, 1 | Definition attributes cause to COL5A1 mutation | true |
 | MONDO:0019568 | Ehlers-Danlos syndrome, classic type, 2 | Definition attributes cause to COL5A2 mutation | true |
 
-The dataset exposes `official_matrix_filter`, but the public card does not define its semantics. We do not interpret `true` as evidence that prediction scores were generated or released. The two subtype records describe gene attribution; they do not establish variant mechanism or haploinsufficiency.
+The dataset exposes `official_matrix_filter`, but the public card does not define its semantics. We do not interpret `true` as evidence that prediction scores were generated or released. The gene-attributed disease labels do not establish variant mechanism or haploinsufficiency. Their dataset flags do not classify them as MONDO or Orphanet subtypes.
 
 The `everycure/kg-edges` page describes 77,170,363 records and KGX-style relationships. Its current revision is `4b6fd25467fcb4499058024cc9da80514db8dd31`, versioned as Every Cure KG v0.15.0 plus ARPA 5.5 proteomics edges [S145]. The repository is tagged with a custom license. Every Cure documentation states CC-BY-4.0 for its integration work, while upstream source terms remain applicable [S7]. Each contributing edge would require provenance and license review before reuse.
 
@@ -69,7 +69,7 @@ query {
 | COL5A1 | ENSG00000130635 | 0.7584286590 |
 | COL5A2 | ENSG00000204262 | 0.7465896508 |
 
-The combined `drugAndClinicalCandidates` count was zero. Open Targets defines this widget using clinical reports linking drugs to diseases and drug mechanism-of-action links to targets [S147]. A zero result means no candidate was returned by this field for the queried disease term. It does not mean cEDS has no symptomatic care, experimental treatments, or drugs with indirect relevance.
+The combined `drugAndClinicalCandidates` count was zero. Open Targets describes this disease widget as a clinical-indication view of drugs with disease evidence [S149]. A zero result means no candidate was returned by this field for the queried disease term. It does not mean cEDS has no symptomatic care, experimental treatments, or drugs with indirect relevance.
 
 Evidence queries returned 208 cEDS-linked records for COL5A1 and 61 for COL5A2. The API returns 25 evidence rows by default. In those rows, the largest represented sources were EVA, Orphanet, ClinGen, Genomics England, and Gene2Phenotype; the COL5A2 preview also included one IMPC animal-model record. The evidence counts and source previews aggregate evidence under the generic cEDS term. They do not resolve variant class or prove that each record concerns COL5A1 haploinsufficiency. Exact evidence identifiers and source-specific details should be reviewed before any mechanistic inference.
 
@@ -90,4 +90,4 @@ These resources can support disease-term lookup, target context, and graph-based
 
 Do not expand this task into a full 77-million-edge download without a specific query and a feasible source-filtered access route. Reopen if Every Cure publishes inspectable drug-disease scores, the graph viewer supports efficient exact filtering, or a candidate relationship with traceable primary evidence is identified. Any future drug hypothesis requires cEDS-relevant cell context, direct target engagement, functional matrix endpoints, contrary evidence review, and safety assessment.
 
-No experiment, patient contact, or treatment recommendation was made. Independent scientific review remains pending before treating this feasibility conclusion as settled.
+No experiment, patient contact, or treatment recommendation was made. Independent critical review found no material error and prompted the clarifications recorded above. Qualified specialist review remains pending before experimental or clinical interpretation.
