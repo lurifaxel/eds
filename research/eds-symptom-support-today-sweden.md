@@ -20,13 +20,16 @@ If you want help today, use 1177 e-services to contact your health centre, or ca
 1. Read the 1177 EDS guide in Swedish. It is publicly accessible and explains common symptoms, care routes, self-management, and support [S150].
 2. Write down one main problem, when it occurs, and what it stops you doing. Add one practical goal, such as getting through a meal or walk with fewer interruptions. This note is a preparation aid, not a validated treatment.
 3. Notice how your usual sitting, walking, and task patterns relate to symptoms. Try a short recovery pause or a small workstation adjustment using items you already have. Keep what feels helpful and stop changes that worsen symptoms [S150].
-4. Continue movement that feels tolerable. Do not start an internet exercise routine or push through worsening pain based on this summary. Research supports individualized rehabilitation more than a universal exercise prescription [S153–S155, S157].
+4. If muscle tension is a problem, try a no-cost relaxation technique such as slow deep breathing or a brief relaxation exercise. 1177 also mentions a warm bath for relaxation and stiffness, if that is comfortable and safe for you [S150].
+5. If heat or cold usually helps your pain, 1177 suggests using it as a comfort measure. Stop if your skin becomes uncomfortable; avoid applying extreme temperatures directly to fragile or numb skin [S150].
+6. Continue movement that feels tolerable. Do not start an internet exercise routine or push through worsening pain based on this summary. Research supports individualized rehabilitation more than a universal exercise prescription [S153–S155, S157].
+7. If you already have comfortable shoes, check whether they feel supportive for your feet. 1177 suggests soft soles and arch support, while avoiding high heels [S150].
 
 ### This week, if symptoms interfere with daily life
 
 1. Contact your health centre through [1177](https://www.1177.se/) and describe the main functional problem. Ask whether physiotherapy or occupational therapy assessment could help with your symptoms or daily setup [S150, S153].
 2. Ask for the current fee and referral rules in your region before booking. Public healthcare access does not mean every appointment or assistive device is free [S160–S161].
-3. If an assistive device may help, request an assessment rather than buying or borrowing a brace or mobility aid without advice. A prescriber can assess need; regional and municipal choices, costs, and pathways differ [S158–S159].
+3. If an assistive device may help, request an assessment rather than buying or borrowing a brace or mobility aid without advice. A prescriber can assess need; regional and municipal choices, costs, and pathways differ [S160–S161].
 4. If pain, fatigue, sleep, or emotional strain is the main barrier, ask what support your region offers. 1177 mentions physiotherapy, aids, counselling, and symptom-directed medicines. Medication choices require individualized clinical advice [S150].
 
 ### If you have or may have vascular EDS
@@ -43,7 +46,7 @@ Do not assume general hypermobility advice applies to vascular EDS. Swedish Soci
 | Region- or municipality-provided rehabilitation | A clinician can assess whether physiotherapy or occupational therapy is appropriate. | Visits and aid assessments may have fees. Check the current local patient-fee page. |
 | Assistive devices | Some devices are loaned without a device charge in some regions. | Eligibility, provider, assessment fees, and municipal charges vary. A free loan is not guaranteed nationally. |
 
-In Västra Götaland, 1177 says a referral is not needed for an assessment of mobility-aid needs through listed rehabilitation services. It also says device loans are generally free, while appointment fees may apply [S159]. This is a regional example, not a national rule.
+In Västra Götaland, 1177 says a referral is not needed for an assessment of mobility-aid needs through listed rehabilitation services. It also says device loans are generally free, while appointment fees may apply [S161]. This is a regional example, not a national rule.
 
 ## Evidence and important limits
 
@@ -51,7 +54,7 @@ In Västra Götaland, 1177 says a referral is not needed for an assessment of mo
 
 A 2022 systematic review included ten exercise or rehabilitation studies with 330 participants. All participants had HSD or hEDS, despite the review's broader EDS framing. Five studies were randomized trials; only two had low risk of bias. The authors saw possible benefits but called for larger, more rigorous studies [S157]. These findings do not establish benefit or safety for every EDS subtype.
 
-A Swedish quality-registry study included 406 EDS or HSD cases in interdisciplinary pain rehabilitation. At one year, changes in quality of life, mental health, and fatigue were not significantly different from other diagnostic groups [S154]. This observational comparison does not show that rehabilitation is ineffective. It means this study cannot promise a distinct average benefit for EDS or HSD.
+A Swedish quality-registry study included 406 EDS or HSD cases in interdisciplinary pain rehabilitation. At one year, changes in quality of life, mental health, and fatigue were not significantly different from other diagnostic groups [S158]. This observational comparison does not show that rehabilitation is ineffective. It means this study cannot promise a distinct average benefit for EDS or HSD.
 
 A psychological-intervention review found six studies. Most interventions included physiotherapy, and the review noted a lack of larger randomized trials [S159]. Pain support should not imply that pain is imagined or purely psychological. It may offer another way to address coping, sleep, or distress alongside physical and medical care.
 
