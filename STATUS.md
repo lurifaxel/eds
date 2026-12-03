@@ -148,7 +148,7 @@ No patient contact, prescribing, or clinical intervention occurred. Trial status
 
 ## Cross-track evidence synthesis
 
-The [cross-track synthesis](research/cross-track-evidence-synthesis.md) integrates existing evidence across T01–T05. It distinguishes direct cEDS cell evidence from adjacent models and computational data. No intervention ranking or track-score change follows. It identifies genotype-confirmed donor cells and qualified collagen V assays as shared blockers. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked. The missing miR-29 CLIP table and unverified cell-access leads remain documented in closed issues [#39](https://github.com/lurifaxel/eds/issues/39) and [#48](https://github.com/lurifaxel/eds/issues/48). No outreach, experiments, or new issue were created.
+The [cross-track synthesis](research/cross-track-evidence-synthesis.md) integrates existing evidence across T01–T05. It distinguishes direct cEDS cell evidence from adjacent models and computational data. No intervention ranking or track-score change follows. It identifies genotype-confirmed donor cells and qualified collagen V assays as shared blockers. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked. The missing miR-29 CLIP table remains documented in closed issue [#39](https://github.com/lurifaxel/eds/issues/39). Unverified cell-access leads remain documented in closed issue [#48](https://github.com/lurifaxel/eds/issues/48). No outreach, experiments, or new issue were created.
 
 Resume on authorized cell access, public targetome data, independent genotype-defined samples, or perturbation datasets with direct collagen V measurements and suitable metadata. Avoid broad searches without such a lead.
 
