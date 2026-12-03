@@ -110,8 +110,7 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) has a reviewed public-source collaboration brief; current cell access and assay capability remain unverified.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
 
-- Unblocked P1 tasks #44 and #45 remain. Compare their expected information gain before selection.
-- [#47](https://github.com/lurifaxel/eds/issues/47) has a bounded adult reversibility assessment in progress; no direct adult cEDS restoration study was verified.
+- [#47](https://github.com/lurifaxel/eds/issues/47) has a bounded assessment in open [PR #53](https://github.com/lurifaxel/eds/pull/53). No reviewed direct adult cEDS restoration study was found.
 - [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
 - [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
 
