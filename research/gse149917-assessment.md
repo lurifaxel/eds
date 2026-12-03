@@ -1,10 +1,10 @@
 # GSE149917 IL-33 siRNA array assessment
 
-Issue [#59](https://github.com/lurifaxel/eds/issues/59). Analysis plan was committed before inspecting target values. Independent critical review is pending. This is a descriptive reanalysis, not an independent replication.
+Issue [#59](https://github.com/lurifaxel/eds/issues/59). Analysis plan was committed before inspecting target values. Independent critical review reproduced all 11 probe differences and found no material errors. It noted that replicate pairing is unclear. This is a descriptive reanalysis, not an independent replication.
 
 ## Verified design and sources
 
-GSE149917 is the human dermal fibroblast series associated with Gatti et al. (2021). The GEO series matrix contains 12 HumanHT-12 v4 arrays on GPL10904: three IL33 siRNA and three scrambled-control samples under IFN-γ, and the same counts under IFN-γ plus TGF-β. The series matrix confirms the sample labels and processed expression values. The paper states that normal dermal fibroblasts from at least two donors were pooled. The arrays therefore do not provide independent donor-level replication.
+GSE149917 is the human dermal fibroblast series associated with Gatti et al. (2021). The GEO series matrix contains 12 HumanHT-12 v4 arrays on GPL10904: three IL33 siRNA and three scrambled-control samples under IFN-γ, and the same counts under IFN-γ plus TGF-β. The series matrix confirms the sample labels and processed expression values. The paper states that normal dermal fibroblasts from at least two donors were pooled. The arrays therefore do not provide independent donor-level replication. Although replicate labels `rep1`–`rep3` align across treatments, GEO does not establish whether those labels indicate matched or blocked samples. The descriptive analysis does not assume pairing.
 
 The paper describes 24 hours of cytokine stimulation after 12 hours of siRNA transfection. GEO processing metadata state BeadStudio v2 and quantile normalization. They do not state a log transform. The analysis retains the submitted processed intensity scale and makes no inferential claims.
 
@@ -49,8 +49,7 @@ Run `python3 scripts/analyze_gse149917.py` from the repository root. The script 
 
 ## Next steps
 
-1. Obtain independent critical review of source interpretation, mapping, script logic, and conclusions.
-2. Preserve this result as preliminary RNA evidence only; do not change candidate or portfolio priorities.
-3. Revisit IL-33 only if genotype-confirmed fibroblast experiments include donor-level replication, target engagement, assembled and secreted collagen V, matrix deposition and function, plus fibrosis-related tradeoff endpoints.
+1. Preserve this result as preliminary RNA evidence only; do not change candidate or portfolio priorities.
+2. Revisit IL-33 only if genotype-confirmed fibroblast experiments include donor-level replication, target engagement, assembled and secreted collagen V, matrix deposition and function, plus fibrosis-related tradeoff endpoints.
 
-No laboratory experiment or patient-facing work was performed. Specialist review remains required before experimental prioritization or efficacy claims.
+No laboratory experiment or patient-facing work was performed. Independent AI critical review is complete; its replicate-pairing caveat is recorded above. Specialist review remains required before experimental prioritization or efficacy claims.
