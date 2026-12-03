@@ -304,3 +304,11 @@
 - **Limitations:** Full 8,192-token inference was not attempted. Quantized accuracy is unbenchmarked. Compound exposure and split membership remain unverified in the inspected report and pinned repository [S224–S226].
 - **Review:** Independent review caught the baseline-only interpretation and L1000 gene-coverage nuance. It also narrowed overlap claims to inspected sources. The report and machine-readable result were corrected; inference was not rerun.
 - **Next actions:** Reopen benchmark work only with a matched decoder, held-out perturbations, verified training overlap, and adequate compute. Transcript prediction cannot establish functional collagen V or clinical efficacy.
+
+## D032: Pause the research loop until a documented blocker changes, 2026-12-03
+
+- **Decision:** Stop this research cycle after closing #79. No unblocked issue currently offers stronger information gain than its effort.
+- **Evidence:** The [status handover](../STATUS.md#research-loop-handover) lists the open blocked and parked issues. The CellGemma assessment found no assay-matched decoder or verifiable GSE167128 compound split status.
+- **Priority effect:** No track scores or issue priorities change. No new issue was created because remaining work repeats completed audits or depends on unavailable resources.
+- **Resume triggers:** Human-access responses for #70 and #71; qualified cells, assays, resources, or specialist review for #36–#38; new cis-regulatory data for #74; or an identifiable dataset for #3.
+- **Review:** No scientific claim changed in this queue reassessment. Existing blockers remain as recorded in GitHub.

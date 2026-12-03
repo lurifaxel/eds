@@ -204,3 +204,11 @@ The CellGemma technical report describes cross-screen chemical holdout harmoniza
 The observed 15-minute process was an idle directory search for DESeq2, not a running analysis. It used zero CPU and about 2.8 MB RSS; it was stopped. No R analysis or CellGemma inference was active before this task.
 
 The GSE167128 singleton guard passed a focused R check. Seven single-replicate conditions remain unevaluable. Existing model, contrast, and progress caches remain intact; no prespecified statistical method changed.
+
+## Research loop handover
+
+No unblocked operational issue remains after #79. Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding.
+
+Issues #1 and #2 are parked historical audits. Resume them only when new records or a concrete analysis need changes their value. Do not repeat their broad searches.
+
+Resume the highest-priority blocked issue when its documented trigger changes. A CellGemma benchmark also requires a matched decoder, adequate compute, and verifiable perturbation overlap. No new issue was justified during this bounded reassessment.
