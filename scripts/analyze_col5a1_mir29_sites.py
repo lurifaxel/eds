@@ -120,9 +120,9 @@ def genome_position_to_transcript(position, exons, strand):
     return None
 
 
-def map_site(site, cds_length, exons, strand):
-    c_start = cds_length + site["utr_start_1based"]
-    c_end = cds_length + site["utr_end_1based"]
+def map_site(site, cds_start_0based, cds_length, exons, strand):
+    c_start = cds_start_0based + cds_length + site["utr_start_1based"]
+    c_end = cds_start_0based + cds_length + site["utr_end_1based"]
     genomic = [
         transcript_position_to_genome(position, exons, strand)
         for position in range(c_start, c_end + 1)
@@ -183,11 +183,14 @@ def fetch_transcripts(base, expected_release=None):
                     raise ValueError(f"Could not uniquely locate CDS in cDNA: {transcript_id}")
                 utr3 = cdna[cds_start + len(cds):]
                 sites = [
-                    map_site(site, len(cds), transcript["Exon"], gene["strand"])
+                    map_site(
+                        site, cds_start, len(cds), transcript["Exon"], gene["strand"]
+                    )
                     for site in scan_seed_sites(utr3)
                 ]
                 row.update({
                     "cdna_length": len(cdna),
+                    "cds_start_0based": cds_start,
                     "cds_length": len(cds),
                     "utr3_length": len(utr3),
                     "exons": [
@@ -278,7 +281,9 @@ def read_polyasite_atlas(path, genes):
                 )
                 if cpos is None:
                     continue
-                utr_position = cpos - transcript["cds_length"]
+                utr_position = (
+                    cpos - transcript["cds_start_0based"] - transcript["cds_length"]
+                )
                 if not 1 <= utr_position <= transcript["utr3_length"]:
                     continue
                 site["transcript_positions"] = site.get("transcript_positions", {})
