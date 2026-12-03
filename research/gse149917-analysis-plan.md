@@ -16,7 +16,7 @@ Primary targets: COL5A1 and COL5A2. Target engagement: IL33. Context markers: CO
 
 ## Processing and contrasts
 
-Use the GEO series matrix as the primary input if its processing scale is documented. Record its URL, retrieval time, size, and SHA-256. Retrieve GPL10904 annotation and archive its URL and hash. Use raw IDAT files only if processed values or annotation are inadequate, and document the reason before processing.
+Use the GEO series matrix as the primary input if its processing scale is documented. Record its URL, retrieval time, size, and SHA-256. The expected FTP annotation URL returned HTTP 404 during scoping. Use the official GPL10904 SOFT platform record instead, and archive its URL and hash. Use raw IDAT files only if processed values or annotation are inadequate, and document the reason before processing.
 
 Compare siRNA versus scrambled controls separately within IFN-γ and IFN-γ plus TGF-β. Report per-sample probe values, group means, sample standard deviations, and descriptive differences. Keep probes separate. Report the difference between context-specific effects as descriptive only. Do not pool cytokine contexts or infer donor-level uncertainty.
 
