@@ -135,3 +135,9 @@ Qualified human review is required before validated efficacy claims or clinical 
 Issue [#59](https://github.com/lurifaxel/eds/issues/59) now has a reproducible descriptive analysis in [the assessment](research/gse149917-assessment.md). GEO's 12 human dermal fibroblast arrays contain three siRNA and three scrambled-control samples in each cytokine context. The series directly measures COL5A1 and COL5A2. The platform labels CXCL8 as IL8; the alias mapping is verified and recorded.
 
 Collagen V transcript differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β, with substantial variability. The arrays use pooled normal fibroblasts and provide no donor-level inference or functional collagen measurements. No candidate ranking or priority change follows. Independent critical review reproduced all 11 differences and found no material errors. Replicate pairing remains unclear and is not assumed. PR #60 merged and closed #59 as a bounded analysis task. A follow-up correction records the paper’s unresolved cytokine-exposure timing discrepancy. No lab experiment occurred.
+
+## Queue reassessment after GSE149917
+
+The open issue queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) require verified models, assay qualification, resources, or specialist review. Issues [#1–#3](https://github.com/lurifaxel/eds/issues/1) are parked, confounded, or limited to a broad LINCS audit already deferred. No new issue was opened because no higher-information unblocked question emerged from this bounded review.
+
+Resume on new authorized cell access, public targetome data, independent contemporaneous genotype-defined samples, or another specific perturbation dataset with suitable metadata and direct collagen V measurement. Avoid repeating broad searches without such a lead.
