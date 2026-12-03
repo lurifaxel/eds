@@ -32,6 +32,15 @@ The first rank assumes a blocker and endogenous site assay can be qualified. Bot
 
 A [2026 COL5A1 report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/) found normal and 139-base pseudoexon-containing products for c.1774-95C>T in a mutant minigene. A frameshift was predicted. Patient fibroblast RNA and protein were unavailable, so a null mechanism is unconfirmed. An ASO was not tested. This variant makes splice correction a concrete conditional lead, not a validated patient-cell target. It could outrank the general site-blocker experiment if an eligible donor and assays become available.
 
+### Public sequencing data check
+
+The article links sequencing data to [BioProject PRJNA1356708](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1356708). NCBI SRA metadata list three public runs named proband, father, and mother: SRR35934443, SRR35934442, and SRR35934441. Their libraries are PCR-selected genomic amplicons, not RNA libraries. Each run contains one spot and 143 or 144 bases. These reads do not provide patient RNA-splicing evidence or establish endogenous pseudoexon inclusion. No sequence files were downloaded or reanalyzed. Metadata were retrieved from NCBI E-utilities on 2026-12-03; see source S139.
+
+Reproduce the metadata check with these NCBI E-utilities calls:
+
+- [SRA search](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1356708&retmode=json)
+- [Record summary](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&id=41366059,41366058,41366057&retmode=json)
+
 An [independent COL7A1 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/) found an unintended out-of-frame splice product after an exon-targeting oligonucleotide in normal fibroblasts. Check unexpected isoforms and both alleles rather than only the intended product.
 
 ## What the evidence can and cannot distinguish
