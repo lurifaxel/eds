@@ -110,9 +110,9 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a completed bounded assessment merged in [PR #46](https://github.com/lurifaxel/eds/pull/46). Issue #42 is closed. Issues #36 and #38 remain prerequisites for experimental dose-response work.
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
-- [#8](https://github.com/lurifaxel/eds/issues/8) is closed after the completed assessment in [PR #51](https://github.com/lurifaxel/eds/pull/51); no candidate advanced.
+- [#8](https://github.com/lurifaxel/eds/issues/8) is closed. Its assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). No candidate advanced.
 - [#47](https://github.com/lurifaxel/eds/issues/47) and [#48](https://github.com/lurifaxel/eds/issues/48) are closed. Their assessments merged in PRs #53 and #52. Cell access and assay capability remain unverified.
-- Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
+- Issues #36, #37, and #38 remain blocked.
 
 - [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
 - [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
