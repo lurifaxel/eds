@@ -80,7 +80,7 @@ The [issue #43 assessment](research/matrix-compensation-assessment.md) found cel
 
 ## Collagen V maturation and preservation
 
-The [#44 assessment](research/collagen-maturation-preservation.md) retains processing as a baseline assay question. Mouse skin and IPF lung fibroblast data do not establish a processing defect or intervention direction in cEDS. Independent critical review found no material error and prompted subtype and ratio-attribution clarifications. The PXD022179 extraction handles sparse worksheet columns and still returns 29 COL5A1/COL5A2 records. Draft [PR #49](https://github.com/lurifaxel/eds/pull/49) awaits human review. No experiment or drug ranking was performed.
+The [#44 assessment](research/collagen-maturation-preservation.md) retains processing as a baseline assay question. Mouse skin and IPF lung fibroblast data do not establish a processing defect or intervention direction in cEDS. Independent critical review found no material error and prompted subtype and ratio-attribution clarifications. The PXD022179 extraction handles sparse worksheet columns and still returns 29 COL5A1/COL5A2 records. [PR #49](https://github.com/lurifaxel/eds/pull/49) is ready for human review. No experiment or drug ranking was performed.
 
 ## Next actions
 
