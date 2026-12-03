@@ -138,6 +138,6 @@ Collagen V transcript differences are near zero under IFN-γ alone and positive 
 
 ## Queue reassessment after GSE149917
 
-The open issue queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) require verified models, assay qualification, resources, or specialist review. Issues [#1–#3](https://github.com/lurifaxel/eds/issues/1) are parked, confounded, or limited to a broad LINCS audit already deferred. Issue [#63](https://github.com/lurifaxel/eds/issues/63) tracks the bounded public-database assessment in [the report](research/public-repurposing-data-assessment.md). Independent critical review is complete. Its access limitation remains documented; the issue will close after integration.
+The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked by models, assays, resources, or specialist review. Issues [#1–#3](https://github.com/lurifaxel/eds/issues/1) remain parked or deferred. Issue [#63](https://github.com/lurifaxel/eds/issues/63) closed after [PR #64](https://github.com/lurifaxel/eds/pull/64) merged. Its assessment documents public data coverage and the incomplete graph-edge search. No priorities changed.
 
 Resume on authorized cell access, public targetome data, independent genotype-defined samples, or perturbation datasets with direct collagen V measurements and suitable metadata. Avoid broad searches without such a lead.
