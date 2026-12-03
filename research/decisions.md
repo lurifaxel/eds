@@ -174,4 +174,4 @@
 - **Uncertainty:** No reviewed study restored functional collagen V after an established cEDS-like adult tissue defect. This bounded search does not prove that no such study exists.
 - **Priority effect:** No track scores changed. Keep #47 complete as a literature assessment; #36 remains blocked by validated cells and assays.
 - **Alternative:** Adult matrix remodeling may still improve selected functions without restoring developmental architecture.
-- **Review:** Independent critical review is pending. Qualified specialist review remains needed before experimental interpretation.
+- **Review:** Independent AI review corrected wording for the inducible biallelic-deletion group and found no other material errors. Qualified specialist review remains needed before experimental interpretation.
