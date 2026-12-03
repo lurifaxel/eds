@@ -264,3 +264,13 @@
 - **Priority effect:** No track or issue priority changes. vEDS vascular-event prevention is distinct from cEDS/hEDS symptom care and does not demonstrate pain/function treatment.
 - **Limitations:** The review is bounded and not a systematic guideline review. Evidence is subtype-skewed; many symptom treatments are extrapolated. No clinical advice or treatment was provided.
 - **Next actions:** The bounded synthesis is complete. Seek qualified Swedish clinical review before adapting its access summary into local clinical guidance.
+
+## D028: Complete the cross-track evidence synthesis without advancing candidates, 2026-12-03
+
+- **Decision:** Complete the bounded synthesis in issue #67. Do not rank or advance a disease-modifying intervention from the reviewed evidence.
+- **Evidence:** The [cross-track synthesis](cross-track-evidence-synthesis.md) separates direct cEDS evidence from adjacent human cells, animal models, and computational observations. It distinguishes restoration from compensation and records negative or conflicting findings.
+- **Priority effect:** No track allocation scores change. T01 and T03 retain experimental relevance after shared model and assay gates. T02 remains data-gated. T04 remains variant-specific. T05 remains exploratory.
+- **Information value:** Model provenance and functional assay qualification have the highest cross-track value. Existing #36–#38 track those blockers. Existing #39 and #48 track missing CLIP evidence and unverified cell access.
+- **Review:** Independent AI review identified citation mismatches and requested context for conflicting miR-29 mouse findings. Citations and wording were corrected. The reviewer found no other material issue with the synthesis, model distinctions, or assay gates. Qualified human review remains required before experimental work or efficacy claims.
+- **Limitations:** No new literature search, dataset analysis, source retrieval, outreach, or laboratory experiment was performed. The synthesis inherits limitations from its source assessments.
+- **Next actions:** Integrate the report and close #67 as a bounded synthesis. Resume experimental planning only when cell access and assay qualification blockers change. No new issue was needed because existing issues track these dependencies.

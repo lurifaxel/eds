@@ -113,7 +113,7 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
 - [#8](https://github.com/lurifaxel/eds/issues/8) is closed. Its assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). No candidate advanced.
 - [#47](https://github.com/lurifaxel/eds/issues/47) and [#48](https://github.com/lurifaxel/eds/issues/48) are closed. Their assessments merged in PRs #53 and #52. Cell access and assay capability remain unverified.
-- After #39 closes, no unblocked P0/P1 task remains. Issues #1 and #2 are parked at P2. Issues #3 and #36–#38 remain blocked.
+- After #67 integration, no unblocked P0/P1 task remains. Issues #1 and #2 are parked at P2. Issues #3 and #36–#38 remain blocked.
 
 - [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
 - [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
@@ -145,5 +145,9 @@ The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github
 Issue [#65](https://github.com/lurifaxel/eds/issues/65) is a P0 supportive-care task, labeled T03 for cross-cutting functional support. The [first guide](research/eds-symptom-support-today-sweden.md) covers no-purchase ideas and public access. The user clarified that cost is not a limit. The expanded [symptom treatment landscape](research/eds-symptom-treatment-landscape-sweden.md) now covers prescription, off-label, procedural, and experimental care. It distinguishes cEDS, hEDS/HSD, and vEDS evidence. Independent AI review found no material access or treatment claim error. The report now states ARCADE's event counts and hypotension harms, and clarifies that vEDS prevention trials do not establish pain or function treatment. A qualified Swedish clinician has not reviewed it. It remains general research information, not an official care pathway or individual treatment plan.
 
 No patient contact, prescribing, or clinical intervention occurred. Trial status and Swedish access details are date-sensitive. Any adaptation into local clinical guidance needs qualified Swedish review.
+
+## Cross-track evidence synthesis
+
+The [cross-track synthesis](research/cross-track-evidence-synthesis.md) integrates existing evidence across T01–T05. It distinguishes direct cEDS cell evidence from adjacent models and computational data. No intervention ranking or track-score change follows. It identifies genotype-confirmed donor cells and qualified collagen V assays as shared blockers. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked. The missing miR-29 CLIP table and unverified cell-access leads remain documented in closed issues [#39](https://github.com/lurifaxel/eds/issues/39) and [#48](https://github.com/lurifaxel/eds/issues/48). No outreach, experiments, or new issue were created.
 
 Resume on authorized cell access, public targetome data, independent genotype-defined samples, or perturbation datasets with direct collagen V measurements and suitable metadata. Avoid broad searches without such a lead.
