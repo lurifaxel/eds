@@ -34,7 +34,7 @@ The Ehlers-Danlos Society describes annual clinical and basic-science grant call
 
 The Society's Research Inner Circle describes periodic opportunities for researchers to present proposals to supporters. This is a potential future route, not a currently verified award or guaranteed funding source. [S124](../registries/sources.csv)
 
-Coriell ordering requires institutional review of the sample-specific terms and intended use. The NIGMS repository describes an institutional MTA and research-intent process. ATCC's MTA limits use to research and restricts transfer; commercial or service use can require additional permission. Sample-specific donor consent and secondary-use permissions remain unknown from public catalog pages. [S118, S119, S122](../registries/sources.csv)
+Coriell ordering requires institutional review of the sample-specific terms and intended use. The NIGMS repository describes an institutional MTA and research-intent process. ATCC's MTA limits use to research and restricts transfer; commercial or service use can require additional permission. Sample-specific donor consent and secondary-use permissions remain unknown from public catalog pages. [S112–S115, S118–S119](../registries/sources.csv)
 
 The existing [assay feasibility brief](assay-feasibility.md) contains UAB TEM rate anchors and the staged pilot proposal. Those published rates are not a total budget. Cell acquisition, assay development, staff time, standards, shipping, ethics, and specialist review remain unquoted. Do not infer a feasible total from core prices alone.
 
