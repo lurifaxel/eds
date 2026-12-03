@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from analyze_col5a1_mir29_sites import (
     genome_position_to_transcript,
+    map_site,
     read_polyasite_atlas,
     scan_seed_sites,
     transcript_position_to_genome,
@@ -42,6 +43,12 @@ class CoordinateTests(unittest.TestCase):
         self.assertEqual(genome_position_to_transcript(401, minus, -1), 4)
         self.assertIsNone(genome_position_to_transcript(150, plus, 1))
 
+    def test_seed_site_mapping_includes_five_prime_utr(self):
+        exons = [{"start": 100, "end": 149}]
+        mapped = map_site({"utr_start_1based": 10, "utr_end_1based": 16}, 5, 20, exons, 1)
+        self.assertEqual(mapped["cdna_start_1based"], 35)
+        self.assertEqual(mapped["genomic_segments_1based"], [[134, 140]])
+
 
 class PolyASiteTests(unittest.TestCase):
     def test_retains_skin_supported_polyadenylation_sites_in_utr(self):
@@ -52,6 +59,7 @@ class PolyASiteTests(unittest.TestCase):
                 "transcripts": [{
                     "transcript_id": "ENST_TEST",
                     "has_translation": True,
+                    "cds_start_0based": 5,
                     "cds_length": 20,
                     "utr3_length": 20,
                     "exons": [{"start": 100, "end": 149}],
@@ -68,8 +76,8 @@ class PolyASiteTests(unittest.TestCase):
                 output.write(row)
             sites = read_polyasite_atlas(path, genes)["COL5A1"]
         self.assertEqual(len(sites), 1)
-        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["utr3_position_1based"], 11)
-        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["relative_to_seed_sites"], ["overlaps"])
+        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["utr3_position_1based"], 6)
+        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["relative_to_seed_sites"], ["upstream"])
 
 
 if __name__ == "__main__":
