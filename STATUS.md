@@ -96,7 +96,7 @@ The bounded [#8 assessment](research/regenerative-mechanisms-assessment.md) foun
 
 ## Adult reversibility
 
-The [#47 assessment](research/adult-reversibility-assessment.md) found no reviewed experiment restoring functional collagen V after established cEDS-like adult tissue dysfunction. Recent mouse studies show tissue-specific effects of adult Col5a1 reduction, not rescue. Acute wound improvement and analogous collagen IV or young OI models do not establish adult cEDS reversal. No track scores changed. Independent critical review is pending.
+The [#47 assessment](research/adult-reversibility-assessment.md) found no reviewed experiment restoring functional collagen V after established cEDS-like adult tissue dysfunction. Recent mouse studies show tissue-specific effects of adult Col5a1 reduction, not rescue. Acute wound improvement and analogous collagen IV or young OI models do not establish adult cEDS reversal. No track scores changed. Independent AI review corrected a genotype label and found no other material errors. Qualified specialist review remains pending.
 
 ## Next actions
 

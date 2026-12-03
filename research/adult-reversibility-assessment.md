@@ -25,7 +25,7 @@ In the same study, inducible adult knockdown began at day 120. Whole-tendon elas
 
 ### Adult maintenance results differ by tendon and endpoint
 
-In female mice, inducible Col5a1 reduction began at day 120 in patellar tendon. At day 150, the null group showed altered fibril-size distributions and reduced maximum load and stress. Sub-failure stiffness and modulus did not change. The authors estimated about a 48% RNA reduction in the null group, but did not measure collagen V protein. TEM used four samples per group. [S126](../registries/sources.csv)
+In female mice, inducible Col5a1 reduction began at day 120 in patellar tendon. At day 150, the inducible biallelic-deletion group showed altered fibril-size distributions and reduced maximum load and stress. Sub-failure stiffness and modulus did not change. The authors estimated about a 48% Col5a1 RNA reduction in that group, but did not measure collagen V protein. TEM used four samples per group. [S126](../registries/sources.csv)
 
 This finding differs from the smaller whole-tendon mechanical changes in the male supraspinatus study. The studies differ in tendon site, sex, regional loading, genotype, endpoints, and follow-up. The results are not directly contradictory. Together, they show that adult collagen V dependence may vary by tissue and measurement.
 
@@ -73,4 +73,4 @@ No new dataset analysis, experiment, or treatment ranking was performed. No cand
 
 ## Independent review
 
-Independent critical review is pending. The 2026 tendon studies are recent and use distinct models. A reviewer should check their methods, effect interpretation, and the cross-study comparison before integration.
+Independent AI review requested clearer genotype wording for the inducible biallelic-deletion group. This correction is incorporated. The review found no other material errors. Qualified specialist review remains pending.
