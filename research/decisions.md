@@ -228,3 +228,12 @@
 - **Priority effect:** None. No candidate ranking, disease-model inference, or portfolio reprioritization.
 - **Review:** Independent AI review reproduced all 11 differences and found no material errors. It noted that aligned replicate labels do not establish matched or blocked samples. Qualified specialist review remains required before experimental advancement.
 - **Next review:** Reassess after review or after genotype-confirmed donor-level data include target engagement and functional matrix endpoints.
+
+## D024: Keep public repurposing databases as context, not a candidate-ranking source, 2026-12-03
+
+- **Decision:** Complete the bounded #63 audit without producing a drug shortlist or changing T02 priority.
+- **Evidence:** Every Cure's public disease list contains generic cEDS and COL5A1/COL5A2-annotated records. Its enumerated public release products include disease/drug lists and a knowledge graph, but no inspectable MATRIX drug-disease prediction scores. Open Targets returns direct target associations for COL5A1 and COL5A2 under generic cEDS and no linked candidates in `drugAndClinicalCandidates` (E83).
+- **Limitations:** The Every Cure KG has 77.17 million edges. Its viewer index was loading and exact disease filtering timed out, so graph membership remains unassessed. Open Targets scores summarize evidence heuristically and are not confidence, efficacy, or drug-repurposing scores. The cEDS disease term does not resolve COL5A1 haploinsufficiency from other mechanisms.
+- **Priority effect:** No track score or issue priority changes. The evidence does not justify ranking compounds. Keep #1 and #2 parked unless a specific, inspectable score release or traceable graph relationship becomes available.
+- **Alternatives and next actions:** Reopen after a public MATRIX score release, reliable exact filtering of KG edges, or a candidate relationship with traceable primary evidence. Require cEDS-relevant target engagement and functional matrix endpoints before experimental advancement.
+- **Review:** Independent scientific review is required before integration. No KG download, drug shortlist, experiment, or patient-facing recommendation was made.
