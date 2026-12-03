@@ -106,7 +106,7 @@ The [#47 assessment](research/adult-reversibility-assessment.md) found no review
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
 
-- #39 access assessment is complete in [PR #55](https://github.com/lurifaxel/eds/pull/55). Resume only if target data or an authorized response arrive. #41 is closed.
+- #39 access assessment is complete in [PR #55](https://github.com/lurifaxel/eds/pull/55). Resume only if target data or an authorized response arrive. The #41 cross-check is documented in [PR #56](https://github.com/lurifaxel/eds/pull/56); issue #41 is closed.
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a completed bounded assessment merged in [PR #46](https://github.com/lurifaxel/eds/pull/46). Issue #42 is closed. Issues #36 and #38 remain prerequisites for experimental dose-response work.
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
