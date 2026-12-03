@@ -14,7 +14,7 @@ This evidence is insufficient to nominate a restoration intervention. GTEx parti
 | --- | --- | --- |
 | [GTEx V8, V10, and V11 API](https://gtexportal.org/api/v2/redoc) | Versioned gene search and significant single-tissue cis-eQTL associations. The current targeted query covered cultured fibroblasts, suprapubic skin, and sun-exposed lower-leg skin. | Public summary-level associations. V10 and V11 share WGS variant data and are not independent biological replication. V8/V10/V11 may differ in cohort and analysis; treat as release comparison. |
 | [GTEx datasets](https://gtexportal.org/home/datasets/) and [tissue summary](https://gtexportal.org/home/tissueSummaryPage) | V10 lists 649 cultured fibroblast samples, 649 suprapubic skin samples, and 751 sun-exposed lower-leg skin samples. | Tissue totals are not the eQTL effective sample count for each gene. Raw sequencing and full donor metadata are controlled access. |
-| [eQTL Catalogue GENCORD, QTS000012](https://www.ebi.ac.uk/eqtl/Studies/) and [primary source table](https://doi.org/10.7554/eLife.00523.012) | Release 7 metadata identify fibroblast dataset QTD000100 with 186 samples. The paper reports primary umbilical-cord fibroblasts and 183 post-QC samples for eQTL analysis. Its source table includes one COL5A1 exon-unit association at 10% FDR. | Healthy neonatal cells are adjacent evidence, not cEDS cells. The full association file is 3,482,845,425 bytes. Its public tabix index enables regional retrieval without downloading the full file. The regional all-association query remains pending. |
+| [eQTL Catalogue GENCORD, QTS000012](https://www.ebi.ac.uk/eqtl/Studies/) and [primary source table](https://doi.org/10.7554/eLife.00523.012) | Release 7 metadata identify fibroblast dataset QTD000100 with 186 samples. The paper reports primary umbilical-cord fibroblasts and 183 post-QC samples for eQTL analysis. Its source table includes one COL5A1 exon-unit association at 10% FDR. | Healthy neonatal cells are adjacent evidence, not cEDS cells. The full association file is 3,482,845,425 bytes. A public tabix index is listed, but the regional query failed in this environment. |
 
 The GENCORD sample counts differ because catalogue metadata describe the expression dataset while the paper reports the smaller post-QC eQTL analysis set. They should not be treated as conflicting estimates of the same analysis stage.
 
@@ -37,6 +37,14 @@ The three lead variants differ. Their similar positive normalized effect estimat
 The original GENCORD Table 1 source data list **rs11103033** against a COL5A1 exon unit in 183 primary umbilical-cord fibroblast samples. This is not necessarily a total-gene expression association. The row identifies Ensembl gene ENSG00000130635.10 and merged-exon coordinates 137,620,516–137,620,653. It reports hg19 chromosome 9 position 138,357,385, gene transcription start 137,533,620, distance 823,765 bp, correlation `r = -0.352`, and `p = 1.05e-6`. The table contains associations passing 10% FDR. It does not report effect-allele coding, so the sign cannot be harmonized to ALT.
 
 The same source table has no COL5A2 row. That means no COL5A2 exon-unit association appears in its reported 10% FDR set. It does not prove that every COL5A2 exon was tested or that weaker associations are absent. The eQTL Catalogue release 7 SuSiE credible-set file returned no gene-level rows for either target. This pipeline result does not prove that the genes have no eQTLs. A regional query of the 3.48 GB all-association file remains useful to inspect tested associations and harmonize alleles.
+
+## Regional all-association access attempt
+
+The eQTL Catalogue documents GRCh38 variant coordinates. GTEx V10 gene records place the genes at chr9:134,641,803–134,844,843 and chr2:189,031,898–189,225,312. Candidate one-megabase windows around their transcription start sites were chr9:133,641,803–135,641,803 and chr2:188,225,312–190,225,312.
+
+On 2026-12-03, I installed Pysam 0.23.3 under a temporary directory and tested remote indexed access. Initial exploratory intervals used GRCh37 positions against GRCh38 data and were discarded without interpretation. Requests for the candidate GRCh38 windows then failed with an htslib illegal-seek error. A subsequent connection attempt was refused. The cause is unconfirmed. The Catalogue warns that frequent incomplete tabix requests can trigger firewall blocks, so further requests stopped.
+
+No COL5A1 or COL5A2 null result is inferred from this attempt. Resume with one query per region after access is available. Verify the returned variant and molecular-trait columns, build, and alleles before analysis. The saved GENCORD source-table and GTEx findings do not depend on this failed step.
 
 The GENCORD COL5A1 exon-unit result and GTEx's lack of a significant COL5A1 gene-level signal are not directly contradictory. The cohorts, age, expression units, genotyping, annotation versions, and analysis power differ. The GENCORD result is one healthy neonatal-cell association, far from the transcription start site. It could reflect exon usage, transcript abundance, or another correlated feature. It does not identify a causal enhancer or show allele-specific therapeutic regulation.
 
@@ -62,12 +70,12 @@ The one GENCORD exon-unit row is in [`data/gencord-fibroblast-col5-eqtls.json`](
 ## Feasibility and next actions
 
 - **Feasible now:** reproducible targeted GTEx association extraction, release-specific gene mapping, and gene/tissue-level comparison. This was executed.
-- **Feasible with a small tool setup:** query QTD000100's indexed summary statistics at the COL5A1 and COL5A2 loci with tabix. The full association file is multi-gigabyte; the public tabix index is available. Preserve source release, genome build, query interval, and exact retrieved rows.
+- **Not completed:** query QTD000100's indexed summary statistics at the COL5A1 and COL5A2 loci. The remote indexed requests failed after initial exploratory access. The full association file is multi-gigabyte; its public index is listed.
 - **Not supported by current evidence:** causal variant nomination, allele-selective COL5A1 upregulation, functional collagen V rescue, or a treatment claim.
-- **Highest-value follow-up:** perform one bounded regional tabix query per gene in GENCORD. Compare effect direction only after verifying allele/build harmonization. Inspect LD and credible-set context before considering a regulatory mechanism.
+- **Highest-value follow-up:** retry one bounded regional query per gene if remote access becomes available. Compare effect direction only after verifying allele/build harmonization. Inspect LD before considering a regulatory mechanism.
 - **Experimental dependency:** genotype-confirmed fibroblasts and qualified collagen V assembly/deposition assays remain tracked in issue [#36](https://github.com/lurifaxel/eds/issues/36).
 
-The assessment does not justify a new issue: the indexed GENCORD follow-up and genotype-defined functional validation fit the existing #74 and #36 acceptance criteria.
+Issue #74 is blocked only on the failed regional data access. Genotype-defined functional validation remains tracked in issue #36.
 
 ## Uncertainty and falsification
 
