@@ -294,3 +294,13 @@
 - **Limitations:** No DESeq2 refit was performed because DESeq2 is absent from the current R library. GEO's normalization annotation conflicts with the nine-sample size-factor recalculation. Sample matching and donor independence remain unknown. Qualified human review remains pending.
 - **Review:** Independent review reproduced normalized target values and confirmed the no-advance decision. It requested pFGFR1 context and an orthogonal FGFR discriminator. Both are incorporated in the assessment.
 - **Next actions:** Reconsider only when genotype-confirmed fibroblasts, target-engagement measures, an orthogonal FGFR perturbation, and qualified collagen V and matrix-function assays are available. No laboratory work or clinical advice occurred.
+
+## D031: Complete local CellGemma feasibility without a cEDS benchmark, 2026-12-03
+
+- **Decision:** Complete issue #79's local feasibility stage. Do not rank drugs from the Tahoe smoke or transfer its decoder to GSE167128.
+- **Evidence:** The [local assessment](cellgemma-local-feasibility.md) records a pinned 4-bit MPS smoke, no collagen V residual tokens in its 50-token output, and no GSE167128 decoder [E130–E132].
+- **Interpretation:** The two collagen values were mean-shift baselines, not Panobinostat effects. They are on the model-normalized log1p scale, not conventional log2 fold changes.
+- **Priority effect:** No track score changes and no intervention advances. The GSE167128 assay is not matched to available CellGemma decoders.
+- **Limitations:** Full 8,192-token inference was not attempted. Quantized accuracy is unbenchmarked. Exact LINCS perturbation overlap with GSE167128 was not checked.
+- **Review:** Independent review caught the baseline-only interpretation and L1000 gene-coverage nuance. The report and machine-readable result were corrected. The reviewer did not rerun inference.
+- **Next actions:** Reopen benchmark work only with a matched decoder, held-out perturbations, verified training overlap, and adequate compute. Transcript prediction cannot establish functional collagen V or clinical efficacy.

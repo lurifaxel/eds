@@ -95,7 +95,7 @@ def main():
     )
     load_start = time.perf_counter()
     model = AutoModelForCausalLM.from_pretrained(
-        model_dir, device_map="auto", dtype=torch.bfloat16,
+        model_dir, device_map={"": "mps"}, dtype=torch.bfloat16,
         quantization_config=quantization, local_files_only=True,
     ).eval()
     load_seconds = time.perf_counter() - load_start
@@ -168,7 +168,7 @@ def main():
             ).cpu().numpy().flatten()
         residual[indices] = deltas
     predicted_expression = baseline + residual
-    predicted_lfc = predicted_expression - control_expression
+    expression_delta = predicted_expression - control_expression
     memory = {
         "peak_process_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
         "mps_driver_allocated_after_generation_bytes": torch.mps.driver_allocated_memory(),
@@ -182,6 +182,7 @@ def main():
         "transformers": __import__("transformers").__version__,
         "bitsandbytes": __import__("bitsandbytes").__version__,
         "device": str(model.device),
+        "device_map": "explicit MPS placement",
         "quantization": "bitsandbytes 4-bit, bfloat16 compute",
         "example": "Tahoe Panobinostat, 0.5 uM, official quickstart",
         "max_new_tokens": args.max_new_tokens,
@@ -195,10 +196,22 @@ def main():
         "invalid_signed_tokens": [
             token for token in signed if token[1:].upper() not in gene_to_index
         ],
-        "collagen_v_predicted_lfc": {
-            gene: float(predicted_lfc[gene_to_index[gene]])
+        "collagen_v": {
+            gene: {
+                "mean_global_baseline_delta_log1p_normalized_expression": float(mean_deltas[gene]),
+                "signed_residual_token_in_50_token_output": gene in up or gene in down,
+                "reconstructed_expression_delta_from_control": float(
+                    expression_delta[gene_to_index[gene]]
+                ),
+                "interpretation": (
+                    "baseline only; no gene-specific residual token in this truncated output"
+                    if gene not in up and gene not in down
+                    else "baseline plus decoded residual; smoke output only"
+                ),
+            }
             for gene in ("COL5A1", "COL5A2") if gene in gene_to_index
         },
+        "expression_delta_scale": "decoder output minus input on the model's normalized log1p expression scale; not conventional log2 fold change",
         "predicted_expression_nonnegative": bool(np.all(predicted_expression >= 0)),
         "memory": memory,
         "response": response,

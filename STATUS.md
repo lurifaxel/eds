@@ -190,3 +190,15 @@ Seven single-replicate conditions (112 gene rows across the 16-gene panel) were 
 The primary script intersects treatment IDs with normalized model columns before indexing. No singleton indexing failure was found.
 
 Reassess the exploratory FGFR hypothesis only after genotype-confirmed models, target-engagement measures, orthogonal FGFR perturbation, and qualified functional assays become available through issues #36–#38. No laboratory work occurred.
+
+## CellGemma local feasibility: issue #79
+
+The [assessment](research/cellgemma-local-feasibility.md) completes local feasibility and records why no GSE167128 benchmark was justified. The pinned CellGemma model ran on MPS with 4-bit quantization and explicit device placement.
+
+The 50-token Tahoe smoke took 101 seconds to generate. MPS driver allocation reached 13.08 GB. Neither collagen V gene appeared in the truncated residual list; their recorded values were mean-shift baselines only.
+
+The pinned model repository has no GSE167128 decoder. Its L1000 decoder is not assay-matched to bulk RNAtag-seq. No treatment advances, no track priorities change, and no disease-specific prediction was tested.
+
+The observed 15-minute process was an idle directory search for DESeq2, not a running analysis. It used zero CPU and about 2.8 MB RSS; it was stopped. No R analysis or CellGemma inference was active before this task.
+
+The GSE167128 singleton guard passed a focused R check. Seven single-replicate conditions remain unevaluable. Existing model, contrast, and progress caches remain intact; no prespecified statistical method changed.
