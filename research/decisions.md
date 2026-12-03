@@ -145,7 +145,7 @@
 - **Alternatives:** #45 remains an unblocked P1 task on distinct downstream compensation. #8 remains P2. #42 addresses collagen dosage, not protein processing. #36 remains the external assay and cell qualification dependency.
 - **Priority effect:** Track scores and allocations remain unchanged. The issue selection reflects a direct processing dataset and mechanistic relevance. No therapeutic direction is established.
 - **Review:** Independent critical review found no material error. It prompted explicit separation of ADAMTS2-related dermatosparaxis EDS from cEDS, clarification that the extracted L1/L4 ratio compares wild type with double knockout, and caution that degradome signals may be direct or indirect. These clarifications were incorporated. The parser now preserves sparse worksheet columns; a fresh run retained 29 collagen-V records. No laboratory work, drug ranking, or expert protocol review occurred.
-- **Priority effect:** The decision and track scores are unchanged. Assessment #44 merged in PR #49; close issue #44 after verifying the merge.
+- **Priority effect:** The decision and track scores are unchanged. Assessment #44 merged in PR #49.
 - **Next review:** After PR review or when genotype-confirmed cEDS cells and a processing assay become available.
 ## D017: Park global TGF-β modulation, 2026-12-03
 
@@ -153,6 +153,16 @@
 - **Evidence:** Mouse skin and corneal studies show context-specific TGF-β measures with different directions (E9–E10). GSE152250 directly measures TGF-β1 responses in non-cEDS fibroblasts; COL5A1 and COL5A2 FPKM rise at later timepoints (E68).
 - **Limitations:** Tissue, injury, sex, age, and cell composition differ between mouse studies. GSE152250 has no cEDS cells or functional matrix endpoints. Its replicate labels do not establish donor independence.
 - **Dependencies:** #36 holds qualified cells and assay validation. Measure active and total latent TGF-β, collagen V assembly and deposition, cell state, viability, and a prespecified function before testing a specific direction.
-- **Priority effect:** Track allocations and scores are unchanged. No new issue is needed because #36 covers cell and assay qualification. No treatment direction, laboratory work, or drug ranking is advanced.
+- **Priority effect:** Track allocations and scores are unchanged. No new issue is needed because #36 covers cell and assay qualification. No treatment direction, laboratory work, or drug ranking is advanced. Assessment #45 merged in PR #50.
 - **Review:** Independent review verified all 36 GEO sample mappings and 48 descriptive summaries. Corrections to the mechanical interpretation and CSV quoting were incorporated.
- - **Next review:** After PR #50 review or when #36 gains suitable cells, qualified assays, and specialist input.
+- **Next review:** When #36 gains suitable cells, qualified assays, and specialist input.
+
+## D018: Keep regeneration exploratory pending cEDS-relevant functional evidence, 2026-12-03
+
+- **Decision:** Complete the bounded #8 comparison without advancing donor-cell transfer or partial reprogramming as a cEDS treatment candidate. Retain ex vivo cell-state modulation as an exploratory hypothesis.
+- **Evidence:** See [the assessment](regenerative-mechanisms-assessment.md). It compares conditional Col5a1 mouse transfer (E69), aged fibroblast reprogramming (E70, E73), mouse partial reprogramming (E71, E72), and a muscle-force counterexample (E74).
+- **Uncertainty:** The donor-transfer paper conflicts on timing and shows granulation tissue after transfer. Other studies are not cEDS models. Scar reduction, RNA, aging markers, matrix staining, and migration do not establish durable connective-tissue function.
+- **Alternatives and dependencies:** Do not create a compound shortlist or protocol task. Reassess after #36 obtains genotype-verified cells and qualified assays. Use #48 for collaboration pathways; #47 owns broader adult reversibility. Existing issues cover the actionable dependencies.
+- **Priority effect:** T05 remains exploratory; track scores and allocation are unchanged. Issue #8 is complete as a bounded desk assessment and should close with the recorded null advancement decision.
+- **Review:** Separate AI critical review verified the core interpretation and identified the transfer-timing conflict, scar-versus-closure tradeoff, and functional muscle counterexample. No laboratory work or clinical claim was made. Qualified specialist review remains pending.
+- **Next review:** When #36 changes status or a genotype-confirmed regeneration result provides new evidence.
