@@ -64,9 +64,9 @@ def scan_seed_sites(utr):
 
     for match in re.finditer(f"(?={M8})", sequence):
         core_start = match.start()
-        is_8mer = core_start > 0 and sequence[core_start - 1] == "A"
-        start = core_start - 1 if is_8mer else core_start
-        end = core_start + len(M8)
+        is_8mer = core_start + len(M8) < len(sequence) and sequence[core_start + len(M8)] == "A"
+        start = core_start
+        end = core_start + len(M8) + int(is_8mer)
         sites.append({
             "site_type": "8mer" if is_8mer else "7mer-m8",
             "utr_start_1based": start + 1,
@@ -78,19 +78,19 @@ def scan_seed_sites(utr):
 
     for match in re.finditer(f"(?={SEED_6MER})", sequence):
         core_start = match.start()
-        end = core_start + len(SEED_6MER)
-        if any(prior_start <= core_start and end <= prior_end for prior_start, prior_end in occupied):
+        has_a1 = core_start + len(SEED_6MER) < len(sequence) and sequence[core_start + len(SEED_6MER)] == "A"
+        start = core_start
+        site_end = core_start + len(SEED_6MER) + int(has_a1)
+        if any(prior_start <= core_start and site_end <= prior_end for prior_start, prior_end in occupied):
             continue
-        has_a1 = core_start > 0 and sequence[core_start - 1] == "A"
-        start = core_start - 1 if has_a1 else core_start
         sites.append({
             "site_type": "7mer-A1" if has_a1 else "6mer",
             "utr_start_1based": start + 1,
-            "utr_end_1based": end,
-            "target_sequence": sequence[start:end],
+            "utr_end_1based": site_end,
+            "target_sequence": sequence[start:site_end],
             "seed_core_start_1based": core_start + 1,
         })
-        occupied.append((core_start, end))
+        occupied.append((core_start, site_end))
 
     return sorted(sites, key=lambda site: site["utr_start_1based"])
 
@@ -289,10 +289,10 @@ def read_polyasite_atlas(path, genes):
                 site["transcript_positions"] = site.get("transcript_positions", {})
                 site["transcript_positions"][transcript["transcript_id"]] = {
                     "utr3_position_1based": utr_position,
-                    "relative_to_seed_sites": [
-                        "upstream" if utr_position < seed_site["utr_start_1based"] else
-                        "overlaps" if utr_position <= seed_site["utr_end_1based"] else
-                        "downstream"
+                    "site_relations": [
+                        "before" if utr_position < seed_site["utr_start_1based"] else
+                        "within" if utr_position < seed_site["utr_end_1based"] else
+                        "at_or_after_end"
                         for seed_site in transcript["sites"]
                     ],
                 }

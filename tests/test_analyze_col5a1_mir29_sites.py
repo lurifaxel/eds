@@ -17,9 +17,9 @@ from analyze_col5a1_mir29_sites import (
 class SeedSiteTests(unittest.TestCase):
     def test_classifies_m8_8mer_a1_and_6mer_sites(self):
         cases = [
-            ("AATGGTGCT", "8mer", 2),
+            ("TGGTGCTA", "8mer", 1),
             ("CTGGTGCT", "7mer-m8", 2),
-            ("AGGTGCT", "7mer-A1", 1),
+            ("GGTGCTA", "7mer-A1", 1),
             ("GGTGCT", "6mer", 1),
         ]
         for sequence, expected_type, expected_start in cases:
@@ -29,7 +29,7 @@ class SeedSiteTests(unittest.TestCase):
                 self.assertEqual(sites[0]["utr_start_1based"], expected_start)
 
     def test_suppresses_weaker_overlapping_seed_match(self):
-        sites = scan_seed_sites("ATGGTGCT")
+        sites = scan_seed_sites("TGGTGCTA")
         self.assertEqual([site["site_type"] for site in sites], ["8mer"])
 
 
@@ -68,16 +68,23 @@ class PolyASiteTests(unittest.TestCase):
             }
         }
         header = "rep\tgene_id\tgene_name\tannotation\tskin\tperc_tissues\tstringency_level\n"
-        row = "130\tENSG00000130635.1\tCOL5A1\tTE\t1.5\t20\t0.8\n"
+        rows = [
+            "130\tENSG00000130635.1\tCOL5A1\tTE\t1.5\t20\t0.8\n",
+            "134\tENSG00000130635.1\tCOL5A1\tTE\t1.5\t20\t0.8\n",
+            "140\tENSG00000130635.1\tCOL5A1\tTE\t1.5\t20\t0.8\n",
+        ]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "atlas.tsv.gz"
             with gzip.open(path, "wt", encoding="utf-8") as output:
                 output.write(header)
-                output.write(row)
+                output.writelines(rows)
             sites = read_polyasite_atlas(path, genes)["COL5A1"]
-        self.assertEqual(len(sites), 1)
-        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["utr3_position_1based"], 6)
-        self.assertEqual(sites[0]["transcript_positions"]["ENST_TEST"]["relative_to_seed_sites"], ["upstream"])
+        self.assertEqual(len(sites), 3)
+        positions = [site["transcript_positions"]["ENST_TEST"] for site in sites]
+        self.assertEqual([x["utr3_position_1based"] for x in positions], [6, 10, 16])
+        self.assertEqual([x["site_relations"] for x in positions], [
+            ["before"], ["within"], ["at_or_after_end"]
+        ])
 
 
 if __name__ == "__main__":
