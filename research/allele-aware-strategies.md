@@ -41,6 +41,8 @@ Reproduce the metadata check with these NCBI E-utilities calls:
 - [SRA search](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=PRJNA1356708&retmode=json)
 - [Record summary](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=sra&id=41366059,41366058,41366057&retmode=json)
 
+Independent review confirmed the SRA metadata and scope. The reviewer did not inspect read contents.
+
 An [independent COL7A1 study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/) found an unintended out-of-frame splice product after an exon-targeting oligonucleotide in normal fibroblasts. Check unexpected isoforms and both alleles rather than only the intended product.
 
 ## What the evidence can and cannot distinguish
