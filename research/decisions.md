@@ -263,4 +263,4 @@
 - **Independent review:** No material treatment or access errors were found. Review identified wording that could imply vEDS prevention trials treated pain or function. That wording was corrected. Primary ARCADE results were added: 8/29 versus 15/28 composite events, HR 0.42 (95% CI 0.17–0.99), with 11 hypotension episodes and dose reduction in four participants.
 - **Priority effect:** No track or issue priority changes. vEDS vascular-event prevention is distinct from cEDS/hEDS symptom care and does not demonstrate pain/function treatment.
 - **Limitations:** The review is bounded and not a systematic guideline review. Evidence is subtype-skewed; many symptom treatments are extrapolated. No clinical advice or treatment was provided.
-- **Next actions:** Merge the reviewed report and close #65 as a bounded synthesis. Seek qualified Swedish clinical review before adapting the access summary into local clinical guidance.
+- **Next actions:** The bounded synthesis is complete. Seek qualified Swedish clinical review before adapting its access summary into local clinical guidance.
