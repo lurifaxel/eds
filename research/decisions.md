@@ -223,7 +223,7 @@
 
 - **Decision:** Complete the targeted descriptive reanalysis and retain IL-33 as an exploratory T03 mechanism. Do not rank it as a treatment or alter track priorities.
 - **Evidence:** GEO-processed GSE149917 arrays directly measure COL5A1 and COL5A2. Their group-mean differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β (E82). Marker directions vary by context.
-- **Uncertainty:** Three arrays per condition come from pooled normal fibroblasts. Processing metadata omit a stated log transform. Variability is high. This analysis does not reproduce the paper's separate qPCR or intracellular protein experiments.
+- **Uncertainty:** Three arrays per condition come from pooled normal fibroblasts. Processing metadata omit a stated log transform. Variability is high. The paper has an unresolved cytokine-exposure timing discrepancy between Results and Gene silencing Methods. This analysis does not reproduce the paper's separate qPCR or intracellular protein experiments.
 - **Alternatives:** The descriptive context-specific differences may reflect sampling variation or broader fibroblast-state changes. More transcript is not evidence of assembled or functional collagen V.
 - **Priority effect:** None. No candidate ranking, disease-model inference, or portfolio reprioritization.
 - **Review:** Independent AI review reproduced all 11 differences and found no material errors. It noted that aligned replicate labels do not establish matched or blocked samples. Qualified specialist review remains required before experimental advancement.
