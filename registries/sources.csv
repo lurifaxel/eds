@@ -61,7 +61,7 @@ S59,article,COL3A1 exon skipping without phenotype rescue,https://pmc.ncbi.nlm.n
 S60,article,CRISPR approaches in EYA1 haploinsufficiency,https://pmc.ncbi.nlm.nih.gov/articles/PMC11101721/,2026-12-02,Patient cells; different gene
 S61,article,Dominant COL6A1 allele disruption,https://pubmed.ncbi.nlm.nih.gov/35457228/,2026-12-02,Four patient fibroblast lines; dominant-negative mechanism
 S62,article,COL6A1 editing and wild-type allele activity,https://pmc.ncbi.nlm.nih.gov/articles/PMC10996683/,2026-12-02,Preprint; initial guides edited wild-type allele
-S63,article,COL5A1 deep intronic variant minigene study,https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/,2026-12-02,Minigene only; patient RNA and ASO unavailable
+S63,article,COL5A1 deep intronic variant minigene study,https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/,2026-12-02,Minigene only; patient RNA unavailable; linked SRA accession contains genomic amplicons
 S64,article,Oligonucleotide induced cryptic splicing,https://pmc.ncbi.nlm.nih.gov/articles/PMC8302632/,2026-12-02,COL7A1 and other genes; unexpected splice products
 S65,article,PDGF-BB and collagen in human fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC8764085/,2026-12-02,Normal cells; no cEDS or assembled collagen V
 S66,label,REGRANEX becaplermin prescribing information,https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=377b3021-13d7-96d5-e063-6394a90a8ca3&type=display,2026-12-02,US indication and safety; label revised May 2026
@@ -127,3 +127,4 @@ S135,geo,GSE42613 dermal fibroblast miR-29b mimic arrays,https://www.ncbi.nlm.ni
 S136,geo,GSE18651 IMR-90 miR-29 knockdown arrays,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE18651,2026-12-03,Fetal lung fibroblast line; RMA processed expression; three cultures per group
 S137,platform,GPL6480 Agilent whole human genome array,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6480,2026-12-03,Probe annotations used for GSE42613 symbol mapping; retrieval hash in input manifest
 S138,platform,GPL6244 Affymetrix Human Gene 1.0 ST array,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6244,2026-12-03,Transcript-cluster annotations used for GSE18651 symbol mapping; retrieval hash in input manifest
+S139,sra,COL5A1 c.1774-95C>T family sequencing reads,https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1356708,2026-12-03,Three public one-spot genomic amplicon runs labeled proband father and mother; not RNA splicing data; verified through NCBI SRA E-utilities
