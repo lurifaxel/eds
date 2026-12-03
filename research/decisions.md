@@ -226,5 +226,5 @@
 - **Uncertainty:** Three arrays per condition come from pooled normal fibroblasts. Processing metadata omit a stated log transform. Variability is high. This analysis does not reproduce the paper's separate qPCR or intracellular protein experiments.
 - **Alternatives:** The descriptive context-specific differences may reflect sampling variation or broader fibroblast-state changes. More transcript is not evidence of assembled or functional collagen V.
 - **Priority effect:** None. No candidate ranking, disease-model inference, or portfolio reprioritization.
-- **Review:** Independent critical review is pending. Specialist review remains required before experimental advancement.
+- **Review:** Independent AI review reproduced all 11 differences and found no material errors. It noted that aligned replicate labels do not establish matched or blocked samples. Qualified specialist review remains required before experimental advancement.
 - **Next review:** Reassess after review or after genotype-confirmed donor-level data include target engagement and functional matrix endpoints.
