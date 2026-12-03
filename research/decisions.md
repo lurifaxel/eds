@@ -112,7 +112,7 @@
 ## D011: Keep integrin blockade as a context-specific wound hypothesis, 2026-12-02
 
 - **Decision:** Retain αv-integrin blockade as a preclinical wound hypothesis, not a cEDS treatment candidate or collagen V restoration strategy.
-- **Evidence:** The [assessment](integrin-blockade-survival-assessment.md) compares αvβ3-dependent anoikis rescue in matrix-defective EDS fibroblasts (E46), cilengitide-associated closure in acute fibroblast-specific Col5a1 conditional knockout mice (E47), and cilengitide's αvβ3/αvβ5 pharmacology (E48).
+- **Evidence:** The [assessment](integrin-blockade-survival-assessment.md) compares αvβ3-dependent anoikis rescue in matrix-defective EDS fibroblasts (E46). It also covers cilengitide-associated closure in acute fibroblast-specific Col5a1 conditional knockout mice (E47) and αvβ3/αvβ5 pharmacology (E48).
 - **Uncertainty:** The accessible primary abstract does not identify survival-study variants. The mouse result does not isolate αvβ3, assess fibroblast survival, or test a post-injury start. The results can coexist because models, targets, cell populations, timing, and outcomes differ.
 - **Alternatives and dependencies:** Benefit could involve αvβ5 or non-fibroblast populations. Harm to matrix-defective fibroblast survival could coexist with improved acute wound closure. Advancement needs genotype-appropriate models, target engagement, survival, matrix, and wound-function endpoints.
 - **Priority effect:** T03 allocation and portfolio scores are unchanged. Issue #40 is complete as a bounded literature appraisal. No experimental or clinical work was performed.
@@ -135,7 +135,7 @@
 - **Uncertainty:** No cited non-collagen-V route demonstrates mechanical or durable tissue rescue in COL5A1 haploinsufficiency. Data coverage for the cEDS mouse transcriptome could not be verified in GEO.
 - **Alternatives and dependencies:** Retain cellular fibronectin and collagen III as separate mechanistic comparators in a qualified donor-cell study after #36. Track matrix composition, EDA-positive fibronectin, viability, and adverse remodeling alongside a prespecified functional endpoint. Do not infer success from staining alone.
 - **Priority effect:** T03 allocation and portfolio scores are unchanged. H3 remains exploratory; H10 records a specific, untested comparator hypothesis. No new issue is needed because #38 already covers extracellular matrix supplementation and remains blocked on #36.
-- **Review:** A separate AI reviewer found no material errors and requested clearer attribution of the collagen-V and collagen-III arms, explicit proliferation controls, and saved GEO query URLs. These changes are incorporated. No laboratory work, efficacy claim, or treatment recommendation was made. Qualified specialist review remains necessary before experimental protocol adoption.
+- **Review:** A separate AI reviewer found no material errors. It requested clearer attribution of the collagen-V and collagen-III arms, explicit proliferation controls, and saved GEO query URLs. These changes are incorporated. No laboratory work, efficacy claim, or treatment recommendation was made. Qualified specialist review remains necessary before experimental protocol adoption.
 - **Next review:** After independent review and when #36 provides qualified cells and assays, or new cEDS-relevant functional evidence changes the decision.
 
 ## D016: Retain collagen V processing as an assay question, 2026-12-02
@@ -144,7 +144,7 @@
 - **Evidence:** The [assessment](collagen-maturation-preservation.md) and E64–E67 show multi-site, chain-dependent processing and a non-cEDS protein/function counterexample. PXD022179 permits a focused mouse-skin cleavage audit, not a cEDS treatment analysis.
 - **Alternatives:** #45 remains an unblocked P1 task on distinct downstream compensation. #8 remains P2. #42 addresses collagen dosage, not protein processing. #36 remains the external assay and cell qualification dependency.
 - **Priority effect:** Track scores and allocations remain unchanged. The issue selection reflects a direct processing dataset and mechanistic relevance. No therapeutic direction is established.
-- **Review:** Independent critical review found no material error. It prompted explicit separation of ADAMTS2-related dermatosparaxis EDS from cEDS, clarification that the extracted L1/L4 ratio compares wild type with double knockout, and caution that degradome signals may be direct or indirect. These clarifications were incorporated. The parser now preserves sparse worksheet columns; a fresh run retained 29 collagen-V records. No laboratory work, drug ranking, or expert protocol review occurred.
+- **Review:** Independent critical review found no material error. It prompted separation of ADAMTS2-related dermatosparaxis EDS from cEDS. It clarified that L1/L4 compares wild type with double knockout. It also cautioned that degradome signals may be direct or indirect. These clarifications were incorporated. The parser now preserves sparse worksheet columns; a fresh run retained 29 collagen-V records. No laboratory work, drug ranking, or expert protocol review occurred.
 - **Priority effect:** The decision and track scores are unchanged. Assessment #44 merged in PR #49.
 - **Next review:** After PR review or when genotype-confirmed cEDS cells and a processing assay become available.
 ## D017: Park global TGF-β modulation, 2026-12-03
@@ -189,10 +189,23 @@
 
 ## D020: Restore issue #39 to blocked after PMC Cloud audit, 2026-12-03
 
+**Status:** Superseded by D021 after the preprint supplement lead was checked.
+
 - **Decision:** Keep H8 conditional and block further computational targetome analysis until the missing fibroblast CLIP target list or sequencing data become available.
 - **Evidence:** The official PMC Cloud listing exposed the publisher-supplied supplementary ZIP despite the publisher link returning HTTP 403. The ZIP contains a supporting-information DOCX and figure PDF, but no fibroblast CLIP target list, reads, gene-level enrichment table, or binding regions. The public bioRxiv `ABCvsNSA` workbook contains directly measured COL5A1/COL5A2 keratinocyte RNA-seq under inhibitor/control conditions, not CLIP membership. A Review Commons author response references nearly 170 CLIP targets not predicted by TargetScan or microT-CDS in “Suppl. File 1”; that table was not located in the workbook, and a separate public asset remains unverified. The article states CLIP NGS data are available upon request.
 - **Uncertainty:** The figure S7 targetome enrichment summary does not identify the genes in the dermal fibroblast targetome. A target gene may not be inferred from its GO categories. This access audit does not establish absence of COL5A1/COL5A2 binding.
 - **Priority effect:** No track score changes. Issue #39 returns to Blocked at P1 after one bounded public-access pass; reopen on authorized data release or response.
 - **Alternatives and dependencies:** A prepared data-request draft identifies the missing fibroblast CLIP inputs and the referenced preprint target table. It has not been sent. Experimental follow-up remains dependent on #36.
-- **Review:** Independent AI critical review verified the RNA-seq values and interpretation, corrected the workbook row count, and identified the preprint table location as a remaining lead. No targetome or raw-read analysis was possible. Qualified specialist review remains pending.
+- **Review:** Independent AI review verified the RNA-seq interpretation and corrected the workbook row count. It identified the preprint table location as a remaining lead. Targetome analysis was impossible. Specialist review remains pending.
 - **Next review:** If the preprint “Suppl. File 1” is located or confirmed unavailable through public routes, or author data or a public targetome/read accession become available.
+
+
+## D021: Complete the bounded miR-29 public-access audit, 2026-12-03
+
+- **Decision:** Complete the public-access portion of #39 and close it after PR review. Keep H8 untested and conditional.
+- **Evidence:** The official bioRxiv v1 supplement tab (S133) lists one item, “Suppl.File1,” linked to `media-1.xlsx`. That workbook contains 57,992 keratinocyte RNA-seq rows, not fibroblast CLIP membership. The final PMC supplement contains no CLIP target table. The author response says nearly 170 non-canonical targets were added to “Suppl. File 1.” The current listed workbook does not contain that table.
+- **Uncertainty:** The reason for the mismatch is unknown. It could reflect file replacement or another repository copy. Missing public data do not establish absent COL5A1/COL5A2 binding.
+- **Priority effect:** No track scores changed. Close #39 as a bounded access task, not as a negative binding result.
+- **Dependencies:** The article makes CLIP NGS data available upon request. A data-request draft is documented but unsent. Laboratory follow-up remains dependent on #36.
+- **Review:** Independent AI review verified workbook values and scope. Qualified specialist review remains pending. No laboratory work or author contact occurred.
+- **Next review:** Reopen if the target table or CLIP data become publicly accessible, or an authorized author response provides them.
