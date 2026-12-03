@@ -301,6 +301,6 @@
 - **Evidence:** The [local assessment](cellgemma-local-feasibility.md) records a pinned 4-bit MPS smoke, no collagen V residual tokens in its 50-token output, and no GSE167128 decoder [E130–E132].
 - **Interpretation:** The two collagen values were mean-shift baselines, not Panobinostat effects. They are on the model-normalized log1p scale, not conventional log2 fold changes.
 - **Priority effect:** No track score changes and no intervention advances. The GSE167128 assay is not matched to available CellGemma decoders.
-- **Limitations:** Full 8,192-token inference was not attempted. Quantized accuracy is unbenchmarked. Exact LINCS perturbation overlap with GSE167128 was not checked.
-- **Review:** Independent review caught the baseline-only interpretation and L1000 gene-coverage nuance. The report and machine-readable result were corrected. The reviewer did not rerun inference.
+- **Limitations:** Full 8,192-token inference was not attempted. Quantized accuracy is unbenchmarked. Compound exposure and split membership remain unverified in the inspected report and pinned repository [S224–S226].
+- **Review:** Independent review caught the baseline-only interpretation and L1000 gene-coverage nuance. It also narrowed overlap claims to inspected sources. The report and machine-readable result were corrected; inference was not rerun.
 - **Next actions:** Reopen benchmark work only with a matched decoder, held-out perturbations, verified training overlap, and adequate compute. Transcript prediction cannot establish functional collagen V or clinical efficacy.
