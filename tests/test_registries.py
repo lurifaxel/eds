@@ -13,6 +13,26 @@ def read(name):
 
 
 class RegistryTests(unittest.TestCase):
+    def test_registry_rows_match_header_width(self):
+        for path in REGISTRIES.glob("*.csv"):
+            with path.open(newline="", encoding="utf-8") as file:
+                rows = list(csv.reader(file))
+            self.assertTrue(rows, path.name)
+            for line_number, row in enumerate(rows[1:], start=2):
+                self.assertEqual(len(row), len(rows[0]), f"{path.name}:{line_number}")
+
+    def test_comma_containing_dosage_sources_preserve_columns(self):
+        sources = {row["id"]: row for row in read("sources")}
+        evidence = {row["id"]: row for row in read("evidence")}
+        self.assertIn("Knockout of collagen V in development, but not in skeletal maturity",
+                      sources["S86"]["title"])
+        self.assertEqual(sources["S86"]["url"],
+                         "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063014/")
+        self.assertIn("juvenile molecular measurements do not calibrate adult injury mechanics",
+                      evidence["E49"]["limitations"])
+        self.assertIn("postnatal-day-30", evidence["E49"]["context"])
+        self.assertEqual(evidence["E49"]["status"], "verified source")
+
     def test_unique_ids_and_cross_references(self):
         tables = {name: read(name) for name in ("sources", "evidence", "hypotheses", "compounds", "tracks")}
         ids = {}

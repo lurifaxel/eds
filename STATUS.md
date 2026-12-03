@@ -48,7 +48,9 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 ## Collaboration and resource access
 
-The [#48 collaboration brief](research/collaboration-resource-brief.md) found no currently obtainable COL5A1 haploinsufficient fibroblast line in the bounded Coriell/NIGMS, ATCC, and GSE117680 checks. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead. UW's collagen diagnostic laboratory offers relevant diagnostic expertise. It reports no active laboratory research. Public EM core rates are partial cost anchors only. An independent AI review narrowed the availability claim. Qualified specialist review remains needed. No outreach, purchase, funding application, or experiment occurred. Issue #48 remains open until its PR is reviewed and merged.
+The [#48 collaboration brief](research/collaboration-resource-brief.md) found no currently obtainable COL5A1 haploinsufficient fibroblast line in the bounded Coriell/NIGMS, ATCC, and GSE117680 checks. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead. UW's collagen diagnostic laboratory offers relevant diagnostic expertise. It reports no active laboratory research. Public EM core rates are partial cost anchors only. An independent AI review narrowed the availability claim. Qualified specialist review remains needed. No outreach, purchase, funding application, or experiment occurred. Issue #48 assessment merged in PR #52.
+
+[Issue #42 assessment](research/collagen-v-dose-function.md) found no transferable collagen V restoration threshold. Most animal studies measure Col5a1 RNA or genotype, not functional collagen V protein. Adult tendon mechanics vary by sex, tissue, timing, injury, and endpoint. The 2017 mouse model reports about 50% lower tendon collagen V protein in postnatal-day-30 male mice; this measurement is separate from adult injury mechanics and does not test restoration. Independent review findings on cohort attribution and CSV quoting were corrected. Human and specialist review remains pending.
 
 ## GSE45564
 
@@ -103,7 +105,7 @@ The [#47 assessment](research/adult-reversibility-assessment.md) found no review
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
 
 - [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
-- [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
+- [#42](https://github.com/lurifaxel/eds/issues/42) has a corrected bounded assessment in [PR #46](https://github.com/lurifaxel/eds/pull/46), pending merge and human review.
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
 - [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). Close the issue with its null-advancement decision.
@@ -117,6 +119,8 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 See D012 and D015.
 
 The bounded T03 appraisal in [#40](https://github.com/lurifaxel/eds/issues/40) and its independent AI review are complete. Resume this line after direct evidence distinguishes αvβ3 from αvβ5 or resolves fibroblast survival in cEDS-relevant conditions. Avoid another broad survey without a concrete evidence trigger.
+
+Issue #42's bounded review concludes that mouse and human data cannot calibrate a therapeutic dose. Its next step depends on assay and donor feasibility in #36 and #38. [PR #46](https://github.com/lurifaxel/eds/pull/46) is open and mergeable for human review; issue #42 remains open pending integration. No restoration study, figure digitization, or laboratory experiment was performed.
 
 ## Open limitations and review
 
