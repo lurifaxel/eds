@@ -137,3 +137,13 @@
 - **Priority effect:** T03 allocation and portfolio scores are unchanged. H3 remains exploratory; H10 records a specific, untested comparator hypothesis. No new issue is needed because #38 already covers extracellular matrix supplementation and remains blocked on #36.
 - **Review:** A separate AI reviewer found no material errors and requested clearer attribution of the collagen-V and collagen-III arms, explicit proliferation controls, and saved GEO query URLs. These changes are incorporated. No laboratory work, efficacy claim, or treatment recommendation was made. Qualified specialist review remains necessary before experimental protocol adoption.
 - **Next review:** After independent review and when #36 provides qualified cells and assays, or new cEDS-relevant functional evidence changes the decision.
+
+## D016: Retain collagen V processing as an assay question, 2026-12-02
+
+- **Decision:** Complete the bounded #44 assessment. Retain processing as a baseline assay question; do not advance ADAMTS14, BMP1, furin, or protease inhibition as cEDS interventions.
+- **Evidence:** The [assessment](collagen-maturation-preservation.md) and E64–E67 show multi-site, chain-dependent processing and a non-cEDS protein/function counterexample. PXD022179 permits a focused mouse-skin cleavage audit, not a cEDS treatment analysis.
+- **Alternatives:** #45 remains an unblocked P1 task on distinct downstream compensation. #8 remains P2. #42 addresses collagen dosage, not protein processing. #36 remains the external assay and cell qualification dependency.
+- **Priority effect:** Track scores and allocations remain unchanged. The issue selection reflects a direct processing dataset and mechanistic relevance. No therapeutic direction is established.
+- **Review:** Independent critical review found no material error. It prompted explicit separation of ADAMTS2-related dermatosparaxis EDS from cEDS, clarification that the extracted L1/L4 ratio compares wild type with double knockout, and caution that degradome signals may be direct or indirect. These clarifications were incorporated. The parser now preserves sparse worksheet columns; a fresh run retained 29 collagen-V records. No laboratory work, drug ranking, or expert protocol review occurred.
+- **Priority effect:** The decision and track scores are unchanged. Assessment #44 is ready for human review in [draft PR #49](https://github.com/lurifaxel/eds/pull/49). Keep #44 open until the PR is merged.
+- **Next review:** After PR review or when genotype-confirmed cEDS cells and a processing assay become available.
