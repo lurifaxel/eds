@@ -16,7 +16,7 @@ The relationship is not monotonic. Physiologic processing supports matrix functi
 
 | Route | Direct observation | Context and limitation |
 | --- | --- | --- |
-| N-terminal processing | ADAMTS2 and ADAMTS14 contributed to multiple COL5A1 cleavage sites in mouse skin. COL5A2 N-terminal peptides also showed processing. | Twelve adult mice covered four genotypes in three iTRAQ experiments. This was not a cEDS model. The multiple sites can generate differently sized N-terminal domains. [S100](https://pmc.ncbi.nlm.nih.gov/articles/PMC8017238/) |
+| N-terminal processing | ADAMTS2 and ADAMTS14 contributed to multiple COL5A1 cleavage sites in mouse skin. COL5A2 N-terminal peptides also showed processing. | Twelve adult mice covered four genotypes in three iTRAQ experiments. This was not a cEDS model. ADAMTS2 deficiency causes the distinct dermatosparaxis EDS subtype. The multiple sites can generate differently sized N-terminal domains. [S100](https://pmc.ncbi.nlm.nih.gov/articles/PMC8017238/) |
 | C-terminal processing | BMP1-like enzymes and furin-like convertases processed type V procollagen in recombinant and fibroblast systems. Processing depended on chain and trimer context. | Results differ for α1(V), α2(V), and α3(V) chains. Homotrimer findings cannot be assumed to represent all heterotrimers. [S102](https://pubmed.ncbi.nlm.nih.gov/11358968/) [S103](https://pmc.ncbi.nlm.nih.gov/articles/PMC1904530/) [S104](https://doi.org/10.1074/jbc.M402252200) |
 | ADAMTS14 loss | In IPF primary lung fibroblasts, knockout increased deposited COL5A1 and COL5A2 signals despite reduced collagen V transcript. Peptide patterns supported reduced cleavage at two sites. | Cell-derived matrix proteomics used three samples per genotype. Knockout also reduced collagen I and altered collagen I-to-V stoichiometry. Matrix contraction, stiffness, organization, and fibroblast-matrix signaling were impaired. This is not cEDS. [S31](https://pmc.ncbi.nlm.nih.gov/articles/PMC13586800/) |
 | ADAMTS14 direction | ADAMTS14-positive fibroblast states were associated with active fibrotic remodeling in IPF. Knockdown reduced profibrotic activation in tested lung fibroblast systems. | Expression associations and perturbation effects do not establish cEDS relevance. Increased processing could carry broad fibrotic effects. Raw study data are available from the authors upon request. [S31](https://pmc.ncbi.nlm.nih.gov/articles/PMC13586800/) |
@@ -30,9 +30,9 @@ The project is marked CC0. The analysis script downloads the three `L1-L4` proce
 
 It extracts COL5A1 and COL5A2 rows from the `Full-list` sheet. The script confirms that this sheet matches `Feuil1` before extracting records.
 
-The COL5A1 site `PGMP(435).(436)ANQDTIFEGIGGPR` had reported L1-to-L4 N-terminus ratios of 8.699, 11.142, and 8.016 across the three files.
+The COL5A1 site `PGMP(435).(436)ANQDTIFEGIGGPR` had reported L1-to-L4 N-terminus ratios of 8.699, 11.142, and 8.016 across the three files. This is the wild-type versus double-knockout comparison. It cannot assign cleavage to either enzyme alone.
 
-This site is consistent with the authors' reported shared ADAMTS2/ADAMTS14 cleavage. These values are processed proteomics ratios, not mature-collagen percentages or intervention effects.
+The authors' broader comparisons support contributions from both enzymes at multiple sites. The degradome identifies candidate direct and indirect protease or pathway effects. These processed ratios are not mature-collagen percentages or intervention effects.
 
 The extraction does not rerun peptide identification, mass-spectrometry quantification, or CLIPPER. It does not estimate disease effects or combine P values.
 
