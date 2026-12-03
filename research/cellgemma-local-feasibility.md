@@ -46,7 +46,9 @@ The `l1000` mean-shift file contains COL5A1 and COL5A2 among 11,923 gene keys. T
 
 GSE167128 has 75 conditions across three runs. Each condition appears in only one run, so a held-out comparison must preserve the same-run control structure. The existing primary analysis handles this confounding with separate run models [research/gse167128-analysis-plan.md](gse167128-analysis-plan.md).
 
-The model card states that CellGemma was fine-tuned on LINCS L1000 and reports aggregate held-out benchmarks. Exact perturbation-level split membership was not verified for GSE167128 compounds. Potential training overlap therefore remains unresolved [S223].
+The model card states that CellGemma was fine-tuned on LINCS L1000 and reports aggregate held-out benchmarks [S223]. The technical report describes synchronized chemical holdouts across four drug screens using normalized names and canonical SMILES [S225]. That procedure does not identify whether any GSE167128 compounds were held out.
+
+The pinned repository's recursive 65-item listing contains no path with split, train, test, or manifest in its name [S224]. A public Hugging Face discussion requests exact identifiers, but does not establish their absence elsewhere [S226]. Compound-level training exposure and split membership could not be verified from the inspected report and pinned repository.
 
 ## Reproducibility
 
