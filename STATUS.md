@@ -98,7 +98,8 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
-- [#8](https://github.com/lurifaxel/eds/issues/8) is complete as a bounded assessment. No candidate advanced; close it after the PR merges.
+- [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment in open [PR #51](https://github.com/lurifaxel/eds/pull/51). Close after merge.
+- [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) includes the exploratory T05 collaboration lead.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
 
 See D012 and D015.
