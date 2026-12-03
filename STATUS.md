@@ -94,6 +94,10 @@ The [#45 assessment](research/tgf-beta-cell-state-assessment.md) parks global TG
 
 The bounded [#8 assessment](research/regenerative-mechanisms-assessment.md) found no cEDS-ready regenerative candidate. Wild-type fibroblast transfer improved wound outcomes in an acute conditional knockout mouse model, but transfer timing is inconsistent across the paper. Histology still showed granulation tissue. Human fibroblast rejuvenation and mouse partial-reprogramming studies are adjacent evidence, not COL5A1 rescue. Scar reduction can coexist with delayed closure, and morphology can improve without force recovery. Independent AI review is complete. Reconsider ex vivo cell-state modulation after genotype-verified cells and qualified assays become available. #47 owns the broader adult reversibility comparison.
 
+## Adult reversibility
+
+The [#47 assessment](research/adult-reversibility-assessment.md) found no reviewed experiment restoring functional collagen V after established cEDS-like adult tissue dysfunction. Recent mouse studies show tissue-specific effects of adult Col5a1 reduction, not rescue. Acute wound improvement and analogous collagen IV or young OI models do not establish adult cEDS reversal. No track scores changed. Independent critical review is pending.
+
 ## Next actions
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
@@ -105,6 +109,11 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). Close the issue with its null-advancement decision.
 - [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) has a reviewed public-source collaboration brief; current cell access and assay capability remain unverified.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
+
+- Unblocked P1 tasks #44 and #45 remain. Compare their expected information gain before selection.
+- [#47](https://github.com/lurifaxel/eds/issues/47) has a bounded adult reversibility assessment in progress; no direct adult cEDS restoration study was verified.
+- [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
+- [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
 
 See D012 and D015.
 
