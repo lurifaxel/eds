@@ -3,7 +3,7 @@
 **Issue:** [#65](https://github.com/lurifaxel/eds/issues/65)  
 **Track label:** T03, cross-cutting supportive care  
 **Access date:** 2026-12-03  
-**Status:** Provisional synthesis; independent critical review pending
+**Status:** Provisional synthesis; independent AI critical review complete
 
 ## Short answer
 
@@ -21,7 +21,7 @@ If you want help today, use 1177 e-services to contact your health centre, or ca
 2. Write down one main problem, when it occurs, and what it stops you doing. Add one practical goal, such as getting through a meal or walk with fewer interruptions. This note is a preparation aid, not a validated treatment.
 3. Notice how your usual sitting, walking, and task patterns relate to symptoms. Try a short recovery pause or a small workstation adjustment using items you already have. Keep what feels helpful and stop changes that worsen symptoms [S150].
 4. If muscle tension is a problem, try a no-cost relaxation technique such as slow deep breathing or a brief relaxation exercise. 1177 also mentions a warm bath for relaxation and stiffness, if that is comfortable and safe for you [S150].
-5. If heat or cold usually helps your pain, 1177 suggests using it as a comfort measure. Stop if your skin becomes uncomfortable; avoid applying extreme temperatures directly to fragile or numb skin [S150].
+5. If heat or cold usually helps your pain, 1177 suggests using it as a comfort measure. Stop if it becomes uncomfortable [S150].
 6. Continue movement that feels tolerable. Do not start an internet exercise routine or push through worsening pain based on this summary. Research supports individualized rehabilitation more than a universal exercise prescription [S153–S155, S157].
 7. If you already have comfortable shoes, check whether they feel supportive for your feet. 1177 suggests soft soles and arch support, while avoiding high heels [S150].
 
@@ -72,4 +72,4 @@ The 1177 professional-care guideline says it mainly concerns hEDS. It should not
 
 The evidence synthesis used official 1177 and Socialstyrelsen guidance, GeneReviews, systematic reviews, and a Swedish pain-registry study. Sources and access dates are recorded in [the source registry](../registries/sources.csv). Evidence grades and limitations are in [the evidence registry](../registries/evidence.csv).
 
-No patient contact or individualized care recommendation occurred. An independent critical review is pending. Reassess regional costs if the user later specifies a county. Keep this symptom-support work separate from claims about disease modification.
+No patient contact or individualized care recommendation occurred. Independent AI review corrected source-ID mismatches and confirmed the revisions. The reviewer asked us to remove an unsupported temperature warning, which is now removed. Qualified clinical review remains appropriate before adapting this guide to an individual's care. Reassess regional costs if the user later specifies a county. Keep this symptom-support work separate from claims about disease modification.

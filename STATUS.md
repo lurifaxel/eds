@@ -142,6 +142,6 @@ The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github
 
 ## Practical symptom support
 
-Issue [#65](https://github.com/lurifaxel/eds/issues/65) is a new P0 supportive-care task, labeled T03 for cross-cutting functional support. The provisional [Sweden-focused guide](research/eds-symptom-support-today-sweden.md) prioritizes free 1177 information, no-purchase self-management ideas, and accurate distinctions between advice, paid care, and region-dependent assistive devices. It does not provide individualized medical recommendations or claim disease modification. Independent critical review is pending.
+Issue [#65](https://github.com/lurifaxel/eds/issues/65) is a new P0 supportive-care task, labeled T03 for cross-cutting functional support. The [Sweden-focused guide](research/eds-symptom-support-today-sweden.md) prioritizes free 1177 information, no-purchase self-management ideas, and accurate distinctions between advice, paid care, and region-dependent assistive devices. It does not provide individualized medical recommendations or claim disease modification. Independent AI critical review corrected source-ID mismatches, confirmed the revised citations, and removed one unsupported safety warning. Qualified clinical review remains appropriate before adapting the guide to individual care.
 
 Resume on authorized cell access, public targetome data, independent genotype-defined samples, or perturbation datasets with direct collagen V measurements and suitable metadata. Avoid broad searches without such a lead.
