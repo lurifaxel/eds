@@ -28,6 +28,11 @@ POLYASITE_ATLAS_URL = (
     "https://polyasite.unibas.ch/download/atlas/3.0/GRCh38.GENCODE_42/"
     "atlas.clusters.3.0.GRCh38.GENCODE_42.tsv.gz"
 )
+REFSEQ_ACCESSIONS = {
+    "NM_000093.5": "ENST00000371817.8",
+    "NM_001278074.1": "ENST00000371820.5",
+}
+NCBI_EFETCH_URL = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
 
 # hsa-miR-29a/b/c-3p share seed positions 2-8: AGCACCA.
 # Target motifs use the reverse complement in transcript orientation.
@@ -49,7 +54,9 @@ def get_json(url):
 def get_bytes(url):
     request = urllib.request.Request(url, headers={"User-Agent": "eds-research/0.1"})
     with urllib.request.urlopen(request, timeout=60) as response:
-        return response.read()
+        content = response.read()
+    SOURCE_HASHES[url] = sha256_bytes(content)
+    return content
 
 
 def sha256_bytes(value):
@@ -93,6 +100,48 @@ def scan_seed_sites(utr):
         occupied.append((core_start, site_end))
 
     return sorted(sites, key=lambda site: site["utr_start_1based"])
+
+
+def parse_genbank_transcript(text):
+    """Extract a simple mRNA CDS range and sequence from a GenBank flatfile."""
+    locus = re.search(r"^LOCUS\s+\S+\s+(\d+) bp", text, re.MULTILINE)
+    cds = re.search(r"^\s{5}CDS\s+(\d+)\.\.(\d+)\s*$", text, re.MULTILINE)
+    origin = re.search(r"^ORIGIN\s*\n(.*?)^//", text, re.MULTILINE | re.DOTALL)
+    if not (locus and cds and origin):
+        raise ValueError("GenBank record lacks a simple CDS feature or sequence")
+    sequence = re.sub(r"[0-9\s]", "", origin.group(1)).upper()
+    length = int(locus.group(1))
+    cds_start_1based, cds_end_1based = map(int, cds.groups())
+    if len(sequence) != length or cds_end_1based > length:
+        raise ValueError("GenBank LOCUS length does not match extracted sequence")
+    return {
+        "transcript_length": length,
+        "cds_start_1based": cds_start_1based,
+        "cds_end_1based": cds_end_1based,
+        "sequence": sequence,
+    }
+
+
+def fetch_refseq_transcripts():
+    records = {}
+    for accession, ensembl_transcript in REFSEQ_ACCESSIONS.items():
+        url = (
+            f"{NCBI_EFETCH_URL}?db=nuccore&id={accession}"
+            "&rettype=gb&retmode=text"
+        )
+        record = parse_genbank_transcript(get_bytes(url).decode("utf-8"))
+        utr3 = record["sequence"][record["cds_end_1based"]:]
+        sites = scan_seed_sites(utr3)
+        records[accession] = {
+            "ensembl_cross_reference": ensembl_transcript,
+            "transcript_length": record["transcript_length"],
+            "cds_start_1based": record["cds_start_1based"],
+            "cds_end_1based": record["cds_end_1based"],
+            "utr3_length": len(utr3),
+            "utr3_sha256": sha256_bytes(utr3.encode("ascii")),
+            "sites": sites,
+        }
+    return records
 
 
 def transcript_position_to_genome(position, exons, strand):
@@ -193,6 +242,7 @@ def fetch_transcripts(base, expected_release=None):
                     "cds_start_0based": cds_start,
                     "cds_length": len(cds),
                     "utr3_length": len(utr3),
+                    "utr3_sha256": sha256_bytes(utr3.encode("ascii")),
                     "exons": [
                         {"start": exon["start"], "end": exon["end"]}
                         for exon in transcript["Exon"]
@@ -312,6 +362,16 @@ def main():
         ENSEMBL_V108_BASE, ENSEMBL_V108_RELEASE
     )
     current_release, current_genes = fetch_transcripts(ENSEMBL_CURRENT_BASE)
+    refseq = fetch_refseq_transcripts()
+    for accession, record in refseq.items():
+        ensembl_id = record["ensembl_cross_reference"].split(".", 1)[0]
+        ensembl_models = [
+            tx for tx in genes_v108["COL5A1"]["transcripts"]
+            if tx["transcript_id"] == ensembl_id
+        ]
+        record["utr_matches_ensembl_release108"] = bool(
+            ensembl_models and record["utr3_sha256"] == ensembl_models[0]["utr3_sha256"]
+        )
     polyasite = read_polyasite_atlas(args.polyasite_atlas, genes_v108)
     result = {
         "analysis": "Versioned COL5A1/COL5A2 transcript seed-site scan with PolyASite skin PAS context",
@@ -326,9 +386,10 @@ def main():
             "sample_metadata": summarize_polyasite_metadata(),
             "skin_supported_sites": polyasite,
         },
-        "ensembl_request_sha256": SOURCE_HASHES,
+        "source_response_sha256": SOURCE_HASHES,
         "gencode_42_genes": genes_v108,
         "current_ensembl_genes": current_genes,
+        "refseq_transcripts": refseq,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n")

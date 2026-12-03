@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from analyze_col5a1_mir29_sites import (
     genome_position_to_transcript,
     map_site,
+    parse_genbank_transcript,
     read_polyasite_atlas,
     scan_seed_sites,
     transcript_position_to_genome,
@@ -34,6 +35,21 @@ class SeedSiteTests(unittest.TestCase):
 
 
 class CoordinateTests(unittest.TestCase):
+    def test_parses_refseq_cds_and_sequence_from_genbank(self):
+        text = (
+            "LOCUS       NM_TEST 12 bp mRNA linear PRI 01-JAN-2026\n"
+            "FEATURES             Location/Qualifiers\n"
+            "     CDS             3..8\n"
+            "ORIGIN\n"
+            "        1 acgtacgtac gt\n"
+            "//\n"
+        )
+        record = parse_genbank_transcript(text)
+        self.assertEqual(record["transcript_length"], 12)
+        self.assertEqual(record["cds_start_1based"], 3)
+        self.assertEqual(record["cds_end_1based"], 8)
+        self.assertEqual(record["sequence"], "ACGTACGTACGT")
+
     def test_maps_plus_and_minus_strand_exons_round_trip(self):
         plus = [{"start": 100, "end": 103}, {"start": 200, "end": 204}]
         minus = [{"start": 300, "end": 303}, {"start": 400, "end": 404}]
