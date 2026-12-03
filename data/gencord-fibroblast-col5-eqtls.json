@@ -1,0 +1,15 @@
+[
+  {
+    "SNP_label": "rs11103033",
+    "GENE_ID": "ENSG00000130635.10_137620516_137620653",
+    "SNP_chromosome": "9",
+    "GENE_chromosome": "9",
+    "SNP_location": "138357385",
+    "GENE_location": "137533620",
+    "Distance": "823765",
+    "rvalue": "-0.352",
+    "pvalue": "0.000001053120440",
+    "-log10(pvalue)": "5.9775",
+    "gene_symbol": "COL5A1"
+  }
+]

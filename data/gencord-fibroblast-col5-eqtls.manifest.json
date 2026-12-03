@@ -1,0 +1,12 @@
+{
+  "retrieved_utc": "2026-12-03T19:38:01.934376+00:00",
+  "source_url": "https://cdn.elifesciences.org/articles/00523/elife-00523-data1-v1.zip",
+  "source_sha256": "61bff063eb6dc1a389bf3fb925a4624d596742bea60a038c5d11928d23bc8e77",
+  "source_license": "CC BY 4.0",
+  "table": "GENCORD2_ASSOCIATIONS/GENCORD2_EQTL_FDR10_F_183",
+  "genome_build": "GRCh37/hg19",
+  "gene_annotation": "GENCODE V10",
+  "table_scope": "eQTLs discovered at 10% FDR in 183 fibroblast samples",
+  "filtered_row_count": 1,
+  "output": "data/gencord-fibroblast-col5-eqtls.json"
+}
