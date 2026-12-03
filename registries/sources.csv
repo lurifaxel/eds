@@ -194,3 +194,4 @@ S202,article,GENCORD primary-cell genetic and expression study,https://pmc.ncbi.
 S203,source data,GENCORD Table 1 source data 1,https://cdn.elifesciences.org/articles/00523/elife-00523-data1-v1.zip,2026-12-03,CC BY 4.0 source archive; significant associations at 10% FDR; gene annotation GENCODE V10 and coordinates hg19
 S204,dataset access,eQTL Catalogue data access,https://www.ebi.ac.uk/eqtl/Data_access/,2026-12-03,Release 7 summary statistics and fine-mapped credible sets; tabix regional access; frequent requests should be spaced; REST API deprecated
 S205,license,eQTL Catalogue data license,https://www.ebi.ac.uk/eqtl/License/,2026-12-03,eQTL Catalogue data are distributed under CC BY 4.0
+S206,dataset summary,GTEx V10 tissue sample summary,https://gtexportal.org/home/tissueSummaryPage,2026-12-03,Aggregate tissue sample counts; not gene-specific eQTL effective sample sizes
