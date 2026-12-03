@@ -1,0 +1,119 @@
+# Cross-track evidence and discriminating research priorities
+
+**Issue:** [#67](https://github.com/lurifaxel/eds/issues/67)  
+**Tracks:** T01–T05  
+**Status:** Provisional synthesis; independent critical review pending  
+**Evidence cutoff:** 2026-12-03
+
+## Decision summary
+
+No reviewed intervention has restored functional type V collagen in genotype-confirmed COL5A1-haploinsufficient human cells. No intervention has reversed established cEDS tissue dysfunction.
+
+The strongest direct human evidence concerns disease mechanisms and matrix phenotypes. Intervention signals come from mixed-genotype cEDS cells, adjacent fibroblasts, or acute mouse wounds.
+
+Do not rank treatments from RNA, staining, wound closure, network scores, or cell-lysate protein alone. Preserve restoration and compensation as separate hypotheses.
+
+The immediate shared bottlenecks are qualified donor models and assays. Issues [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked. Issue [#48](https://github.com/lurifaxel/eds/issues/48) found no currently verified, obtainable COL5A1-haploinsufficient dermal fibroblast line.
+
+No track scores change. This synthesis prioritizes information-gathering steps, not therapeutic efficacy. Symptom-management evidence in [#65](https://github.com/lurifaxel/eds/issues/65) is separate.
+
+## Cross-mechanism evidence matrix
+
+“Functional rescue” means an improvement in a prespecified matrix or tissue function. RNA, chain abundance, staining, and closure alone do not meet this definition.
+
+| Hypothesis and evidence | Direct genotype-defined cEDS | Adjacent cells, animals, or computation | Functional result, counterevidence, and disposition |
+| --- | --- | --- | --- |
+| **Endogenous COL5A1 upregulation**, including miR-29 inhibition or promoter activation. [Regulation](col5a1-regulation.md), [miR-29 cross-check](mir29-dataset-crosscheck.md), [CLIP audit](mir29-clip-assessment.md). | Human haploinsufficient fibroblasts support allele loss, not an intervention response. The GSE117680 cases mix two reported haploinsufficient and two dominant-negative mechanisms. Case status is perfectly confounded with scan date [E1, E16, E17]. | Mouse cells support miR-29b repression. A pooled COL3A1-vEDS fibroblast study reported more COL5A1 RNA and intracellular α1(V). Public non-cEDS fibroblast RNA results are directionally compatible but small, context-specific, and descriptive [E13, E14, E34, E80, E81]. | No cEDS intervention measured assembled secretion or matrix function. Substance P increased RNA without significant collagen V secretion in a corneal model [E15]. Broad miR-29 effects and adverse remodeling evidence weaken broad inhibition. Keep site-specific regulation conditional on target evidence and qualified assays. |
+| **Variant-specific correction or productive allele activation**, including splice correction, editing, readthrough, promoter activation, and CRISPR activation. [Allele-aware assessment](allele-aware-strategies.md), [readthrough assessment](col5a1-readthrough-assessment.md). | cEDS cohorts document null, splice, and structural variants. A COL5A1 pseudoexon lead has minigene evidence, not patient-cell rescue. Promoter mapping is reporter evidence, not selective activation in cEDS [E16; issue #37]. | COL7A1 splice modulation and EYA1 activation are adjacent precedents. A COL3A1 exon-skipping study increased intracellular signal while matrix deposition decreased. No COL5A1-specific readthrough intervention was found. | No COL5A1 strategy has restored functional collagen V in cEDS cells. Applicability depends on the exact variant, transcript, allele, delivery, and product quality. Keep exploratory or variant-conditional. |
+| **Collagen V maturation or preservation** as a limiting step. [Processing assessment](collagen-maturation-preservation.md), [dose and function review](collagen-v-dose-function.md). | No processing defect has been established in genotype-confirmed COL5A1-haploinsufficient cells. Direct restoration dose-response evidence is absent. | Mouse skin proteomics supports multi-site, chain-dependent processing. In IPF lung fibroblasts, ADAMTS14 loss increased deposited collagen V signal while reducing cleavage and matrix function [E24, E64–E66]. | More deposited protein accompanied worse matrix function in the adjacent IPF model. Processing direction is not monotonic. Retain baseline processing as an assay question. Do not advance a protease intervention. |
+| **Extracellular matrix compensation**, including collagen, fibronectin, or crosslink modulation. [Matrix review](matrix-compensation-assessment.md), [compensation comparison](compensation-comparison.md), [human-cell appraisal](fibroblast-compensation-appraisal.md). | Mixed or incompletely classified cEDS fibroblasts showed selected matrix changes. Collagen III restored total fibronectin fibrils, but not the EDA-positive network [E59]. Some strains carried structural variants. | Exogenous collagen V restored selected fibronectin or integrin readouts. A small same-author study reported scratch migration improvement. Cellular fibronectin findings conflict across ungenotyped or structurally different samples [E6, E32, E57–E59]. | No study establishes durable mechanics or tissue function in COL5A1 haploinsufficiency. Added protein is not endogenous restoration. EDA-positive fibronectin and THBS1 changes have context-dependent repair or fibrosis tradeoffs [E60–E63]. Retain as conditional compensation comparators, not treatment candidates. |
+| **Global growth-factor or cell-state modulation**, including IL-33, TGF-β, and PDGF-BB. [TGF-β review](tgf-beta-cell-state-assessment.md), [IL-33 reanalysis](gse149917-assessment.md), [PDGF-BB comparison](candidate-comparison.md), [protein reanalysis](pxd010747-proteomics.md). | No intervention study in genotype-confirmed cEDS demonstrates functional rescue. The GSE149917 arrays use pooled normal fibroblasts and do not independently reproduce the paper’s qPCR or immunoblot assays. | TGF-β measures differ between mouse skin and corneal contexts. GSE152250 shows direct collagen V RNA in non-cEDS cardiac and lung fibroblasts, not function. IL-33 siRNA changed RNA and intracellular signal in pooled cells. PDGF-BB RNA or staining signals conflict with a one-line cell-lysate reanalysis showing no higher mean COL5A1 or COL5A2 [E9, E10, E24, E82]. | No pathway intervention establishes cEDS function. Global TGF-β modulation is parked. IL-33 and PDGF-BB remain unranked comparators. Cell-lysate peak areas do not measure secretion or assembly. |
+| **Integrin blockade for downstream repair.** [Integrin appraisal](integrin-blockade-survival-assessment.md), [mouse wound appraisal](wound-intervention-appraisal.md). | αvβ3 blockade induced anoikis in matrix-defective human EDS fibroblasts. Exact genotypes and cEDS haploinsufficiency applicability remain unresolved [E46]. | Cilengitide improved closure in an acute fibroblast-specific, biallelic Col5a1 mouse knockout. Treatment began before wounding and blocks αvβ3 and αvβ5 [E4, E21, E47, E48]. | Wound closure is a function endpoint in that model, but it does not establish human cEDS benefit. Cell survival concerns and target ambiguity remain. Retain only as a context-specific preclinical hypothesis. |
+| **Regeneration or adult tissue remodeling.** [Regeneration review](regenerative-mechanisms-assessment.md), [adult reversibility review](adult-reversibility-assessment.md). | No reviewed experiment reverses established adult cEDS-like dysfunction in human cells or tissue. | Wild-type fibroblast transfer improved acute mouse wound closure; knockout fibroblast transfer did not. Reprogramming studies report mixed scar, closure, matrix, and force outcomes in non-cEDS models [E69–E74]. Adult Col5a1 deletion studies assess maintenance or repair, not restoration [E75–E77]. | Less scar or faster closure can coexist with delayed closure, persistent pathology, or absent force recovery. No result validates adult cEDS reversal. Park broad rejuvenation until a cEDS-relevant model and durable function endpoint exist. |
+| **Computational drug repurposing.** [Dataset audit](perturbation-fibroblast-audit.md), [public database assessment](public-repurposing-data-assessment.md). | No trustworthy disease-specific expression signature is available for ranking. GSE117680 is small, genotype-mixed, and scan-date-confounded [E1, E17]. | LINCS 2020 infers COL5A1 and COL5A2 rather than directly measuring them [E3]. Direct fibroblast perturbation data lack cEDS models or verified donor structure. Public Every Cure and Open Targets records provide disease-gene context, not an inspectable cEDS treatment ranking [E83]. | No drug shortlist is justified. Reopen candidate ranking only with a defensible cEDS contrast, direct target measurements, verified controls, and traceable drug evidence. |
+
+The evidence clusters above are not independent replications. E4, E21, E47, and E69 refer to the same conditional mouse wound study. E6 and E32 may overlap in source cohorts. E33 and E82 derive from the same IL-33 study; the array reanalysis is not a new experiment.
+
+GSE42613, GSE18651, and GSE45564 are separate perturbation resources. They differ in cell type, reagent, platform, and sample structure. They do not replicate a functional effect in cEDS.
+
+## What is most informative next
+
+### External information that could reduce blockers
+
+1. **Cell and genotype provenance:** Before any study, an authorized collaborator could ask the historical cEDS fibroblast group whether strains remain viable and shareable. Request variant classification, allele-expression records, donor and passage metadata, consent scope, and transfer terms. The [#48 brief](collaboration-resource-brief.md) identifies this lead but confirms no current access. No outreach was made.
+2. **Missing miR-29 CLIP table:** The [#39 audit](mir29-clip-assessment.md) found no public fibroblast target list or reads. An authorized request could ask for probe/mock controls, replicate metadata, mapped regions, and transcript annotations. A COL5A1 hit would support probe-dependent association, not functional regulation. No request was sent.
+3. **Mouse sample mappings:** Resolve conflicting GSE264169 treatment fields and count mappings with source records before any intervention contrast. Existing ambiguity prevents an unqualified reanalysis [research/geo-sample-curation.md](geo-sample-curation.md).
+
+These are information requests, not approved outreach. The present task did not contact authors or collaborators.
+
+### Shared model and assay gate
+
+The most useful first experimental question is whether variant-defined human cEDS fibroblasts show a reproducible baseline defect that the chosen assays can measure. Stratify COL5A1 haploinsufficiency, COL5A1 structural variants, COL5A2 variants, and controls. Do not pool mechanisms.
+
+Use independent donors as biological units. Confirm genotype, variant mechanism, donor identity, passage, culture history, and permissions. Include matched vehicle or untreated controls, assay blanks, reference standards, recovery controls, and a validated type V response control where available.
+
+Measure allele-resolved RNA where informative, α1(V) and α2(V), native assembly, secretion, deposited matrix, fibril architecture, and one prespecified function. Track viability, proliferation, collagen I/III, EDA-positive fibronectin, and myofibroblast or fibrosis markers. Separate technical repeats, fields, and wells from biological donors.
+
+An assay that cannot distinguish expected type V forms or recover a reference signal cannot falsify a biological hypothesis. Qualify precision and detection limits before interpreting negative results. Existing assay and donor requirements are detailed in [#5](functional-collagen-assays.md), [#36](https://github.com/lurifaxel/eds/issues/36), and [#38](https://github.com/lurifaxel/eds/issues/38).
+
+### Minimum mechanism-discriminating experiment set
+
+1. **Restoration:** After baseline qualification, does one target-specific intervention increase intact-allele output, assembled secreted collagen V, deposition, and function? Compare it with vehicle and matched non-targeting controls. For a miR-29 site blocker, first establish endogenous site and isoform use. Include broad inhibition only as a mechanistic comparator, not as the lead.
+2. **Compensation:** Can one matrix intervention improve the prespecified function without increasing endogenous functional collagen V? Compare one selected non-collagen-V matrix comparator with matched protein and vehicle controls. Track EDA-positive fibronectin, viability, proliferation, and adverse remodeling.
+
+These two paired questions are the minimum comparison between restoration and compensation. They depend on the shared model and assay gate. No specific intervention is selected by this synthesis.
+
+### Conditional follow-ups
+
+- **Processing:** Test protease direction only if baseline work finds a reproducible processing defect specific to COL5A1 haploinsufficiency. Compare chains, processing forms, assembly, deposition, and function. Normal processing would discontinue this mechanism for that model.
+- **Adult reversal:** Only after cell restoration or compensation improves function, ask whether the same mechanism improves an established adult tissue defect. Distinguish reversal from prevention and acute wound repair. Current models do not answer this question.
+
+Do not run a broad compound screen first. Do not treat exogenous collagen V as proof of endogenous restoration. A functional benefit without change in functional collagen V can support compensation if assays have adequate sensitivity.
+
+### Falsification and interpretation
+
+- No target engagement makes a null result inconclusive.
+- Target engagement without the predicted molecular intermediate challenges that mechanism.
+- Molecular change without a prespecified functional benefit challenges therapeutic relevance.
+- Improved matrix appearance without improved function does not pass the compensation gate.
+- Increased matrix signal with impaired viability, fibril organization, or mechanics is an adverse result.
+- A precise functional null with adequate exposure and assay sensitivity falsifies the tested intervention, model, and endpoint combination. It does not falsify every mechanism in the track.
+- Preserve unfavorable, null, and infeasible results with their assay limits and uncertainty.
+
+These are research questions and decision gates. They are not laboratory protocols, selected treatments, or authorization to begin experiments.
+
+## Provisional prioritization
+
+Priorities below reflect information gain and resource gates. They do not estimate treatment efficacy.
+
+| Order | Work | Expected information gain relative to effort | Dependency or stop condition |
+| --- | --- | --- | --- |
+| 1 | Resolve cell availability and genotype records through an authorized data request. | High information value across T01 and T03 for low desk effort. It could unlock major therapeutic tests. | No outreach occurred. Requires an authorized research contact and verified consent or transfer terms. |
+| 2 | Qualify collagen V and one functional matrix assay with donor-defined cells. | High decision value, but high laboratory effort. It distinguishes expression or staining from functional rescue. | Blocked by #36 and #38. Pause if model access or assay specificity fails. |
+| 3 | Test one allele-directed restoration mechanism and one independent compensation mechanism in a paired design. | High value for mechanism selection after qualification, with substantial resource needs. | Requires qualified cells, a valid intervention, controls, and prespecified thresholds. |
+| 4 | Request or locate the missing COL5A1/COL5A2 CLIP data. | Moderate value at low analysis effort. It can decide whether H8 merits target-specific testing. | H8 remains conditional. A gene hit alone does not establish functional regulation. |
+| 5 | Revisit computational ranking only after a defensible cEDS signature and directly measured perturbation coverage exist. | Low value with current inputs, despite accessible computation. Present confounding and inference risks dominate. | GSE117680 confounding, LINCS inference, and public database limits remain unresolved. |
+
+No track-level allocation scores change. T01 and T03 retain experimental priority after prerequisites. T02 remains exploratory and data-gated. T04 remains variant-specific and model-gated. T05 remains parked pending cEDS-relevant evidence.
+
+## Handover
+
+- **Issue #36:** Keep blocked until genotype-confirmed donor cells and a type V assembly assay are available.
+- **Issue #38:** Keep blocked until qualified donor cells, assay endpoints, and laboratory capacity are confirmed.
+- **Issue #37:** Keep blocked until a suitable variant model and functional assay are available.
+- **Issue #39:** Reopen only when CLIP targets or reads become available, or an authorized response provides them.
+- **Issue #48:** Resource mapping is complete. Its historical cell lead is unverified and no contact was made.
+- **Issue #2:** Keep broad perturbation audits parked. No candidate ranking follows from this synthesis.
+- **Issue #3:** Do not compute a cEDS disease signature from GSE117680 without resolving its case/scan-date confounding.
+
+The bounded evidence synthesis found no new evidence supporting an intervention ranking. No new issue is needed. The remaining experimental work is already tracked in #36–#39 and #48.
+
+## Provenance and review
+
+This report integrates source-checked assessments and evidence records through 2026-12-03. It introduces no new dataset analysis, source retrieval, statistical estimate, drug shortlist, or experimental result.
+
+Evidence IDs resolve through the [evidence registry](../registries/evidence.csv). Citations and provenance are in the [source registry](../registries/sources.csv). Hypothesis definitions are in the [hypothesis registry](../registries/hypotheses.csv).
+
+Links point to existing report and registry records. Their source versions, access dates, checksums, and limitations remain in those records. No external data or restricted source text was copied.
+
+Independent critical review is pending. No laboratory protocol, clinical recommendation, purchase, or outreach is authorized. Qualified human review remains required before experimental work or validated efficacy claims.
