@@ -1,0 +1,14 @@
+{
+  "retrieved_utc": "2026-12-03T19:35:44.501026+00:00",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/susie/QTS000012/QTD000100/QTD000100.credible_sets.tsv.gz",
+  "source_sha256": "91fd010468dea77c0eacfdb34dfe3bbbbd2f05c29f201d2837d65bb9380d0018",
+  "source_license": "CC BY 4.0",
+  "dataset": "QTS000012/QTD000100, GENCORD fibroblast gene expression, release 7",
+  "genes": {
+    "ENSG00000130635": "COL5A1",
+    "ENSG00000204262": "COL5A2"
+  },
+  "filtered_row_count": 0,
+  "output": "data/gencord-QTD000100-credible-sets.json",
+  "cached_source": "data/raw/eQTL-Catalogue-QTD000100-credible-sets.tsv.gz"
+}

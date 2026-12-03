@@ -1,0 +1,22 @@
+{
+  "retrieved_utc": "2026-12-03T19:27:17.926279+00:00",
+  "script": "scripts/fetch_gtex_cis_eqtl.py",
+  "output": "data/gtex-cis-eqtl-2026-12-03.json",
+  "sha256": "43a21b04844bd37762f651f2834294ed17ba7d8885042ef11283e3d4e8986f6e",
+  "api": "https://gtexportal.org/api/v2",
+  "releases": {
+    "gtex_v8": "v26",
+    "gtex_v10": "v39",
+    "gtex_v11": "v47"
+  },
+  "genes": [
+    "COL5A1",
+    "COL5A2"
+  ],
+  "tissues": [
+    "Cells_Cultured_fibroblasts",
+    "Skin_Not_Sun_Exposed_Suprapubic",
+    "Skin_Sun_Exposed_Lower_leg"
+  ],
+  "data_scope": "Significant variant-gene associations only; not all tested variants."
+}
