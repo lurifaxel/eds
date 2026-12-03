@@ -28,8 +28,9 @@ class RegistryTests(unittest.TestCase):
                       sources["S86"]["title"])
         self.assertEqual(sources["S86"]["url"],
                          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063014/")
-        self.assertIn("not an intervention or restoration threshold",
+        self.assertIn("juvenile molecular measurements do not calibrate adult injury mechanics",
                       evidence["E49"]["limitations"])
+        self.assertIn("postnatal-day-30", evidence["E49"]["context"])
         self.assertEqual(evidence["E49"]["status"], "verified source")
 
     def test_unique_ids_and_cross_references(self):
