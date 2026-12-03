@@ -12,6 +12,23 @@
     "raw_counts": "db57ba44f1c455f20add50c4b6c73acf34902eda3becd2353ee0f59053076c18",
     "normalized_counts": "a423b87fd6874061936174543128dcef05c9bceb368842f94a600a2eb6c37e4e"
   },
+  "normalization_check": {
+    "method": "DESeq2-style median of ratios using genes positive in all nine organoid samples",
+    "positive_genes_used": 19764,
+    "targets": {
+      "COL5A1": {
+        "max_absolute_difference": 6.940316961845383e-05,
+        "max_relative_difference": 1.890243665000095e-09,
+        "matches_nine_sample_median_ratio_within_1e-6_relative_error": true
+      },
+      "COL5A2": {
+        "max_absolute_difference": 2.4072696760413237e-05,
+        "max_relative_difference": 1.8902438939919154e-09,
+        "matches_nine_sample_median_ratio_within_1e-6_relative_error": true
+      }
+    },
+    "annotation_note": "GEO sample records state size factors came from 58 DCM and 12 control samples; this conflicts with the nine-sample reconstruction"
+  },
   "results": {
     "COL5A1": {
       "control": {

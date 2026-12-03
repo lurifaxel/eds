@@ -173,12 +173,18 @@ PolyASite v3.0 has eight inferred candidate cleavage positions mapped to the rel
 An initial scanner draft reversed the target-oriented A1 motif. TargetScan definitions exposed the error. The motif patterns and regression tests were corrected before the final scan. Earlier draft outputs are superseded. Independent AI review confirmed motif classification and coordinates, reproduced both RefSeq sequence lengths and hashes, and prompted a PolyASite stringency qualification. The reviewer did not rescan the atlas or verify NCBI's Ensembl cross-references. Issue #75 is closed as a bounded inconclusive assessment. Conservation remains unassessed, and CLIP data remain unavailable in #70. Reopen this line when either source becomes accessible. H8 remains untested. No priority scores changed. No laboratory work occurred.
 
 
+
 ## Mechanism-first FGFR assessment: issue #76
 
-The [bounded assessment](research/issue-76-fgfr-context-assessment.md) found opposing collagen V RNA directions for AZD4547 across two non-cEDS contexts. GSE167128 showed a provisional increase in COL5A1 and COL5A2 RNA in one GM00942 dermal fibroblast run. GSE246298 directly measured both genes and showed lower normalized counts in wild-type fibrotic cardiac organoids; the primary paper reports COL5A1 downregulation alongside cardiac antifibrotic effects.
+The [bounded assessment](research/issue-76-fgfr-context-assessment.md) found opposing collagen V RNA directions for AZD4547 across two non-cEDS contexts. GSE167128 showed a provisional increase in COL5A1 and COL5A2 RNA in one GM00942 dermal fibroblast run. GSE246298 directly measured both genes and showed lower raw and normalized counts in wild-type fibrotic cardiac organoids. The primary paper reports COL5A1 downregulation, reduced pFGFR1 staining, and cardiac antifibrotic effects.
 
-Neither dataset measured functional collagen V. Context and exposure differ, and the cardiac dataset's normalization provenance needs clarification. No compound advances and no track scores change. The new [standard-library analysis script](scripts/analyze_gse246298_collagen_v.py) downloads source tables, records checksums, and produces descriptive results. Two targeted tests pass. DESeq2 was not refit because it is absent from the current R library.
+An independent reviewer reproduced normalized values from the nine raw organoid samples and found the no-advance decision justified. GEO's normalization annotation remains inconsistent with that recalculation. Sample matching and donor independence remain unknown. Neither dataset measured functional collagen V. No compound advances and no track scores change.
 
-The existing GSE167128 pipeline persisted three primary fitted run models, 55 primary contrasts, one pooled model, 55 pooled contrasts, three pool-adjusted models, 55 pool-adjusted contrasts, and progress checkpoints. Seven single-replicate conditions (112 gene rows across the 16-gene panel) were marked unanalyzed. The primary script intersects treatment IDs with normalized model columns before indexing. No singleton indexing failure was found.
+The [analysis script](scripts/analyze_gse246298_collagen_v.py) downloads source tables, records checksums, and produces descriptive results. Three targeted tests pass. No DESeq2 refit was performed because the current R library lacks DESeq2. The reviewer did not refit the model or establish sample matching.
 
-Independent review is pending. Reassess the exploratory FGFR hypothesis only after genotype-confirmed models and qualified target-engagement and functional assays become available through issues #36–#38. No laboratory work occurred.
+Existing GSE167128 caches hold three primary fitted run models and 55 primary contrasts. One pooled model has 55 contrasts.
+Three pool-adjusted models have 55 contrasts each. Progress checkpoints are also saved.
+Seven single-replicate conditions (112 gene rows across the 16-gene panel) were marked unanalyzed.
+The primary script intersects treatment IDs with normalized model columns before indexing. No singleton indexing failure was found.
+
+Reassess the exploratory FGFR hypothesis only after genotype-confirmed models, target-engagement measures, orthogonal FGFR perturbation, and qualified functional assays become available through issues #36–#38. No laboratory work occurred.

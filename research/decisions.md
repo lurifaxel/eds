@@ -288,8 +288,9 @@
 ## D030: Do not advance AZD4547 from opposing collagen V RNA directions, 2026-12-03
 
 - **Decision:** Complete the bounded mechanism-first assessment in issue #76 without advancing AZD4547 as a cEDS treatment candidate.
-- **Evidence:** In GSE167128, AZD4547 was associated with increased COL5A1 and COL5A2 RNA in one non-EDS dermal fibroblast run. In GSE246298, directly measured normalized RNA was lower for both genes in cardiac organoids treated during experimental fibrosis. The cardiac paper reports COL5A1 downregulation alongside cardiac antifibrotic effects.
+- **Evidence:** In GSE167128, AZD4547 was associated with increased COL5A1 and COL5A2 RNA in one non-EDS dermal fibroblast run. In GSE246298, raw and normalized RNA were lower for both genes in fibrotic cardiac organoids treated with AZD4547. The cardiac paper reports COL5A1 downregulation and reduced pFGFR1 staining.
 - **Interpretation:** Cell context, genotype, dose, exposure, and disease state differ. Neither dataset measured functional collagen V. Cardiac matrix reduction is not evidence of benefit in cEDS skin; fibroblast RNA elevation is not functional restoration.
 - **Priority effect:** No track score or issue priority changes. Retain the FGFR response as an exploratory, falsifiable hypothesis pending issues #36–#38.
-- **Limitations:** No DESeq2 refit was performed for GSE246298 because DESeq2 is absent from the current R library. The descriptive analysis uses GEO's submitted normalized table, whose normalization provenance needs clarification. Qualified human review remains pending.
-- **Next actions:** Reconsider only when genotype-confirmed fibroblasts, target-engagement measures, and qualified collagen V and matrix-function assays are available. No laboratory work or clinical advice occurred.
+- **Limitations:** No DESeq2 refit was performed because DESeq2 is absent from the current R library. GEO's normalization annotation conflicts with the nine-sample size-factor recalculation. Sample matching and donor independence remain unknown. Qualified human review remains pending.
+- **Review:** Independent review reproduced normalized target values and confirmed the no-advance decision. It requested pFGFR1 context and an orthogonal FGFR discriminator. Both are incorporated in the assessment.
+- **Next actions:** Reconsider only when genotype-confirmed fibroblasts, target-engagement measures, an orthogonal FGFR perturbation, and qualified collagen V and matrix-function assays are available. No laboratory work or clinical advice occurred.
