@@ -36,3 +36,9 @@ Run `python3 scripts/analyze_mir29_datasets.py` to summarize prespecified probes
 ## Reproduce the GSE149917 IL-33 array summary
 
 Run `python3 scripts/analyze_gse149917.py` to summarize prespecified fibroblast probes by cytokine context. It records input hashes and outputs per-sample values and descriptive group summaries. See the [analysis plan](research/gse149917-analysis-plan.md) and [assessment](research/gse149917-assessment.md). Results are preliminary RNA evidence from pooled non-cEDS fibroblasts, not functional collagen rescue.
+
+## Reproduce the GSE167128 collagen V perturbation screen
+
+Run `python3 scripts/fetch_gse167128.py` to acquire and validate the GEO count matrix and sample metadata. It records source URLs and SHA-256 hashes in [the acquisition manifest](research/gse167128-acquisition.json), repairs one split physical row in a derived ignored input, and leaves the original bytes intact.
+
+Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_gse167128.R data/geo/GSE167128 research/gse167128-results` with R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. See the [prespecified plan](research/gse167128-analysis-plan.md) and [feasibility assessment](research/gse167128-feasibility.md). Comparisons use same-run DMSO controls; pooled controls are a sensitivity analysis because treatment conditions are not repeated across runs. Results are exploratory RNA measurements from one non-cEDS fibroblast line. They do not establish functional collagen V or treatment efficacy.
