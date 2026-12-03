@@ -274,3 +274,13 @@
 - **Review:** Independent AI review identified citation mismatches and requested context for conflicting miR-29 mouse findings. Citations and wording were corrected. The reviewer found no other material issue with the synthesis, model distinctions, or assay gates. Qualified human review remains required before experimental work or efficacy claims.
 - **Limitations:** No new literature search, dataset analysis, source retrieval, outreach, or laboratory experiment was performed. The synthesis inherits limitations from its source assessments.
 - **Next actions:** Integrate the report and close #67 as a bounded synthesis. Resume experimental planning only when cell access and assay qualification blockers change. No new issue was needed because existing issues track these dependencies.
+
+## D029: Bound natural cis-regulatory evidence before proposing restoration targets, 2026-12-03
+
+- **Decision:** Complete the targeted GTEx acquisition for issue #74. Keep COL5A2 fibroblast cis-eQTL evidence observational. Do not nominate a therapeutic intervention or claim COL5A1 cannot be regulated.
+- **Evidence:** The public GTEx API returned 542, 576, and 565 significant COL5A2 fibroblast variant-gene rows in V8, V10, and V11. It returned no COL5A1 rows across selected fibroblast and skin tissues. GENCORD's source table reported one COL5A1 merged-exon association at 10% FDR, but no COL5A2 row in its reported exon-unit set. Its SuSiE file had no gene-level credible-set rows for either gene.
+- **Alternatives:** Release overlap, linkage disequilibrium, cohort composition, population structure, and analysis differences may explain the release and resource differences. The observed associations may not change collagen V protein or function.
+- **Priority effect:** No track score changes. Natural variation can inform cis-regulatory biology, but current evidence does not justify moving T01 or T04 priorities.
+- **Limitations:** The GENCORD association lacks effect-allele coding and does not establish total-gene expression. Tissue selection was not formally preregistered. No regional all-statistics query, colocalization, cEDS genotype, allele-specific rescue, or functional endpoint was assessed. GTEx V10 and V11 are not independent replication.
+- **Review:** Independent AI review identified and corrected the exon-unit interpretation and source-license version. Qualified specialist review remains needed before experimental advancement.
+- **Next actions:** Use indexed regional access to inspect all GENCORD COL5A1 and COL5A2 statistics. Verify build, alleles, and LD before interpreting direction. Retain genotype-defined cell and functional assay requirements in issue #36.
