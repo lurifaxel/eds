@@ -199,6 +199,8 @@ The 50-token Tahoe smoke took 101 seconds to generate. MPS driver allocation rea
 
 The pinned model repository has no GSE167128 decoder. Its L1000 decoder is not assay-matched to bulk RNAtag-seq. No treatment advances, no track priorities change, and no disease-specific prediction was tested.
 
+The CellGemma technical report describes cross-screen chemical holdout harmonization. Compound exposure and split membership could not be verified in the inspected report and pinned repository. This does not establish contamination.
+
 The observed 15-minute process was an idle directory search for DESeq2, not a running analysis. It used zero CPU and about 2.8 MB RSS; it was stopped. No R analysis or CellGemma inference was active before this task.
 
 The GSE167128 singleton guard passed a focused R check. Seven single-replicate conditions remain unevaluable. Existing model, contrast, and progress caches remain intact; no prespecified statistical method changed.
