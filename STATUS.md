@@ -84,7 +84,11 @@ The [#44 assessment](research/collagen-maturation-preservation.md) retains proce
 
 ## TGF-β and downstream cell state
 
-The [#45 assessment](research/tgf-beta-cell-state-assessment.md) parks global TGF-β activation or inhibition. Mouse skin and corneal studies report different context-specific signaling measures. GSE152250 directly measures COL5A1 and COL5A2 RNA in non-cEDS fibroblasts; descriptive FPKM values rise after TGF-β1 exposure. It has no cEDS cells or matrix-function endpoints. Independent review verified sample mappings and calculations. PR #50 is ready for review.
+The [#45 assessment](research/tgf-beta-cell-state-assessment.md) parks global TGF-β activation or inhibition. Mouse skin and corneal studies report different context-specific signaling measures. GSE152250 directly measures COL5A1 and COL5A2 RNA in non-cEDS fibroblasts; descriptive FPKM values rise after TGF-β1 exposure. It has no cEDS cells or matrix-function endpoints. Independent review verified sample mappings and calculations. PR #50 merged.
+
+## Regeneration and epigenetic rejuvenation
+
+The bounded [#8 assessment](research/regenerative-mechanisms-assessment.md) found no cEDS-ready regenerative candidate. Wild-type fibroblast transfer improved wound outcomes in an acute conditional knockout mouse model, but transfer timing is inconsistent across the paper. Histology still showed granulation tissue. Human fibroblast rejuvenation and mouse partial-reprogramming studies are adjacent evidence, not COL5A1 rescue. Scar reduction can coexist with delayed closure, and morphology can improve without force recovery. Independent AI review is complete. Reconsider ex vivo cell-state modulation after genotype-verified cells and qualified assays become available. #47 owns the broader adult reversibility comparison.
 
 ## Next actions
 
@@ -93,8 +97,9 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a bounded assessment in open [PR #46](https://github.com/lurifaxel/eds/pull/46).
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
-- #44 has merged. The #45 assessment is in human-review [PR #50](https://github.com/lurifaxel/eds/pull/50). Close it after merge. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
-- [#8](https://github.com/lurifaxel/eds/issues/8) remains an active bounded P2 regeneration assessment.
+- #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
+- [#8](https://github.com/lurifaxel/eds/issues/8) has a completed assessment in open [PR #51](https://github.com/lurifaxel/eds/pull/51). Close after merge.
+- [#47](https://github.com/lurifaxel/eds/issues/47) remains active for broader adult reversibility. [#48](https://github.com/lurifaxel/eds/issues/48) includes the exploratory T05 collaboration lead.
 - Experimental issues [#36](https://github.com/lurifaxel/eds/issues/36), [#37](https://github.com/lurifaxel/eds/issues/37), and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by external dependencies.
 
 See D012 and D015.
