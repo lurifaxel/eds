@@ -197,3 +197,13 @@ S205,license,eQTL Catalogue data license,https://www.ebi.ac.uk/eqtl/License/,202
 S206,dataset summary,GTEx V10 tissue sample summary,https://gtexportal.org/home/tissueSummaryPage,2026-12-03,Aggregate tissue sample counts; not gene-specific eQTL effective sample sizes
 S207,article methods,GENCORD primary paper methods and RNA sequencing analysis,https://elifesciences.org/articles/00523,2026-12-03,Tests genotype associations against merged-exon expression; reported source-table ID includes exon start and end coordinates
 S208,dataset schema,eQTL Catalogue tabix summary-statistics columns,https://github.com/eQTL-Catalogue/eQTL-Catalogue-resources/blob/master/tabix/Columns.md,2026-12-03,Nominal association positions and alleles are GRCh38; molecular traits may be gene exon transcript promoter or splicing units
+S209,annotation release history,GENCODE human release history,https://www.gencodegenes.org/human/releases.html,2026-12-03,GENCODE 42 maps to Ensembl release 108
+S210,database documentation,Ensembl REST sequence endpoint,https://rest.ensembl.org/documentation/info/sequence_id,2026-12-03,Documents cDNA and CDS sequence types used to define transcript UTRs
+S211,dataset portal,PolyASite v3.0 human atlas and tissue TSV schema,https://polyasite.unibas.ch/atlas_sc,2026-12-03,GRCh38.GENCODE_42; 10X scRNA-seq-derived PAS catalog; tissue RPM and stringency definitions
+S212,dataset metadata,PolyASite v3.0 single-cell sample metadata,https://polyasite.unibas.ch/samples_sc,2026-12-03,Metadata source used to assess skin sample and selected-cell-type resolution
+S213,primary article,PolyASite v3.0 multi-species single-cell polyadenylation atlas,https://pubmed.ncbi.nlm.nih.gov/39530237/,2026-12-03,Primary publication for atlas design and inference limits
+S214,sequence database,miRBase mature miRNA sequences,https://mirbase.org/download/CURRENT/mature.fa,2026-12-03,hsa-miR-29a/b/c-3p mature sequence family and shared seed
+S215,database documentation,TargetScan canonical target-site definitions,https://www.targetscan.org/faqs.Release_7.html,2026-12-03,"Definitions of 8mer, 7mer-m8, 7mer-A1, and 6mer sites"
+S216,gene record,NCBI Gene COL5A1 RefSeq transcript cross-references,https://www.ncbi.nlm.nih.gov/gene/1289,2026-12-03,Lists reviewed RefSeq transcripts and Ensembl cross-references; warns independent RefSeq versions can differ from genome-annotation-cycle versions
+S217,sequence record,NCBI RefSeq COL5A1 transcript variant 1,https://www.ncbi.nlm.nih.gov/nuccore/NM_000093.5,2026-12-03,Versioned mRNA and CDS feature used to scan its 3-prime UTR
+S218,sequence record,NCBI RefSeq COL5A1 transcript variant 2,https://www.ncbi.nlm.nih.gov/nuccore/NM_001278074.1,2026-12-03,Versioned mRNA and CDS feature used to scan its 3-prime UTR
