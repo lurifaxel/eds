@@ -209,3 +209,12 @@
 - **Dependencies:** The article makes CLIP NGS data available upon request. A data-request draft is documented but unsent. Laboratory follow-up remains dependent on #36.
 - **Review:** Independent AI review verified workbook values and scope. Qualified specialist review remains pending. No laboratory work or author contact occurred.
 - **Next review:** Reopen if the target table or CLIP data become publicly accessible, or an authorized author response provides them.
+
+## D022: Integrate the independent miR-29 dataset cross-check, 2026-12-03
+
+- **Decision:** Preserve the bounded #41 analysis in the main research record. Retain miR-29 regulation as an RNA-level hypothesis, without claiming functional rescue or ranking candidates.
+- **Evidence:** Direct array measurements show lower collagen V transcripts after mimic and higher signals after knockdown in non-cEDS fibroblast contexts (E80–E81).
+- **Uncertainty:** The datasets differ by tissue, reagent, platform, and sample unit. Neither tests cEDS cells, direct binding, assembled collagen V, or matrix function.
+- **Priority effect:** No track score changes. H6 remains untested; H7 remains exploratory; H8 remains conditional. Issue #41 is complete.
+- **Review:** Independent review reproduced mappings, sample units, and conclusions. It flagged reused-file timestamps. The acquisition script preserves prior retrieval times only when input hashes match.
+- **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
