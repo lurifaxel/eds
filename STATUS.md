@@ -129,3 +129,9 @@ Issue #42's bounded review concludes that mouse and human data cannot calibrate 
 Human cases are few and include different genetic mechanisms. Mouse wounds differ from human cultured fibroblasts. Some mouse treatment and count mappings need clarification.
 
 Qualified human review is required before validated efficacy claims or clinical work. Exploratory research can proceed while specialist review is pending. No project license has been chosen. Check each source's terms before redistribution.
+
+## GSE149917 IL-33 siRNA arrays
+
+Issue [#59](https://github.com/lurifaxel/eds/issues/59) now has a reproducible descriptive analysis in [the assessment](research/gse149917-assessment.md). GEO's 12 human dermal fibroblast arrays contain three siRNA and three scrambled-control samples in each cytokine context. The series directly measures COL5A1 and COL5A2. The platform labels CXCL8 as IL8; the alias mapping is verified and recorded.
+
+Collagen V transcript differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β, with substantial variability. The arrays use pooled normal fibroblasts and provide no donor-level inference or functional collagen measurements. No candidate ranking or priority change follows. Independent critical review reproduced all 11 differences and found no material errors. Replicate pairing remains unclear and is not assumed. The next step is to merge the assessment and close #59 as a bounded analysis task. No lab experiment occurred.

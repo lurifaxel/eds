@@ -48,3 +48,7 @@ Checked 2026-12-02. This targeted review is not systematic and needs independent
 2. Define quantitative protein and matrix endpoints with appropriate donors, controls and blinded assessment.
 3. Reconcile sample metadata before computing any disease signature. Evaluate direct-measurement alternatives to L1000.
 4. Seek evidence that candidate mechanisms improve relevant tissue function, not only RNA, cell markers or model-specific proxies.
+
+## GSE149917 targeted IL-33 siRNA array analysis
+
+**Descriptive computational observation.** The GEO-processed human dermal fibroblast arrays directly measure COL5A1 and COL5A2. Their siRNA-minus-scrambled mean differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β. The 3-array groups have substantial variability, pooled donors, and mixed marker directions. Values are on the GEO-reported quantile-normalized scale. This is not an independent replication of the primary paper's qPCR or intracellular protein assays. Neither assembled collagen V nor matrix function was measured. No treatment ranking follows. See the [reproducible assessment](gse149917-assessment.md) and [results](gse149917-results.json). The CXCL8 feature is labeled `IL8` on GPL10904; this synonym mapping is documented and verified against NCBI Gene 3576. Independent review reproduced all 11 differences and found no material error; replicate pairing remains unclear.

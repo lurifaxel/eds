@@ -39,7 +39,7 @@ This is a molecular perturbation in non-cEDS cells, not evidence that an IL-33 d
 
 The results describe 24 hours of cytokine activation, while the gene-silencing methods describe 12 hours before harvest. Resolve that timing discrepancy before replication. A mouse neutralizing-antibody experiment did not reproduce a particular kidney collagen transcription result. It does not establish that extracellular blockade mimics intracellular siRNA depletion.
 
-The associated [GSE149917](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149917) contains human fibroblast microarrays under IFN-γ with or without TGF-β. Confirm donor pooling, probe identity, and sample metadata before any reanalysis. This study motivates a mechanistic question, not a therapeutic shortlist. Independent scientific review is pending.
+The associated [GSE149917](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149917) contains human fibroblast microarrays under IFN-γ with or without TGF-β. A targeted descriptive reanalysis verified sample metadata and probe mappings. Its context-specific RNA differences do not establish functional collagen V or a treatment effect. See the [assessment](gse149917-assessment.md). Independent critical review is pending.
 
 ## Important constraints and competing explanations
 

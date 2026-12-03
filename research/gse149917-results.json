@@ -1,0 +1,776 @@
+{
+  "analysis_date_utc": "2026-12-03T11:43:52.596348+00:00",
+  "biological_unit_limit": "Pooled normal human fibroblasts; sample replicates do not establish donor-level replication.",
+  "command": "python3 scripts/analyze_gse149917.py",
+  "dataset": "GSE149917",
+  "features": [
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 8.128666666666959,
+          "scr_mean": 2827.498,
+          "scr_sample_values": [
+            3832.904,
+            2077.016,
+            2572.574
+          ],
+          "scr_sd": 905.2763950683791,
+          "si_mean": 2835.626666666667,
+          "si_sample_values": [
+            1558.217,
+            4559.863,
+            2388.8
+          ],
+          "si_sd": 1549.906522943346
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 431.4789999999998,
+          "scr_mean": 3208.4493333333335,
+          "scr_sample_values": [
+            5050.374,
+            2777.788,
+            1797.186
+          ],
+          "scr_sd": 1668.8049403262603,
+          "si_mean": 3639.9283333333333,
+          "si_sample_values": [
+            3728.495,
+            5141.459,
+            2049.831
+          ],
+          "si_sd": 1547.715724359397
+        }
+      },
+      "gene": "COL5A1",
+      "platform_symbol": "COL5A1",
+      "probe_id": "COL5A1",
+      "sample_values": {
+        "GSM4517557": 3728.495,
+        "GSM4517558": 3832.904,
+        "GSM4517559": 1558.217,
+        "GSM4517560": 5050.374,
+        "GSM4517561": 2077.016,
+        "GSM4517562": 4559.863,
+        "GSM4517563": 2777.788,
+        "GSM4517564": 5141.459,
+        "GSM4517565": 1797.186,
+        "GSM4517566": 2049.831,
+        "GSM4517567": 2572.574,
+        "GSM4517568": 2388.8
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": -1.9163999999998396,
+          "scr_mean": 1228.434,
+          "scr_sample_values": [
+            1286.202,
+            1214.012,
+            1185.088
+          ],
+          "scr_sd": 52.076922067265095,
+          "si_mean": 1226.5176000000001,
+          "si_sample_values": [
+            858.2208,
+            1413.544,
+            1407.788
+          ],
+          "si_sd": 318.96736910173115
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 274.25473333333343,
+          "scr_mean": 1208.6297666666667,
+          "scr_sample_values": [
+            1767.109,
+            1007.741,
+            851.0393
+          ],
+          "scr_sd": 489.96239268352355,
+          "si_mean": 1482.8845000000001,
+          "si_sample_values": [
+            1507.994,
+            2039.616,
+            901.0435
+          ],
+          "si_sd": 569.7014127433334
+        }
+      },
+      "gene": "COL5A2",
+      "platform_symbol": "COL5A2",
+      "probe_id": "COL5A2",
+      "sample_values": {
+        "GSM4517557": 1507.994,
+        "GSM4517558": 1286.202,
+        "GSM4517559": 858.2208,
+        "GSM4517560": 1767.109,
+        "GSM4517561": 1214.012,
+        "GSM4517562": 1413.544,
+        "GSM4517563": 1007.741,
+        "GSM4517564": 2039.616,
+        "GSM4517565": 851.0393,
+        "GSM4517566": 901.0435,
+        "GSM4517567": 1185.088,
+        "GSM4517568": 1407.788
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 0.7784766666666485,
+          "scr_mean": 140.73652,
+          "scr_sample_values": [
+            248.9452,
+            87.12528,
+            86.13908
+          ],
+          "scr_sd": 93.71276310149435,
+          "si_mean": 141.51499666666666,
+          "si_sample_values": [
+            128.5066,
+            214.0409,
+            81.99749
+          ],
+          "si_sd": 66.97596075447542
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": -52.268090000000015,
+          "scr_mean": 164.55443666666667,
+          "scr_sample_values": [
+            86.07681,
+            233.1443,
+            174.4422
+          ],
+          "scr_sd": 74.03065278333722,
+          "si_mean": 112.28634666666666,
+          "si_sample_values": [
+            88.0257,
+            84.42004,
+            164.4133
+          ],
+          "si_sd": 45.179250147280364
+        }
+      },
+      "gene": "IL33",
+      "platform_symbol": "IL33",
+      "probe_id": "IL33",
+      "sample_values": {
+        "GSM4517557": 88.0257,
+        "GSM4517558": 248.9452,
+        "GSM4517559": 128.5066,
+        "GSM4517560": 86.07681,
+        "GSM4517561": 87.12528,
+        "GSM4517562": 214.0409,
+        "GSM4517563": 233.1443,
+        "GSM4517564": 84.42004,
+        "GSM4517565": 174.4422,
+        "GSM4517566": 164.4133,
+        "GSM4517567": 86.13908,
+        "GSM4517568": 81.99749
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 288.016333333333,
+          "scr_mean": 4123.068666666667,
+          "scr_sample_values": [
+            7353.601,
+            2397.151,
+            2618.454
+          ],
+          "scr_sd": 2799.9103774918103,
+          "si_mean": 4411.085,
+          "si_sample_values": [
+            1476.089,
+            8934.416,
+            2822.75
+          ],
+          "si_sd": 3974.7662149994426
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 856.1236666666682,
+          "scr_mean": 5585.991999999999,
+          "scr_sample_values": [
+            9623.778,
+            5369.464,
+            1764.734
+          ],
+          "scr_sd": 3933.9936997372024,
+          "si_mean": 6442.1156666666675,
+          "si_sample_values": [
+            6692.176,
+            10455.13,
+            2179.041
+          ],
+          "si_sd": 4143.707266652693
+        }
+      },
+      "gene": "COL1A1",
+      "platform_symbol": "COL1A1",
+      "probe_id": "COL1A1",
+      "sample_values": {
+        "GSM4517557": 6692.176,
+        "GSM4517558": 7353.601,
+        "GSM4517559": 1476.089,
+        "GSM4517560": 9623.778,
+        "GSM4517561": 2397.151,
+        "GSM4517562": 8934.416,
+        "GSM4517563": 5369.464,
+        "GSM4517564": 10455.13,
+        "GSM4517565": 1764.734,
+        "GSM4517566": 2179.041,
+        "GSM4517567": 2618.454,
+        "GSM4517568": 2822.75
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": -43.540333333333365,
+          "scr_mean": 1836.3663333333334,
+          "scr_sample_values": [
+            1448.338,
+            1915.704,
+            2145.057
+          ],
+          "scr_sd": 355.0706834622274,
+          "si_mean": 1792.826,
+          "si_sample_values": [
+            1273.852,
+            1622.655,
+            2481.971
+          ],
+          "si_sd": 621.7768944492872
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 362.0783333333336,
+          "scr_mean": 1605.984333333333,
+          "scr_sample_values": [
+            2355.362,
+            1122.568,
+            1340.023
+          ],
+          "scr_sd": 658.0249499299654,
+          "si_mean": 1968.0626666666667,
+          "si_sample_values": [
+            1776.68,
+            2645.768,
+            1481.74
+          ],
+          "si_sd": 605.153525992647
+        }
+      },
+      "gene": "COL3A1",
+      "platform_symbol": "COL3A1",
+      "probe_id": "COL3A1",
+      "sample_values": {
+        "GSM4517557": 1776.68,
+        "GSM4517558": 1448.338,
+        "GSM4517559": 1273.852,
+        "GSM4517560": 2355.362,
+        "GSM4517561": 1915.704,
+        "GSM4517562": 1622.655,
+        "GSM4517563": 1122.568,
+        "GSM4517564": 2645.768,
+        "GSM4517565": 1340.023,
+        "GSM4517566": 1481.74,
+        "GSM4517567": 2145.057,
+        "GSM4517568": 2481.971
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 33.240999999999985,
+          "scr_mean": 1423.856,
+          "scr_sample_values": [
+            1782.688,
+            1212.387,
+            1276.493
+          ],
+          "scr_sd": 312.4063027165106,
+          "si_mean": 1457.097,
+          "si_sample_values": [
+            1193.014,
+            2051.397,
+            1126.88
+          ],
+          "si_sd": 515.7400449732403
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 110.25099999999998,
+          "scr_mean": 1629.4946666666667,
+          "scr_sample_values": [
+            2105.076,
+            1542.208,
+            1241.2
+          ],
+          "scr_sd": 438.5027451194956,
+          "si_mean": 1739.7456666666667,
+          "si_sample_values": [
+            1664.207,
+            2297.54,
+            1257.49
+          ],
+          "si_sd": 524.1236192410463
+        }
+      },
+      "gene": "TAGLN",
+      "platform_symbol": "TAGLN",
+      "probe_id": "TAGLN",
+      "sample_values": {
+        "GSM4517557": 1664.207,
+        "GSM4517558": 1782.688,
+        "GSM4517559": 1193.014,
+        "GSM4517560": 2105.076,
+        "GSM4517561": 1212.387,
+        "GSM4517562": 2051.397,
+        "GSM4517563": 1542.208,
+        "GSM4517564": 2297.54,
+        "GSM4517565": 1241.2,
+        "GSM4517566": 1257.49,
+        "GSM4517567": 1276.493,
+        "GSM4517568": 1126.88
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": -55.978000000000065,
+          "scr_mean": 1867.17,
+          "scr_sample_values": [
+            1880.45,
+            1657.431,
+            2063.629
+          ],
+          "scr_sd": 203.42436579967497,
+          "si_mean": 1811.192,
+          "si_sample_values": [
+            1617.818,
+            2059.108,
+            1756.65
+          ],
+          "si_sd": 225.64427390917777
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 22.333000000000084,
+          "scr_mean": 1797.273,
+          "scr_sample_values": [
+            2107.115,
+            1605.553,
+            1679.151
+          ],
+          "scr_sd": 270.8426021216011,
+          "si_mean": 1819.606,
+          "si_sample_values": [
+            1781.4,
+            1975.623,
+            1701.795
+          ],
+          "si_sd": 140.85530598099595
+        }
+      },
+      "gene": "ACTA2",
+      "platform_symbol": "ACTA2",
+      "probe_id": "ACTA2",
+      "sample_values": {
+        "GSM4517557": 1781.4,
+        "GSM4517558": 1880.45,
+        "GSM4517559": 1617.818,
+        "GSM4517560": 2107.115,
+        "GSM4517561": 1657.431,
+        "GSM4517562": 2059.108,
+        "GSM4517563": 1605.553,
+        "GSM4517564": 1975.623,
+        "GSM4517565": 1679.151,
+        "GSM4517566": 1701.795,
+        "GSM4517567": 2063.629,
+        "GSM4517568": 1756.65
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 36.14599999999999,
+          "scr_mean": 165.26206666666667,
+          "scr_sample_values": [
+            285.5894,
+            102.8302,
+            107.3666
+          ],
+          "scr_sd": 104.23120977698251,
+          "si_mean": 201.40806666666666,
+          "si_sample_values": [
+            113.2888,
+            388.89,
+            102.0454
+          ],
+          "si_sd": 162.4614108202109
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 11.707433333333341,
+          "scr_mean": 198.0616,
+          "scr_sample_values": [
+            258.7927,
+            229.2577,
+            106.1344
+          ],
+          "scr_sd": 80.9693561239683,
+          "si_mean": 209.76903333333334,
+          "si_sample_values": [
+            198.7754,
+            316.6249,
+            113.9068
+          ],
+          "si_sd": 101.80521596314864
+        }
+      },
+      "gene": "IL6",
+      "platform_symbol": "IL6",
+      "probe_id": "IL6",
+      "sample_values": {
+        "GSM4517557": 198.7754,
+        "GSM4517558": 285.5894,
+        "GSM4517559": 113.2888,
+        "GSM4517560": 258.7927,
+        "GSM4517561": 102.8302,
+        "GSM4517562": 388.89,
+        "GSM4517563": 229.2577,
+        "GSM4517564": 316.6249,
+        "GSM4517565": 106.1344,
+        "GSM4517566": 113.9068,
+        "GSM4517567": 107.3666,
+        "GSM4517568": 102.0454
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": -2.206803333333326,
+          "scr_mean": 107.40340333333332,
+          "scr_sample_values": [
+            113.4823,
+            109.9823,
+            98.74561
+          ],
+          "scr_sd": 7.69938562821952,
+          "si_mean": 105.19659999999999,
+          "si_sample_values": [
+            108.2801,
+            107.4306,
+            99.8791
+          ],
+          "si_sd": 4.62463698575359
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": 0.8729266666666717,
+          "scr_mean": 101.17681333333333,
+          "scr_sample_values": [
+            101.9248,
+            102.6393,
+            98.96634
+          ],
+          "scr_sd": 1.9473756264607351,
+          "si_mean": 102.04974,
+          "si_sample_values": [
+            97.07472,
+            101.5084,
+            107.5661
+          ],
+          "si_sd": 5.266597604032421
+        }
+      },
+      "gene": "CXCL8",
+      "platform_symbol": "IL8",
+      "probe_id": "IL8",
+      "sample_values": {
+        "GSM4517557": 97.07472,
+        "GSM4517558": 113.4823,
+        "GSM4517559": 108.2801,
+        "GSM4517560": 101.9248,
+        "GSM4517561": 109.9823,
+        "GSM4517562": 107.4306,
+        "GSM4517563": 102.6393,
+        "GSM4517564": 101.5084,
+        "GSM4517565": 98.96634,
+        "GSM4517566": 107.5661,
+        "GSM4517567": 98.74561,
+        "GSM4517568": 99.8791
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 26.972466666666662,
+          "scr_mean": 265.0086,
+          "scr_sample_values": [
+            451.4532,
+            180.6897,
+            162.8829
+          ],
+          "scr_sd": 161.71104533528313,
+          "si_mean": 291.98106666666666,
+          "si_sample_values": [
+            263.6407,
+            471.6432,
+            140.6593
+          ],
+          "si_sd": 167.3020256957558
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": -79.80193333333341,
+          "scr_mean": 356.8552333333334,
+          "scr_sample_values": [
+            301.4871,
+            502.4872,
+            266.5914
+          ],
+          "scr_sd": 127.32214951069325,
+          "si_mean": 277.0533,
+          "si_sample_values": [
+            312.0139,
+            281.015,
+            238.131
+          ],
+          "si_sd": 37.100431645332634
+        }
+      },
+      "gene": "CCL7",
+      "platform_symbol": "CCL7",
+      "probe_id": "CCL7",
+      "sample_values": {
+        "GSM4517557": 312.0139,
+        "GSM4517558": 451.4532,
+        "GSM4517559": 263.6407,
+        "GSM4517560": 301.4871,
+        "GSM4517561": 180.6897,
+        "GSM4517562": 471.6432,
+        "GSM4517563": 502.4872,
+        "GSM4517564": 281.015,
+        "GSM4517565": 266.5914,
+        "GSM4517566": 238.131,
+        "GSM4517567": 162.8829,
+        "GSM4517568": 140.6593
+      },
+      "status": "measured"
+    },
+    {
+      "context_summaries": {
+        "ifng": {
+          "mean_difference_si_minus_scr": 59.716600000000085,
+          "scr_mean": 400.06829999999997,
+          "scr_sample_values": [
+            540.9411,
+            362.5294,
+            296.7344
+          ],
+          "scr_sd": 126.35705299321444,
+          "si_mean": 459.78490000000005,
+          "si_sample_values": [
+            601.7842,
+            514.4578,
+            263.1127
+          ],
+          "si_sd": 175.83071609895129
+        },
+        "ifng_tgfb": {
+          "mean_difference_si_minus_scr": -130.368,
+          "scr_mean": 499.29063333333335,
+          "scr_sample_values": [
+            314.7962,
+            639.3732,
+            543.7025
+          ],
+          "scr_sd": 166.78389507942106,
+          "si_mean": 368.92263333333335,
+          "si_sample_values": [
+            352.8659,
+            313.4357,
+            440.4663
+          ],
+          "si_sd": 65.01966893251097
+        }
+      },
+      "gene": "CCL8",
+      "platform_symbol": "CCL8",
+      "probe_id": "CCL8",
+      "sample_values": {
+        "GSM4517557": 352.8659,
+        "GSM4517558": 540.9411,
+        "GSM4517559": 601.7842,
+        "GSM4517560": 314.7962,
+        "GSM4517561": 362.5294,
+        "GSM4517562": 514.4578,
+        "GSM4517563": 639.3732,
+        "GSM4517564": 313.4357,
+        "GSM4517565": 543.7025,
+        "GSM4517566": 440.4663,
+        "GSM4517567": 296.7344,
+        "GSM4517568": 263.1127
+      },
+      "status": "measured"
+    }
+  ],
+  "interpretation_limit": "Descriptive RNA analysis only; no cEDS genotype, assembled collagen V, secretion, deposition, matrix function, or drug equivalence.",
+  "platform": "GPL10904",
+  "platform_aliases": {
+    "CXCL8": "GPL10904 symbol IL8; verified as a human CXCL8 synonym in NCBI Gene 3576."
+  },
+  "processing_statements": [
+    "The raw data was pre-processed by Illumina\u201as BeadStudio software V2",
+    "Data were normalized by Quantile Normalization of micrarray data, please refer to below paper (https://academic.oup.com/bioinformatics/article/19/2/185/372664)"
+  ],
+  "python_version": "3.14.5",
+  "sample_counts": {
+    "ifng_scr": 3,
+    "ifng_si": 3,
+    "ifng_tgfb_scr": 3,
+    "ifng_tgfb_si": 3
+  },
+  "sample_design": [
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "1",
+      "sample_id": "GSM4517557",
+      "title": "SiRNA IFN\u03b3 TGF\u03b2_rep1",
+      "treatment": "si"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "1",
+      "sample_id": "GSM4517558",
+      "title": "Scr IFN\u03b3_rep1",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "1",
+      "sample_id": "GSM4517559",
+      "title": "SiRNA IFN\u03b3_rep1",
+      "treatment": "si"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "1",
+      "sample_id": "GSM4517560",
+      "title": "Scr IFN\u03b3 TGF\u03b2_rep1",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "2",
+      "sample_id": "GSM4517561",
+      "title": "Scr IFN\u03b3_rep2",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "2",
+      "sample_id": "GSM4517562",
+      "title": "SiRNA IFN\u03b3_rep2",
+      "treatment": "si"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "2",
+      "sample_id": "GSM4517563",
+      "title": "Scr IFN\u03b3 TGF\u03b2_rep2",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "2",
+      "sample_id": "GSM4517564",
+      "title": "SiRNA IFN\u03b3 TGF\u03b2_rep2",
+      "treatment": "si"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "3",
+      "sample_id": "GSM4517565",
+      "title": "Scr IFN\u03b3 TGF\u03b2_rep3",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma, TGF Beta"
+      ],
+      "context": "ifng_tgfb",
+      "replicate_label": "3",
+      "sample_id": "GSM4517566",
+      "title": "SiRNA IFN\u03b3 TGF\u03b2_rep3",
+      "treatment": "si"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: Scrambled IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "3",
+      "sample_id": "GSM4517567",
+      "title": "Scr IFN\u03b3_rep3",
+      "treatment": "scr"
+    },
+    {
+      "characteristics": [
+        "cell type: Fibroblast",
+        "knockdown: si IFNgamma"
+      ],
+      "context": "ifng",
+      "replicate_label": "3",
+      "sample_id": "GSM4517568",
+      "title": "SiRNA IFN\u03b3_rep3",
+      "treatment": "si"
+    }
+  ],
+  "series_title": "Knockdown of interleukin-33 in human fibroblasts",
+  "value_scale": "GEO processed BeadStudio v2 quantile-normalized intensities; no log transform is stated in the series-matrix processing metadata."
+}
