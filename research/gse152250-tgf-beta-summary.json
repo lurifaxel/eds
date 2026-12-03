@@ -1,0 +1,1433 @@
+{
+  "dataset": "GSE152250",
+  "retrieved_utc": "2026-12-03T06:08:13.039113+00:00",
+  "title": "Metabolic dysfunction is integral to TGFb signaling and tissue fibrosis",
+  "source_urls": {
+    "series": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152250&targ=self&form=text&view=full",
+    "samples": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152250&targ=gsm&form=text&view=full",
+    "matrix": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152250/suppl/GSE152250_Fibroblasts_FPKM.txt.gz"
+  },
+  "terms": "GEO did not declare a separate reuse license; raw source files are not committed.",
+  "input_files": {
+    "series_soft": {
+      "sha256": "ec2987b394477f3ec4e6ed74b8dcdb0c28f861a3c2de11a79fda79ac65bce54e",
+      "bytes": 7830
+    },
+    "sample_soft": {
+      "sha256": "9f20281f9734c30bda7c2aefed73cfb1ee848b319f9c8ac5d7546cdeeb517887",
+      "bytes": 334539
+    },
+    "fibroblast_fpkm_gzip": {
+      "sha256": "aed1df16a9d3cbbf08ef43ed88b12d2f5d531311e7a67e89d8a044c8df512db6",
+      "bytes": 2885312
+    }
+  },
+  "sample_design": {
+    "cell_types": [
+      "cardiac fibroblast",
+      "lung fibroblast"
+    ],
+    "times_hours": [
+      6,
+      24,
+      48
+    ],
+    "groups_per_cell_time": {
+      "control": 3,
+      "TGFb1": 3
+    },
+    "samples": [
+      {
+        "accession": "GSM4610072",
+        "title": "cardiac 24h CTRL 1",
+        "barcode": "US-1508660",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 24h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610073",
+        "title": "cardiac 24h CTRL 2",
+        "barcode": "US-1508686",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 24h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610074",
+        "title": "cardiac 24h CTRL 3",
+        "barcode": "US-1508674",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 24h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610075",
+        "title": "cardiac 24h TGFb1 1",
+        "barcode": "US-1508702",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 24h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610076",
+        "title": "cardiac 24h TGFb1 2",
+        "barcode": "US-1508673",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 24h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610077",
+        "title": "cardiac 24h TGFb1 3",
+        "barcode": "US-1508675",
+        "cell_type": "cardiac",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 24h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610078",
+        "title": "cardiac 48h CTRL 1",
+        "barcode": "US-1508657",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 48h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610079",
+        "title": "cardiac 48h CTRL 2",
+        "barcode": "US-1508676",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 48h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610080",
+        "title": "cardiac 48h CTRL 3",
+        "barcode": "US-1508625",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 48h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610081",
+        "title": "cardiac 48h TGFb1 1",
+        "barcode": "US-1508663",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 48h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610082",
+        "title": "cardiac 48h TGFb1 2",
+        "barcode": "US-1508640",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 48h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610083",
+        "title": "cardiac 48h TGFb1 3",
+        "barcode": "US-1508670",
+        "cell_type": "cardiac",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 48h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610084",
+        "title": "cardiac 6h CTRL 1",
+        "barcode": "US-1508671",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 6h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610085",
+        "title": "cardiac 6h CTRL 2",
+        "barcode": "US-1508659",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 6h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610086",
+        "title": "cardiac 6h CTRL 3",
+        "barcode": "US-1508644",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 6h CTRL",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610087",
+        "title": "cardiac 6h TGFb1 1",
+        "barcode": "US-1508638",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: cardiac 6h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610088",
+        "title": "cardiac 6h TGFb1 2",
+        "barcode": "US-1508649",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: cardiac 6h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610089",
+        "title": "cardiac 6h TGFb1 3",
+        "barcode": "US-1508678",
+        "cell_type": "cardiac",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: cardiac 6h TGFb1",
+          "tissue: heart",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610126",
+        "title": "Lung 24h CTRL 1",
+        "barcode": "US-1508634",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: Lung 24h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610127",
+        "title": "Lung 24h CTRL 2",
+        "barcode": "US-1508650",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: Lung 24h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610128",
+        "title": "Lung 24h CTRL 3",
+        "barcode": "US-1508629",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: Lung 24h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610129",
+        "title": "Lung 24h TGFb1 1",
+        "barcode": "US-1508684",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: Lung 24h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610130",
+        "title": "Lung 24h TGFb1 2",
+        "barcode": "US-1508605",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: Lung 24h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610131",
+        "title": "Lung 24h TGFb1 3",
+        "barcode": "US-1508681",
+        "cell_type": "lung",
+        "time_hours": 24,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: Lung 24h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610132",
+        "title": "Lung 48h CTRL 1",
+        "barcode": "US-1508652",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: Lung 48h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610133",
+        "title": "Lung 48h CTRL 2",
+        "barcode": "US-1508633",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: Lung 48h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610134",
+        "title": "Lung 48h CTRL 3",
+        "barcode": "US-1508687",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: Lung 48h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610135",
+        "title": "Lung 48h TGFb1 1",
+        "barcode": "US-1508655",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: Lung 48h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610136",
+        "title": "Lung 48h TGFb1 2",
+        "barcode": "US-1508685",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: Lung 48h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610137",
+        "title": "Lung 48h TGFb1 3",
+        "barcode": "US-1508642",
+        "cell_type": "lung",
+        "time_hours": 48,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: Lung 48h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610138",
+        "title": "lung 6h CTRL 1",
+        "barcode": "US-1508683",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: lung 6h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610139",
+        "title": "lung 6h CTRL 2",
+        "barcode": "US-1508616",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: lung 6h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610140",
+        "title": "lung 6h CTRL 3",
+        "barcode": "US-1508637",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "CTRL",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: lung 6h CTRL",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610141",
+        "title": "Lung 6h TGFb1 1",
+        "barcode": "US-1508697",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 1,
+        "characteristics": [
+          "replicate group: Lung 6h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610142",
+        "title": "Lung 6h TGFb1 2",
+        "barcode": "US-1508620",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 2,
+        "characteristics": [
+          "replicate group: Lung 6h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      },
+      {
+        "accession": "GSM4610143",
+        "title": "Lung 6h TGFb1 3",
+        "barcode": "US-1508645",
+        "cell_type": "lung",
+        "time_hours": 6,
+        "treatment": "TGFb1",
+        "replicate": 3,
+        "characteristics": [
+          "replicate group: Lung 6h TGFb1",
+          "tissue: Lung",
+          "cell type: Fibroblast"
+        ]
+      }
+    ]
+  },
+  "gene_mapping": {
+    "annotation": "Ensembl stable IDs, verified using Ensembl REST symbol cross-references on retrieval date",
+    "endpoint": "https://rest.ensembl.org/xrefs/symbol/homo_sapiens/{symbol}?content-type=application/json",
+    "matrix_annotation": "Ensembl R82 per GEO sample records",
+    "genes": {
+      "COL5A1": "ENSG00000130635",
+      "COL5A2": "ENSG00000204262",
+      "COL1A1": "ENSG00000108821",
+      "COL1A2": "ENSG00000164692",
+      "FN1": "ENSG00000115414",
+      "ACTA2": "ENSG00000107796",
+      "SERPINE1": "ENSG00000106366",
+      "CCN2": "ENSG00000118523"
+    }
+  },
+  "processing": {
+    "software": "Python 3.14.5 standard library",
+    "measure": "GEO-provided FPKM",
+    "summary": "Replicate values and ratios of group medians; descriptive only",
+    "inference": "No differential-expression model, p-values, or functional outcome estimates"
+  },
+  "records": [
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 243.4426,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 258.9143,
+      "ratio_of_medians": 1.0635537905033878
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 8266.2871,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 7954.73,
+      "ratio_of_medians": 0.9623099105764182
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 58.968,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 138.702,
+      "ratio_of_medians": 2.352157102157102
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 2138.2888,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 2195.8367,
+      "ratio_of_medians": 1.0269130624450729
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 41.2561,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 304.0126,
+      "ratio_of_medians": 7.368912718361648
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 138.6697,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 136.2678,
+      "ratio_of_medians": 0.9826789846664411
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 25.2508,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 36.824,
+      "ratio_of_medians": 1.4583300331078617
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 6,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610084",
+        "GSM4610085",
+        "GSM4610086"
+      ],
+      "control_median_fpkm": 537.683,
+      "tgfb1_samples": [
+        "GSM4610087",
+        "GSM4610088",
+        "GSM4610089"
+      ],
+      "tgfb1_median_fpkm": 566.6866,
+      "ratio_of_medians": 1.0539418207382416
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 233.0015,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 487.3826,
+      "ratio_of_medians": 2.0917573492016146
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 6210.3613,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 6349.6943,
+      "ratio_of_medians": 1.0224355706969899
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 35.3887,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 440.0671,
+      "ratio_of_medians": 12.435243453418746
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 2010.0077,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 4416.2026,
+      "ratio_of_medians": 2.197107304613808
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 25.1495,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 1026.6989,
+      "ratio_of_medians": 40.82382949959244
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 95.2658,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 236.1119,
+      "ratio_of_medians": 2.478453967740784
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 67.1723,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 1911.6935,
+      "ratio_of_medians": 28.459551035173725
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 24,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610072",
+        "GSM4610073",
+        "GSM4610074"
+      ],
+      "control_median_fpkm": 529.6064,
+      "tgfb1_samples": [
+        "GSM4610075",
+        "GSM4610076",
+        "GSM4610077"
+      ],
+      "tgfb1_median_fpkm": 1496.7877,
+      "ratio_of_medians": 2.826226609044
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 249.7382,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 734.8171,
+      "ratio_of_medians": 2.9423496285309976
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 3688.1667,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 8259.7754,
+      "ratio_of_medians": 2.2395341837450027
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 33.0978,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 479.4713,
+      "ratio_of_medians": 14.486500613333817
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 1822.6002,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 7580.0933,
+      "ratio_of_medians": 4.158944622084427
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 19.4872,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 791.1068,
+      "ratio_of_medians": 40.596227267129194
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 94.8836,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 435.7631,
+      "ratio_of_medians": 4.592607152342449
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 58.1822,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 2399.8928,
+      "ratio_of_medians": 41.247886810742806
+    },
+    {
+      "cell_type": "cardiac",
+      "time_hours": 48,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610078",
+        "GSM4610079",
+        "GSM4610080"
+      ],
+      "control_median_fpkm": 472.4214,
+      "tgfb1_samples": [
+        "GSM4610081",
+        "GSM4610082",
+        "GSM4610083"
+      ],
+      "tgfb1_median_fpkm": 2781.8442,
+      "ratio_of_medians": 5.888480496438137
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 199.5545,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 280.1082,
+      "ratio_of_medians": 1.4036676697343333
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 2701.7192,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 3369.3855,
+      "ratio_of_medians": 1.2471264593300444
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 52.1853,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 530.4553,
+      "ratio_of_medians": 10.164841440022382
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 3200.1807,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 3171.9851,
+      "ratio_of_medians": 0.9911893725251202
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 70.5847,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 870.9996,
+      "ratio_of_medians": 12.339779017265782
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 79.731,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 127.3779,
+      "ratio_of_medians": 1.5975956654249917
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 40.3066,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 51.023,
+      "ratio_of_medians": 1.2658720904268779
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 6,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610138",
+        "GSM4610139",
+        "GSM4610140"
+      ],
+      "control_median_fpkm": 960.3053,
+      "tgfb1_samples": [
+        "GSM4610141",
+        "GSM4610142",
+        "GSM4610143"
+      ],
+      "tgfb1_median_fpkm": 1313.7,
+      "ratio_of_medians": 1.3680024467218914
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 198.1998,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 514.3733,
+      "ratio_of_medians": 2.5952261303997277
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 2540.4065,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 8901.2129,
+      "ratio_of_medians": 3.503853773008375
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 38.5621,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 481.6686,
+      "ratio_of_medians": 12.490725349501195
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 3186.5002,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 4602.7598,
+      "ratio_of_medians": 1.444456146589917
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 69.0529,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 1389.7947,
+      "ratio_of_medians": 20.126521840501994
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 57.6198,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 312.0071,
+      "ratio_of_medians": 5.414928548866882
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 27.1425,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 781.9459,
+      "ratio_of_medians": 28.808912222529248
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 24,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610126",
+        "GSM4610127",
+        "GSM4610128"
+      ],
+      "control_median_fpkm": 781.028,
+      "tgfb1_samples": [
+        "GSM4610129",
+        "GSM4610130",
+        "GSM4610131"
+      ],
+      "tgfb1_median_fpkm": 2140.5505,
+      "ratio_of_medians": 2.7406834326042087
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "COL5A2",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 183.696,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 425.1259,
+      "ratio_of_medians": 2.314290458148245
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "FN1",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 2017.2371,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 10514.6406,
+      "ratio_of_medians": 5.212396995871234
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "CCN2",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 44.4298,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 318.922,
+      "ratio_of_medians": 7.178110187306718
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "COL1A2",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 2826.3076,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 4898.6509,
+      "ratio_of_medians": 1.733233459797511
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "SERPINE1",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 60.3688,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 669.0729,
+      "ratio_of_medians": 11.08309093438995
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "COL5A1",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 48.5748,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 412.3045,
+      "ratio_of_medians": 8.488032889481788
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "ACTA2",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 34.8746,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 1548.2218,
+      "ratio_of_medians": 44.39396580892684
+    },
+    {
+      "cell_type": "lung",
+      "time_hours": 48,
+      "gene": "COL1A1",
+      "control_samples": [
+        "GSM4610132",
+        "GSM4610133",
+        "GSM4610134"
+      ],
+      "control_median_fpkm": 670.8502,
+      "tgfb1_samples": [
+        "GSM4610135",
+        "GSM4610136",
+        "GSM4610137"
+      ],
+      "tgfb1_median_fpkm": 2902.634,
+      "ratio_of_medians": 4.326799037996858
+    }
+  ]
+}

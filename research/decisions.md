@@ -145,5 +145,14 @@
 - **Alternatives:** #45 remains an unblocked P1 task on distinct downstream compensation. #8 remains P2. #42 addresses collagen dosage, not protein processing. #36 remains the external assay and cell qualification dependency.
 - **Priority effect:** Track scores and allocations remain unchanged. The issue selection reflects a direct processing dataset and mechanistic relevance. No therapeutic direction is established.
 - **Review:** Independent critical review found no material error. It prompted explicit separation of ADAMTS2-related dermatosparaxis EDS from cEDS, clarification that the extracted L1/L4 ratio compares wild type with double knockout, and caution that degradome signals may be direct or indirect. These clarifications were incorporated. The parser now preserves sparse worksheet columns; a fresh run retained 29 collagen-V records. No laboratory work, drug ranking, or expert protocol review occurred.
-- **Priority effect:** The decision and track scores are unchanged. Assessment #44 is ready for human review in [draft PR #49](https://github.com/lurifaxel/eds/pull/49). Keep #44 open until the PR is merged.
+- **Priority effect:** The decision and track scores are unchanged. Assessment #44 merged in PR #49; close issue #44 after verifying the merge.
 - **Next review:** After PR review or when genotype-confirmed cEDS cells and a processing assay become available.
+## D017: Park global TGF-β modulation, 2026-12-03
+
+- **Decision:** Complete the bounded #45 assessment. Park global TGF-β activation or inhibition as a cEDS compensation strategy. Retain matrix-dependent activity as a measurement question.
+- **Evidence:** Mouse skin and corneal studies show context-specific TGF-β measures with different directions (E9–E10). GSE152250 directly measures TGF-β1 responses in non-cEDS fibroblasts; COL5A1 and COL5A2 FPKM rise at later timepoints (E68).
+- **Limitations:** Tissue, injury, sex, age, and cell composition differ between mouse studies. GSE152250 has no cEDS cells or functional matrix endpoints. Its replicate labels do not establish donor independence.
+- **Dependencies:** #36 holds qualified cells and assay validation. Measure active and total latent TGF-β, collagen V assembly and deposition, cell state, viability, and a prespecified function before testing a specific direction.
+- **Priority effect:** Track allocations and scores are unchanged. No new issue is needed because #36 covers cell and assay qualification. No treatment direction, laboratory work, or drug ranking is advanced.
+- **Review:** Independent review verified all 36 GEO sample mappings and 48 descriptive summaries. Corrections to the mechanical interpretation and CSV quoting were incorporated.
+ - **Next review:** After PR #50 review or when #36 gains suitable cells, qualified assays, and specialist input.
