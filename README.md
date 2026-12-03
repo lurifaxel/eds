@@ -28,3 +28,7 @@ This command requires LibreOffice for workbook conversion. It does not download 
 Run `python3 scripts/analyze_gse152250_tgf_beta.py` to retrieve GEO sample metadata and the processed FPKM matrix. It writes selected values and input hashes to [the extraction record](research/gse152250-tgf-beta-summary.json).
 
 The script maps GEO sample records to matrix barcodes and requires three control and three TGF-β1 samples per cell type and time. It reports medians and descriptive ratios without inferential statistics.
+
+## Reproduce the miR-29 dataset cross-check
+
+Run `python3 scripts/analyze_mir29_datasets.py` to summarize prespecified probes in GSE42613 and GSE18651. The analysis uses processed GEO arrays and platform annotations. It downloads missing files to ignored `data/geo/` and records hashes in [the input manifest](research/mir29-dataset-crosscheck-inputs.json). See [the plan](research/mir29-dataset-crosscheck-plan.md), [results](research/mir29-dataset-crosscheck-results.json), and [limitations](research/mir29-dataset-crosscheck.md). The result is descriptive RNA evidence from non-cEDS cells.

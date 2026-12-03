@@ -1,0 +1,887 @@
+{
+  "analysis_date_utc": "2026-12-03T11:15:32.208281+00:00",
+  "datasets": {
+    "GSE18651": {
+      "biological_units": "three cultures per group from one cell line; not independent donors",
+      "cell_context": "IMR-90 human fetal lung fibroblast line",
+      "contrast": "miR-29 LNA knockdown versus 100 nM scrambled control",
+      "groups": {
+        "KD100": {
+          "sample_ids": [
+            "GSM463336",
+            "GSM463337",
+            "GSM463347"
+          ],
+          "titles": [
+            "IMR-90-miR-29-KD(100nM)-1",
+            "IMR-90-miR-29-KD(100nM)-2",
+            "IMR-90-miR-29-KD(100nM)-3"
+          ]
+        },
+        "KD50": {
+          "sample_ids": [
+            "GSM463333",
+            "GSM463334",
+            "GSM463335"
+          ],
+          "titles": [
+            "IMR-90-miR-29-KD(50nM)-1",
+            "IMR-90-miR-29-KD(50nM)-2",
+            "IMR-90-miR-29-KD(50nM)-3"
+          ]
+        },
+        "control": {
+          "sample_ids": [
+            "GSM463307",
+            "GSM463331",
+            "GSM463332"
+          ],
+          "titles": [
+            "IMR-90-SCR(100nM)-KD-1",
+            "IMR-90-SCR(100nM)-KD-2",
+            "IMR-90-SCR(100nM)-KD-3"
+          ]
+        }
+      },
+      "platform": "GPL6244",
+      "platform_annotated_probe_counts": {
+        "ACTA2": 1,
+        "COL1A1": 1,
+        "COL1A2": 0,
+        "COL3A1": 1,
+        "COL4A1": 1,
+        "COL4A2": 1,
+        "COL5A1": 1,
+        "COL5A2": 1,
+        "CTGF": 1,
+        "FN1": 1
+      },
+      "probe_results": [
+        {
+          "gene": "COL5A1",
+          "groups": {
+            "KD100": {
+              "mean": 8.657758666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                8.69446,
+                8.691755,
+                8.587061
+              ],
+              "sd": 0.061240912063205845
+            },
+            "KD50": {
+              "mean": 8.645135333333334,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                8.67383,
+                8.625159,
+                8.636417
+              ],
+              "sd": 0.025479865822514682
+            },
+            "control": {
+              "mean": 8.294454666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                8.252657,
+                8.323582,
+                8.307125
+              ],
+              "sd": 0.03712131350495772
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.3633039999999994,
+            "KD50": 0.3506806666666673
+          },
+          "probe_id": "8159142",
+          "status": "measured"
+        },
+        {
+          "gene": "COL5A2",
+          "groups": {
+            "KD100": {
+              "mean": 10.317116666666665,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.41026,
+                10.33324,
+                10.20785
+              ],
+              "sd": 0.1021637089838324
+            },
+            "KD50": {
+              "mean": 10.273836666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.37702,
+                10.13863,
+                10.30586
+              ],
+              "sd": 0.12237879078228144
+            },
+            "control": {
+              "mean": 9.680625666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                9.707395,
+                9.689151,
+                9.645331
+              ],
+              "sd": 0.03189821319969694
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.6364909999999995,
+            "KD50": 0.5932110000000002
+          },
+          "probe_id": "8057620",
+          "status": "measured"
+        },
+        {
+          "gene": "COL1A1",
+          "groups": {
+            "KD100": {
+              "mean": 12.670246666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.71365,
+                12.70169,
+                12.5954
+              ],
+              "sd": 0.06509437789343492
+            },
+            "KD50": {
+              "mean": 12.648876666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.63849,
+                12.60296,
+                12.70518
+              ],
+              "sd": 0.05189551265122435
+            },
+            "control": {
+              "mean": 12.279173333333333,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.30672,
+                12.25569,
+                12.27511
+              ],
+              "sd": 0.02575651826884516
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.39107333333333294,
+            "KD50": 0.3697033333333337
+          },
+          "probe_id": "8016646",
+          "status": "measured"
+        },
+        {
+          "gene": "COL3A1",
+          "groups": {
+            "KD100": {
+              "mean": 10.979036666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                11.06151,
+                11.01507,
+                10.86053
+              ],
+              "sd": 0.10522376601002863
+            },
+            "KD50": {
+              "mean": 10.928876666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.99803,
+                10.82016,
+                10.96844
+              ],
+              "sd": 0.09530675334588495
+            },
+            "control": {
+              "mean": 10.293016666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.34069,
+                10.3061,
+                10.23226
+              ],
+              "sd": 0.05538633796644577
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.686020000000001,
+            "KD50": 0.635860000000001
+          },
+          "probe_id": "8046922",
+          "status": "measured"
+        },
+        {
+          "gene": "COL4A1",
+          "groups": {
+            "KD100": {
+              "mean": 10.19309,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.27208,
+                10.19158,
+                10.11561
+              ],
+              "sd": 0.0782459283285721
+            },
+            "KD50": {
+              "mean": 10.20808,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.22203,
+                10.12061,
+                10.2816
+              ],
+              "sd": 0.08139654108130155
+            },
+            "control": {
+              "mean": 9.598014000000001,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                9.516505,
+                9.649494,
+                9.628043
+              ],
+              "sd": 0.07139904874016177
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.5950759999999988,
+            "KD50": 0.6100659999999998
+          },
+          "probe_id": "7972750",
+          "status": "measured"
+        },
+        {
+          "gene": "COL4A2",
+          "groups": {
+            "KD100": {
+              "mean": 9.330632,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                9.366178,
+                9.32622,
+                9.299498
+              ],
+              "sd": 0.03355823159822337
+            },
+            "KD50": {
+              "mean": 9.357462,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                9.330782,
+                9.354326,
+                9.387278
+              ],
+              "sd": 0.02837825533749434
+            },
+            "control": {
+              "mean": 9.165837666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                9.115494,
+                9.212482,
+                9.169537
+              ],
+              "sd": 0.04859971024947902
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.16479433333333304,
+            "KD50": 0.1916243333333334
+          },
+          "probe_id": "7970033",
+          "status": "measured"
+        },
+        {
+          "gene": "FN1",
+          "groups": {
+            "KD100": {
+              "mean": 12.356246666666665,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.41483,
+                12.35788,
+                12.29603
+              ],
+              "sd": 0.0594168396444421
+            },
+            "KD50": {
+              "mean": 12.350996666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.34469,
+                12.3095,
+                12.3988
+              ],
+              "sd": 0.044982808197502736
+            },
+            "control": {
+              "mean": 12.377073333333334,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                12.35788,
+                12.36656,
+                12.40678
+              ],
+              "sd": 0.026090230610964802
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": -0.020826666666668103,
+            "KD50": -0.026076666666666526
+          },
+          "probe_id": "8058765",
+          "status": "measured"
+        },
+        {
+          "gene": "ACTA2",
+          "groups": {
+            "KD100": {
+              "mean": 11.4487,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                11.48439,
+                11.53667,
+                11.32504
+              ],
+              "sd": 0.11023677380983223
+            },
+            "KD50": {
+              "mean": 11.51124,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                11.51811,
+                11.49088,
+                11.52473
+              ],
+              "sd": 0.0179402703435591
+            },
+            "control": {
+              "mean": 11.82347,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                11.83488,
+                11.83064,
+                11.80489
+              ],
+              "sd": 0.016229808994563055
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": -0.3747699999999998,
+            "KD50": -0.31222999999999956
+          },
+          "probe_id": "7934906",
+          "status": "measured"
+        },
+        {
+          "gene": "CTGF",
+          "groups": {
+            "KD100": {
+              "mean": 10.424673333333333,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.4226,
+                10.45495,
+                10.39647
+              ],
+              "sd": 0.02929507865381691
+            },
+            "KD50": {
+              "mean": 10.461616666666666,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.43388,
+                10.53283,
+                10.41814
+              ],
+              "sd": 0.06217267111306541
+            },
+            "control": {
+              "mean": 10.405996666666667,
+              "n_cultures": 3,
+              "sample_values_log2_rma": [
+                10.36913,
+                10.4397,
+                10.40916
+              ],
+              "sd": 0.035391188639735366
+            }
+          },
+          "mean_difference_vs_control": {
+            "KD100": 0.01867666666666601,
+            "KD50": 0.05561999999999934
+          },
+          "probe_id": "8129562",
+          "status": "measured"
+        }
+      ],
+      "processed_probe_counts": {
+        "ACTA2": 1,
+        "COL1A1": 1,
+        "COL1A2": 0,
+        "COL3A1": 1,
+        "COL4A1": 1,
+        "COL4A2": 1,
+        "COL5A1": 1,
+        "COL5A2": 1,
+        "CTGF": 1,
+        "FN1": 1
+      },
+      "scale": "GEO Expression Console RMA log2 expression values"
+    },
+    "GSE42613": {
+      "biological_units": "three neonatal dermal fibroblast cell lines",
+      "contrast": "miR-29b mimic (Cy5) versus negative control (Cy3)",
+      "platform": "GPL6480",
+      "platform_annotated_probe_counts": {
+        "ACTA2": 1,
+        "COL1A1": 1,
+        "COL1A2": 2,
+        "COL3A1": 3,
+        "COL4A1": 2,
+        "COL4A2": 1,
+        "COL5A1": 2,
+        "COL5A2": 3,
+        "CTGF": 1,
+        "FN1": 3
+      },
+      "probe_results": [
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.20500000000000002,
+            "2": -0.2,
+            "3": -0.12
+          },
+          "gene": "COL5A1",
+          "mean_across_cell_lines": -0.17500000000000002,
+          "probe_id": "A_23_P158593",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.22,
+              -0.19
+            ],
+            "2": [
+              -0.2
+            ],
+            "3": [
+              -0.12
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.445,
+            "2": -0.29,
+            "3": -0.13
+          },
+          "gene": "COL5A1",
+          "mean_across_cell_lines": -0.28833333333333333,
+          "probe_id": "A_23_P83818",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.44,
+              -0.45
+            ],
+            "2": [
+              -0.29
+            ],
+            "3": [
+              -0.13
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -1.855,
+            "2": -1.82,
+            "3": -1.58
+          },
+          "gene": "COL5A2",
+          "mean_across_cell_lines": -1.7516666666666667,
+          "probe_id": "A_23_P10391",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -1.85,
+              -1.86
+            ],
+            "2": [
+              -1.82
+            ],
+            "3": [
+              -1.58
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -2.0549999999999997,
+            "2": -1.95,
+            "3": -1.82
+          },
+          "gene": "COL5A2",
+          "mean_across_cell_lines": -1.9416666666666664,
+          "probe_id": "A_23_P33196",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -2.07,
+              -2.04
+            ],
+            "2": [
+              -1.95
+            ],
+            "3": [
+              -1.82
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {},
+          "gene": "COL5A2",
+          "mean_across_cell_lines": null,
+          "probe_id": "A_32_P218734",
+          "status": "not_in_processed_sample_tables",
+          "technical_sample_values_by_cell_line": {}
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -1.565,
+            "2": -1.43,
+            "3": -1.19
+          },
+          "gene": "COL1A1",
+          "mean_across_cell_lines": -1.3949999999999998,
+          "probe_id": "A_23_P207520",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -1.56,
+              -1.57
+            ],
+            "2": [
+              -1.43
+            ],
+            "3": [
+              -1.19
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.485,
+            "2": -0.34,
+            "3": -0.51
+          },
+          "gene": "COL1A2",
+          "mean_across_cell_lines": -0.445,
+          "probe_id": "A_24_P265274",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.49,
+              -0.48
+            ],
+            "2": [
+              -0.34
+            ],
+            "3": [
+              -0.51
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.825,
+            "2": -0.75,
+            "3": -0.69
+          },
+          "gene": "COL1A2",
+          "mean_across_cell_lines": -0.7549999999999999,
+          "probe_id": "A_24_P277934",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.83,
+              -0.82
+            ],
+            "2": [
+              -0.75
+            ],
+            "3": [
+              -0.69
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -1.81,
+            "2": -1.78,
+            "3": -1.81
+          },
+          "gene": "COL3A1",
+          "mean_across_cell_lines": -1.8,
+          "probe_id": "A_23_P142533",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -1.78,
+              -1.84
+            ],
+            "2": [
+              -1.78
+            ],
+            "3": [
+              -1.81
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -1.795,
+            "2": -1.65,
+            "3": -1.61
+          },
+          "gene": "COL3A1",
+          "mean_across_cell_lines": -1.6849999999999998,
+          "probe_id": "A_24_P402242",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -1.8,
+              -1.79
+            ],
+            "2": [
+              -1.65
+            ],
+            "3": [
+              -1.61
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -2.2199999999999998,
+            "2": -1.85,
+            "3": -1.81
+          },
+          "gene": "COL3A1",
+          "mean_across_cell_lines": -1.96,
+          "probe_id": "A_24_P935491",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -2.19,
+              -2.25
+            ],
+            "2": [
+              -1.85
+            ],
+            "3": [
+              -1.81
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {},
+          "gene": "COL4A1",
+          "mean_across_cell_lines": null,
+          "probe_id": "A_23_P65240",
+          "status": "not_in_processed_sample_tables",
+          "technical_sample_values_by_cell_line": {}
+        },
+        {
+          "cell_line_mean_log2_ratios": {},
+          "gene": "COL4A1",
+          "mean_across_cell_lines": null,
+          "probe_id": "A_24_P68342",
+          "status": "not_in_processed_sample_tables",
+          "technical_sample_values_by_cell_line": {}
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.77,
+            "2": -0.69,
+            "3": -0.33
+          },
+          "gene": "COL4A2",
+          "mean_across_cell_lines": -0.5966666666666667,
+          "probe_id": "A_23_P205031",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.73,
+              -0.81
+            ],
+            "2": [
+              -0.69
+            ],
+            "3": [
+              -0.33
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.025,
+            "2": -0.03,
+            "3": 0.07
+          },
+          "gene": "FN1",
+          "mean_across_cell_lines": 0.005000000000000002,
+          "probe_id": "A_24_P119745",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.02,
+              -0.03
+            ],
+            "2": [
+              -0.03
+            ],
+            "3": [
+              0.07
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": 0.065,
+            "2": -0.06,
+            "3": 0.03
+          },
+          "gene": "FN1",
+          "mean_across_cell_lines": 0.011666666666666667,
+          "probe_id": "A_24_P334130",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              0.09,
+              0.04
+            ],
+            "2": [
+              -0.06
+            ],
+            "3": [
+              0.03
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": -0.06,
+            "2": -0.03,
+            "3": 0.17
+          },
+          "gene": "FN1",
+          "mean_across_cell_lines": 0.026666666666666672,
+          "probe_id": "A_24_P85539",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              -0.04,
+              -0.08
+            ],
+            "2": [
+              -0.03
+            ],
+            "3": [
+              0.17
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {
+            "1": 0.45499999999999996,
+            "2": 0.46,
+            "3": 0.56
+          },
+          "gene": "ACTA2",
+          "mean_across_cell_lines": 0.4916666666666667,
+          "probe_id": "A_23_P150053",
+          "status": "measured",
+          "technical_sample_values_by_cell_line": {
+            "1": [
+              0.44,
+              0.47
+            ],
+            "2": [
+              0.46
+            ],
+            "3": [
+              0.56
+            ]
+          }
+        },
+        {
+          "cell_line_mean_log2_ratios": {},
+          "gene": "CTGF",
+          "mean_across_cell_lines": null,
+          "probe_id": "A_23_P19663",
+          "status": "not_in_processed_sample_tables",
+          "technical_sample_values_by_cell_line": {}
+        }
+      ],
+      "processed_probe_counts": {
+        "ACTA2": 1,
+        "COL1A1": 1,
+        "COL1A2": 2,
+        "COL3A1": 3,
+        "COL4A1": 0,
+        "COL4A2": 1,
+        "COL5A1": 2,
+        "COL5A2": 2,
+        "CTGF": 0,
+        "FN1": 3
+      },
+      "scale": "GEO processed log2 Cy5/Cy3 ratios",
+      "technical_replicates_collapsed": {
+        "1": [
+          "GSM1045801",
+          "GSM1045802"
+        ],
+        "2": [
+          "GSM1045803"
+        ],
+        "3": [
+          "GSM1045804"
+        ]
+      }
+    }
+  },
+  "input_manifest": "research/mir29-dataset-crosscheck-inputs.json",
+  "limitations": [
+    "Neither dataset contains cEDS cells.",
+    "The GEO measurements are RNA, not functional collagen protein or matrix assays.",
+    "GSE42613 has three cell lines and one technical duplicate.",
+    "GSE18651 cultures come from one fetal lung fibroblast line.",
+    "The analysis is descriptive and does not provide inferential or donor-level conclusions."
+  ],
+  "panel": [
+    "COL5A1",
+    "COL5A2",
+    "COL1A1",
+    "COL1A2",
+    "COL3A1",
+    "COL4A1",
+    "COL4A2",
+    "FN1",
+    "ACTA2",
+    "CTGF"
+  ],
+  "plan": "research/mir29-dataset-crosscheck-plan.md"
+}
