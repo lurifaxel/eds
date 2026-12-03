@@ -185,3 +185,14 @@
 - **Priority effect:** T01 priority and track scores are unchanged. The result strengthens assay feasibility as a prerequisite; it does not rank a treatment. Issue #42 closed after PR #46 merged.
 - **Review:** Independent review findings on cohort attribution and CSV field quoting were corrected. No restoration experiment or dose-response was identified. Human and qualified specialist review remain pending. No laboratory work was performed.
 - **Next review:** Reassess when genotype-confirmed cells, validated protein assays, or direct restoration dose-response data become available.
+
+
+## D020: Restore issue #39 to blocked after PMC Cloud audit, 2026-12-03
+
+- **Decision:** Keep H8 conditional and block further computational targetome analysis until the missing fibroblast CLIP target list or sequencing data become available.
+- **Evidence:** The official PMC Cloud listing exposed the publisher-supplied supplementary ZIP despite the publisher link returning HTTP 403. The ZIP contains a supporting-information DOCX and figure PDF, but no fibroblast CLIP target list, reads, gene-level enrichment table, or binding regions. The public bioRxiv `ABCvsNSA` workbook contains directly measured COL5A1/COL5A2 keratinocyte RNA-seq under inhibitor/control conditions, not CLIP membership. A Review Commons author response references nearly 170 CLIP targets not predicted by TargetScan or microT-CDS in “Suppl. File 1”; that table was not located in the workbook, and a separate public asset remains unverified. The article states CLIP NGS data are available upon request.
+- **Uncertainty:** The figure S7 targetome enrichment summary does not identify the genes in the dermal fibroblast targetome. A target gene may not be inferred from its GO categories. This access audit does not establish absence of COL5A1/COL5A2 binding.
+- **Priority effect:** No track score changes. Issue #39 returns to Blocked at P1 after one bounded public-access pass; reopen on authorized data release or response.
+- **Alternatives and dependencies:** A prepared data-request draft identifies the missing fibroblast CLIP inputs and the referenced preprint target table. It has not been sent. Experimental follow-up remains dependent on #36.
+- **Review:** Independent AI critical review verified the RNA-seq values and interpretation, corrected the workbook row count, and identified the preprint table location as a remaining lead. No targetome or raw-read analysis was possible. Qualified specialist review remains pending.
+- **Next review:** If the preprint “Suppl. File 1” is located or confirmed unavailable through public routes, or author data or a public targetome/read accession become available.
