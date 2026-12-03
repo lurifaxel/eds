@@ -3,7 +3,7 @@
 **Issue:** [#65](https://github.com/lurifaxel/eds/issues/65)  
 **Track:** T03, cross-cutting supportive care  
 **Access date:** 2026-12-03  
-**Status:** Provisional synthesis; independent critical review pending
+**Status:** Provisional synthesis; independent AI review complete; qualified Swedish clinical review pending
 
 ## Main findings
 
@@ -81,7 +81,11 @@ Swedish Socialstyrelsen guidance recommends long-term celiprolol for vEDS. Swede
 
 BBEST randomized 53 clinically diagnosed participants to celiprolol or control. Arterial events occurred in 5 of 25 treated participants and 14 of 28 controls. The trial stopped early. Only 33 participants had confirmed COL3A1 variants [S171].
 
-ARCADE randomized 57 adults with vEDS already receiving celiprolol. The composite included arterial events and imaging-detected lesions. Irbesartan reduced that composite, but its confidence interval was wide and neared no effect [S172].
+ARCADE randomized 57 adults with vEDS already receiving celiprolol. Its composite included arterial events and imaging-detected lesions.
+
+The outcome occurred in 8/29 irbesartan participants (27.6%) and 15/28 placebo participants (53.6%). The hazard ratio was 0.42 (95% CI 0.17–0.99; P<0.05).
+
+Eleven irbesartan-related hypotension episodes led to dose reductions in four participants. The sample was small, and the confidence interval nearly included no effect [S172].
 
 These are meaningful preventive findings for vEDS. They do not demonstrate symptom relief for cEDS or hEDS. Initiation and combination therapy belong with the vEDS specialist team.
 
@@ -131,7 +135,7 @@ This list helps organize a care conversation. It does not select treatment for a
 
 ## Evidence gaps and negative results
 
-The largest gap is a lack of replicated controlled pain and function studies outside vEDS vascular prevention. Many treatments target documented symptoms. Their direct EDS-specific efficacy remains uncertain.
+No EDS subtype has replicated controlled evidence for pain or function treatment. vEDS trials address vascular-event prevention. Many treatments target documented symptoms, but EDS-specific efficacy remains uncertain.
 
 Patient-reported treatment studies show variable responses. In a retrospective hEDS/HSD cohort of 290 people, fewer than 30% reported improvement for any of 17 modalities. This describes experience, not causal treatment effects [S179].
 
@@ -145,4 +149,6 @@ Sources and access dates are recorded in [the source registry](../registries/sou
 
 The review used link-only citations. Source licenses were not assessed unless the registry says otherwise. No source text or restricted data were republished.
 
-No patient contact, prescribing, intervention, or laboratory experiment occurred. Independent critical review is pending. A Swedish clinician should review care-pathway framing before anyone uses it as an individual plan.
+No patient contact, prescribing, intervention, or laboratory experiment occurred. Independent AI critical review found no material errors.
+
+No qualified Swedish clinician reviewed this synthesis. Treat it as general research information, not an official regional care pathway or individual treatment plan.
