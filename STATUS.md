@@ -20,7 +20,7 @@ A targeted primary-source review is documented in [portfolio evidence](research/
 
 [Issue #10 assessment](research/col5a1-regulation.md) identifies a testable miR-29b hypothesis and an RNA–protein counterexample. No functional rescue in cEDS has been established. A separate AI reviewer checked key claims. Specialist review remains necessary before validated efficacy claims or clinical work.
 
-[Issue #39 assessment](research/mir29-clip-assessment.md) verified probe-dependent miRNA-29 family CLIP in healthy neonatal dermal fibroblasts. The official PMC Cloud archive is publicly accessible despite the publisher link returning HTTP 403. Its supplement contains figures and table descriptions, but no CLIP target list or reads. The public bioRxiv `Suppl. File 1` is an RNA-seq workbook. It measures COL5A1/COL5A2 RNA in primary keratinocytes after miRNA-29 inhibition. Both fast/slow contrasts are negative. The workbook does not identify CLIP targets or cEDS fibroblast responses. A Review Commons author response says nearly 170 non-canonical targets were added to this file, but the listed workbook lacks that table. The cause remains unresolved. COL5A1/COL5A2 binding remains unresolved, not negative. H8 remains conditional. Independent review confirmed the workbook values and access interpretation. The bounded public-access task in #39 is complete; its issue will close after PR review. Reopen if the target table or CLIP data become public, or an authorized response provides them. Qualified specialist review remains pending.
+[Issue #39 assessment](research/mir29-clip-assessment.md) verified probe-dependent miRNA-29 family CLIP in healthy neonatal dermal fibroblasts. The official PMC Cloud archive is publicly accessible despite the publisher link returning HTTP 403. Its supplement contains figures and table descriptions, but no CLIP target list or reads. The public bioRxiv `Suppl. File 1` is an RNA-seq workbook. It measures COL5A1/COL5A2 RNA in primary keratinocytes after miRNA-29 inhibition. Both fast/slow contrasts are negative. The workbook does not identify CLIP targets or cEDS fibroblast responses. A Review Commons author response says nearly 170 non-canonical targets were added to this file, but the listed workbook lacks that table. The cause remains unresolved. COL5A1/COL5A2 binding remains unresolved, not negative. H8 remains conditional. Independent review confirmed the workbook values and access interpretation. The bounded public-access task in #39 is complete and will close with PR #55. Reopen if the target table or CLIP data become public, or an authorized response provides them. Qualified specialist review remains pending.
 
 Follow-up primary studies identify isoform-specific splicing and a protein-processing counterexample. A separate AI reviewer checked these additions; functional effects in cEDS remain unknown.
 
@@ -106,13 +106,13 @@ The [#47 assessment](research/adult-reversibility-assessment.md) found no review
 
 Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priority labels as the authoritative execution order.
 
-- [#39](https://github.com/lurifaxel/eds/issues/39) is blocked at P1. [#41](https://github.com/lurifaxel/eds/issues/41) is completed and closed.
+- #39 access audit is complete in [PR #55](https://github.com/lurifaxel/eds/pull/55); close it on merge. Reopen if target data or an authorized response arrive. #41 is closed.
 - [#42](https://github.com/lurifaxel/eds/issues/42) has a completed bounded assessment merged in [PR #46](https://github.com/lurifaxel/eds/pull/46). Issue #42 is closed. Issues #36 and #38 remain prerequisites for experimental dose-response work.
 - Issue #43 has a completed, independently reviewed bounded assessment. Its proposed comparators remain contingent on #36.
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
 - [#8](https://github.com/lurifaxel/eds/issues/8) is closed. Its assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). No candidate advanced.
 - [#47](https://github.com/lurifaxel/eds/issues/47) and [#48](https://github.com/lurifaxel/eds/issues/48) are closed. Their assessments merged in PRs #53 and #52. Cell access and assay capability remain unverified.
-- Issues #36, #37, and #38 remain blocked.
+- After #39 closes, no unblocked P0/P1 task remains. Issues #1 and #2 are parked at P2. Issues #3 and #36–#38 remain blocked.
 
 - [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
 - [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
