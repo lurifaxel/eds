@@ -194,5 +194,16 @@
 - **Uncertainty:** The figure S7 targetome enrichment summary does not identify the genes in the dermal fibroblast targetome. A target gene may not be inferred from its GO categories. This access audit does not establish absence of COL5A1/COL5A2 binding.
 - **Priority effect:** No track score changes. Issue #39 returns to Blocked at P1 after one bounded public-access pass; reopen on authorized data release or response.
 - **Alternatives and dependencies:** A prepared data-request draft identifies the missing fibroblast CLIP inputs and the referenced preprint target table. It has not been sent. Experimental follow-up remains dependent on #36.
-- **Review:** Independent AI critical review verified the RNA-seq values and interpretation, corrected the workbook row count, and identified the preprint table location as a remaining lead. No targetome or raw-read analysis was possible. Qualified specialist review remains pending.
+- **Review:** Independent AI review verified the RNA-seq interpretation and corrected the workbook row count. It identified the preprint table location as a remaining lead. Targetome analysis was impossible. Specialist review remains pending.
 - **Next review:** If the preprint “Suppl. File 1” is located or confirmed unavailable through public routes, or author data or a public targetome/read accession become available.
+
+
+## D021: Complete the bounded miR-29 public-access audit, 2026-12-03
+
+- **Decision:** Complete the public-access portion of #39 and close it after PR review. Keep H8 untested and conditional.
+- **Evidence:** The official bioRxiv v1 supplement tab lists one item, “Suppl.File1,” linked to `media-1.xlsx`. That workbook contains 57,992 keratinocyte RNA-seq rows, not fibroblast CLIP membership. The final PMC supplement contains no CLIP target table. The author response says nearly 170 non-canonical targets were added to “Suppl. File 1.” The current listed workbook does not contain that table.
+- **Uncertainty:** The reason for the mismatch is unknown. It could reflect file replacement or another repository copy. Missing public data do not establish absent COL5A1/COL5A2 binding.
+- **Priority effect:** No track scores changed. Close #39 as a bounded access task, not as a negative binding result.
+- **Dependencies:** The article makes CLIP NGS data available upon request. A data-request draft is documented but unsent. Laboratory follow-up remains dependent on #36.
+- **Review:** Independent AI review verified workbook values and scope. Qualified specialist review remains pending. No laboratory work or author contact occurred.
+- **Next review:** Reopen if the target table or CLIP data become publicly accessible, or an authorized author response provides them.
