@@ -166,3 +166,12 @@
 - **Priority effect:** T05 remains exploratory; track scores and allocation are unchanged. Issue #8 is complete as a bounded desk assessment and should close with the recorded null advancement decision.
 - **Review:** Separate AI critical review verified the core interpretation and identified the transfer-timing conflict, scar-versus-closure tradeoff, and functional muscle counterexample. No laboratory work or clinical claim was made. Qualified specialist review remains pending.
 - **Next review:** When #36 changes status or a genotype-confirmed regeneration result provides new evidence.
+
+## D019: Separate adult maintenance from adult reversal, 2026-12-03
+
+- **Decision:** Do not treat adult Col5a1 deletion or acute wound improvement as evidence that established cEDS tissue defects can be reversed.
+- **Evidence:** Adult tendon studies report tissue- and endpoint-specific effects after collagen V reduction (E75–E77). A collagen IV mouse study improved one adult endpoint while other pathology persisted (E78). Postnatal OIM gene editing is not adult cEDS evidence (E79).
+- **Uncertainty:** No reviewed study restored functional collagen V after an established cEDS-like adult tissue defect. This bounded search does not prove that no such study exists.
+- **Priority effect:** No track scores changed. Keep #47 complete as a literature assessment; #36 remains blocked by validated cells and assays.
+- **Alternative:** Adult matrix remodeling may still improve selected functions without restoring developmental architecture.
+- **Review:** Independent AI review corrected wording for the inducible biallelic-deletion group and found no other material errors. Qualified specialist review remains needed before experimental interpretation.
