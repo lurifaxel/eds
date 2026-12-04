@@ -435,5 +435,5 @@
 - **Evidence:** In the four-donor factorial model, interaction log2 fold changes were -0.747 for COL5A1 and -1.234 for COL5A2. All eight donor-level interaction ratios were negative.
 - **Rationale:** The interaction distinguishes TGF-beta-specific response from baseline knockdown effects. It clarifies the #100 TGF-only result without repeating that contrast.
 - **Limitations:** This is a small non-cEDS RNA-seq study. It measures neither collagen V protein nor matrix function. NNMT inhibition remains untested in this analysis.
-- **Review and priority:** Independent critical review is pending. No candidate score or track priority changed.
-- **Next action:** Complete independent review of sample mapping, model coding, estimates, and scope before closing issue #101.
+- **Review and priority:** Independent critical review found no material error. It asked us to clarify that the SDRF “No treatment” label means no TGF-β stimulus; this clarification is incorporated. No candidate score or track priority changed.
+- **Next action:** Close issue #101. Do not infer functional rescue or disease modification.
