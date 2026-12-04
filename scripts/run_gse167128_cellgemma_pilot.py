@@ -150,11 +150,13 @@ def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
 
 def run() -> dict:
     runtime_start = time.perf_counter()
+    cpu_start = time.process_time()
     import torch
     import transformers
     from huggingface_hub import snapshot_download
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
+    print("[pilot] validating locked inputs and preparing prompts", flush=True)
     snapshot = Path.home() / ".cache/eds-cellgemma-hf/hub"
     model_dir = snapshot_download(
         MODEL_ID, revision=MODEL_REVISION, cache_dir=str(snapshot), local_files_only=True
@@ -251,6 +253,7 @@ def run() -> dict:
                 raise ValueError(f"Stale pilot checkpoint cannot be reused: {case_json}")
             if (case_npz.exists() and cached.get("arrays_sha256") == sha256_file(case_npz)
                     and cached.get("ridge_collagen_status") is not None):
+                print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] reusing {run_name}/{condition}", flush=True)
                 cases.append({"metadata": cached, "arrays_path": case_npz, "cached": True})
                 continue
             response = cached["response"]
@@ -263,6 +266,7 @@ def run() -> dict:
             if model is None:
                 if not torch.backends.mps.is_available():
                     raise RuntimeError("Apple MPS is unavailable; this frozen pilot requires local MPS")
+                print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] loading pinned local model", flush=True)
                 model_start = time.perf_counter()
                 model = AutoModelForCausalLM.from_pretrained(
                     model_dir,
@@ -282,12 +286,15 @@ def run() -> dict:
                     "bitsandbytes": __import__("bitsandbytes").__version__,
                     "huggingface_hub": __import__("huggingface_hub").__version__,
                 }
+                print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] model loaded; MPS {model_load_mps} bytes", flush=True)
             input_ids = tokenizer(
                 f"<bos><|turn>user\n{prompt_data['prompt']}<turn|>\n<|turn>model\n",
                 return_tensors="pt",
                 add_special_tokens=False,
             ).to(model.device)
             torch.manual_seed(SEED)
+            print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] generating {run_name}/{condition}", flush=True)
+            generation_cpu_start = time.process_time()
             generation_start = time.perf_counter()
             with torch.no_grad():
                 outputs = model.generate(
@@ -306,6 +313,13 @@ def run() -> dict:
                 and (not len(generated_ids) or int(generated_ids[-1]) not in eos_ids)
             )
             generated_mps = int(torch.mps.driver_allocated_memory())
+            generation_cpu_seconds = time.process_time() - generation_cpu_start
+            generation_cpu_percent = 100.0 * generation_cpu_seconds / generation_seconds if generation_seconds else None
+            print(
+                f"[pilot {time.perf_counter() - runtime_start:.1f}s] completed {run_name}/{condition}: "
+                f"{len(generated_ids)} tokens in {generation_seconds:.1f}s; MPS {generated_mps} bytes; truncated={truncated}",
+                flush=True,
+            )
             metadata = {
                 "run": run_name,
                 "condition": condition,
@@ -315,6 +329,8 @@ def run() -> dict:
                 "generated_tokens": int(len(generated_ids)),
                 "truncated": bool(truncated),
                 "generation_seconds": generation_seconds,
+                "generation_cpu_seconds": generation_cpu_seconds,
+                "generation_cpu_utilization_percent": generation_cpu_percent,
                 "mps_driver_allocated_bytes": generated_mps,
                 "peak_process_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
                 "input_hashes": expected_hashes,
@@ -349,7 +365,7 @@ def run() -> dict:
             "peak_process_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
             "arrays_file": str(case_npz.relative_to(ROOT)),
             "arrays_sha256": sha256_file(case_npz),
-            "decoder_code_sha256": sha256_file(Path(__file__)),
+            "runner_code_sha256": sha256_file(Path(__file__)),
             "tokenizer_sha256": sha256_file(Path(model_dir) / "tokenizer.json"),
         })
         _write_json_atomic(case_json, metadata)
@@ -363,6 +379,7 @@ def run() -> dict:
         raise RuntimeError(f"Expected three completed generations, found {len(cases)}")
 
     # Only after all three generations are checkpointed do we access measured test responses.
+    print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] all outputs saved; evaluating metrics", flush=True)
     with np.load(PREPROCESSING, allow_pickle=False) as data:
         truth_profiles = data["treatment_profiles"]
         control_profiles = data["control_profiles"]
@@ -435,6 +452,8 @@ def run() -> dict:
         "model_revision": MODEL_REVISION,
         "model_load_seconds": model_load_seconds,
         "total_pilot_runtime_seconds": time.perf_counter() - runtime_start,
+        "process_cpu_time_seconds": time.process_time() - cpu_start,
+        "average_process_cpu_utilization_percent": 100.0 * (time.process_time() - cpu_start) / (time.perf_counter() - runtime_start),
         "model_load_mps_driver_allocated_bytes": model_load_mps,
         "peak_process_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
         "mps_driver_allocated_bytes": int(torch.mps.driver_allocated_memory()) if model is not None else 0,
@@ -455,6 +474,7 @@ def run() -> dict:
         ],
     }
     _write_json_atomic(OUTPUT_DIR / "gse167128_cellgemma_pilot_metrics.json", report)
+    print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] metrics saved", flush=True)
     return report
 
 
