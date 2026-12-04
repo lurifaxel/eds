@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), and [#99](https://github.com/lurifaxel/eds/issues/99) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue for the next unblocked task.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), and [#100](https://github.com/lurifaxel/eds/issues/100) are complete. Issues #84, #87, and #95 remain blocked.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
@@ -300,3 +300,9 @@ The [bounded audit](research/arrayexpress-scperturb-audit.md) found a 2026 study
 The study is a separate-assay evaluation lead, not a compatible replacement for existing decoder tests. It is non-cEDS. The paper reports NNMT knockdown attenuated TGFβ-induced COL5A1 RNA in four healthy donors. No expression model or decoder prediction was calculated here. E-MTAB-17206 archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. E-MTAB-9471 lacks donor mapping. The inspected scPerturb release has no human dermal-fibroblast study.
 
 No track score changed. Independent critical review found an omitted paper result, a donor-count discrepancy, and one assay-description error. All three are corrected. The reviewer found no remaining material issue. Any target analysis should wait until sample provenance is reconciled.
+
+## Donor-paired NNMT knockdown analysis: issue #100
+
+The [target-level reanalysis](research/emtab15932-nnmt-paired-response.md) used the four verified TGF-β siControl/siNNMT donor pairs in E-MTAB-15932. Both COL5A1 and COL5A2 RNA estimates decreased, and each donor showed a negative normalized-count ratio for both genes. The fitted DESeq2 model and contrast are saved in a hash-keyed local cache. Reproducible result tables and the analysis script are committed; source data remain uncommitted.
+
+This is non-cEDS RNA evidence from four donors. It does not show collagen V protein, assembly, matrix function, or NNMT inhibitor effects. Independent critical review found no material scientific or statistical errors. A misleading QC label was clarified. No treatment ranking changed. Issue #100 is complete.
