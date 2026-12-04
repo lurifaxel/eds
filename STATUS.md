@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-After the #94 closeout, issue [#95](https://github.com/lurifaxel/eds/issues/95) was identified as dependent on blocked issue [#84](https://github.com/lurifaxel/eds/issues/84). It is labeled Blocked until authorized access to the 24 GB Mac and a safe local inference configuration are confirmed. Issue [#96](https://github.com/lurifaxel/eds/issues/96) is a bounded P2 data-provenance task; its public metadata audit is complete and independent critical review is pending. Issue [#97](https://github.com/lurifaxel/eds/issues/97) is the current unblocked P1 task.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), and [#98](https://github.com/lurifaxel/eds/issues/98) are complete. Issue [#99](https://github.com/lurifaxel/eds/issues/99) is the current unblocked P2 task. Issues #84, #87, and #95 remain blocked.
 
 ## Current computational execution check
 
@@ -290,3 +290,11 @@ Seven read-qualified singleton conditions are excluded from all three pool-adjus
 The bounded audit is recorded in [the report](research/matrix-proteomics-audit.md). PXD015057 provides group-level COL5A1 and COL5A2 unique-peptide identification metrics in human dermal extracts and identifies five normal-skin/scar pairs plus seven keloid samples. PXD026645 reports group-level iBAQ molar percentages for both chains in fibroblast-derived decellularized matrices.
 
 These are useful for detectability and extraction planning only. Neither inspected summary provides per-sample chain abundance or establishes trimer assembly, matrix function, or cEDS effects. COL5A1 and COL5A2 were absent from the PXD015057 article's selected differential-abundance table; this is not evidence of no difference. An independent AI reviewer found no material error and recommended grade C for both non-cEDS datasets. The review noted that independent experiments do not establish independent donors. The SDRF transfer failed; a 2.22 GB peptide search-output archive was not downloaded. Access and reuse terms remain unestablished. Qualified specialist review remains pending. No experiment, outreach, or candidate prioritization occurred.
+
+## ArrayExpress and scPerturb screen: issue #98
+
+The [bounded audit](research/arrayexpress-scperturb-audit.md) found a 2026 study with direct COL5A1/COL5A2 counts in primary human dermal fibroblasts. E-MTAB-15932 includes four donor-matched siNNMT/siControl pairs under TGF-β. E-MTAB-17206 lists seven inhibitor/control source pairs, four healthy and three SSc.
+
+The study is a separate-assay evaluation lead, not a compatible replacement for existing decoder tests. It is non-cEDS. The paper reports NNMT knockdown attenuated TGFβ-induced COL5A1 RNA in four healthy donors. No expression model or decoder prediction was calculated here. E-MTAB-17206 archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. E-MTAB-9471 lacks donor mapping. The inspected scPerturb release has no human dermal-fibroblast study.
+
+No track score changed. Independent critical review found an omitted paper result, a donor-count discrepancy, and one assay-description error. All three are corrected. The reviewer found no remaining material issue. Any target analysis should wait until sample provenance is reconciled.
