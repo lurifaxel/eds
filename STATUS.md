@@ -272,3 +272,7 @@ The pricing-only assessment is documented in [the dated report](research/modal-c
 The report separates CPU-only decoder fitting from large-model inference and gives low/base/high runtime and cost sensitivities. These are assumptions, not cloud measurements. The local decoder fit took 4.079 seconds wall time and 2.586 CPU seconds. The 16 GB M1 Pro CellGemma smoke took 101 seconds for 50 tokens and reached 13.08 GB MPS allocation. The second Mac's specifications and access remain unverified under #84.
 
 No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke is estimated at $0.24 nominal compute, with proposed $1 workspace usage and spend limits. GSE167128 reuse terms, an independent held-out CellGemma benchmark, and model compatibility remain unresolved. Do not upload data or run cloud work without explicit approval. Recheck prices and budget controls before any future authorization. Issue #85 closed after the assessment merged. The conditional envelope is documentation only; it authorizes no compute.
+
+## Current operational queue
+
+After the #94 closeout, issue [#95](https://github.com/lurifaxel/eds/issues/95) was identified as dependent on blocked issue [#84](https://github.com/lurifaxel/eds/issues/84). It is now labeled Blocked until authorized access to the 24 GB Mac and a safe local inference configuration are confirmed. No open P0 or P1 research task is currently unblocked.
