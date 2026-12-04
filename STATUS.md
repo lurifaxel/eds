@@ -318,3 +318,9 @@ The [bounded analysis](research/emtab17206-nnmt-inhibitor-response.md) uses four
 The inhibitor cohort is unstimulated in the inspected SDRF and differs from the #100/#101 siRNA context. This result is non-cEDS and RNA-only. It does not establish protein, matrix function, or benefit. Source disease fields are blank; healthy classification relies on `_HC` labels and the publication. Independent AI critical review found no material error. Qualified human specialist review remains pending. No candidate ranking or track priority changed.
 
 The initial fit took 6.90 seconds and peaked at 0.96 GiB RSS. A cache-resume run took 4.59 seconds and peaked at 0.73 GiB RSS. Model and contrast cache modification times remained unchanged. No contrast was refit during resume.
+
+## GSE317322 II559 dataset feasibility: issue #103, provisional
+
+The [feasibility assessment](research/gse317322-ii559-feasibility.md) verified nine samples from one KS25 dermal fibroblast line. It includes three controls, three TGF-β samples, and three TGF-β-plus-II559 samples. COL5A1 and COL5A2 are direct features.
+
+The GEO matrix contains RSEM STAR gene estimates. It has 39,671 fractional values among 710,388 gene-sample estimates. The public deposit lacks transcript-level estimates and effective lengths needed for the planned DESeq2 import. No differential contrast or treatment effect was calculated. This is a documented feasibility no-go, not a null biological result. Independent critical review is pending.

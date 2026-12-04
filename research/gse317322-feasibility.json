@@ -1,0 +1,134 @@
+{
+  "dataset": "GSE317322",
+  "counts_sha256": "1858c47e5e6bbf8f8a2505a14673bb68f203a2b2a0dca9a7e5e143f9e443f5db",
+  "soft_sha256": "db63832cefb4d5e8bdc4b20c0595ff1ab555468543941e5ca9d50c72b3b4e49b",
+  "sample_count": 9,
+  "group_counts": {
+    "Control": 3,
+    "TGFβ1": 3,
+    "TGFβ1+II559": 3
+  },
+  "sample_map": [
+    {
+      "gsm": "GSM9469255",
+      "title": "KS25_CTR_1",
+      "library": "13712-KS-1",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "Control",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469256",
+      "title": "KS25_CTR_2",
+      "library": "13712-KS-2",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "Control",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469257",
+      "title": "KS25_CTR_3",
+      "library": "13712-KS-3",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "Control",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469258",
+      "title": "KS25_TGF_1",
+      "library": "13712-KS-4",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469259",
+      "title": "KS25_TGF_2",
+      "library": "13712-KS-5",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469260",
+      "title": "KS25_TGF_3",
+      "library": "13712-KS-6",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469261",
+      "title": "KS25_II559_1",
+      "library": "13712-KS-7",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1+II559",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469262",
+      "title": "KS25_II559_2",
+      "library": "13712-KS-8",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1+II559",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    },
+    {
+      "gsm": "GSM9469263",
+      "title": "KS25_II559_3",
+      "library": "13712-KS-9",
+      "cell_line": "KS25",
+      "cell_type": "fibroblast",
+      "treatment": "TGFβ1+II559",
+      "batch": "All batch are same",
+      "quantification": "Gene quantification from RSEM STAR"
+    }
+  ],
+  "gene_row_count": 78932,
+  "matrix_value_count": 710388,
+  "noninteger_estimated_count_values": 39671,
+  "targets": {
+    "COL5A1": {
+      "gene_id": "ENSG00000130635",
+      "13712-KS-1": 51648.0,
+      "13712-KS-2": 52454.0,
+      "13712-KS-3": 57465.0,
+      "13712-KS-4": 164694.0,
+      "13712-KS-5": 185421.0,
+      "13712-KS-6": 198886.0,
+      "13712-KS-7": 199677.0,
+      "13712-KS-8": 171942.0,
+      "13712-KS-9": 185150.0
+    },
+    "COL5A2": {
+      "gene_id": "ENSG00000204262",
+      "13712-KS-1": 50803.0,
+      "13712-KS-2": 50496.0,
+      "13712-KS-3": 55979.0,
+      "13712-KS-4": 70268.0,
+      "13712-KS-5": 80623.0,
+      "13712-KS-6": 86652.0,
+      "13712-KS-7": 99057.0,
+      "13712-KS-8": 82995.0,
+      "13712-KS-9": 87421.0
+    }
+  },
+  "inferential_status": "not_run",
+  "reason": "RSEM gene-level estimates are fractional; transcript-level estimates and effective lengths are absent from the public processed file."
+}
