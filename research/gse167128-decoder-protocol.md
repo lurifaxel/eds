@@ -50,11 +50,13 @@ The implemented representation uses 20,452 annotation-resolved protein-coding sy
 
 The model trained once on 19,581 oracle instances from 37 conditions. The saved checkpoint was reused for evaluation. The evaluation run took 1.14 seconds and peaked at 368 MB RSS. Artifacts, input hashes, model weights, predictions, per-condition metrics, and checksums are saved under `gse167128-results/decoder/`.
 
+Independent critical review recomputed the test Pearson and RMSE from saved predictions and found no material error in the reported metrics, split handling, or leakage controls. The review did not refit models or run CellGemma inference. The R cache key includes the analysis script hash, input hashes, and DESeq2 version. Reruns reuse cached fits when all remain unchanged; editing the script can invalidate the cache and repeat contrasts. Preserve the existing cache directory when changing analysis code.
+
 On 11 locked test conditions, the expression decoder had mean per-condition response Pearson 0.2001 and RMSE 0.3277. Mean shift scored 0.1972 and 0.3281. Paired bootstrap intervals show the decoder's small improvements: Pearson +0.0029 (95% interval 0.0009 to 0.0052) and RMSE reduction 0.00032 (0.00008 to 0.00063). Validation changes had the same direction but were similarly small.
 
 The train-only rank-to-effect and ridge baselines performed materially better on test: Pearson 0.2955 and 0.2818, RMSE 0.3133 and 0.3146. Their preselected ECM/stress-panel RMSEs were 0.3008 and 0.2956, versus 0.3833 for the decoder. The decoder therefore does not justify the #82 end-to-end CellGemma benchmark under that issue's meaningful-improvement criterion. The prespecified comparison with mean shift technically passed narrowly; this does not override the stronger simpler baselines or establish practical value. Treat this as a bounded no-advance result pending independent review.
 
-This is an oracle reconstruction using measured-response rankings, not an end-to-end prediction test. Its test conditions come from the same donor-derived GM00942 line and represented runs. It cannot establish cEDS relevance, treatment efficacy, or generalization to new donors, runs, cell types, or assays. The strongest next value is independent review and then deciding whether the baseline reconstruction task is useful enough to retain.
+This is an oracle reconstruction using measured-response rankings, not an end-to-end prediction test. Its test conditions come from the same donor-derived GM00942 line and represented runs. It cannot establish cEDS relevance, treatment efficacy, or generalization to new donors, runs, cell types, or assays. Qualified human review remains necessary before treating the finding as validated science.
 
 ## Gene mapping and feature coverage
 
