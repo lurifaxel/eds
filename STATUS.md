@@ -277,7 +277,9 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), and [#103](https://github.com/lurifaxel/eds/issues/103) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after this analysis.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), and [#103](https://github.com/lurifaxel/eds/issues/103) are complete. No unblocked P0, P1, or P2 research issue remains.
+
+The P0 queue is empty. Open P1 tasks depend on human access, hardware access, or fresh compatible data. Open P2 issue #3 remains blocked by perfect case-date confounding in GSE117680. Resume when those dependencies change. Avoid repeating blocked searches.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
