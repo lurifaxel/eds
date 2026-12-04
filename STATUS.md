@@ -255,9 +255,9 @@ A standard-library script validates the count and GEO SOFT hashes, stores the on
 
 ## GSE264169 cilengitide contrast: issue #94
 
-The [prespecified analysis](research/gse264169-cilengitide-deseq2.md) ran one DESeq2 model and one day-14 CKO cilengitide-versus-vehicle contrast. Directly measured `Col5a1` and `Col5a2` had negative but uncertain estimates. Neither met BH-adjusted `p < 0.05` among 19,393 tested genes. This does not establish no RNA effect, and bulk wound RNA cannot establish collagen V function.
+The [prespecified analysis](research/gse264169-cilengitide-deseq2.md) ran one DESeq2 model and one day-14 CKO cilengitide-versus-vehicle contrast. Directly measured `Col5a1` and `Col5a2` had negative but uncertain estimates. Neither met BH-adjusted `p < 0.05` among 19,393 retained count features, including one unannotated row labeled `NA`. This does not establish no RNA effect, and bulk wound RNA cannot establish collagen V function.
 
-The fitted model, contrast, atomic checkpoints, target results, and session details are persisted. A first attempt stopped before fitting because R treated the literal gene symbol `NA` as missing; the reader now preserves it. A cached resume took 3.74 seconds wall and 3.55 CPU seconds, with 747 MB peak RSS and no swapping. These measurements describe cache reuse, not the original fit. No prior GSE167128 models or contrasts were rerun. Independent review remains pending.
+The fitted model, contrast, atomic checkpoints, target results, and session details are persisted. A first attempt stopped before fitting because R treated the unannotated count label `NA` as missing; the reader now preserves it. A cached resume took 3.74 seconds wall and 3.55 CPU seconds, with 747 MB peak RSS and no swapping. These measurements describe cache reuse, not the original fit. No prior GSE167128 models or contrasts were rerun. Independent review found no material errors. Qualified specialist review remains pending.
 
 ## CellGemma token information loss: issue #88
 
