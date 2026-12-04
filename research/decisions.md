@@ -428,3 +428,12 @@
 - **Limitations:** One small non-cEDS RNA-seq study cannot establish protein secretion, heterotrimer assembly, matrix deposition, tissue function, or benefit in cEDS. The independent NNMT inhibitor cohort remains excluded because its donor mapping is unresolved.
 - **Review and priority:** Independent critical review found no material scientific or statistical errors. It recommended clarifying that the QC count sum includes only filtered features; this was corrected. No track score or intervention priority changed.
 - **Next action:** Close issue #100. Do not infer functional rescue or disease modification.
+
+## D045: Distinguish the NNMT TGF-beta interaction from baseline knockdown effects, 2026-12-04
+
+- **Decision:** Record a provisional negative TGF-beta-by-siRNA interaction for both collagen V transcripts. Do not treat it as functional collagen rescue or cEDS efficacy [E151].
+- **Evidence:** In the four-donor factorial model, interaction log2 fold changes were -0.747 for COL5A1 and -1.234 for COL5A2. All eight donor-level interaction ratios were negative.
+- **Rationale:** The interaction distinguishes TGF-beta-specific response from baseline knockdown effects. It clarifies the #100 TGF-only result without repeating that contrast.
+- **Limitations:** This is a small non-cEDS RNA-seq study. It measures neither collagen V protein nor matrix function. NNMT inhibition remains untested in this analysis.
+- **Review and priority:** Independent critical review found no material error. It asked us to clarify that the SDRF “No treatment” label means no TGF-β stimulus; this clarification is incorporated. No candidate score or track priority changed.
+- **Next action:** Close issue #101. Do not infer functional rescue or disease modification.
