@@ -32,8 +32,10 @@ DEFAULT_STATS = ROOT / "research/gse167128-results/gse167128_cached_all_gene_sta
 DEFAULT_MAPPING = ROOT / "research/gse167128-results/ensembl-grch37-release116.csv.gz"
 DEFAULT_CACHE = ROOT / "research/gse167128-results/cache"
 DEFAULT_OUTPUT = ROOT / "research/gse167128-results/token-information"
+DEFAULT_TOKEN_COSTS = DEFAULT_OUTPUT / "cellgemma_tokenizer_costs.json"
 THRESHOLDS = (0.05, 0.10, 0.25, 0.50, 1.00)
 CAPS = (25, 50, 100, 250, None)
+MODEL_TOKEN_CAPS = (50,)
 PANEL = ("COL1A1", "COL1A2", "COL3A1", "FN1", "ACTA2", "CTGF", "SERPINE1", "TGFB1",
          "HSPA1A", "HMOX1", "ATF4", "DDIT3", "CDKN1A", "MKI67")
 
@@ -92,7 +94,8 @@ def load_stats(path: Path, id_to_index: dict[str, int]) -> dict[tuple[str, str],
 
 
 def select_ranked_indices(residual: np.ndarray, stats: dict[int, tuple[float, float]], threshold: float,
-                          cap: int | None, gene_ids: list[str]) -> tuple[np.ndarray, np.ndarray]:
+                          cap: int | None, gene_ids: list[str], gene_costs: dict[str, dict],
+                          token_budget: int | None = None) -> tuple[np.ndarray, np.ndarray, int]:
     selected = []
     for index, (padj, _) in stats.items():
         if np.isfinite(padj) and padj < threshold and residual[index] != 0:
@@ -100,6 +103,23 @@ def select_ranked_indices(residual: np.ndarray, stats: dict[int, tuple[float, fl
     selected.sort(key=lambda i: (-abs(float(residual[i])), gene_ids[i]))
     if cap is not None:
         selected = selected[:cap]
+    model_tokens_used = 0
+    if token_budget is not None:
+        token_limited = []
+        for index in selected:
+            sign = "up" if residual[index] > 0 else "down"
+            position = "first" if not token_limited else "after_space"
+            token_cost = gene_costs[gene_ids[index]][f"{sign}_{position}_token_count"]
+            if model_tokens_used + token_cost > token_budget:
+                break
+            token_limited.append(index)
+            model_tokens_used += token_cost
+        selected = token_limited
+    else:
+        for position, index in enumerate(selected):
+            sign = "up" if residual[index] > 0 else "down"
+            prefix = "first" if position == 0 else "after_space"
+            model_tokens_used += gene_costs[gene_ids[index]][f"{sign}_{prefix}_token_count"]
     up = [i for i in selected if residual[i] > 0]
     down = [i for i in selected if residual[i] < 0]
     ordered = up + down
@@ -108,7 +128,8 @@ def select_ranked_indices(residual: np.ndarray, stats: dict[int, tuple[float, fl
         for rank, _ in enumerate(indices):
             features.append([direction, float(rank), float(len(up)), float(len(down)),
                              0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0])
-    return np.asarray(ordered, dtype=np.int32), np.asarray(features, dtype=np.float32).reshape((-1, 12))
+    return (np.asarray(ordered, dtype=np.int32),
+            np.asarray(features, dtype=np.float32).reshape((-1, 12)), model_tokens_used)
 
 
 def pearson(left: np.ndarray, right: np.ndarray) -> float | None:
@@ -121,15 +142,31 @@ def rmse(left: np.ndarray, right: np.ndarray) -> float:
     return float(np.sqrt(np.mean(np.square(left - right))))
 
 
-def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: Path) -> dict:
+def analyse(data_path: Path, stats_path: Path, mapping_path: Path, token_costs_path: Path, output_dir: Path) -> dict:
     data_hash = sha256_file(data_path)
     stats_hash = sha256_file(stats_path)
     stats_manifest_path = stats_path.with_suffix(stats_path.suffix + ".json")
     if not stats_manifest_path.exists():
         raise ValueError("Cached gene statistics require their provenance sidecar")
+    preprocessing_manifest_path = data_path.with_suffix(".json")
+    if not preprocessing_manifest_path.exists():
+        raise ValueError("Preprocessing artifact requires its provenance sidecar")
+    preprocessing_manifest = json.loads(preprocessing_manifest_path.read_text(encoding="utf-8"))
+    if preprocessing_manifest.get("output_npz_sha256") != data_hash:
+        raise ValueError("Preprocessing matrix checksum does not match its provenance sidecar")
+    stats_manifest = json.loads(stats_manifest_path.read_text(encoding="utf-8"))
+    preprocessing_manifest_hash = sha256_file(preprocessing_manifest_path)
+    if stats_manifest.get("preprocessing_manifest_sha256") != preprocessing_manifest_hash:
+        raise ValueError("Cached gene statistics were exported from a different preprocessing manifest")
     stats_manifest_hash = sha256_file(stats_manifest_path) if stats_manifest_path.exists() else None
     mapping_hash = sha256_file(mapping_path)
     code_hash = sha256_file(Path(__file__))
+    decoder_code_hash = sha256_file(ROOT / "scripts/statistical_gse167128_decoder.py")
+    mapping_code_hash = sha256_file(ROOT / "scripts/prepare_gse167128_decoder.py")
+    export_code_hash = sha256_file(ROOT / "scripts/export_gse167128_cached_contrasts.R")
+    tokenizer_costs_hash = sha256_file(token_costs_path)
+    tokenizer_export_code_hash = sha256_file(ROOT / "scripts/export_gse167128_tokenizer_costs.py")
+    runtime_versions = {"python": sys.version.split()[0], "numpy": np.__version__}
     sidecar = output_dir / "token_information.json"
     metrics_path = output_dir / "token_information_metrics.csv"
     per_condition_path = output_dir / "token_information_per_condition.csv"
@@ -141,7 +178,13 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
         if (old.get("preprocessing_sha256") == data_hash and old.get("statistics_sha256") == stats_hash
                 and old.get("mapping_sha256") == mapping_hash and old.get("analysis_code_sha256") == code_hash
                 and old.get("statistics_manifest_sha256") == stats_manifest_hash
-                and old.get("export_code_sha256") == sha256_file(ROOT / "scripts/export_gse167128_cached_contrasts.R")
+                and old.get("preprocessing_manifest_sha256") == preprocessing_manifest_hash
+                and old.get("export_code_sha256") == export_code_hash
+                and old.get("decoder_code_sha256") == decoder_code_hash
+                and old.get("mapping_code_sha256") == mapping_code_hash
+                and old.get("tokenizer_costs_sha256") == tokenizer_costs_hash
+                and old.get("tokenizer_export_code_sha256") == tokenizer_export_code_hash
+                and old.get("runtime_versions") == runtime_versions
                 and old.get("models_sha256") == sha256_file(model_path)
                 and old.get("metrics_sha256") == sha256_file(metrics_path)
                 and old.get("per_condition_metrics_sha256") == sha256_file(per_condition_path)
@@ -149,6 +192,14 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
             old["reused_existing_analysis"] = True
             return old
 
+    if stats_manifest.get("gene_statistics_sha256") != stats_hash:
+        raise ValueError("Cached gene statistics checksum does not match their provenance sidecar")
+    if stats_manifest.get("mapping_sha256") != mapping_hash or stats_manifest.get("export_code_sha256") != export_code_hash:
+        raise ValueError("Cached gene statistics provenance differs from current mapping or exporter")
+    token_costs_record = json.loads(token_costs_path.read_text(encoding="utf-8"))
+    if token_costs_record.get("preprocessing_sha256") != data_hash:
+        raise ValueError("Tokenizer cost artifact belongs to different preprocessing inputs")
+    tokenizer_costs = token_costs_record["gene_costs"]
     genes, id_to_index, _ = load_mapping(mapping_path)
     stats = load_stats(stats_path, id_to_index)
     with np.load(data_path, allow_pickle=False) as source:
@@ -172,6 +223,8 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
         gene_ids[index] = gene_id
     if any(value is None for value in gene_ids):
         raise ValueError("Mapped gene order does not resolve to Ensembl identifiers")
+    gene_costs_by_id = {gene_ids[index]: tokenizer_costs[gene]
+                        for index, gene in enumerate(genes)}
     panel_indices = [gene_index[g] for g in PANEL if g in gene_index]
     collagen_indices = [gene_index[g] for g in ("COL5A1", "COL5A2")]
     model_records = {}
@@ -179,15 +232,20 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
     per_condition_rows = []
     arrays = {}
 
+    configurations = [("gene_entries", cap, None) for cap in CAPS]
+    configurations.extend(("model_tokens", None, cap) for cap in MODEL_TOKEN_CAPS)
     for threshold in THRESHOLDS:
-        for cap in CAPS:
-            signature = f"q{threshold:.2f}_cap{'all' if cap is None else cap}"
+        for cap_mode, cap, token_budget in configurations:
+            cap_value = "all" if cap is None and token_budget is None else (token_budget if token_budget is not None else cap)
+            signature = f"q{threshold:.2f}_{cap_mode}{cap_value}"
             train_features, train_bases, train_targets = [], [], []
             condition_indices = []
             lists = []
             coverage = []
             for i, key in enumerate(keys):
-                indices, features = select_ranked_indices(residuals[i], stats[key], threshold, cap, gene_ids)
+                indices, features, model_tokens_used = select_ranked_indices(
+                    residuals[i], stats[key], threshold, cap, gene_ids, gene_costs_by_id, token_budget
+                )
                 lists.append((indices, features))
                 if len(indices):
                     condition_indices.extend([i] * len(indices))
@@ -206,6 +264,7 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
                 coverage.append({
                     "listed_gene_count": len(indices),
                     "eligible_gene_count": len(eligible),
+                    "model_tokens_used": model_tokens_used,
                     "absolute_residual_coverage": abs_selected / abs_total if abs_total else None,
                     "collagen_v_token_count": int(sum(j in set(indices.tolist()) for j in collagen_indices)),
                     "eligible_deseq_residual_sign_agreement": float(np.mean(eligible_signs)) if eligible_signs else None,
@@ -278,13 +337,15 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
                             })
                         per_condition_rows.append({
                             "threshold": threshold,
-                            "cap_genes": "all" if cap is None else cap,
+                            "cap_mode": cap_mode,
+                            "cap_value": cap_value,
                             "split": split,
                             "run": runs[i],
                             "condition": names[i],
                             "method": method,
                             "eligible_genes": coverage[i]["eligible_gene_count"],
                             "listed_genes": coverage[i]["listed_gene_count"],
+                            "model_tokens_used": coverage[i]["model_tokens_used"],
                             "absolute_residual_coverage": coverage[i]["absolute_residual_coverage"],
                             "DESeq_residual_sign_agreement": coverage[i]["eligible_deseq_residual_sign_agreement"],
                             "listed_DESeq_residual_sign_agreement": coverage[i]["listed_deseq_residual_sign_agreement"],
@@ -303,7 +364,8 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
                     finite_pears = [value for value in pears if value is not None]
                     rows.append({
                         "threshold": threshold,
-                        "cap_genes": "all" if cap is None else cap,
+                        "cap_mode": cap_mode,
+                        "cap_value": cap_value,
                         "split": split,
                         "method": method,
                         "conditions": len(selected_conditions),
@@ -326,6 +388,7 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
                         ])) if any(coverage[i]["listed_deseq_residual_sign_agreement"] is not None for i in selected_conditions) else None,
                         "condition_count_with_any_tokens": int(sum(lists[i][0].size > 0 for i in selected_conditions)),
                         "mean_listed_genes": float(np.mean([coverage[i]["listed_gene_count"] for i in selected_conditions])),
+                        "mean_model_tokens_used": float(np.mean([coverage[i]["model_tokens_used"] for i in selected_conditions])),
                         "COL5A1_token_conditions": int(sum(item["listed"] for item in collagen["COL5A1"])),
                         "COL5A2_token_conditions": int(sum(item["listed"] for item in collagen["COL5A2"])),
                         "COL5A1_delta_rmse": rmse(np.asarray([x["predicted"] for x in collagen["COL5A1"]]),
@@ -337,11 +400,11 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
     output_dir.mkdir(parents=True, exist_ok=True)
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
     with metrics_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     with per_condition_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(per_condition_rows[0]))
+        writer = csv.DictWriter(handle, fieldnames=list(per_condition_rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(per_condition_rows)
     model_arrays = {}
@@ -362,22 +425,34 @@ def analyse(data_path: Path, stats_path: Path, mapping_path: Path, output_dir: P
         "preprocessing_sha256": data_hash,
         "statistics_sha256": stats_hash,
         "statistics_manifest_sha256": stats_manifest_hash,
+        "preprocessing_manifest_sha256": preprocessing_manifest_hash,
         "mapping_sha256": mapping_hash,
         "analysis_code_sha256": code_hash,
-        "export_code_sha256": sha256_file(ROOT / "scripts/export_gse167128_cached_contrasts.R"),
+        "export_code_sha256": export_code_hash,
+        "decoder_code_sha256": decoder_code_hash,
+        "mapping_code_sha256": mapping_code_hash,
+        "tokenizer_costs_sha256": tokenizer_costs_hash,
+        "tokenizer_export_code_sha256": tokenizer_export_code_hash,
+        "runtime_versions": runtime_versions,
         "models_sha256": sha256_file(model_path),
         "metrics_sha256": sha256_file(metrics_path),
         "per_condition_metrics_sha256": sha256_file(per_condition_path),
         "predictions_sha256": sha256_file(prediction_path),
         "thresholds": list(THRESHOLDS),
         "gene_caps": ["all" if value is None else value for value in CAPS],
+        "model_token_caps": list(MODEL_TOKEN_CAPS),
         "split_policy": "Existing locked 37/7/11 intervention split; calibrators fit on train conditions only. Validation and test rows are descriptive. The 11 test conditions were previously inspected and are exploratory.",
         "training_instances_by_configuration": {key: value["train_instance_count"] for key, value in model_records.items()},
         "conditions": len(keys),
         "genes": len(genes),
         "methods": ["no_change", "mean_shift", "full_information", "rank_to_effect", "ridge"],
         "full_information_definition": "Observed full measured response profile; reference only and not an achievable token decoder.",
-        "cap_definition": "Cap is signed gene entries after q filtering, selected by absolute assay residual magnitude. It is not a model-token cap. Actual CellGemma pilot at 50 generated model tokens yielded 24-25 signed entries.",
+        "cap_definition": "Gene-entry caps and budgets of summed pinned-tokenizer per-entry costs are evaluated separately. Lists are ranked by absolute assay residual magnitude. Cost additivity was verified on three saved pilot outputs, not exhaustively across all possible lists.",
+        "tokenizer_model_revision": token_costs_record["model_revision"],
+        "tokenizer_file_sha256": token_costs_record["tokenizer_file_sha256"],
+        "mapped_gene_symbols": token_costs_record["gene_symbol_count"],
+        "single_token_gene_symbols": token_costs_record["single_token_gene_symbols"],
+        "multi_token_gene_symbols": token_costs_record["multi_token_gene_symbols"],
         "normalization": "Existing train-depth-scaled natural log1p protein-coding count profiles from locked preprocessing.",
         "uncertainty": "No inferential test; split has 37/7/11 conditions from one donor-derived non-cEDS line and repeated runs.",
         "reused_existing_analysis": False,
@@ -391,13 +466,14 @@ def main() -> None:
     parser.add_argument("--data", type=Path, default=DEFAULT_DATA)
     parser.add_argument("--stats", type=Path, default=DEFAULT_STATS)
     parser.add_argument("--mapping", type=Path, default=DEFAULT_MAPPING)
+    parser.add_argument("--tokenizer-costs", type=Path, default=DEFAULT_TOKEN_COSTS)
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--export-cached-stats", action="store_true")
     args = parser.parse_args()
     if args.export_cached_stats or not args.stats.exists():
         export_cached_statistics(args.cache, args.mapping, args.stats, args.data)
-    print(json.dumps(analyse(args.data, args.stats, args.mapping, args.output), indent=2))
+    print(json.dumps(analyse(args.data, args.stats, args.mapping, args.tokenizer_costs, args.output), indent=2))
 
 
 if __name__ == "__main__":
