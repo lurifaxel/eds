@@ -437,3 +437,12 @@
 - **Limitations:** This is a small non-cEDS RNA-seq study. It measures neither collagen V protein nor matrix function. NNMT inhibition remains untested in this analysis.
 - **Review and priority:** Independent critical review found no material error. It asked us to clarify that the SDRF “No treatment” label means no TGF-β stimulus; this clarification is incorporated. No candidate score or track priority changed.
 - **Next action:** Close issue #101. Do not infer functional rescue or disease modification.
+
+## D046: Preserve the NNMT inhibitor RNA decrease as a countervailing signal, 2026-12-04
+
+- **Decision:** Record lower COL5A1 and COL5A2 RNA after NCGC00685960 in four healthy-labeled dermal fibroblast pairs. Do not rank it as a collagen-restoration intervention [E152].
+- **Evidence:** One donor-blocked contrast estimated log2 fold changes of -0.212 for COL5A1 and -0.120 for COL5A2. All four donor-level normalized-count ratios were negative for both genes.
+- **Rationale:** Pharmacologic evidence is directionally concordant with the prior siRNA results, but this cohort is unstimulated and uses a different assay. Neither gene passed genome-wide correction. COL5A2 was borderline after correction across the two targets.
+- **Limitations:** Four healthy-labeled donors from one non-cEDS study; public disease fields are blank. The data are RNA-only and do not establish target engagement, protein, matrix function, or patient benefit. The unresolved SSc count discrepancy does not affect the selected healthy subset.
+- **Review and priority:** Independent AI critical review found no material error. Qualified human specialist review remains pending. No score or priority changed.
+- **Next action:** Close issue #102. Do not infer functional rescue or disease modification.
