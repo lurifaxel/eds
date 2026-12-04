@@ -13,6 +13,20 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
+if __package__:
+    from scripts.statistical_gse167128_decoder import (
+        apply_rank_lookup,
+        apply_ridge,
+        fit_rank_lookup,
+        fit_ridge,
+    )
+else:
+    from statistical_gse167128_decoder import (
+        apply_rank_lookup,
+        apply_ridge,
+        fit_rank_lookup,
+        fit_ridge,
+    )
 
 
 ALPHA = 50.0
@@ -20,7 +34,6 @@ BATCH_SIZE = 4096
 EPOCHS = 1
 LEARNING_RATE = 1e-3
 SEED = 20261204
-RIDGE_ALPHA = 10.0
 ECM_STRESS_GENES = (
     "COL1A1", "COL1A2", "COL3A1", "FN1", "ACTA2", "CTGF", "SERPINE1",
     "TGFB1", "HSPA1A", "HMOX1", "ATF4", "DDIT3", "CDKN1A", "MKI67",
@@ -59,53 +72,6 @@ def sha256(path):
 def asymmetric_mse(predicted, target):
     weight = torch.where(predicted.abs() > target.abs(), ALPHA, 1.0)
     return (weight * (predicted - target).square()).mean()
-
-
-def fit_rank_lookup(features, targets):
-    table = {}
-    fallback = {}
-    for direction in (0, 1):
-        mask = np.rint(features[:, 0]).astype(int) == direction
-        if not np.any(mask):
-            fallback[direction] = 0.0
-            continue
-        fallback[direction] = float(np.mean(np.abs(targets[mask])))
-        ranks = np.rint(features[mask, 1]).astype(int)
-        values = np.abs(targets[mask])
-        for rank in np.unique(ranks):
-            table[(direction, int(rank))] = float(values[ranks == rank].mean())
-    return table, fallback
-
-
-def apply_rank_lookup(features, table, fallback):
-    output = np.zeros(len(features), dtype=np.float32)
-    for i, row in enumerate(features):
-        direction = int(round(float(row[0])))
-        rank = int(round(float(row[1])))
-        magnitude = table.get((direction, rank), fallback[direction])
-        output[i] = magnitude if direction == 1 else -magnitude
-    return output
-
-
-def fit_ridge(features, baselines, targets):
-    x = np.column_stack((features, baselines)).astype(np.float64)
-    mean = x.mean(axis=0)
-    scale = x.std(axis=0)
-    scale[scale == 0] = 1.0
-    z = (x - mean) / scale
-    design = np.column_stack((np.ones(len(z)), z))
-    penalty = np.eye(design.shape[1], dtype=np.float64) * RIDGE_ALPHA
-    penalty[0, 0] = 0.0
-    coefficients = np.linalg.solve(design.T @ design + penalty, design.T @ targets.astype(np.float64))
-    return mean, scale, coefficients
-
-
-def apply_ridge(features, baselines, state):
-    mean, scale, coefficients = state
-    x = np.column_stack((features, baselines)).astype(np.float64)
-    z = (x - mean) / scale
-    design = np.column_stack((np.ones(len(z)), z))
-    return (design @ coefficients).astype(np.float32)
 
 
 def safe_corr(left, right):
