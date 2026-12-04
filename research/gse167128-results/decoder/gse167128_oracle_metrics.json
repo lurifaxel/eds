@@ -1,0 +1,384 @@
+{
+  "generated_utc": "2026-12-04T05:32:57.310276+00:00",
+  "input_npz": "research/gse167128-results/gse167128_decoder_preprocessing.npz",
+  "input_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+  "model_sha256": "81d29a8c4f9d0a2143448eeefc2a4310531adbee2c3ee3b199ef42656761568f",
+  "predictions_sha256": "654879484c74539614e83c02bec190726ece6c3808e8fbd1d53366afcf765c6b",
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "device": "cpu",
+  "random_seed": 20261204,
+  "training_instances": 19581,
+  "training_condition_count": 37,
+  "training_loss_by_batch": [
+    0.7392170429229736,
+    0.680243968963623,
+    0.6609250903129578,
+    0.6764283776283264,
+    0.632941722869873
+  ],
+  "model_checkpoint_reused": true,
+  "architecture": {
+    "input_features": 12,
+    "baseline_scalar": true,
+    "batch_norm_features": 13,
+    "hidden_dims": [
+      32,
+      32,
+      32
+    ],
+    "activation": "ReLU",
+    "epochs": 1,
+    "batch_size": 4096,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "asymmetric_overprediction_weight": 50.0
+  },
+  "rank_to_effect": "Training-set mean absolute residual by direction and exact rank; unseen ranks use the training direction-wide mean.",
+  "ridge": {
+    "alpha": 10.0,
+    "features": "12 oracle features plus baseline expression, standardized on training instances; unpenalized intercept"
+  },
+  "results": {
+    "validation": {
+      "mean_shift": {
+        "conditions": 7,
+        "mean_condition_delta_pearson": 0.20593219123119524,
+        "median_condition_delta_pearson": 0.2215808087412869,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.1641002552002786,
+          0.25083066655747077
+        ],
+        "mean_condition_delta_rmse": 0.2766919434070587,
+        "delta_rmse_bootstrap_95ci": [
+          0.24804126364844187,
+          0.30791025928088595
+        ],
+        "mean_condition_expression_rmse": 0.2766919434070587,
+        "mean_condition_panel_delta_rmse": 0.28795008999960764,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 7,
+            "delta_pearson": null,
+            "delta_rmse": 0.17903756165395912,
+            "delta_mae": 0.15334211077008927,
+            "direction_agreement": 0.2857142857142857
+          },
+          "COL5A2": {
+            "conditions": 7,
+            "delta_pearson": null,
+            "delta_rmse": 0.13443399294862937,
+            "delta_mae": 0.12014961242675781,
+            "direction_agreement": 0.14285714285714285
+          }
+        }
+      },
+      "rank_to_effect": {
+        "conditions": 7,
+        "mean_condition_delta_pearson": 0.26124639125045485,
+        "median_condition_delta_pearson": 0.24458048274290708,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.1795065887800982,
+          0.345688763237716
+        ],
+        "mean_condition_delta_rmse": 0.2739283038037164,
+        "delta_rmse_bootstrap_95ci": [
+          0.2492769615990775,
+          0.3059817978313991
+        ],
+        "mean_condition_expression_rmse": 0.2739283038037164,
+        "mean_condition_panel_delta_rmse": 0.2691787076847894,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 7,
+            "delta_pearson": 0.8558029850875138,
+            "delta_rmse": 0.159234485876273,
+            "delta_mae": 0.14250789369855607,
+            "direction_agreement": 0.42857142857142855
+          },
+          "COL5A2": {
+            "conditions": 7,
+            "delta_pearson": null,
+            "delta_rmse": 0.13443399294862937,
+            "delta_mae": 0.12014961242675781,
+            "direction_agreement": 0.14285714285714285
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.055314200019259616,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.013696015764180608,
+            0.10065800336526563
+          ],
+          "mean_condition_delta_rmse_reduction": 0.002763639603342329,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            -0.0016057448727743967,
+            0.008832650525229318
+          ]
+        }
+      },
+      "ridge": {
+        "conditions": 7,
+        "mean_condition_delta_pearson": 0.25160758831697855,
+        "median_condition_delta_pearson": 0.2471755223714206,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.18301999722246332,
+          0.33013809498673213
+        ],
+        "mean_condition_delta_rmse": 0.27340881739343914,
+        "delta_rmse_bootstrap_95ci": [
+          0.246590975352696,
+          0.3057821085942643
+        ],
+        "mean_condition_expression_rmse": 0.27340881739343914,
+        "mean_condition_panel_delta_rmse": 0.2796609422990254,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 7,
+            "delta_pearson": 0.8558029850875138,
+            "delta_rmse": 0.16467135475423422,
+            "delta_mae": 0.14562858854021346,
+            "direction_agreement": 0.42857142857142855
+          },
+          "COL5A2": {
+            "conditions": 7,
+            "delta_pearson": null,
+            "delta_rmse": 0.13443399294862937,
+            "delta_mae": 0.12014961242675781,
+            "direction_agreement": 0.14285714285714285
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.04567539708578333,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.014328246531742996,
+            0.07979233563689452
+          ],
+          "mean_condition_delta_rmse_reduction": 0.003283126013619559,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            0.00037227618907179153,
+            0.007404624511088643
+          ]
+        }
+      },
+      "expression_decoder": {
+        "conditions": 7,
+        "mean_condition_delta_pearson": 0.2068033490394746,
+        "median_condition_delta_pearson": 0.22212097714341175,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.1657303928070193,
+          0.25157125580539447
+        ],
+        "mean_condition_delta_rmse": 0.27659680375031065,
+        "delta_rmse_bootstrap_95ci": [
+          0.24716794959136418,
+          0.30969410373696254
+        ],
+        "mean_condition_expression_rmse": 0.27659680375031065,
+        "mean_condition_panel_delta_rmse": 0.2870814608676093,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 7,
+            "delta_pearson": -0.8558029850875138,
+            "delta_rmse": 0.18036836937646822,
+            "delta_mae": 0.1540264402117048,
+            "direction_agreement": 0.2857142857142857
+          },
+          "COL5A2": {
+            "conditions": 7,
+            "delta_pearson": null,
+            "delta_rmse": 0.13443399294862937,
+            "delta_mae": 0.12014961242675781,
+            "direction_agreement": 0.14285714285714285
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.0008711578082793793,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.0001895057085565136,
+            0.0017489405247073037
+          ],
+          "mean_condition_delta_rmse_reduction": 9.513965674809047e-05,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            2.1949410438537598e-05,
+            0.00020043551921844482
+          ]
+        }
+      }
+    },
+    "test": {
+      "mean_shift": {
+        "conditions": 11,
+        "mean_condition_delta_pearson": 0.1971724802478503,
+        "median_condition_delta_pearson": 0.19796621971425044,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.13618733601955738,
+          0.26339869341784955
+        ],
+        "mean_condition_delta_rmse": 0.32807002419775183,
+        "delta_rmse_bootstrap_95ci": [
+          0.2707868341695178,
+          0.3835993025113235
+        ],
+        "mean_condition_expression_rmse": 0.32807002419775183,
+        "mean_condition_panel_delta_rmse": 0.38434932042251935,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 11,
+            "delta_pearson": null,
+            "delta_rmse": 0.3094571857842684,
+            "delta_mae": 0.21566386656327682,
+            "direction_agreement": 0.7272727272727273
+          },
+          "COL5A2": {
+            "conditions": 11,
+            "delta_pearson": null,
+            "delta_rmse": 0.3900200630568145,
+            "delta_mae": 0.2921599041331898,
+            "direction_agreement": 0.7272727272727273
+          }
+        }
+      },
+      "rank_to_effect": {
+        "conditions": 11,
+        "mean_condition_delta_pearson": 0.29548172307206233,
+        "median_condition_delta_pearson": 0.2051525673428964,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.20140400281053672,
+          0.4063034356516762
+        ],
+        "mean_condition_delta_rmse": 0.3133416473865509,
+        "delta_rmse_bootstrap_95ci": [
+          0.2630797336724671,
+          0.3653891966424205
+        ],
+        "mean_condition_expression_rmse": 0.31334165009585296,
+        "mean_condition_panel_delta_rmse": 0.3007961565797979,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 11,
+            "delta_pearson": 0.8528285268813999,
+            "delta_rmse": 0.31468227951732136,
+            "delta_mae": 0.1960510340603915,
+            "direction_agreement": 0.8181818181818182
+          },
+          "COL5A2": {
+            "conditions": 11,
+            "delta_pearson": 0.8857776519175126,
+            "delta_rmse": 0.2733003731988643,
+            "delta_mae": 0.18008041381835938,
+            "direction_agreement": 0.8181818181818182
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.09830924282421205,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.04330496466241576,
+            0.15870938346972932
+          ],
+          "mean_condition_delta_rmse_reduction": 0.014728376811200922,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            0.00216572799465873,
+            0.029809652573683038
+          ]
+        }
+      },
+      "ridge": {
+        "conditions": 11,
+        "mean_condition_delta_pearson": 0.28179196359385766,
+        "median_condition_delta_pearson": 0.2098411114910543,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.1907483575065139,
+          0.39350506941463625
+        ],
+        "mean_condition_delta_rmse": 0.31456707417964935,
+        "delta_rmse_bootstrap_95ci": [
+          0.2644086604091254,
+          0.3717574984173882
+        ],
+        "mean_condition_expression_rmse": 0.31456707417964935,
+        "mean_condition_panel_delta_rmse": 0.29555852846665814,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 11,
+            "delta_pearson": 0.89739312713887,
+            "delta_rmse": 0.19370924429463596,
+            "delta_mae": 0.1410583582791415,
+            "direction_agreement": 0.8181818181818182
+          },
+          "COL5A2": {
+            "conditions": 11,
+            "delta_pearson": 0.91871181203809,
+            "delta_rmse": 0.17971666888639876,
+            "delta_mae": 0.1479342200539329,
+            "direction_agreement": 0.8181818181818182
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.08461948334600734,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.03638718628199822,
+            0.13912864081302814
+          ],
+          "mean_condition_delta_rmse_reduction": 0.013502950018102472,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            0.0025962809270078484,
+            0.027910617535764518
+          ]
+        }
+      },
+      "expression_decoder": {
+        "conditions": 11,
+        "mean_condition_delta_pearson": 0.20005706116732258,
+        "median_condition_delta_pearson": 0.20316881753194416,
+        "mean_delta_pearson_bootstrap_95ci": [
+          0.1403325817757207,
+          0.2598908677680023
+        ],
+        "mean_condition_delta_rmse": 0.3277466202324087,
+        "delta_rmse_bootstrap_95ci": [
+          0.2728838494216854,
+          0.3854015804149888
+        ],
+        "mean_condition_expression_rmse": 0.3277466202324087,
+        "mean_condition_panel_delta_rmse": 0.38332894850860944,
+        "collagen_genes": {
+          "COL5A1": {
+            "conditions": 11,
+            "delta_pearson": 0.5711819098329614,
+            "delta_rmse": 0.3069984248539336,
+            "delta_mae": 0.21348472075028854,
+            "direction_agreement": 0.7272727272727273
+          },
+          "COL5A2": {
+            "conditions": 11,
+            "delta_pearson": 0.627415856421018,
+            "delta_rmse": 0.3851931335955564,
+            "delta_mae": 0.288231069391424,
+            "direction_agreement": 0.7272727272727273
+          }
+        },
+        "paired_improvement_over_mean_shift": {
+          "mean_condition_delta_pearson_difference": 0.0028845809194722838,
+          "delta_pearson_difference_bootstrap_95ci": [
+            0.0009448080034826612,
+            0.005225288218039498
+          ],
+          "mean_condition_delta_rmse_reduction": 0.00032340396534312856,
+          "delta_rmse_reduction_bootstrap_95ci": [
+            8.447569879618558e-05,
+            0.0006278665566986255
+          ]
+        }
+      }
+    }
+  },
+  "outputs": {
+    "predictions": "research/gse167128-results/decoder/gse167128_oracle_predictions.npz",
+    "per_condition_metrics": "research/gse167128-results/decoder/gse167128_oracle_per_condition.csv"
+  },
+  "elapsed_seconds": 1.1354211668949574,
+  "max_rss_mb": 368.03125,
+  "interpretation_limit": "Oracle rankings use measured responses; this tests only the expression decoder. The held-out split is 11 conditions from the same donor-derived line and known runs."
+}
