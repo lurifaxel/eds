@@ -410,3 +410,12 @@
 - **Limitations:** No expression model was fit for this audit. The paper reports COL5A1 attenuation after NNMT knockdown, but no inspected COL5A2 response. Archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. No cEDS, collagen V protein, or matrix-function result is established.
 - **Priority effect:** No track score changed. Independent review identified the omitted COL5A1 result and donor discrepancy; both are documented. Follow-up review found no remaining material issue. Consider a separate bounded response analysis only after sample provenance is reconciled.
 - **Next review:** Reassess after inhibitor sample provenance is clarified or the bounded follow-up closes without clarification.
+
+## D043: Treat Zhang's Figshare files as supplementary context, 2026-12-04
+
+- **Decision:** Add the version 1 Figshare supplement to the evidence record. Do not treat it as raw data or human cEDS evidence [E149].
+- **Evidence:** The deposited legends name NIH/3T3 and MC3T3-E1 reporter cells. The table lists mouse Col5a1 primers. The figure legends report n=3 but do not define its biological unit.
+- **Rationale:** The deposit clarifies reporter context and primer sourcing. It does not provide raw replicate measurements, cEDS patient-cell results, collagen V assembly, or matrix function.
+- **Priority effect:** No track score or intervention priority changed. The miR-29b lead remains conditional. Issue #70's fibroblast CLIP target list remains unavailable without the pending authorized response.
+- **Review:** Independent critical review pending. The #99 report remains provisional until repository linkage, file contents, and species are checked.
+- **Next action:** Close #99 after review. Update #71 with the discovered supplement and retain its remaining access needs.
