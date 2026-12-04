@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-04. Bootstrap research is exploratory and has not produced treatment recommendations.
 
 ## Completed
 
@@ -207,11 +207,11 @@ The GSE167128 singleton guard passed a focused R check. Seven single-replicate c
 
 ## Research loop handover
 
-No unblocked operational issue remains after #79. Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding.
+Issue [#81](https://github.com/lurifaxel/eds/issues/81) is the active P0. A deterministic intervention-grouped split is locked in `research/gse167128-results/gse167128_decoder_split.csv` before decoder fitting. It contains 55 eligible conditions and 156 wells, split into 37 training, 7 validation, and 11 test conditions. The source manifest SHA-256 is recorded per row. Two focused tests pass. No model fitting has started.
 
-Issues #1 and #2 are parked historical audits. Resume them only when new records or a concrete analysis need changes their value. Do not repeat their broad searches.
+The immediate blocker is an authoritative, licensed and versioned mapping from the assay's GRCh37 Ensembl gene identifiers to the CellGemma gene-symbol vocabulary. The split holds out conditions within the same three treatment runs; it cannot measure transfer to a new run, donor, or cell model. See the [decoder protocol](research/gse167128-decoder-protocol.md). Existing DESeq2 model and contrast caches remain intact. The singleton guard intersects treatment identifiers with normalized model columns, so single-replicate conditions are excluded rather than indexed.
 
-Resume the highest-priority blocked issue when its documented trigger changes. A CellGemma benchmark also requires a matched decoder, adequate compute, and verifiable perturbation overlap. No new issue was justified during this bounded reassessment.
+Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding. Issues #1 and #2 are parked historical audits; resume them only when new records or a concrete analysis need changes their value.
 
 ## New cEDS-model bone study
 
