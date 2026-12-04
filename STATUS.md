@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), and [#100](https://github.com/lurifaxel/eds/issues/100) are complete. Issues #84, #87, and #95 remain blocked.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), and [#100](https://github.com/lurifaxel/eds/issues/100) are complete. Issue [#101](https://github.com/lurifaxel/eds/issues/101) is the current P2 task and awaits independent critical review. Issues #84, #87, and #95 remain blocked.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
@@ -306,3 +306,7 @@ No track score changed. Independent critical review found an omitted paper resul
 The [target-level reanalysis](research/emtab15932-nnmt-paired-response.md) used the four verified TGF-β siControl/siNNMT donor pairs in E-MTAB-15932. Both COL5A1 and COL5A2 RNA estimates decreased, and each donor showed a negative normalized-count ratio for both genes. The fitted DESeq2 model and contrast are saved in a hash-keyed local cache. Reproducible result tables and the analysis script are committed; source data remain uncommitted.
 
 This is non-cEDS RNA evidence from four donors. It does not show collagen V protein, assembly, matrix function, or NNMT inhibitor effects. Independent critical review found no material scientific or statistical errors. A misleading QC label was clarified. No treatment ranking changed. Issue #100 is complete.
+
+## NNMT-by-TGF-beta interaction: issue #101
+
+The [factorial reanalysis](research/emtab15932-nnmt-interaction.md) tests whether siNNMT changes TGF-β induction beyond baseline effects. The donor-blocked interaction estimate is negative for both COL5A1 and COL5A2. Each donor has a negative difference-in-differences for both genes. This remains four-donor, non-cEDS RNA evidence without protein or matrix-function endpoints. Independent review is pending. No treatment ranking changed.
