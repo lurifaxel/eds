@@ -391,3 +391,12 @@
 - **Priority effect:** No track score or candidate priority changed. The mapping audit remains a bounded T02/T03 P2 task and does not provide cEDS, drug, protein, matrix, or functional evidence.
 - **Review:** Independent critical review found no material error. The reviewer confirmed that unique archive records do not establish donors or pairing and that deferring a new contrast is cautious, not evidence against the published effect. The publisher lists `art42858-sup-0015-Supinfo.doc` as Appendix S1, but direct retrieval returned HTTP 403; its contents remain unchecked. Qualified human review remains required for translational interpretation.
 - **Next review:** Reassess if an explicit public or authorized sample-to-line crosswalk becomes available.
+
+## D041: Use public matrix proteomics for assay detectability only, 2026-12-04
+
+- **Decision:** Treat PXD015057 and PXD026645 as technical references for type V collagen detectability and extraction planning. Do not use their group-level summaries to set cEDS thresholds or infer functional rescue.
+- **Evidence:** PXD015057 reports unique-peptide identification metrics for both COL5A1 and COL5A2 in human dermal NaCl and GuHCl fractions. PXD026645 reports both proteins in human fibroblast-derived decellularized matrices with group-mean iBAQ molar percentages [E144–E145].
+- **Rationale:** These processed summaries establish protein-level detection in relevant materials. They lack sample-level abundance, peptide sequences, and functional endpoints in the inspected tables. The groups are not cEDS.
+- **Limitations:** The PXD015057 SDRF could not be retrieved. PXD026645 peptide-level search output is available in a 2.22 GB archive that was not downloaded. Reuse terms were not established from inspected metadata.
+- **Review:** Independent review pending. No treatment ranking or track priority changed.
+- **Next action:** Close the bounded dataset audit after independent review. Carry forward only detectability and extraction-method implications to assay qualification issue #36.
