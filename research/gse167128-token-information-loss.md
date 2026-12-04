@@ -53,15 +53,22 @@ Do not extend generation length or start a broad screen based on this result. Ce
 Run the analysis using the committed cached statistics and existing preprocessing:
 
 ```sh
-python3 scripts/analyze_gse167128_token_information.py
+.venv-gse167128/bin/python scripts/analyze_gse167128_token_information.py
 ```
 
-The analysis requires Python and NumPy. Validation used Python 3.14.5 and NumPy 2.5.5 in the existing local research environment. The repository has no Python dependency manifest. The tokenizer-cost exporter additionally requires Transformers and the pinned local tokenizer snapshot.
+The locked environment uses Python 3.14.5 and pinned dependencies in `requirements-gse167128.txt`. Create it with:
+
+```sh
+python3.14 -m venv .venv-gse167128
+.venv-gse167128/bin/python -m pip install -r requirements-gse167128.txt
+```
+
+The tokenizer-cost exporter additionally requires the pinned local tokenizer snapshot. The dependency lock was installed and validated in a clean virtual environment.
 
 The script reuses checksum-matched model, prediction, and metrics artifacts. Its sidecar hashes preprocessing, statistics, mapping, analysis and imported helper code, tokenizer, runtime, models, predictions, and metrics. Regenerate the all-gene statistics table without refitting contrasts:
 
 ```sh
-python3 scripts/analyze_gse167128_token_information.py --export-cached-stats
+.venv-gse167128/bin/python scripts/analyze_gse167128_token_information.py --export-cached-stats
 ```
 
 That extraction requires the 55 local cached primary-contrast RDS files. It reads cached result tables only. It writes cache-file and derived-table checksums alongside the output. Cached contrast hashes are checked against the preprocessing manifest. Fitted model parameters and predictions are saved in reusable NPZ artifacts after analysis completes.
@@ -71,8 +78,8 @@ The source analysis used Python 3.14.5, NumPy 2.5.5, R 4.2.2, and DESeq2 1.38.3.
 Focused validation:
 
 ```sh
-python3 -m unittest tests.test_analyze_gse167128_token_information tests.test_statistical_gse167128_decoder -v
-python3 -m py_compile scripts/analyze_gse167128_token_information.py scripts/export_gse167128_tokenizer_costs.py
+.venv-gse167128/bin/python -m unittest tests.test_analyze_gse167128_token_information tests.test_statistical_gse167128_decoder -v
+.venv-gse167128/bin/python -m py_compile scripts/analyze_gse167128_token_information.py scripts/export_gse167128_tokenizer_costs.py
 ```
 
 Files are under `research/gse167128-results/token-information/`. The source dataset is [GSE167128](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167128). CellGemma's [inference documentation](https://gemma.ai/models/cellgemma/inference/) describes gene-token encoding, signed ranked outputs, and the two-stage decoder. Its [model card](https://gemma.ai/models/cellgemma/model-card/) describes the training context and limitations.
