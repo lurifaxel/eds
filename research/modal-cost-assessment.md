@@ -87,6 +87,8 @@ If scientific and data-rights gates pass, a minimal runtime smoke could use one 
 
 At current default-region list rates, the 16-minute resource estimate is $0.24. Round the proposed workspace usage limit and spend limit to $1 each. This gives room for limited billing overhead while bounding usage under Modal's documented workspace cap. These settings are proposals only; verify their enforcement and account behavior before any future run.
 
+The 16-minute application deadline does not cap container startup. Configure and verify a separate startup timeout. Modal’s $1 usage cap applies workspace-wide for the billing cycle. It is not reserved for this job, and existing usage may consume it.
+
 The $1 limit is not a guaranteed all-in invoice ceiling. Taxes, region premiums, non-compute charges, and billing behavior require confirmation. A EU-narrow region would increase listed compute pricing by 1.75x. This project has not cleared data-use rights, so this pilot must not run with GSE167128 or other project data until those rights are reviewed. Owner approval and explicit authorization remain required.
 
 ## Recommended path
