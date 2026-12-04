@@ -1,6 +1,6 @@
 # GSE167128 assay-matched decoder protocol
 
-Status: intervention split, preprocessing, decoder and baselines complete; independent critical review pending.
+Status: intervention split, preprocessing and oracle decoder complete; statistical token adapter implemented under issue #86. No end-to-end treatment predictions have been evaluated.
 
 ## Question and limits
 
@@ -69,3 +69,15 @@ The pinned CellGemma snapshot's Tahoe control profile lists 19,720 genes. After 
 The source study does not report the Ensembl annotation release used to create its count matrix. Release 116 is a reproducible mapping reference, but not verified as the original annotation release. A post hoc mapping QC found 23 ambiguous labels with nonzero counts in more than one Ensembl row among the 284 submitted GM00942 wells. The annotation rule excludes all ambiguous labels regardless of expression; no candidate selection or model fitting used these counts. Report the exclusion and old-annotation uncertainty.
 
 Do not treat missing genes as measured zero. Report effective sample size as 55 intervention conditions from one non-cEDS donor-derived line, not 156 independent biological replicates.
+
+## Statistical decoder adapter: issue #86
+
+The official CellGemma inference guide, model card, pinned tokenizer and recorded #79 output support parsing generated `+GENE` and `-GENE` tokens into ordered direction-specific lists. Unknown symbols are filtered before ranks and counts. The adapter implements zero-based ranks, up/down counts and the global-mean task encoding. This follows the executable public example; the technical report's sign and rank conventions differ.
+
+`scripts/statistical_gse167128_decoder.py` contains the shared rank-to-effect and ridge implementations used by the oracle analysis and reusable inference adapter. `scripts/fit_gse167128_statistical_decoders.py` fits from the existing preprocessing NPZ and reuses a checksum-matched artifact. The fit uses 19,581 token instances from 31 of 37 locked training conditions. Six training conditions had no oracle tokens; they remain in the locked split and do not contribute fitting instances. No validation or test response enters fitting. The fitted artifact and JSON provenance sidecar are under `gse167128-results/decoder/`.
+
+Inference requires only a generated token string, a control profile in the saved gene order, and the fitted artifact. It computes the training-derived mean-shift baseline and gene residuals. Unknown symbols, duplicates, malformed signed tokens, empty outputs, truncation, nonnegative expression bounds, and sign agreement are reported. Duplicate genes are preserved in feature construction, and later duplicate assignments overwrite earlier vector assignments, matching NumPy indexed assignment. In a truncated response, an absent COL5A1 or COL5A2 token is marked unknown due to truncation. For a completed response, an absent token remains baseline-only. Neither status means no biological response.
+
+Tests verify shared numerical methods, token ordering and ranks, the recorded #79 token output, train-only fitting, artifact reuse, truncation labels and nonnegative expression. No model was loaded or inference generated for this task. The adapter is calibrated on an oracle representation where ranks come from measured treatment responses. It is not demonstrated to produce accurate response magnitudes from CellGemma-generated rankings. The 11 previously inspected test conditions remain exploratory and were not reevaluated.
+
+Independent critical review is required before integration. Actual generated-token benchmarking under #82 remains separate, exploratory and contingent on a prespecified pilot protocol. Independent donor confirmation remains unavailable through #83. No candidate ranking or treatment claim follows from this work.

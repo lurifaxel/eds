@@ -222,3 +222,9 @@ Issues #70, #71, and #36–#38 await human access, source replies, cells, assays
 ## New cEDS-model bone study
 
 The 2026 Col5a1 haploinsufficient mouse study reports no detected differences in tested bone measures at 8 weeks or 6 months in either sex, and minimal tibial RNA-seq changes in 8-week-old males [E134]. Independent AI review confirmed this abstract-level interpretation but did not inspect the supplement or full text. It does not establish equivalence or human fracture risk. No RNA-seq accession was verified, so no reanalysis was performed. No research priority changed. Revisit only if the transcriptome becomes publicly accessible or genotype-confirmed human bone outcome data provide a decision-relevant lead.
+
+## Statistical decoder adapter: issue #86
+
+The reusable rank-to-effect and ridge adapter is implemented in [the decoder module](scripts/statistical_gse167128_decoder.py). Its artifact was fitted from the saved preprocessing matrix using 19,581 oracle token instances in 31 of 37 locked training conditions; the other six had no oracle tokens. No validation or test responses were used, and no DESeq2 contrasts were recalculated. Artifact and provenance hashes are saved under `research/gse167128-results/decoder/`.
+
+Five focused adapter tests and the existing decoder shape test pass in the pinned local Python environment. The recorded #79 token response parses without loading CellGemma. Truncated missing collagen tokens are marked unknown. No CellGemma inference, test-condition reevaluation, candidate selection, or treatment claim occurred. Independent review remains required. Next: review the implementation and feature compatibility, then decide whether a small exploratory #82 pilot is justified.
