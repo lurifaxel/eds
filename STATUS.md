@@ -52,6 +52,8 @@ Issue [#96](https://github.com/lurifaxel/eds/issues/96) extends the GSE253089 au
 
 [Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. The [feasibility brief](research/assay-feasibility.md) identifies historical patient-cell leads and a proposed pilot. Actual cell access, assay performance, and total cost remain unknown. Independent AI reviews corrected design gates; qualified specialist review remains necessary.
 
+The provisional [lab-review checklist for #104](research/lab-review-checklist.md) maps current model, provenance, protein, assembly, matrix, and function evidence to specific questions for a qualified laboratory. Independent critical review is pending. This desk work does not satisfy #36 prerequisites or alter its Blocked status. Issue #38 remains blocked as well.
+
 ## Collaboration and resource access
 
 The [#48 collaboration brief](research/collaboration-resource-brief.md) found no currently obtainable COL5A1 haploinsufficient fibroblast line in the bounded Coriell/NIGMS, ATCC, and GSE117680 checks. Coriell GM21815 is a structural missense fibroblast comparator, while other public EDS cell records lack genotype or current availability. The University of Brescia group is a documented historical cEDS research lead. UW's collagen diagnostic laboratory offers relevant diagnostic expertise. It reports no active laboratory research. Public EM core rates are partial cost anchors only. An independent AI review narrowed the availability claim. Qualified specialist review remains needed. No outreach, purchase, funding application, or experiment occurred. Issue #48 assessment merged in PR #52.
@@ -277,7 +279,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), and [#103](https://github.com/lurifaxel/eds/issues/103) are complete. No unblocked P0, P1, or P2 research issue remains.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), and [#103](https://github.com/lurifaxel/eds/issues/103) are complete. Issue [#104](https://github.com/lurifaxel/eds/issues/104) is the active P1 task. Issue [#105](https://github.com/lurifaxel/eds/issues/105) follows after #104.
 
 The P0 queue is empty. Open P1 tasks depend on human access, hardware access, or fresh compatible data. Open P2 issue #3 remains blocked by perfect case-date confounding in GSE117680. Resume when those dependencies change. Avoid repeating blocked searches.
 
