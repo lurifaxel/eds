@@ -157,6 +157,7 @@ def run(
     protocol_path: Path = PROTOCOL_PATH,
     generate_only: bool = False,
     max_wall_seconds: float = MAX_WALL_SECONDS,
+    case_filter: str | None = None,
 ) -> dict:
     if not 1 <= max_new_tokens <= MAX_ALLOWED_NEW_TOKENS:
         raise ValueError(f"max_new_tokens must be between 1 and {MAX_ALLOWED_NEW_TOKENS}")
@@ -191,6 +192,10 @@ def run(
         genes = data["genes"].tolist()
         runs, names, splits = data["condition_runs"].tolist(), data["condition_names"].tolist(), data["condition_splits"].tolist()
         selected = select_predeclared_conditions(runs, names, splits)
+        if case_filter is not None:
+            selected = [case for case in selected if f"{case[0]}/{case[1]}" == case_filter]
+            if len(selected) != 1:
+                raise ValueError(f"Case filter must select exactly one predeclared case: {case_filter}")
         model_gene_set = set(model_genes)
         common = [gene for gene in genes if gene in model_gene_set and gene in model_mean_delta]
         if len(common) != 17403:
@@ -392,8 +397,8 @@ def run(
         if time.perf_counter() - runtime_start > max_wall_seconds:
             raise TimeoutError(f"Pilot reached its {max_wall_seconds:.0f}-second generation limit; completed case checkpoints preserved")
 
-    if len(cases) != 3:
-        raise RuntimeError(f"Expected three completed generations, found {len(cases)}")
+    if len(cases) != len(selected):
+        raise RuntimeError(f"Expected {len(selected)} completed generations, found {len(cases)}")
 
     if generate_only:
         generation_record = {
@@ -411,8 +416,12 @@ def run(
             "mps_driver_allocated_bytes": int(torch.mps.driver_allocated_memory()) if model is not None else 0,
             "prediction_metrics_evaluated": False,
         }
-        _write_json_atomic(output_dir / "generation_manifest.json", generation_record)
-        print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] all outputs saved; held-out metrics not accessed", flush=True)
+        if len(selected) == 1:
+            manifest_name = "generation_manifest_" + case_json.stem + ".json"
+        else:
+            manifest_name = "generation_manifest.json"
+        _write_json_atomic(output_dir / manifest_name, generation_record)
+        print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] generation outputs saved; held-out metrics not accessed", flush=True)
         return generation_record
 
     # Only after all three generations are checkpointed do we access measured test responses.
@@ -529,8 +538,9 @@ def main() -> None:
     parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
     parser.add_argument("--generate-only", action="store_true", help="save outputs without accessing held-out treatment responses")
     parser.add_argument("--max-wall-seconds", type=float, default=MAX_WALL_SECONDS)
+    parser.add_argument("--case", help="generate one predeclared case in a fresh process, e.g. RNAtagTest4/d13")
     args = parser.parse_args()
-    result = run(args.max_new_tokens, args.output_dir, args.protocol, args.generate_only, args.max_wall_seconds)
+    result = run(args.max_new_tokens, args.output_dir, args.protocol, args.generate_only, args.max_wall_seconds, args.case)
     summary = {
         "conditions": len(result["conditions"]),
         "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"],
