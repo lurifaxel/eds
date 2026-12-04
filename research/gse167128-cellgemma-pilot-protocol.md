@@ -1,6 +1,6 @@
 # GSE167128 CellGemma feasibility pilot
 
-Status: prespecified exploratory pilot; no generations have been run under this protocol.
+Status: frozen before generation; execution records are stored under `research/gse167128-results/cellgemma-pilot/`.
 
 ## Question and interpretation
 
