@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 import platform
+import resource
 import sys
 import time
 from pathlib import Path
@@ -263,6 +264,7 @@ def validation_deltas(data: dict, provenance: dict, model: ExpressionDecoder) ->
 
 def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
     started = time.perf_counter()
+    cpu_started = time.process_time()
     code_hash = sha256_file(Path(__file__))
     data, genes, condition_keys, splits, provenance = load_inputs(data_path, reference_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -343,6 +345,8 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
         "analysis_code_sha256": code_hash,
         "reference_checkpoint_sha256": provenance["reference_checkpoint_sha256"],
         "reference_predictions_sha256": provenance["reference_predictions_sha256"],
+        "neural_requirements_sha256": sha256_file(ROOT / "requirements-gse167128-neural.txt"),
+        "python_version_pin_sha256": sha256_file(ROOT / ".python-version"),
         "python": platform.python_version(),
         "numpy": np.__version__,
         "torch": torch.__version__,
@@ -364,6 +368,8 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
         "run_log_path": str(log_path),
         "run_log_sha256": sha256_file(log_path),
         "elapsed_seconds": time.perf_counter() - started,
+        "cpu_seconds": time.process_time() - cpu_started,
+        "max_rss_mb": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024 if platform.system() == "Darwin" else 1024),
         "interpretation_limit": "Seven validation conditions from one non-cEDS GM00942 line; variants are exploratory and not independent confirmation.",
     }
     atomic_json(output_dir / "decoder_ablation_metrics.json", report)
