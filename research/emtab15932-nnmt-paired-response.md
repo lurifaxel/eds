@@ -21,7 +21,7 @@ Run from repository root after placing the two source files at the documented pa
 
     R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_emtab15932_nnmt_pair.R
 
-The script verifies source hashes, sample mapping, count identifiers, design rank, package versions, and target coverage. It atomically persists the fitted model and contrast in a hash-keyed local cache. Committed result files include the sample mapping, target estimates, normalized target counts, paired donor effects, library sizes, and size factors. Source files and fitted caches are ignored and are not committed.
+The script verifies source hashes, sample mapping, count identifiers, design rank, package versions, and target coverage. It atomically persists the fitted model and contrast in a hash-keyed local cache. Committed result files include the sample mapping, target estimates, normalized target counts, paired donor effects, filtered-feature count sums, and size factors. Source files and fitted caches are ignored and are not committed.
 
 ## Results
 
@@ -42,7 +42,7 @@ Only four healthy donor fibroblast cultures were analyzed. The comparison uses o
 
 The separate NNMT inhibitor dataset E-MTAB-17206 was not analyzed because its public donor mapping remains inconsistent with the paper's reported donor count. The RNA-seq platform and donor cohort also differ; do not combine it with this contrast.
 
-Independent critical review is pending. Until review is complete, treat this as a provisional computational observation. Qualified specialist review is required before translational conclusions.
+Independent critical review found no material scientific or statistical errors. It recommended clarifying that the QC count sum includes only filtered features; the script and output label were corrected. The reviewer did not repeat the model fit. Qualified specialist review is required before translational conclusions.
 
 ## Reproducibility artifacts
 
