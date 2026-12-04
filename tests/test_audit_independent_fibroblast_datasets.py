@@ -9,6 +9,7 @@ from scripts.audit_independent_fibroblast_datasets import (
     compact_sample_records,
     map_geo_samples,
     parse_series_matrix,
+    retrieval_timestamp,
 )
 
 
@@ -54,6 +55,13 @@ class IndependentFibroblastAuditTests(unittest.TestCase):
                          {"GSM1": "17897X1", "GSM2": "17897X2"})
         with self.assertRaisesRegex(ValueError, "no count-matrix column"):
             map_geo_samples(records, ["17897X1", "other"], title_prefix=True)
+
+    def test_changed_content_gets_current_retrieval_time(self):
+        previous = {"sha256": "old-hash", "retrieved_utc": "2000-01-01T00:00:00Z"}
+        self.assertEqual(retrieval_timestamp(previous, "old-hash", "2026-12-04T06:00:00Z"),
+                         "2000-01-01T00:00:00Z")
+        self.assertEqual(retrieval_timestamp(previous, "new-hash", "2026-12-04T06:00:00Z"),
+                         "2026-12-04T06:00:00Z")
 
 
 if __name__ == "__main__":
