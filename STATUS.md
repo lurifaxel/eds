@@ -330,3 +330,7 @@ The initial fit took 6.90 seconds and peaked at 0.88 GiB RSS. A cache-resume run
 The [feasibility assessment](research/gse317322-ii559-feasibility.md) verified nine samples from one KS25 dermal fibroblast line. It includes three controls, three TGF-β samples, and three TGF-β-plus-II559 samples. COL5A1 and COL5A2 are direct features.
 
 The GEO matrix contains RSEM STAR gene estimates. It has 39,671 fractional values among 710,388 gene-sample estimates. The public deposit lacks transcript-level estimates and effective lengths needed for the planned DESeq2 import. No differential contrast or treatment effect was calculated. This is a documented feasibility no-go, not a null biological result. Independent critical review found no material error.
+
+## 24 GB Mac CellGemma follow-up: issue #84, provisional
+
+The second Mac is verified in this session as a MacBook Pro model Mac17,2 with Apple M5, 24 GB unified memory, and macOS 27.2.1 arm64. The frozen Python 3.14.5 environment installed, and PyTorch MPS is available. The public pinned CellGemma snapshot is 15,605,677,626 bytes by the Hugging Face API. After about 20 minutes, only approximately 2.0 GiB had reached the external cache; the transfer was stopped. System-wide free memory remained at 82–83% and swap at about 648 MiB, so RAM did not block this attempt. No M5 inference or accuracy result was obtained. Resume issue #84 when the cache is locally available or transfer conditions improve. The partial model cache is external and untracked.
