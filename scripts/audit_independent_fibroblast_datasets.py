@@ -127,6 +127,18 @@ def map_geo_samples(records: dict[str, dict[str, str]], sample_names: list[str],
     return mapping
 
 
+def compact_sample_records(records: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
+    retained = {"title", "source_name_ch1", "treatment_protocol_ch1", "molecule_ch1"}
+    return {
+        accession: {
+            key: value
+            for key, value in record.items()
+            if key in retained or key.startswith("characteristics_ch1")
+        }
+        for accession, record in records.items()
+    }
+
+
 def acquire_and_audit(output_dir: Path, manifest_path: Path) -> dict:
     previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
     manifest = {
@@ -159,7 +171,7 @@ def acquire_and_audit(output_dir: Path, manifest_path: Path) -> dict:
         manifest["datasets"][accession] = {
             "files": files,
             "geo_sample_count": len(samples),
-            "sample_records": samples,
+            "sample_records": compact_sample_records(samples),
             "geo_to_count_column": sample_mapping,
             "counts": counts,
         }

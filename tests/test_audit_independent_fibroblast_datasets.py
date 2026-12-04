@@ -4,7 +4,12 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from scripts.audit_independent_fibroblast_datasets import audit_counts, map_geo_samples, parse_series_matrix
+from scripts.audit_independent_fibroblast_datasets import (
+    audit_counts,
+    compact_sample_records,
+    map_geo_samples,
+    parse_series_matrix,
+)
 
 
 class IndependentFibroblastAuditTests(unittest.TestCase):
@@ -20,12 +25,16 @@ class IndependentFibroblastAuditTests(unittest.TestCase):
         with gzip.open(path, "wt", newline="") as output:
             output.write('!Sample_geo_accession\t"GSM1"\t"GSM2"\n')
             output.write('!Sample_title\t"control"\t"treated"\n')
+            output.write('!Sample_status\t"Public"\t"Public"\n')
             output.write('!Sample_characteristics_ch1\t"treatment: vehicle"\t"treatment: drug"\n')
             output.write('!Sample_characteristics_ch1\t"dose: 0"\t"dose: 1 uM"\n')
         records = parse_series_matrix(path)
         self.assertEqual(records["GSM1"]["title"], "control")
         self.assertEqual(records["GSM2"]["title"], "treated")
         self.assertEqual(records["GSM2"]["characteristics_ch1#2"], "dose: 1 uM")
+        compact = compact_sample_records(records)
+        self.assertEqual(compact["GSM2"]["characteristics_ch1#2"], "dose: 1 uM")
+        self.assertNotIn("status", compact["GSM2"])
 
     def test_counts_report_direct_targets_and_empty_sample_columns(self):
         path = self.root / "counts.gz"
