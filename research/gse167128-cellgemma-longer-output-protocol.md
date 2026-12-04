@@ -1,6 +1,6 @@
 # GSE167128 CellGemma longer-output comparison
 
-Status: cap selected before generation; Tahoe preflight passed (2026-12-05); held-out 80-token predictions not generated.
+Status: cap selected before generation; Tahoe preflight passed and baseline comparability verified (2026-12-05); held-out 80-token predictions not generated.
 
 ## Question and interpretation
 
@@ -23,6 +23,8 @@ First run an 80-token preflight on the official Tahoe Panobinostat example, whic
 - Long arm: 80 tokens, same model revision, tokenizer, prompts, control profiles, decoder artifacts, seed 0, sampling enabled, temperature 0.7, explicit MPS placement, 4-bit weights and BF16 compute. The token cap is the sole intended inference change.
 - Use a separate output directory for the 80-token arm. Save all three raw responses, prompt/input hashes, per-case checkpoints, parsed-token diagnostics and decoded arrays before inspecting treated-response metrics.
 - Do not use treated expression, observed DEGs, response ranks, oracle tokens or test residuals to construct prompts, select tokens, refit decoders, or choose the cap.
+
+**Baseline compatibility check:** Before the new inference run, recomputed all three prompt hashes from current locked controls, the training-only mean shift, sample manifest, compound records, pinned Tahoe decoder inputs and frozen prompt builder. All three matched the existing 50-token outputs. Model and tokenizer revisions, control profiles, decoder, preprocessing inputs, seed, sampling flag and temperature also matched. Only the protocol hash and runner-source hash differ, as expected for the new cap protocol and CLI/output-directory plumbing. Reusing the existing 50-token outputs is therefore prespecified and no 50-token regeneration is needed.
 
 ## Analysis and decision
 
