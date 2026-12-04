@@ -381,3 +381,13 @@
 - **Limitations:** Bulk wound composition, unreported sex, small groups, and the acute biallelic mouse genotype constrain interpretation. The model and contrast are saved in an ignored cache with input, script, and software version hashes. No older GSE167128 fits were repeated.
 - **Review:** Independent critical review found no material model, mapping, result-extraction, or interpretation error. It identified the unannotated `NA` feature, now documented in the report. Qualified specialist review remains necessary for translational interpretation.
 - **Next action:** Issue #94 is closed after independent review. Reconsider only if better sample-level metadata, an independent replication, or a cell-composition-aware validation becomes available.
+
+## D040: Do not infer GSE253089 donor units from accession numbering, 2026-12-04
+
+- **Decision:** Preserve GSE253089 as a direct-measurement, non-cEDS fibroblast perturbation dataset. Do not fit an inferential expression contrast until the sample-to-donor or cell-line map is explicit.
+- **Evidence:** GEO, NCBI BioSample, SRA, and ENA provide a one-to-one accession chain for ten libraries, but no donor or named cell-line fields. The article reports five RNA-seq samples per group. Related qPCR used matched NHDF lines, but those lines are not linked to the ten GEO accessions [E139; E143].
+- **Alternative:** The `1`–`5` suffixes could refer to matched lines across conditions, but the public accessions do not establish this. Separate BioSample records do not prove independent biological donors.
+- **Methods and limitations:** GEO/BioSample groups are labeled WT/KO, while the article identifies EPHB2 esiRNA and nontargeting esiRNA under TGF-β1. These labels do not indicate genomic knockout. Direct COL5A1/2 RNA counts remain available, but unverified biological units preclude donor-level inference. No differential-expression contrast was fit.
+- **Priority effect:** No track score or candidate priority changed. The mapping audit remains a bounded T02/T03 P2 task and does not provide cEDS, drug, protein, matrix, or functional evidence.
+- **Review:** Independent critical review found no material error. The reviewer confirmed that unique archive records do not establish donors or pairing and that deferring a new contrast is cautious, not evidence against the published effect. The publisher lists `art42858-sup-0015-Supinfo.doc` as Appendix S1, but direct retrieval returned HTTP 403; its contents remain unchecked. Qualified human review remains required for translational interpretation.
+- **Next review:** Reassess if an explicit public or authorized sample-to-line crosswalk becomes available.
