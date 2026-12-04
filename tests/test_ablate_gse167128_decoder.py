@@ -5,6 +5,7 @@ import torch
 
 from scripts.ablate_gse167128_decoder import (
     PANEL,
+    checkpoint_matches_provenance,
     profile_results,
     retain_train_validation_rows,
     weighted_mse,
@@ -12,6 +13,18 @@ from scripts.ablate_gse167128_decoder import (
 
 
 class DecoderAblationTests(unittest.TestCase):
+    def test_checkpoint_resume_requires_matching_model_and_runtime_provenance(self):
+        expected = {
+            "model_code_sha256": "model-v1",
+            "torch_version": str(torch.__version__),
+            "python_version": "3.14.5",
+        }
+        self.assertTrue(checkpoint_matches_provenance({"checkpoint_provenance": expected}, expected))
+        changed_model = {**expected, "model_code_sha256": "model-v2"}
+        self.assertFalse(checkpoint_matches_provenance({"checkpoint_provenance": expected}, changed_model))
+        changed_runtime = {**expected, "torch_version": "2.16.0"}
+        self.assertFalse(checkpoint_matches_provenance({"checkpoint_provenance": expected}, changed_runtime))
+
     def test_asymmetric_loss_preserves_reference_weighting_and_symmetric_control(self):
         predicted = torch.tensor([2.0, 2.0])
         target = torch.tensor([1.0, 3.0])

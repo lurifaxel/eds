@@ -39,17 +39,19 @@ Mean per-condition validation metrics are shown below. RMSE and panel RMSE are l
 
 Values in parentheses are standard deviations across three seeds. Final training residual RMSE decreased from 0.3643 in A to 0.2929 in B and 0.1857 in C. Mean validation residual RMSE decreased from 0.2844 to 0.2554 and 0.1530, respectively.
 
-All three settings improved these validation summaries over the frozen simple comparators. The observed gains are small for transcriptome-wide reconstruction. The comparison does not isolate epoch count, batch size, and penalty independently. Validation performance informed this bounded comparison, so it is not an independent confirmation.
+All three settings reduced response RMSE and panel RMSE relative to each frozen comparator. All three exceeded mean-shift Pearson, but settings A and B remained below rank-to-effect Pearson. Setting C modestly exceeded all three comparator Pearson values. The observed gains are small for transcriptome-wide reconstruction. The comparison does not isolate epoch count, batch size, and penalty independently. Validation performance informed this bounded comparison, so it is not an independent confirmation.
+
+Issue #87 also requested a feature-scaling comparison. The executed plan omitted it, and that completion gate remains unmet. The seven-condition validation set has already informed this ablation; adding another tuning variant would further reuse it. Do not interpret these results as evidence for or against feature scaling.
 
 Collagen-gene metrics are not informative. COL5A1 contributed one validation oracle token, while COL5A2 contributed none. Both genes are directly measured in the source assay, but oracle-token coverage is sparse.
 
 ## Execution and reproducibility
 
-The first nine-model fitting pass completed in 2.606 seconds wall time and 2.47 CPU seconds. Peak process RSS was 360.6 MB. Aggregate checkpointed fit time was 1.647 seconds wall and 1.683 CPU seconds.
+The final nine-model fitting pass completed in 4.079 seconds wall time and 2.586 CPU seconds. Peak process RSS was 360.6 MB. Aggregate checkpointed fit time was 1.639 seconds wall and 1.682 CPU seconds.
 
-A later resume check completed in 0.672 seconds wall and 0.595 CPU seconds, with 339.6 MB peak RSS. It reused all nine saved models and trained zero epochs. No EDS analysis process remains active.
+A later resume check completed in 0.570 seconds wall and 0.570 CPU seconds, with 337.2 MB peak RSS. It reused all nine saved models and trained zero epochs. No EDS analysis process remains active.
 
-Models, per-epoch histories, logs, metrics, and per-condition validation results are saved under `gse167128-results/decoder-ablation/`. Each checkpoint is resumable. Metrics contain the input, code, environment, checkpoint, prediction, and output hashes. The analysis used Python 3.14.5, NumPy 2.5.5, Torch 2.15.0, CPU, and one Torch thread.
+Models, per-epoch histories, logs, metrics, and per-condition validation results are saved under `gse167128-results/decoder-ablation/`. Each checkpoint is resumable. Metrics and checkpoints record input, ablation-code, imported-model-code, runtime, environment-lock, checkpoint, prediction, and output hashes. Resume validation rejects mismatches. The analysis used Python 3.14.5, NumPy 2.5.5, Torch 2.15.0, CPU, and one Torch thread.
 
 The GSE167128 primary and pool-adjusted analyses were not rerun. Their models, contrasts, and progress checkpoints remain in the ignored cache. `scripts/analyze_gse167128.R` uses `drop = FALSE` for model-matrix construction, fits only conditions with at least two qualified treatment replicates, and gates contrasts on the same minimum. Singleton treatment identifiers are intersected with normalized model columns before replicate summaries. A singleton therefore yields no fitted contrast and no invalid matrix indexing. Seven single-replicate conditions remain unevaluable.
 
