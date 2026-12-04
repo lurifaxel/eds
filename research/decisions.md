@@ -353,3 +353,13 @@
 - **Priority effect:** No treatment candidate or track score changes. Defer more neural tuning until a fresh, compatible held-out dataset becomes available. The #83 datasets do not currently supply cEDS samples or donor-held-out confirmation.
 - **Review:** Independent critical review confirmed the corrected Pearson comparison, explicit feature-scaling limitation, and checkpoint provenance. The reviewer verified hashes and train-validation isolation but could not rerun safe loading without the pinned packages. The primary environment passed four focused tests and a safe-load resume. Qualified human review remains necessary for validated scientific claims.
 - **Next action:** Complete independent review and record it on issue #87 before integrating the report.
+
+## D037: Complete pricing-only Modal assessment without cloud execution, 2026-12-04
+
+- **Decision:** Complete the bounded cost and platform review in issue #85. Do not run a Modal job or request payment setup. Retain the issue for owner review; the assessment is not cloud authorization.
+- **Evidence:** The [assessment](modal-cost-assessment.md) records current public pricing, resource billing, startup/idle, GPU preemption, timeouts, budget and spend controls, region routing, local measurements, and transparent low/base/high sensitivities. It distinguishes decoder fitting from large-model inference.
+- **Rationale:** Local decoder fitting took 4.079 seconds wall time and 2.586 CPU seconds. CellGemma lacks a defensible held-out benchmark. Therefore, a cheap projected run would not answer a sufficiently important scientific question.
+- **Limitations:** No cloud runtime or GPU memory fit was measured. Sensitivity assumptions are not performance estimates. Exact second-Mac access and specifications, GSE167128 dataset-specific cloud rights, and exact pinned model compatibility remain unresolved. Prices and account entitlements may change.
+- **Alternatives:** Continue local CPU work for the decoder. Resolve #84 and define scientifically valid holdout criteria before reconsidering CellGemma inference. Confirm data and model terms before any cloud upload.
+- **Review:** Independent critical review is pending. No laboratory, clinical, cloud, or paid action occurred.
+- **Next review:** After the owner reviews this cost assessment, #84 is resolved, or a valid held-out benchmark and data-rights assessment change the decision.
