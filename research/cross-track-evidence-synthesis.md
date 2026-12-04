@@ -3,7 +3,7 @@
 **Issue:** [#67](https://github.com/lurifaxel/eds/issues/67)  
 **Tracks:** T01–T05  
 **Status:** Provisional synthesis; independent AI review complete; qualified human review pending
-**Evidence cutoff:** 2026-12-03
+**Evidence cutoff:** 2026-12-04
 
 ## Decision summary
 
@@ -16,6 +16,12 @@ Do not rank treatments from RNA, staining, wound closure, network scores, or cel
 The immediate shared bottlenecks are qualified donor models and assays. Issues [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked. Issue [#48](https://github.com/lurifaxel/eds/issues/48) found no currently verified, obtainable COL5A1-haploinsufficient dermal fibroblast line.
 
 No track scores change. This synthesis prioritizes information-gathering steps, not therapeutic efficacy. Symptom-management evidence in [#65](https://github.com/lurifaxel/eds/issues/65) is separate.
+
+## New evidence checked on 2026-12-04
+
+Machol et al. report no detected differences in tested bone properties between Col5a1+/− and wild-type mice at 8 weeks and 6 months, in both sexes. Tibial bulk RNA-seq in 8-week-old males showed minimal expression changes [E134]. This relevant animal null result argues against assuming a primary bone phenotype in this model. It does not establish equivalence, determine human fracture risk, or change skin, tendon, or wound priorities.
+
+Only the publisher abstract and one-page supplement were accessible without purchase. Exact sample sizes, statistical precision, and a public RNA-seq accession were not verified. No raw-data reanalysis or disease-modifying intervention was assessed. No track score or candidate priority changes.
 
 ## Cross-mechanism evidence matrix
 
