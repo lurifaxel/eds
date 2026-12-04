@@ -419,3 +419,12 @@
 - **Priority effect:** No track score or intervention priority changed. The miR-29b lead remains conditional. Issue #70's fibroblast CLIP target list remains unavailable without the pending authorized response.
 - **Review:** Independent critical review verified the repository linkage, file contents, species, and stated search limits. No material errors were found.
 - **Next action:** Close #99. Update #71 with the supplement and retain its remaining access needs.
+
+## D044: Preserve the paired NNMT result as a countervailing RNA signal, 2026-12-04
+
+- **Decision:** Record the donor-paired decrease in both collagen V transcripts after NNMT knockdown as provisional evidence. Do not rank NNMT as a collagen-restoration intervention from this analysis [E150].
+- **Evidence:** DESeq2 estimated log2 fold changes of -1.406 for COL5A1 and -0.338 for COL5A2 in four TGF-β-treated healthy dermal fibroblast donors. All donor-level normalized-count ratios were below one.
+- **Rationale:** Direct gene-level effects in a donor-blocked model address the observed TGF-β/siNNMT condition and add COL5A2. This contrast does not estimate the TGF-β-by-siRNA interaction. The direction challenges a collagen-restoration rationale, while remaining compatible with other NNMT effects on fibrosis.
+- **Limitations:** One small non-cEDS RNA-seq study cannot establish protein secretion, heterotrimer assembly, matrix deposition, tissue function, or benefit in cEDS. The independent NNMT inhibitor cohort remains excluded because its donor mapping is unresolved.
+- **Review and priority:** Independent critical review is pending. No track score or intervention priority changed. Do not infer functional rescue or disease modification.
+- **Next action:** Complete independent review of the analysis, sample selection, model, and interpretation before closing issue #100.
