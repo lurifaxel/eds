@@ -43,8 +43,14 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def download(url: str, destination: Path) -> None:
-    if destination.exists():
+def retrieval_timestamp(previous_file: dict, checksum: str, now: str) -> str:
+    if previous_file.get("sha256") == checksum and previous_file.get("retrieved_utc"):
+        return previous_file["retrieved_utc"]
+    return now
+
+
+def download(url: str, destination: Path, replace_existing: bool = False) -> None:
+    if destination.exists() and not replace_existing:
         return
     destination.parent.mkdir(parents=True, exist_ok=True)
     with urlopen(url, timeout=120) as response:
@@ -151,18 +157,22 @@ def acquire_and_audit(output_dir: Path, manifest_path: Path) -> dict:
         for name in ("matrix", "counts"):
             url = config[name]
             path = directory / url.rsplit("/", 1)[-1]
-            download(url, path)
-            checksum = sha256_file(path)
             old_file = previous.get("datasets", {}).get(accession, {}).get("files", {}).get(name, {})
+            known_local_file = (
+                path.exists()
+                and old_file.get("sha256")
+                and sha256_file(path) == old_file["sha256"]
+            )
+            if not known_local_file:
+                download(url, path, replace_existing=path.exists())
+            checksum = sha256_file(path)
             files[name] = {
                 "file": path.name,
                 "url": url,
                 "bytes": path.stat().st_size,
                 "sha256": checksum,
-                "retrieved_utc": old_file.get("retrieved_utc") if old_file.get("sha256") == checksum else None,
+                "retrieved_utc": retrieval_timestamp(old_file, checksum, manifest["audited_utc"]),
             }
-            if files[name]["retrieved_utc"] is None:
-                files[name]["retrieved_utc"] = previous.get("audited_utc") or previous.get("retrieved_utc") or manifest["audited_utc"]
         matrix_path = directory / files["matrix"]["file"]
         counts_path = directory / files["counts"]["file"]
         samples = parse_series_matrix(matrix_path)
