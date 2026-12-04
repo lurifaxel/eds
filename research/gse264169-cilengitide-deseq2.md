@@ -2,7 +2,7 @@
 
 **Issue:** [#94](https://github.com/lurifaxel/eds/issues/94)  
 **Track:** T03, with T01 transcript context  
-**Status:** Exploratory; independent critical review complete without material errors  
+**Status:** Exploratory; independent critical review complete without material errors
 **Checked:** 2026-12-04
 
 ## Question and design
