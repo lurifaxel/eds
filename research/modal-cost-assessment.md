@@ -81,6 +81,14 @@ NCBI says GEO data are accessible without NCBI restrictions, while submitters ma
 
 The CellGemma local evaluation used a small truncated output. The decoder evaluation reused validation conditions, and test conditions were already examined in the prior oracle analysis. No independent confirmatory 10–20-condition CellGemma benchmark exists. The cEDS relevance, disease signature, model exposure, and data rights remain unresolved. These scientific gates outweigh a low projected compute price.
 
+## Conditional pilot envelope for owner review
+
+If scientific and data-rights gates pass, a minimal runtime smoke could use one L4 and one physical CPU core. Request 16 GiB host RAM, one 4,128-token prompt, and a 50-token output cap. Restrict it to one request and one container. Set a 16-minute total application deadline and disable application retries.
+
+At current default-region list rates, the 16-minute resource estimate is $0.24. Round the proposed workspace usage limit and spend limit to $1 each. This gives room for limited billing overhead while bounding usage under Modal's documented workspace cap. These settings are proposals only; verify their enforcement and account behavior before any future run.
+
+The $1 limit is not a guaranteed all-in invoice ceiling. Taxes, region premiums, non-compute charges, and billing behavior require confirmation. A EU-narrow region would increase listed compute pricing by 1.75x. This project has not cleared data-use rights, so this pilot must not run with GSE167128 or other project data until those rights are reviewed. Owner approval and explicit authorization remain required.
+
 ## Recommended path
 
 1. Keep decoder fitting local on CPU.
