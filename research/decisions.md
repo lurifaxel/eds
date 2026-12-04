@@ -334,3 +334,12 @@
 - **Limitations:** Oracle response rankings use measured outcomes. This evaluates decoder reconstruction only, not CellGemma's unknown-response predictions. The 11 test conditions come from one non-cEDS donor-derived line and runs represented in training. No treatment or cEDS inference follows.
 - **Review:** Independent AI review reproduced the test Pearson and RMSE from saved predictions. It found no material split, leakage, singleton, or metric error. The analysis cache can be invalidated by editing its R script. Qualified human review remains pending.
 - **Next actions:** Close #81 as a bounded feasibility result after recording the review. Keep #82 parked until an assay-matched prediction method beats simple baselines on a new locked test.
+
+## D035: Add two fibroblast perturbation datasets without advancing a treatment, 2026-12-04
+
+- **Decision:** Add GSE241261 and GSE253089 to the independent-data inventory. Do not change track scores or advance a treatment hypothesis.
+- **Evidence:** Both GEO count resources directly include COL5A1 and COL5A2. GSE241261 is adult primary dermal fibroblast RNA-seq, but has three completely blank BPTES sample columns and no verified donor/lot diversity. GSE253089 has ten raw-count samples after EPHB2 esiRNA or control under TGF-β1, but donor mapping is unresolved [E138–E139].
+- **Rationale:** These data improve fibroblast assay coverage, but neither establishes cEDS relevance or donor-independent validation. The EPHB2 study reports a migration and wound-closure tradeoff, which should constrain any future matrix-modulation hypothesis.
+- **Limitations:** GSE241261 provides normalized counts, not raw counts suitable for DESeq2. The GSE253089 GEO titles say “KO,” but methods specify esiRNA. Model-training exposure remains unknown. No differential-expression test was run.
+- **Review:** Independent AI review found no material scientific errors. It requested preservation of repeated GEO sample characteristics and one-to-one sample-title/count-column validation. Both checks are implemented and pass on the two accessions. Qualified expert review remains pending.
+- **Next actions:** Resolve GSE253089 sample-to-donor mapping before donor-level analysis. Reconcile GSE241261's BPTES columns against SRA and the article before condition-level analysis.
