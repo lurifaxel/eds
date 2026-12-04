@@ -1,0 +1,18 @@
+{
+  "model": {
+    "path": "research/gse167128-results/decoder/gse167128_oracle_decoder.pt",
+    "sha256": "81d29a8c4f9d0a2143448eeefc2a4310531adbee2c3ee3b199ef42656761568f"
+  },
+  "predictions": {
+    "path": "research/gse167128-results/decoder/gse167128_oracle_predictions.npz",
+    "sha256": "654879484c74539614e83c02bec190726ece6c3808e8fbd1d53366afcf765c6b"
+  },
+  "per_condition_metrics": {
+    "path": "research/gse167128-results/decoder/gse167128_oracle_per_condition.csv",
+    "sha256": "3e59b4876d87b41434f5b95f9aaa5ab1d5091f5c5a077d528f2a266905589fff"
+  },
+  "metrics": {
+    "path": "research/gse167128-results/decoder/gse167128_oracle_metrics.json",
+    "sha256": "99e1ac8ddb9c08a0737be5336f975551615ebdde91a0066edc602420e5527dc3"
+  }
+}

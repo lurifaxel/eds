@@ -1,0 +1,24 @@
+{
+  "source": "https://grch37.rest.ensembl.org/lookup/id",
+  "release_endpoint": "https://grch37.rest.ensembl.org/info/data",
+  "release": [
+    116
+  ],
+  "rest_api_release": "15.12",
+  "retrieved_utc": "2026-12-04T05:10:25.663018+00:00",
+  "input": "data/geo/GSE167128/GSE167128_analysis_counts.csv.gz",
+  "input_sha256": "40a0d7d62bf8cea3e94d46c54b3091b9449c86b6faddc8911a9910c33efe1a1d",
+  "input_gene_ids": 63677,
+  "mapped_gene_ids": 63677,
+  "protein_coding_gene_ids": 22810,
+  "protein_coding_unique_symbols": 20539,
+  "protein_coding_duplicate_symbols": 1263,
+  "protein_coding_duplicate_gene_ids": 3534,
+  "protein_coding_unambiguous_symbols": 20452,
+  "protein_coding_ambiguous_symbols": 87,
+  "output": "research/gse167128-results/ensembl-grch37-release116.csv.gz",
+  "output_sha256": "6b9b5254b7bedeedbfac712d885660168324dc3d8b013b34ab38265e4a6daf33",
+  "mapping_cache": "research/gse167128-results/cache/ensembl-grch37-release116.jsonl",
+  "region_cache": "research/gse167128-results/cache/ensembl-grch37-release116.regions.jsonl",
+  "attribution": "Ensembl/EMBL-EBI data; Ensembl states project-generated data are available without restriction."
+}
