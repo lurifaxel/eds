@@ -84,4 +84,4 @@ No track score or candidate priority changed. No decoder was trained or evaluate
 
 ## Independent review
 
-Pending. The conclusions remain provisional until independent review checks dataset deduplication, donor units, target coverage, and benchmark classification.
+An independent critical reviewer checked study deduplication, donor units, target coverage, and benchmark classification. The review identified the paper-reported COL5A1 response, a six-versus-seven donor discrepancy, and one incorrect assay description. Those corrections are incorporated above. Follow-up review found no remaining material issue. The inhibitor source discrepancy remains unresolved in the public records inspected.

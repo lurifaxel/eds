@@ -297,4 +297,4 @@ The [bounded audit](research/arrayexpress-scperturb-audit.md) found a 2026 study
 
 The study is a separate-assay evaluation lead, not a compatible replacement for existing decoder tests. It is non-cEDS. The paper reports NNMT knockdown attenuated TGFβ-induced COL5A1 RNA in four healthy donors. No expression model or decoder prediction was calculated here. E-MTAB-17206 archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. E-MTAB-9471 lacks donor mapping. The inspected scPerturb release has no human dermal-fibroblast study.
 
-No track score changed. Independent critical review found an omitted paper result, a donor-count discrepancy, and one assay-description error. The report records all three. A bounded target analysis should wait until sample provenance is reconciled.
+No track score changed. Independent critical review found an omitted paper result, a donor-count discrepancy, and one assay-description error. All three are corrected. The reviewer found no remaining material issue. Any target analysis should wait until sample provenance is reconciled.
