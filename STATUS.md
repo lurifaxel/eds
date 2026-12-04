@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), and [#101](https://github.com/lurifaxel/eds/issues/101) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after the current analysis.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), and [#102](https://github.com/lurifaxel/eds/issues/102) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after this analysis.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
@@ -315,4 +315,6 @@ The [factorial reanalysis](research/emtab15932-nnmt-interaction.md) tests whethe
 
 The [bounded analysis](research/emtab17206-nnmt-inhibitor-response.md) uses four source-matched healthy-labeled pairs from E-MTAB-17206. It excludes all SSc inhibitor samples and siRNA libraries. The one donor-blocked DESeq2 contrast estimated lower COL5A1 and COL5A2 RNA after NCGC00685960. Neither target passed Benjamini-Hochberg correction across all retained genes. All four donor-level normalized-count ratios were below one for both genes.
 
-The inhibitor cohort is unstimulated in the inspected SDRF and differs from the #100/#101 siRNA context. This result is non-cEDS and RNA-only. It does not establish protein, matrix function, or benefit. Source disease fields are blank; healthy classification relies on `_HC` labels and the publication. Independent critical review is pending. No candidate ranking or track priority changed provisionally.
+The inhibitor cohort is unstimulated in the inspected SDRF and differs from the #100/#101 siRNA context. This result is non-cEDS and RNA-only. It does not establish protein, matrix function, or benefit. Source disease fields are blank; healthy classification relies on `_HC` labels and the publication. Independent AI critical review found no material error. Qualified human specialist review remains pending. No candidate ranking or track priority changed.
+
+The initial fit took 6.90 seconds and peaked at 0.96 GiB RSS. A cache-resume run took 4.59 seconds and peaked at 0.73 GiB RSS. Model and contrast cache modification times remained unchanged. No contrast was refit during resume.

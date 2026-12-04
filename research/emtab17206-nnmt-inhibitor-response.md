@@ -47,7 +47,7 @@ The RNA changes do not establish protein abundance, heterotrimer assembly, matri
 
 The source-pair mapping is reproducible from archived source identifiers, but public disease fields are blank. A qualified human reviewer should confirm whether `_HC` and the four source IDs represent the intended healthy donor units before translational use.
 
-Independent critical review is pending. No treatment ranking or track priority has changed provisionally.
+Independent critical review confirmed the sample mapping, model, adjustments, and reported values. It found no material error. No treatment ranking or track priority changed.
 
 ## Reproducibility artifacts
 
