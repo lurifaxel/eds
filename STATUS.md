@@ -245,7 +245,7 @@ The final fitting pass took 4.079 seconds wall and 2.586 CPU seconds, with 360.6
 
 The singleton check found no invalid normalized-matrix indexing. Both GSE167128 scripts use `drop = FALSE` for model construction, exclude conditions with fewer than two qualified treatment replicates from contrasts, and retain seven singleton conditions as unevaluable. Existing DESeq2 caches were preserved and no contrast was recalculated.
 
-Independent critical review requested comparison and provenance corrections. The report now describes the Pearson comparison accurately, marks the feature-scaling gate unmet, and validates checkpoints against model code and runtime hashes. A safe-load resume check reused all nine models. Review of these corrections remains pending. Do not continue decoder tuning until a fresh compatible holdout is available. The reviewed #83 datasets do not provide cEDS samples or donor-held-out confirmation.
+Independent critical review confirmed the corrected Pearson comparison, explicit feature-scaling limitation, and checkpoint provenance. The reviewer verified artifact hashes and train-validation isolation. Its environment lacked the pinned packages for a separate safe-load run; our pinned environment passed four focused tests and safely resumed all nine models. The feature-scaling gate and fresh-holdout gate remain unmet. Do not continue decoder tuning until compatible fresh data become available. The reviewed #83 datasets do not provide cEDS samples or donor-held-out confirmation.
 
 ## CellGemma token information loss: issue #88
 

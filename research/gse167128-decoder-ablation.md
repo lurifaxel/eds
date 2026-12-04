@@ -1,7 +1,7 @@
 # Bounded decoder optimization ablation
 
 **Issue:** [#87](https://github.com/lurifaxel/eds/issues/87)  
-**Status:** Exploratory train-validation result. Independent critical review is pending.
+**Status:** Partial exploratory train-validation result. Independent critical review is complete. Feature-scaling and fresh-holdout gates remain unmet.
 
 ## Question
 
@@ -61,6 +61,6 @@ More optimization and a weaker overprediction penalty are consistent with reduci
 
 The seven-condition validation set comes from one non-cEDS donor-derived line. The selected variants and seeds do not establish superiority or generalization. No test outcomes were used. No drug ranking, disease inference, or treatment conclusion follows.
 
-Do not continue neural hyperparameter tuning or advance an end-to-end benchmark without a fresh compatible held-out dataset. The independent fibroblast datasets reviewed under #83 do not currently provide cEDS samples or donor-held-out confirmation. Preserve the exploratory result and require independent critical review before integration.
+Do not continue neural hyperparameter tuning or advance an end-to-end benchmark without a fresh compatible held-out dataset. The independent fibroblast datasets reviewed under #83 do not currently provide cEDS samples or donor-held-out confirmation. Feature scaling remains untested. The independent critical reviewer found the corrected comparisons and interpretation appropriate. The reviewer did not rerun safe loading because its environment lacked the pinned dependencies; the primary analysis environment safely reloaded all checkpoints.
 
 No DESeq2 contrast, CellGemma inference, cloud job, laboratory experiment, purchase, or patient-facing action occurred.
