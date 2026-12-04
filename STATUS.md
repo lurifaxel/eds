@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), and [#100](https://github.com/lurifaxel/eds/issues/100) are complete. Issue [#101](https://github.com/lurifaxel/eds/issues/101) is the current P2 task and awaits independent critical review. Issues #84, #87, and #95 remain blocked.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), and [#101](https://github.com/lurifaxel/eds/issues/101) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after the current analysis.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
@@ -309,4 +309,4 @@ This is non-cEDS RNA evidence from four donors. It does not show collagen V prot
 
 ## NNMT-by-TGF-beta interaction: issue #101
 
-The [factorial reanalysis](research/emtab15932-nnmt-interaction.md) tests whether siNNMT changes TGF-β induction beyond baseline effects. The donor-blocked interaction estimate is negative for both COL5A1 and COL5A2. Each donor has a negative difference-in-differences for both genes. This remains four-donor, non-cEDS RNA evidence without protein or matrix-function endpoints. Independent review is pending. No treatment ranking changed.
+The [factorial reanalysis](research/emtab15932-nnmt-interaction.md) tests whether siNNMT changes TGF-β induction beyond baseline effects. The donor-blocked interaction estimate is negative for both COL5A1 and COL5A2. Each donor has a negative difference-in-differences for both genes. This remains four-donor, non-cEDS RNA evidence without protein or matrix-function endpoints. Independent review found no material error. The SDRF stimulus label was clarified. No treatment ranking changed.

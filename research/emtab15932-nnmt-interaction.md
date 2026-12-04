@@ -9,7 +9,7 @@ The official [BioStudies record](https://www.ebi.ac.uk/biostudies/arrayexpress/s
 - siNNMT_TGF_rawCounts.tsv: 34e271f0d9a5bb7ce8d698f2d4183a0f1677da7d8ef4c520e5f6d8733fc81c2e
 - E-MTAB-15932.sdrf.txt: c2af6455ba348cb1983cf7ea25e931a5d614781bc5f89b787a5bddbec61c78db
 
-The matrix contains 16 samples: four donors, each with siControl and siNNMT, under TGF-β and no treatment. The SDRF confirms all four conditions for donor labels rep4 through rep7. Additional SDRF assay rows absent from the count matrix were excluded.
+The matrix contains 16 samples: four donors, each with siControl and siNNMT, with or without TGF-β stimulus. The SDRF confirms all four conditions for donor labels rep4 through rep7. Its “No treatment” label means no TGF-β stimulus; siRNA treatment remains applied. Additional SDRF assay rows absent from the count matrix were excluded.
 
 The only inferential contrast was the donor-blocked interaction coefficient from the model with donor, stimulus, siRNA, and stimulus-by-siRNA terms. Its estimate is the change in the siNNMT effect under TGF-β relative to the siNNMT effect without TGF-β. This does not repeat the #100 TGF-only contrast.
 
@@ -40,7 +40,7 @@ The interaction analysis clarifies that the TGF-treated decreases in #100 exceed
 
 Only four healthy donor fibroblast cultures from one study were analyzed. The data are non-cEDS and RNA-only. They do not establish secreted collagen V, heterotrimer assembly, matrix deposition, tissue mechanics, or patient benefit. The result does not show whether NNMT inhibition reproduces NNMT knockdown. The separate inhibitor dataset E-MTAB-17206 remains excluded because its sample provenance is unresolved.
 
-A significant RNA interaction does not establish a therapeutic effect. No candidate ranking or track score changed. Independent critical review is pending, and qualified specialist review remains necessary for translational conclusions.
+A significant RNA interaction does not establish a therapeutic effect. No candidate ranking or track score changed. Independent critical review found no material error. The reviewer asked us to clarify the SDRF “No treatment” stimulus label; that clarification is incorporated above. Qualified specialist review remains necessary for translational conclusions.
 
 ## Reproducibility artifacts
 
