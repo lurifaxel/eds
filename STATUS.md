@@ -319,7 +319,7 @@ The [bounded analysis](research/emtab17206-nnmt-inhibitor-response.md) uses four
 
 The inhibitor cohort is unstimulated in the inspected SDRF and differs from the #100/#101 siRNA context. This result is non-cEDS and RNA-only. It does not establish protein, matrix function, or benefit. Source disease fields are blank; healthy classification relies on `_HC` labels and the publication. Independent AI critical review found no material error. Qualified human specialist review remains pending. No candidate ranking or track priority changed.
 
-The initial fit took 6.90 seconds and peaked at 0.96 GiB RSS. A cache-resume run took 4.59 seconds and peaked at 0.73 GiB RSS. Model and contrast cache modification times remained unchanged. No contrast was refit during resume.
+The initial fit took 6.90 seconds and peaked at 0.88 GiB RSS. A cache-resume run took 4.59 seconds and peaked at 0.73 GiB RSS. Model and contrast cache modification times remained unchanged. No contrast was refit during resume.
 
 ## GSE317322 II559 dataset feasibility: issue #103, provisional
 
