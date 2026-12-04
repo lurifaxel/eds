@@ -155,6 +155,8 @@ def run(
     max_new_tokens: int = MAX_NEW_TOKENS,
     output_dir: Path = OUTPUT_DIR,
     protocol_path: Path = PROTOCOL_PATH,
+    generate_only: bool = False,
+    max_wall_seconds: float = MAX_WALL_SECONDS,
 ) -> dict:
     if not 1 <= max_new_tokens <= MAX_ALLOWED_NEW_TOKENS:
         raise ValueError(f"max_new_tokens must be between 1 and {MAX_ALLOWED_NEW_TOKENS}")
@@ -273,8 +275,8 @@ def run(
             generation_seconds = cached["generation_seconds"]
         else:
             elapsed = time.perf_counter() - runtime_start
-            if elapsed > MAX_WALL_SECONDS:
-                raise TimeoutError("Pilot reached its 15-minute generation limit")
+            if elapsed > max_wall_seconds:
+                raise TimeoutError(f"Pilot reached its {max_wall_seconds:.0f}-second generation limit")
             if model is None:
                 if not torch.backends.mps.is_available():
                     raise RuntimeError("Apple MPS is unavailable; this frozen pilot requires local MPS")
@@ -350,6 +352,7 @@ def run(
                 "model_revision": MODEL_REVISION,
                 "packages": package_info,
                 "generation": {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": max_new_tokens},
+                "wall_time_limit_seconds": max_wall_seconds,
                 "created_utc": datetime.now(timezone.utc).isoformat(),
             }
             _write_json_atomic(case_json, metadata)
@@ -384,11 +387,31 @@ def run(
         cases.append({"metadata": metadata, "arrays_path": case_npz, "cached": False})
         if actual_mps > MAX_MPS_BYTES:
             raise MemoryError(f"MPS allocation exceeded 14 GiB ({actual_mps} bytes); completed case checkpoint preserved")
-        if time.perf_counter() - runtime_start > MAX_WALL_SECONDS:
-            raise TimeoutError("Pilot reached its 15-minute generation limit; completed case checkpoints preserved")
+        if time.perf_counter() - runtime_start > max_wall_seconds:
+            raise TimeoutError(f"Pilot reached its {max_wall_seconds:.0f}-second generation limit; completed case checkpoints preserved")
 
     if len(cases) != 3:
         raise RuntimeError(f"Expected three completed generations, found {len(cases)}")
+
+    if generate_only:
+        generation_record = {
+            "conditions": [case["metadata"] for case in cases],
+            "generation_config": {
+                "seed": SEED,
+                "do_sample": True,
+                "temperature": TEMPERATURE,
+                "max_new_tokens": max_new_tokens,
+            },
+            "wall_time_limit_seconds": max_wall_seconds,
+            "protocol_sha256": sha256_file(protocol_path),
+            "total_pilot_runtime_seconds": time.perf_counter() - runtime_start,
+            "peak_process_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
+            "mps_driver_allocated_bytes": int(torch.mps.driver_allocated_memory()) if model is not None else 0,
+            "prediction_metrics_evaluated": False,
+        }
+        _write_json_atomic(output_dir / "generation_manifest.json", generation_record)
+        print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] all outputs saved; held-out metrics not accessed", flush=True)
+        return generation_record
 
     # Only after all three generations are checkpointed do we access measured test responses.
     print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] all outputs saved; evaluating metrics", flush=True)
@@ -502,9 +525,20 @@ def main() -> None:
     parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
     parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
+    parser.add_argument("--generate-only", action="store_true", help="save outputs without accessing held-out treatment responses")
+    parser.add_argument("--max-wall-seconds", type=float, default=MAX_WALL_SECONDS)
     args = parser.parse_args()
-    result = run(args.max_new_tokens, args.output_dir, args.protocol)
-    print(json.dumps({"conditions": len(result["conditions"]), "summary": result["summary"], "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"], "peak_process_rss_bytes": result["peak_process_rss_bytes"], "mps_driver_allocated_bytes": result["mps_driver_allocated_bytes"]}, indent=2))
+    result = run(args.max_new_tokens, args.output_dir, args.protocol, args.generate_only, args.max_wall_seconds)
+    summary = {
+        "conditions": len(result["conditions"]),
+        "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"],
+        "peak_process_rss_bytes": result["peak_process_rss_bytes"],
+        "mps_driver_allocated_bytes": result["mps_driver_allocated_bytes"],
+        "prediction_metrics_evaluated": result.get("prediction_metrics_evaluated", True),
+    }
+    if "summary" in result:
+        summary["summary"] = result["summary"]
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
