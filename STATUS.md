@@ -277,4 +277,16 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-After the #94 closeout, issue [#95](https://github.com/lurifaxel/eds/issues/95) was identified as dependent on blocked issue [#84](https://github.com/lurifaxel/eds/issues/84). It is labeled Blocked until authorized access to the 24 GB Mac and a safe local inference configuration are confirmed. Issue [#96](https://github.com/lurifaxel/eds/issues/96) is a bounded P2 data-provenance task; its public metadata audit is complete and independent critical review is pending. No open P0 or P1 research task is currently unblocked.
+After the #94 closeout, issue [#95](https://github.com/lurifaxel/eds/issues/95) was identified as dependent on blocked issue [#84](https://github.com/lurifaxel/eds/issues/84). It is labeled Blocked until authorized access to the 24 GB Mac and a safe local inference configuration are confirmed. Issue [#96](https://github.com/lurifaxel/eds/issues/96) is a bounded P2 data-provenance task; its public metadata audit is complete and independent critical review is pending. Issue [#97](https://github.com/lurifaxel/eds/issues/97) is the current unblocked P1 task.
+
+## Current computational execution check
+
+No R, DESeq2, or GSE167128 pool-sensitivity process is running. The pool-sensitivity tables were last written 2026-12-03 20:11 CET, about 17 hours 34 minutes before this check. The original process start time is not recorded, so runtime cannot be reconstructed. At inspection, system CPU was 2.44% user, 9.38% system, and 88.16% idle. No analysis process held CPU or memory; total system memory showed 15 GB used and 673 MB unused.
+
+Seven read-qualified singleton conditions are excluded from all three pool-adjusted fitted models. Their 14 COL5A1/COL5A2 rows are marked unanalyzed. The script guards count-matrix indexing with a minimum two-replicate condition and a fitted-model check. It caches each fitted model and contrast as an atomic RDS, then saves a per-run progress checkpoint. Existing caches and output tables are intact. No contrast was rerun. DESeq2 is unavailable in the current R library, so execution could not be repeated here; the existing results were inspected instead. The prespecified statistical method is unchanged.
+
+## Matrix proteomics audit: issue #97
+
+The bounded audit is recorded in [the report](research/matrix-proteomics-audit.md). PXD015057 provides group-level COL5A1 and COL5A2 unique-peptide identification metrics in human dermal extracts and identifies five normal-skin/scar pairs plus seven keloid samples. PXD026645 reports group-level iBAQ molar percentages for both chains in fibroblast-derived decellularized matrices.
+
+These are useful for detectability and extraction planning only. Neither inspected summary provides per-sample chain abundance or establishes trimer assembly, matrix function, or cEDS effects. COL5A1 and COL5A2 were absent from the PXD015057 article's selected differential-abundance table; this is not evidence of no difference. An independent AI reviewer found no material error and recommended grade C for both non-cEDS datasets. The review noted that independent experiments do not establish independent donors. The SDRF transfer failed; a 2.22 GB peptide search-output archive was not downloaded. Access and reuse terms remain unestablished. Qualified specialist review remains pending. No experiment, outreach, or candidate prioritization occurred.
