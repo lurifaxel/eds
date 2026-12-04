@@ -161,6 +161,8 @@ def run(
     if not 1 <= max_new_tokens <= MAX_ALLOWED_NEW_TOKENS:
         raise ValueError(f"max_new_tokens must be between 1 and {MAX_ALLOWED_NEW_TOKENS}")
     output_dir = Path(output_dir)
+    if not output_dir.is_absolute():
+        output_dir = ROOT / output_dir
     protocol_path = Path(protocol_path)
     output_dir.mkdir(parents=True, exist_ok=True)
     runtime_start = time.perf_counter()

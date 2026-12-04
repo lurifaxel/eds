@@ -285,7 +285,7 @@ The M5 completed the pinned 50-token Tahoe smoke in 22.22 seconds total (11.07 s
 
 ## Longer-output pilot: issue #95
 
-The safe local configuration dependency is met. The [protocol](research/gse167128-cellgemma-longer-output-protocol.md) freezes an 80-token long arm and a matched-device 50-token M5 control before any new held-out predictions. The Tahoe preflight passed: 80 tokens in 16.32 seconds with 13.63 GB post-generation MPS allocation. The historical #82 50-token outputs match all frozen prompt and comparison-input hashes and are retained as context; a new M5 50-token arm controls device effects. Both M5 arms will run generation-only in separate directories, with 450 seconds each and a combined 900-second limit. No new GSE167128 predictions have been generated yet.
+The safe local configuration dependency is met. The [protocol](research/gse167128-cellgemma-longer-output-protocol.md) froze an 80-token arm and matched-device 50-token M5 control before inference. The Tahoe preflight passed: 80 tokens in 16.32 seconds with 13.63 GB post-generation MPS allocation. The historical #82 50-token outputs match the locked inputs and remain context. The new M5 50-token generation-only arm saved all three case checkpoints, but the third reached 17.02 GB MPS allocation, exceeding the 14 GiB stop limit. Its stop manifest records that metrics were not evaluated. The 80-token arm was not started; no held-out prediction metrics were inspected. The comparison is currently inconclusive. See the [execution record](research/gse167128-cellgemma-longer-output-protocol.md).
 
 ## Current operational queue
 

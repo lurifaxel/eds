@@ -34,6 +34,8 @@ After all three outputs are checkpointed, compare each cap with the same no-chan
 
 The combined wall time for both M5 generation arms is limited to 900 seconds, with a 450-second limit per arm. Stop if either per-arm or combined budget is reached, if post-load or post-case MPS driver allocation exceeds 14 GiB, or if memory pressure or system stability deteriorates. The runner's generation-only mode saves outputs and decoded arrays without reading the treatment-profile array; metric evaluation is invoked only after both arms have complete checkpoints.
 
+**Execution outcome (2026-12-05):** The M5 50-token generation-only arm saved all three per-case response and array checkpoints, but the third case reached 17.02 GB MPS allocation, above the 14 GiB limit (first and second cases reached 13.68 GB and 14.80 GB). The arm was marked stopped at the limit; its manifest records `prediction_metrics_evaluated: false`. The 80-token arm was not started, so no held-out metrics were inspected and the planned comparison is inconclusive. The checkpoints and stop manifest are preserved in `research/gse167128-results/cellgemma-pilot-50token-m5/`. System swap after process exit was 1.81 GiB; no inference process remains active.
+
 Absent COL5A1/COL5A2 tokens are unobserved, not evidence of no response. A truncated 80-token output is incomplete under the decoder's existing convention. Compare prediction error and coverage separately. No statistical or generalization claims are justified from three conditions. Choose among: accuracy improved, coverage improved without better accuracy, no improvement, or inconclusive.
 
 ## Limits

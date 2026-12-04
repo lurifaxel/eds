@@ -1,0 +1,102 @@
+{
+  "status": "stopped_resource_limit",
+  "stop_reason": "Third 50-token case exceeded the frozen 14 GiB MPS allocation limit; 80-token arm not started.",
+  "prediction_metrics_evaluated": false,
+  "generation_config": {
+    "seed": 0,
+    "do_sample": true,
+    "temperature": 0.7,
+    "max_new_tokens": 50
+  },
+  "wall_time_limit_seconds": 450,
+  "case_checkpoints": [
+    {
+      "run": "RNAtagTest4",
+      "condition": "d13",
+      "generated_tokens": 50,
+      "truncated": true,
+      "generation_seconds": 7.599695375014562,
+      "mps_driver_allocated_bytes": 13678657536,
+      "peak_process_rss_bytes": 7524630528,
+      "input_hashes": {
+        "prompt_sha256": "36764402695366a228ba9d2136ec821603366cee8c89d7f84fdce81234bce759",
+        "control_profile_sha256": "30466a5983646690cf7a2172847809bf65cec84eb5f9fdc8474fc7e8f1163028",
+        "mean_delta_global_sha256": "01156ea186fd02834f2caf878310896871fcef221a69965fa2b464474271204e",
+        "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+        "decoder_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+        "runner_code_sha256": "395cc5efa7166f9bd11c686b5872f2ff76ca3e761e66a939c79c765bf7ee9dae",
+        "tokenizer_sha256": "5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe",
+        "tahoe_controls_sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+        "tahoe_mean_delta_sha256": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+        "compound_records_sha256": "94951116bcdb63905c83367fc8c8537bef501ed610aeff086c67561cc94eaad4",
+        "split_sha256": "b6036bc96d8c49e6efd5f12959b6ec9365803e935f893bc4b497680972608287",
+        "sample_manifest_sha256": "3451db6afac657e5e1a861d816b646431cc0388070cd5d550f22133ae1a38681",
+        "preprocessing_metadata_sha256": "ca16046dbab9d3402125f5b790de10c97143e468e07825178ce9ffd9870ed96d",
+        "preprocessing_code_sha256": "ba916f1dd5dc2a042e8c4341ecea7047e333eed682f8312dd92e83b442271d58",
+        "decoder_metadata_sha256": "c49e36cf8c831a1de0e72bf316b9c8490e3201beff216910e1e94b3d8f722901",
+        "protocol_sha256": "bc783bcb27d968d7107edf21827b29306b950bd3c3d4d52ac2b738c68ea8fe13"
+      },
+      "arrays_sha256": "3dc50e92a99836de7993732907d79e9fee8f414b2d219f44fedd64fd7e68960d"
+    },
+    {
+      "run": "RNAtagTest5",
+      "condition": "d37",
+      "generated_tokens": 50,
+      "truncated": true,
+      "generation_seconds": 6.11907729099039,
+      "mps_driver_allocated_bytes": 14795210752,
+      "peak_process_rss_bytes": 7524630528,
+      "input_hashes": {
+        "prompt_sha256": "f58d13e1765123d12a69a4488dae67687ff9b3826e38c1b79b120c1743e19125",
+        "control_profile_sha256": "75f75a21009d6b55ab48a940818c0001c5fb4001243857919109848231b30b2f",
+        "mean_delta_global_sha256": "01156ea186fd02834f2caf878310896871fcef221a69965fa2b464474271204e",
+        "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+        "decoder_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+        "runner_code_sha256": "395cc5efa7166f9bd11c686b5872f2ff76ca3e761e66a939c79c765bf7ee9dae",
+        "tokenizer_sha256": "5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe",
+        "tahoe_controls_sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+        "tahoe_mean_delta_sha256": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+        "compound_records_sha256": "94951116bcdb63905c83367fc8c8537bef501ed610aeff086c67561cc94eaad4",
+        "split_sha256": "b6036bc96d8c49e6efd5f12959b6ec9365803e935f893bc4b497680972608287",
+        "sample_manifest_sha256": "3451db6afac657e5e1a861d816b646431cc0388070cd5d550f22133ae1a38681",
+        "preprocessing_metadata_sha256": "ca16046dbab9d3402125f5b790de10c97143e468e07825178ce9ffd9870ed96d",
+        "preprocessing_code_sha256": "ba916f1dd5dc2a042e8c4341ecea7047e333eed682f8312dd92e83b442271d58",
+        "decoder_metadata_sha256": "c49e36cf8c831a1de0e72bf316b9c8490e3201beff216910e1e94b3d8f722901",
+        "protocol_sha256": "bc783bcb27d968d7107edf21827b29306b950bd3c3d4d52ac2b738c68ea8fe13"
+      },
+      "arrays_sha256": "3a9875c513ecdf36f5ebf46846777eaa87d54607d66da459648a7e0722fe0e05"
+    },
+    {
+      "run": "RNAtagTest6",
+      "condition": "pair_10",
+      "generated_tokens": 50,
+      "truncated": true,
+      "generation_seconds": 7.076409375004005,
+      "mps_driver_allocated_bytes": 17018290176,
+      "peak_process_rss_bytes": 7524630528,
+      "input_hashes": {
+        "prompt_sha256": "9f04e6fc2c1b0d2c2ea5cae88cac4c340ebd6102df5199568c9c7f7e7e6bf9fc",
+        "control_profile_sha256": "7477dddc79774c02a315bb726d72f208e9afc654889c9798d94ccfde156cb056",
+        "mean_delta_global_sha256": "01156ea186fd02834f2caf878310896871fcef221a69965fa2b464474271204e",
+        "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+        "decoder_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+        "runner_code_sha256": "395cc5efa7166f9bd11c686b5872f2ff76ca3e761e66a939c79c765bf7ee9dae",
+        "tokenizer_sha256": "5a30584f1062c75d8817ebf2abc46f94293ecd38d0ad2de2b6a8fc9df8879bfe",
+        "tahoe_controls_sha256": "3b8508d709bff931693c7b917a8bee043f42a37cd3e4fe1d0d99ded6516dd935",
+        "tahoe_mean_delta_sha256": "a1aede845f37e3273573fcbc54173c479289d1486172c8796ca3c7063fba8407",
+        "compound_records_sha256": "94951116bcdb63905c83367fc8c8537bef501ed610aeff086c67561cc94eaad4",
+        "split_sha256": "b6036bc96d8c49e6efd5f12959b6ec9365803e935f893bc4b497680972608287",
+        "sample_manifest_sha256": "3451db6afac657e5e1a861d816b646431cc0388070cd5d550f22133ae1a38681",
+        "preprocessing_metadata_sha256": "ca16046dbab9d3402125f5b790de10c97143e468e07825178ce9ffd9870ed96d",
+        "preprocessing_code_sha256": "ba916f1dd5dc2a042e8c4341ecea7047e333eed682f8312dd92e83b442271d58",
+        "decoder_metadata_sha256": "c49e36cf8c831a1de0e72bf316b9c8490e3201beff216910e1e94b3d8f722901",
+        "protocol_sha256": "bc783bcb27d968d7107edf21827b29306b950bd3c3d4d52ac2b738c68ea8fe13"
+      },
+      "arrays_sha256": "6239703b05c5d39bbbf9b8334f996f41cd78d93fe8dd794e4c55b809b6ed3a1d"
+    }
+  ],
+  "system_observation_after_stop": {
+    "swap_used_bytes": 1899495424,
+    "model_process_active": false
+  }
+}
