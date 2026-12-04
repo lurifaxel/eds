@@ -12,6 +12,7 @@ import numpy as np
 
 
 RIDGE_ALPHA = 10.0
+METHOD_VERSION = "1.0.1"
 TASK_FEATURE_COUNT = 8
 MEAN_GLOBAL_TASK_INDEX = 7
 FEATURE_ORDER = [
@@ -84,9 +85,19 @@ def apply_ridge(features: np.ndarray, baselines: np.ndarray, state) -> np.ndarra
 def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
     metadata_path = output_path.with_suffix(".json")
     input_hash = sha256_file(data_path)
+    preprocessing_metadata_path = data_path.with_suffix(".json")
+    preprocessing_metadata = json.loads(preprocessing_metadata_path.read_text(encoding="utf-8")) if preprocessing_metadata_path.exists() else {}
+    sidecar_hash = sha256_file(preprocessing_metadata_path) if preprocessing_metadata else None
+    code_hash = sha256_file(Path(__file__))
+    fit_cli_path = Path(__file__).with_name("fit_gse167128_statistical_decoders.py")
+    if preprocessing_metadata.get("output_npz_sha256", input_hash) != input_hash:
+        raise ValueError("Preprocessing sidecar checksum does not match the NPZ input")
     if output_path.exists() and metadata_path.exists():
         prior = json.loads(metadata_path.read_text(encoding="utf-8"))
-        if prior.get("method_version") == "1.0.0" and prior.get("preprocessing_sha256") == input_hash and prior.get("artifact_sha256") == sha256_file(output_path):
+        if (prior.get("method_version") == METHOD_VERSION and prior.get("decoder_code_sha256") == code_hash
+                and prior.get("preprocessing_sha256") == input_hash
+                and prior.get("preprocessing_metadata_sha256") == sidecar_hash
+                and prior.get("artifact_sha256") == sha256_file(output_path)):
             prior["reused_existing_artifact"] = True
             return prior
     with np.load(data_path, allow_pickle=False) as data:
@@ -106,11 +117,6 @@ def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
         split_condition_count = int(np.sum(splits == "train"))
         if not {"COL5A1", "COL5A2"}.issubset(set(genes.tolist())):
             raise ValueError("Preprocessing gene order must directly include COL5A1 and COL5A2")
-
-    preprocessing_metadata_path = data_path.with_suffix(".json")
-    preprocessing_metadata = json.loads(preprocessing_metadata_path.read_text(encoding="utf-8")) if preprocessing_metadata_path.exists() else {}
-    if preprocessing_metadata.get("output_npz_sha256", input_hash) != input_hash:
-        raise ValueError("Preprocessing sidecar checksum does not match the NPZ input")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     temporary_artifact = output_path.with_name(output_path.stem + ".partial.npz")
@@ -134,12 +140,14 @@ def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
         "preprocessing_input": str(data_path),
         "preprocessing_sha256": input_hash,
         "preprocessing_metadata": str(preprocessing_metadata_path) if preprocessing_metadata else None,
-        "preprocessing_metadata_sha256": sha256_file(preprocessing_metadata_path) if preprocessing_metadata else None,
+        "preprocessing_metadata_sha256": sidecar_hash,
         "preprocessing_source_hashes": preprocessing_metadata.get("inputs", {}),
         "normalization": preprocessing_metadata.get("normalization", "not recorded in preprocessing sidecar"),
         "genes_sha256": hashlib.sha256("\n".join(genes.tolist()).encode()).hexdigest(),
         "mean_delta_global_sha256": hashlib.sha256(mean_delta_global.tobytes()).hexdigest(),
-        "method_version": "1.0.0",
+        "method_version": METHOD_VERSION,
+        "decoder_code_sha256": code_hash,
+        "fit_cli_sha256": sha256_file(fit_cli_path),
         "split_policy": "Fit only instances whose condition belongs to the locked train partition; no validation or test response is used.",
         "training_split_condition_count": split_condition_count,
         "training_condition_count_with_token_instances": len(train_conditions),
@@ -213,7 +221,7 @@ def reconstruct_from_tokens(
     control_expression: np.ndarray,
     artifact: dict,
     method: str,
-    truncated: bool = False,
+    truncated: bool,
 ) -> dict:
     genes = artifact["genes"]
     control = np.asarray(control_expression, dtype=np.float32)
