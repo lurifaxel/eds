@@ -1,0 +1,59 @@
+{
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "model_path": "/Users/hobby/.cache/eds-cellgemma-hf/hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76",
+  "python": "3.14.5",
+  "torch": "2.15.0",
+  "transformers": "5.25.1",
+  "bitsandbytes": "0.50.2",
+  "device": "mps:0",
+  "device_map": "explicit MPS placement",
+  "quantization": "bitsandbytes 4-bit, bfloat16 compute",
+  "example": "Tahoe Panobinostat, 0.5 uM, official quickstart",
+  "max_new_tokens": 25,
+  "prompt_tokens": 4128,
+  "generated_tokens": 25,
+  "generation_seconds": 5.708363915968221,
+  "model_load_seconds": 6.9029892919934355,
+  "total_seconds": 13.641365875024348,
+  "signed_tokens": [
+    "+HSP90B1",
+    "-MDM2",
+    "+HSPA5",
+    "-SMAD3",
+    "+PDIA4",
+    "-CA12",
+    "+CALR",
+    "-PTPRJ",
+    "+H1-0",
+    "-FNDC3B",
+    "+ARL6IP1",
+    "-NDRG1",
+    "+"
+  ],
+  "valid_tahoe_gene_tokens": 12,
+  "invalid_signed_tokens": [
+    "+"
+  ],
+  "collagen_v": {
+    "COL5A1": {
+      "mean_global_baseline_delta_log1p_normalized_expression": -0.013901060447096825,
+      "signed_residual_token_in_50_token_output": false,
+      "reconstructed_expression_delta_from_control": -0.013901062309741974,
+      "interpretation": "baseline only; no gene-specific residual token in this truncated output"
+    },
+    "COL5A2": {
+      "mean_global_baseline_delta_log1p_normalized_expression": -0.01084840577095747,
+      "signed_residual_token_in_50_token_output": false,
+      "reconstructed_expression_delta_from_control": -0.010848406702280045,
+      "interpretation": "baseline only; no gene-specific residual token in this truncated output"
+    }
+  },
+  "expression_delta_scale": "decoder output minus input on the model's normalized log1p expression scale; not conventional log2 fold change",
+  "predicted_expression_nonnegative": true,
+  "memory": {
+    "peak_process_rss_bytes": 7978844160,
+    "mps_driver_allocated_after_generation_bytes": 13617217536
+  },
+  "response": "+HSP90B1 -MDM2 +HSPA5 -SMAD3 +PDIA4 -CA12 +CALR -PTPRJ +H1-0 -FNDC3B +ARL6IP1 -NDRG1 +"
+}
