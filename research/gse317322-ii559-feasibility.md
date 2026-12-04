@@ -26,7 +26,7 @@ The dataset has suitable cell type, direct target coverage, and a relevant TGF-Î
 
 The samples come from one fibroblast line, not independent donors or cEDS cells. No collagen V protein, assembly, matrix function, or disease outcome was measured here. No candidate ranking or track score changed.
 
-Independent critical review is pending. No human-access request was made. A request for transcript-level RSEM outputs would be reconsidered only if this dataset became decision-critical.
+Independent critical review confirmed the sample mapping, hashes, RSEM limitations, and no-go conclusion. It found no material error. No human-access request was made. Reconsider requesting transcript-level RSEM outputs only if this dataset becomes decision-critical.
 
 ## Reproducibility and provenance
 
