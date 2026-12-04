@@ -10,11 +10,12 @@ Bounded audit for [issue #97](https://github.com/lurifaxel/eds/issues/97), acces
 - **Example:** In GuHCl extracts, COL5A1 has 18–24 unique peptides. COL5A2 has 34–38 across groups.
 - **Value:** This is the strongest human dermal reference here for chain detectability and extraction-dependent recovery. It also documents paired normal-skin/scar samples.
 - **Limits:** Inspected tables provide neither sample-level chain abundance nor peptide sequences. Scar and keloid are not cEDS.
+- **Negative result:** COL5A1 and COL5A2 do not appear in the article's Table 1 list of differential-abundance proteins. That table reports selected differences only, so their omission does not show no difference.
 
 ## PXD026645: fibroblast-derived 3D matrices
 
 - **Material:** Decellularized matrices came from human dermal fibroblasts, melanoma-associated skin fibroblasts, and two lymph-node fibroblast reticular-cell cultures.
-- **Provenance:** The supplement reports three independent experiments per cell source. It does not provide inspected per-experiment values or donor mapping.
+- **Provenance:** The supplement reports three independent experiments per cell source. It does not establish independent donors or provide inspected per-experiment values.
 - **Direct evidence:** Appendix Figure S1 reports protein-level Mascot/iBAQ results and mean molar percentages for both chains.
 - **Values:** COL5A1 means range from 2.27% to 2.61%. COL5A2 means range from 0.98% to 3.88%.
 - **Value:** This supports detectability in fibroblast-derived matrix and provides a matrix-specific reference across cell sources.
@@ -27,7 +28,7 @@ Both projects report protein-level COL5A1 and COL5A2 observations. PXD015057 is 
 
 Neither source establishes type V trimer assembly, absolute abundance per tissue area, fibril incorporation, or functional rescue. Peptide-identification counts and relative iBAQ percentages cannot set cEDS thresholds. Neither dataset supports a treatment claim.
 
-For issue #36, use these datasets to inform detectability, extraction choice, and positive-control planning only. Quantitative qualification still needs sample-level recovery and precision. It also needs chain-specific validation and an orthogonal assembly or matrix-function endpoint. Keep donor as the biological unit. Do not infer cEDS effects from scar or melanoma-associated matrix.
+For issue #36, use these datasets to inform detectability and extraction planning only. They provide no physical standards or validated assay controls. Quantitative qualification still needs sample-level recovery and precision. It also needs chain-specific validation and an orthogonal assembly or matrix-function endpoint. Keep donor as the biological unit. Do not infer cEDS effects from scar or melanoma-associated matrix.
 
 ## Provenance and access
 
@@ -50,4 +51,4 @@ The public summaries answer the bounded detectability question. They cannot qual
 
 ## Independent review
 
-Pending. Claims remain provisional until independent review checks source tables, sample units, and interpretation.
+An independent AI critical review found no material error in the reported peptide counts or iBAQ values. It recommended grade C for both indirect cEDS datasets, flagged the Table 1 omission, and cautioned that independent experiments do not establish independent donors. It also clarified that public summaries are not physical assay standards. The review did not inspect spectra or peptide sequences. Qualified specialist review remains pending.
