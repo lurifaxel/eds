@@ -1,6 +1,6 @@
 # GSE167128 CellGemma longer-output comparison
 
-Status: cap selected before generation; Tahoe preflight pending; held-out 80-token predictions not generated.
+Status: cap selected before generation; Tahoe preflight passed (2026-12-05); held-out 80-token predictions not generated.
 
 ## Question and interpretation
 
@@ -13,6 +13,8 @@ This is an exploratory follow-up in the same non-cEDS GM00942 dermal fibroblast 
 Use a single longer cap of 80 generated tokens. This is fixed before generating any new GSE167128 test predictions. The earlier 25-token runtime probe ended mid-gene; the official 50-token smoke produced 25 complete signed genes. An 80-token cap gives a bounded 1.6-fold token increase while preserving the original sampling settings. The #82 50-token three-case run took 444 seconds; linear scaling predicts approximately 710 seconds at 80 tokens, below the 900-second total limit, but actual time may differ.
 
 First run an 80-token preflight on the official Tahoe Panobinostat example, which is not part of the GSE167128 test set. Do not start the three held-out predictions unless the preflight completes under 15 minutes, post-load and post-generation MPS allocations remain below 14 GiB, and no system instability occurs. Record system memory pressure and swap before, during, and after the preflight and pilot. If a limit is exceeded, preserve completed outputs and stop.
+
+**Preflight result:** The 80-token Tahoe run completed in 16.32 seconds total (6.66 s load, 8.64 s generation), with 4,128 prompt tokens, 40 valid signed genes, no invalid signed tokens, and truncation at the requested cap. MPS driver allocation was 9.80 GB after loading and 13.63 GB after generation (14 GiB limit: 15.03 GB). Peak process RSS was 6.91 GB. System-wide free memory was sampled at 51% during loading and 79% after the run; swap use was 1,843.5 MiB after loading and after completion. The exact output is [cellgemma-24gb-smoke-80token-result.json](cellgemma-24gb-smoke-80token-result.json). This supports the bounded runtime/resource gate, not output accuracy.
 
 ## Frozen comparison
 
