@@ -251,7 +251,7 @@ Independent critical review confirmed the corrected Pearson comparison, explicit
 
 The [source mapping audit](research/gse264169-mapping-audit.md) verifies all 12 day-14 cilengitide count columns against GEO sample titles and uses the paper and Series design to resolve the missing sample-level day fields. The 23-column wound count file has 21 title matches after punctuation normalization; two CKO day-14 sample identities remain provisional. Day-19 CKO transfer fields conflict with the paper and remain excluded.
 
-A standard-library script validates the count and GEO SOFT hashes and produces a descriptive CPM summary for directly measured `Col5a1` and `Col5a2`. Both CKO cilengitide mean CPMs are lower than CKO vehicle means. This is not an inferential result, treatment effect, or functional collagen assay. No DESeq2 models or contrasts were recalculated. Independent critical review is pending.
+A standard-library script validates the count and GEO SOFT hashes, stores the one-to-one count-column/GSM mapping, and produces a descriptive CPM summary for directly measured `Col5a1` and `Col5a2`. Independent critical review of the CPM calculations and scientific interpretation found no material error. Both CKO cilengitide mean CPMs are lower than CKO vehicle means. This is not an inferential result, treatment effect, or functional collagen assay. No DESeq2 models or contrasts were recalculated.
 
 ## CellGemma token information loss: issue #88
 

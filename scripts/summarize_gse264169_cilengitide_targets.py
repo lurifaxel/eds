@@ -93,6 +93,9 @@ def summarize(counts_path, samples_path):
         raise ValueError("count-column set differs from prespecified arms")
     if any(column not in samples for column in columns):
         raise ValueError("count column lacks an exact GEO sample-title match")
+    mapped_samples = [samples[column] for column in columns]
+    if len({sample["gsm"] for sample in mapped_samples}) != len(columns):
+        raise ValueError("count columns do not map one-to-one to GEO samples")
     for group, group_columns in GROUPS.items():
         for column in group_columns:
             metadata = samples[column]
@@ -148,6 +151,18 @@ def summarize(counts_path, samples_path):
         "count_columns": len(columns),
         "gene_rows": len(genes),
         "normalization": "CPM using the sum of the 22,831 supplied gene rows per sample",
+        "sample_mapping": [
+            {
+                "count_column": column,
+                "gsm": samples[column]["gsm"],
+                "group": next(group for group, members in GROUPS.items() if column in members),
+                "geo_characteristics": {
+                    key: value for key, value in samples[column].items()
+                    if key not in {"title", "gsm"}
+                },
+            }
+            for column in columns
+        ],
         "groups": summaries,
         "interpretation": "Descriptive only; no inferential test or causal treatment estimate.",
     }

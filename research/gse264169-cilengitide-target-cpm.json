@@ -9,6 +9,136 @@
   "count_columns": 12,
   "gene_rows": 22831,
   "normalization": "CPM using the sum of the 22,831 supplied gene rows per sample",
+  "sample_mapping": [
+    {
+      "count_column": "9257plusCKO_cil",
+      "gsm": "GSM8262256",
+      "group": "Col5a1 CKO cilengitide",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "cilengitde treatment and wounded"
+      }
+    },
+    {
+      "count_column": "4221plusCKO_cil",
+      "gsm": "GSM8262255",
+      "group": "Col5a1 CKO cilengitide",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "cilengitde treatment and wounded"
+      }
+    },
+    {
+      "count_column": "4220plusCKO_cil",
+      "gsm": "GSM8262254",
+      "group": "Col5a1 CKO cilengitide",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "cilengitde treatment and wounded"
+      }
+    },
+    {
+      "count_column": "3953-WT1",
+      "gsm": "GSM8262245",
+      "group": "WT vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "WT",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "3959-WT2",
+      "gsm": "GSM8262246",
+      "group": "WT vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "WT",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "4193-WT3",
+      "gsm": "GSM8262247",
+      "group": "WT vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "WT",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "4194-WT1",
+      "gsm": "GSM8262248",
+      "group": "WT vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "WT",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "3617plusCKO",
+      "gsm": "GSM8262249",
+      "group": "Col5a1 CKO vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "4192plusCKO",
+      "gsm": "GSM8262250",
+      "group": "Col5a1 CKO vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "4223plusCKO",
+      "gsm": "GSM8262252",
+      "group": "Col5a1 CKO vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "4222plusCKO",
+      "gsm": "GSM8262251",
+      "group": "Col5a1 CKO vehicle",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "vehicle treatment and wounded",
+        "time": "Day 14"
+      }
+    },
+    {
+      "count_column": "3960plusCKO_cil",
+      "gsm": "GSM8262253",
+      "group": "Col5a1 CKO cilengitide",
+      "geo_characteristics": {
+        "tissue": "skin",
+        "genotype": "Col5a1 CKO",
+        "treatment": "cilengitde treatment and wounded"
+      }
+    }
+  ],
   "groups": {
     "Col5a1": {
       "WT vehicle": {
