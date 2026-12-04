@@ -252,5 +252,11 @@
       "sha256_response": "e1cc3a501ed70d9239c1b345db20b4a8deaf11ca117cbe6755e3384da861a49f",
       "retrieved_utc": "2026-12-04T09:51:07.249580+00:00"
     }
+  },
+  "independent_review": {
+    "status": "complete",
+    "review_date": "2026-12-04",
+    "outcome": "No material error found. Reviewer confirmed that one-to-one archive accessions do not establish independent donors or paired donors, and that deferring a new inferential contrast is cautious rather than evidence against the published effect.",
+    "limits": "Reviewer did not retrieve Appendix S1. The published RNA-seq comparison is reported as five samples per group; project analysis was not refit."
   }
 }
