@@ -1,5 +1,7 @@
 __pycache__/
 *.py[cod]
 data/geo/
+data/arrayexpress/
 research/gse167128-results/cache/
 research/gse264169-results/cache/
+research/emtab15932-results/cache/
