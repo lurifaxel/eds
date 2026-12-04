@@ -26,7 +26,7 @@ Follow-up primary studies identify isoform-specific splicing and a protein-proce
 
 ## Dataset audit
 
-[Sample curation](research/geo-sample-curation.md) found perfect case and scan-date confounding in GSE117680. GSE264169 has unresolved treatment labels and count mappings. Do not use the human contrast as an unqualified cEDS drug-ranking signature.
+[Sample curation](research/geo-sample-curation.md) found perfect case and scan-date confounding in GSE117680. The [GSE264169 audit](research/gse264169-mapping-audit.md) now verifies group-level mapping for the day-14 cilengitide RNA-seq and records descriptive Col5a1/Col5a2 CPM summaries. The data are bulk wound tissue from an acute biallelic mouse model, not human cEDS. Day-19 treatment fields and two raw-count sample identities remain unresolved. No differential-expression contrast was run.
 
 ## Perturbation data
 
@@ -246,6 +246,12 @@ The final fitting pass took 4.079 seconds wall and 2.586 CPU seconds, with 360.6
 The singleton check found no invalid normalized-matrix indexing. Both GSE167128 scripts use `drop = FALSE` for model construction, exclude conditions with fewer than two qualified treatment replicates from contrasts, and retain seven singleton conditions as unevaluable. Existing DESeq2 caches were preserved and no contrast was recalculated.
 
 Independent critical review confirmed the corrected Pearson comparison, explicit feature-scaling limitation, and checkpoint provenance. The reviewer verified artifact hashes and train-validation isolation. Its environment lacked the pinned packages for a separate safe-load run; our pinned environment passed four focused tests and safely resumed all nine models. The feature-scaling gate and fresh-holdout gate remain unmet. Do not continue decoder tuning until compatible fresh data become available. The reviewed #83 datasets do not provide cEDS samples or donor-held-out confirmation.
+
+## GSE264169 mapping audit: issue #1
+
+The [source mapping audit](research/gse264169-mapping-audit.md) verifies all 12 day-14 cilengitide count columns against GEO sample titles and uses the paper and Series design to resolve the missing sample-level day fields. The 23-column wound count file has 21 title matches after punctuation normalization; two CKO day-14 sample identities remain provisional. Day-19 CKO transfer fields conflict with the paper and remain excluded.
+
+A standard-library script validates the count and GEO SOFT hashes and produces a descriptive CPM summary for directly measured `Col5a1` and `Col5a2`. Both CKO cilengitide mean CPMs are lower than CKO vehicle means. This is not an inferential result, treatment effect, or functional collagen assay. No DESeq2 models or contrasts were recalculated. Independent critical review is pending.
 
 ## CellGemma token information loss: issue #88
 
