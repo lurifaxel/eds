@@ -279,6 +279,8 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), and [#98](https://github.com/lurifaxel/eds/issues/98) are complete. Issue [#99](https://github.com/lurifaxel/eds/issues/99) is the current unblocked P2 task. Issues #84, #87, and #95 remain blocked.
 
+Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent review is pending. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
+
 ## Current computational execution check
 
 No R, DESeq2, or GSE167128 pool-sensitivity process is running. The pool-sensitivity tables were last written 2026-12-03 20:11 CET, about 17 hours 34 minutes before this check. The original process start time is not recorded, so runtime cannot be reconstructed. At inspection, system CPU was 2.44% user, 9.38% system, and 88.16% idle. No analysis process held CPU or memory; total system memory showed 15 GB used and 673 MB unused.
