@@ -400,3 +400,13 @@
 - **Limitations:** The PXD015057 SDRF could not be retrieved. PXD026645 peptide-level search output is available in a 2.22 GB archive that was not downloaded. Reuse terms were not established from inspected metadata.
 - **Review:** Independent AI critical review found no material error in the reported counts or values. It recommended grade C, flagged the selected-differences-table omission, and noted that independent experiments do not establish independent donors. Specialist review remains pending. No treatment ranking or track priority changed.
 - **Next action:** Close the bounded dataset audit after independent review. Carry forward only detectability and extraction-method implications to assay qualification issue #36.
+
+## D042: Classify the 2026 NNMT study as a separate-assay evaluation lead, 2026-12-04
+
+- **Decision:** Preserve E-MTAB-15932 and E-MTAB-17206 as a high-value, non-cEDS dermal-fibroblast perturbation resource. Do not treat it as a compatible benchmark for existing #87 or #95 decoder results.
+- **Evidence:** E-MTAB-15932 has four donor-matched siNNMT/siControl pairs under TGF-β. E-MTAB-17206 has seven matched NNMT-inhibitor/control donor pairs, including four healthy and three SSc donors. Both collagen genes are directly measured [E146].
+- **Rationale:** Direct target coverage, donor-matched perturbations, and primary dermal fibroblasts make this study useful for a separate, assay-calibrated target-level evaluation. Its RNA assays, perturbations, and disease context differ from GSE167128.
+- **Alternative:** E-MTAB-9471 also measures both genes, but six scar-fibroblast samples lack donor identities and established pairing [E147]. The scPerturb index contains no human dermal-fibroblast dataset.
+- **Limitations:** No COL5A1/2 effect was calculated. The new study does not establish cEDS relevance, collagen V protein, matrix function, or independence from the decoder's training exposures.
+- **Priority effect:** No track score changed. Independent review pending. A separate bounded donor-paired target analysis may be valuable if it remains distinct from candidate efficacy claims.
+- **Next review:** After independent review and assessment of the linked target-response follow-up.
