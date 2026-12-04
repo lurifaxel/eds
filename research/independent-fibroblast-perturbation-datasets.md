@@ -24,6 +24,16 @@ The associated paper (DOI [10.1002/art.42858](https://doi.org/10.1002/art.42858)
 
 The series matrix and raw-count supplement were downloaded and checksummed. The ten GEO sample accessions have titles 17897X1–X10, but the paper's stated use of multiple NHDF lines does not identify which samples share a line. Do not model samples as ten independent donors. Both collagen genes are present in all ten raw-count columns. No unplanned differential-expression test was run for this inventory.
 
+### GSE253089 public sample-unit audit
+
+Issue [#96](https://github.com/lurifaxel/eds/issues/96) checked GEO, ten linked BioSample records, SRA relationships, and the ENA run report on 2026-12-04. It also checked the primary article's accessible RNA-seq design. The [machine-readable map](gse253089-sample-mapping.json) records each GSM, BioSample, SRA sample, experiment, and ENA run accession, plus source-response hashes.
+
+The ten GSMs map one-to-one to ten BioSample, SRA sample, SRA experiment, and ENA run records. Each run is paired-end RNA-seq. BioSample records label human dermal fibroblasts and TGF-β1; each reports its collection date and location as missing. None identifies a donor or named cell line. Separate BioSample accessions establish separate submitted sample records, not independent donors or cultures.
+
+GEO titles and BioSample genotype fields call the groups `EPHB2-WT` and `EPHB2-KO`, five samples each. The primary study describes EPHB2 esiRNA versus nontargeting esiRNA under TGF-β1. The labels therefore describe the perturbation groups, not inherited or engineered genomic genotypes. The article reports five RNA-seq samples per group. It also describes paired NHDF lines for related qPCR measurements, but does not map those lines to the ten GEO RNA-seq samples. Matching suffixes `1`–`5` across groups do not establish donor pairing.
+
+The publisher page lists an online methods appendix, but retrieval failed in this session. Its contents were not checked for a sample-to-line crosswalk. The accessible article and archive records do not resolve donor identities or pairing. Therefore, the nominal five samples per condition cannot be treated as independent donors or paired donor replicates. No differential-expression contrast was fit. Reopen analysis if the appendix or an explicit public or authorized crosswalk becomes available. This is a feasibility limitation, not evidence against an EPHB2 effect.
+
 ### GSE241261 interpretation
 
 The associated study (DOI [10.1016/j.crmeth.2025.101027](https://doi.org/10.1016/j.crmeth.2025.101027)) profiles acute mitochondrial perturbations in ATCC adult dermal fibroblasts. GEO identifies source product PCS-201-012; it does not report a donor identifier or distinct lots. The study is a stress-response panel, not a cEDS or treatment-rescue model.
