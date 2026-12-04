@@ -404,9 +404,9 @@
 ## D042: Classify the 2026 NNMT study as a separate-assay evaluation lead, 2026-12-04
 
 - **Decision:** Preserve E-MTAB-15932 and E-MTAB-17206 as a high-value, non-cEDS dermal-fibroblast perturbation resource. Do not treat it as a compatible benchmark for existing #87 or #95 decoder results.
-- **Evidence:** E-MTAB-15932 has four donor-matched siNNMT/siControl pairs under TGF-β. E-MTAB-17206 has seven matched NNMT-inhibitor/control donor pairs, including four healthy and three SSc donors. Both collagen genes are directly measured [E146].
+- **Evidence:** E-MTAB-15932 has four donor-matched siNNMT/siControl pairs under TGF-β. Both collagen genes are direct count features [E146]. The paper reports that NNMT knockdown attenuated TGFβ-induced COL5A1 RNA in four healthy donors [E148].
 - **Rationale:** Direct target coverage, donor-matched perturbations, and primary dermal fibroblasts make this study useful for a separate, assay-calibrated target-level evaluation. Its RNA assays, perturbations, and disease context differ from GSE167128.
 - **Alternative:** E-MTAB-9471 also measures both genes, but six scar-fibroblast samples lack donor identities and established pairing [E147]. The scPerturb index contains no human dermal-fibroblast dataset.
-- **Limitations:** No COL5A1/2 effect was calculated. The new study does not establish cEDS relevance, collagen V protein, matrix function, or independence from the decoder's training exposures.
-- **Priority effect:** No track score changed. Independent review pending. A separate bounded donor-paired target analysis may be valuable if it remains distinct from candidate efficacy claims.
-- **Next review:** After independent review and assessment of the linked target-response follow-up.
+- **Limitations:** No expression model was fit for this audit. The paper reports COL5A1 attenuation after NNMT knockdown, but no inspected COL5A2 response. Archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. No cEDS, collagen V protein, or matrix-function result is established.
+- **Priority effect:** No track score changed. Independent review identified the omitted COL5A1 result and donor discrepancy; both are documented. Consider a separate bounded response analysis only after donor mapping is reconciled.
+- **Next review:** Reassess after inhibitor sample provenance is clarified or the bounded follow-up closes without clarification.
