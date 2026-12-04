@@ -343,3 +343,13 @@
 - **Limitations:** GSE241261 provides normalized counts, not raw counts suitable for DESeq2. The GSE253089 GEO titles say “KO,” but methods specify esiRNA. Model-training exposure remains unknown. No differential-expression test was run.
 - **Review:** Independent AI review found no material scientific errors. It requested preservation of repeated GEO sample characteristics and one-to-one sample-title/count-column validation. Both checks are implemented and pass on the two accessions. Qualified expert review remains pending.
 - **Next actions:** Resolve GSE253089 sample-to-donor mapping before donor-level analysis. Reconcile GSE241261's BPTES columns against SRA and the article before condition-level analysis.
+
+## D036: Stop neural decoder tuning pending independent validation, 2026-12-04
+
+- **Decision:** Preserve the bounded #87 ablation as exploratory. Do not continue hyperparameter tuning or advance the CellGemma benchmark without fresh, compatible held-out data.
+- **Evidence:** All settings reduced response and panel RMSE against frozen comparators. All exceeded mean-shift Pearson, but only the lowest-penalty setting exceeded rank-to-effect Pearson. Each setting used three seeds on seven validation conditions from one non-cEDS donor-derived line.
+- **Uncertainty:** Epoch count, batch size, and overprediction penalty changed in bundled settings. The results cannot attribute improvement to any one factor. Feature scaling was requested but not tested; further tuning on the reused validation set risks selection bias. COL5A1 has one validation oracle token; COL5A2 has none.
+- **Methods:** The historical reference model and primary analysis remain unchanged. No test outcomes or DESeq2 contrasts were recalculated. The ablation is not a confirmatory or statistical-method replacement.
+- **Priority effect:** No treatment candidate or track score changes. Defer more neural tuning until a fresh, compatible held-out dataset becomes available. The #83 datasets do not currently supply cEDS samples or donor-held-out confirmation.
+- **Review:** Independent critical review confirmed the corrected Pearson comparison, explicit feature-scaling limitation, and checkpoint provenance. The reviewer verified hashes and train-validation isolation but could not rerun safe loading without the pinned packages. The primary environment passed four focused tests and a safe-load resume. Qualified human review remains necessary for validated scientific claims.
+- **Next action:** Complete independent review and record it on issue #87 before integrating the report.
