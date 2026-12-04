@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), and [#102](https://github.com/lurifaxel/eds/issues/102) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after this analysis.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), and [#103](https://github.com/lurifaxel/eds/issues/103) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue after this analysis.
 
 Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
@@ -323,4 +323,4 @@ The initial fit took 6.90 seconds and peaked at 0.96 GiB RSS. A cache-resume run
 
 The [feasibility assessment](research/gse317322-ii559-feasibility.md) verified nine samples from one KS25 dermal fibroblast line. It includes three controls, three TGF-β samples, and three TGF-β-plus-II559 samples. COL5A1 and COL5A2 are direct features.
 
-The GEO matrix contains RSEM STAR gene estimates. It has 39,671 fractional values among 710,388 gene-sample estimates. The public deposit lacks transcript-level estimates and effective lengths needed for the planned DESeq2 import. No differential contrast or treatment effect was calculated. This is a documented feasibility no-go, not a null biological result. Independent critical review is pending.
+The GEO matrix contains RSEM STAR gene estimates. It has 39,671 fractional values among 710,388 gene-sample estimates. The public deposit lacks transcript-level estimates and effective lengths needed for the planned DESeq2 import. No differential contrast or treatment effect was calculated. This is a documented feasibility no-go, not a null biological result. Independent critical review found no material error.
