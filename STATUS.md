@@ -115,7 +115,7 @@ Use the [GitHub issue queue](https://github.com/lurifaxel/eds/issues) and priori
 - #44 and #45 have merged as bounded assessments. Global TGF-β modulation is parked; #36 retains assay-dependent follow-up.
 - [#8](https://github.com/lurifaxel/eds/issues/8) is closed. Its assessment merged in [PR #51](https://github.com/lurifaxel/eds/pull/51). No candidate advanced.
 - [#47](https://github.com/lurifaxel/eds/issues/47) and [#48](https://github.com/lurifaxel/eds/issues/48) are closed. Their assessments merged in PRs #53 and #52. Cell access and assay capability remain unverified.
-- After #67 integration, no unblocked P0/P1 task remains. Issues #1 and #2 are parked at P2. Issues #3 and #36–#38 remain blocked.
+- After #67 integration, no unblocked P0/P1 task remains. Issue #1's GSE264169 mapping audit is complete; #2 remains parked at P2. Issues #3 and #36–#38 remain blocked.
 
 - [#36](https://github.com/lurifaxel/eds/issues/36) remains blocked by verified cells and assay qualification.
 - [#37](https://github.com/lurifaxel/eds/issues/37) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked by qualified models and assays.
@@ -140,7 +140,7 @@ Collagen V transcript differences are near zero under IFN-γ alone and positive 
 
 ## Queue reassessment after GSE149917
 
-The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked by models, assays, resources, or specialist review. Issues [#1–#3](https://github.com/lurifaxel/eds/issues/1) remain parked or deferred. Issue [#63](https://github.com/lurifaxel/eds/issues/63) closed after [PR #64](https://github.com/lurifaxel/eds/pull/64) merged. Its assessment documents public data coverage and the incomplete graph-edge search. No priorities changed.
+The open queue has no unblocked P0 or P1 task. Issues [#36–#38](https://github.com/lurifaxel/eds/issues/36) remain blocked by models, assays, resources, or specialist review. Issue #1's bounded GSE264169 mapping audit is complete; #2 remains parked and #3 remains blocked. Issue [#63](https://github.com/lurifaxel/eds/issues/63) closed after [PR #64](https://github.com/lurifaxel/eds/pull/64) merged. Its assessment documents public data coverage and the incomplete graph-edge search. No priorities changed.
 
 ## Practical symptom support
 
@@ -217,7 +217,7 @@ The official decoder recipe and preprocessing are documented in the [decoder pro
 
 No analysis process is currently running. The last decoder evaluation completed in 1.14 seconds, reused its saved checkpoint, and peaked at 368 MB RSS. The original model-fit runtime is not recorded separately. Cached DESeq2 models, contrasts, and per-run progress checkpoints remain available for recovery. Independent critical review reproduced test Pearson and RMSE and found no material method or leakage issue. It noted that editing the R analysis script changes the cache key and can trigger refitting. Qualified human review remains pending.
 
-Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding. Issues #1 and #2 are parked historical audits; resume them only when new records or a concrete analysis need changes their value.
+Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding. Issue #1's focused GSE264169 mapping task is complete with residual ambiguities recorded. Issue #2 remains parked unless new records or a concrete analysis need changes its value.
 
 ## New cEDS-model bone study
 
