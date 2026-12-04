@@ -39,4 +39,4 @@ The three-paper limit was reached with #70 and the two prioritized #71 papers. I
 
 ## Independent review
 
-Pending. The resource classification is provisional until an independent reviewer checks the deposit linkage, file contents, species, and limits.
+Independent critical review verified the Figshare linkage, license, files, species, DataCite/Zenodo/Dryad checks, and search limits. No material errors were found.

@@ -277,15 +277,15 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), and [#98](https://github.com/lurifaxel/eds/issues/98) are complete. Issue [#99](https://github.com/lurifaxel/eds/issues/99) is the current unblocked P2 task. Issues #84, #87, and #95 remain blocked.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), and [#99](https://github.com/lurifaxel/eds/issues/99) are complete. Issues #84, #87, and #95 remain blocked. Reassess the open issue queue for the next unblocked task.
 
-Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent review is pending. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
+Issue #99's DOI-linked deposit screen found a CC BY 4.0 Figshare supplement for Zhang et al. 2017. It contains mouse-cell reporter figures and primer sequences, not raw replicate data. Independent critical review found no material error. No new public fibroblast CLIP target list surfaced for #70. The #96 donor-key result was not rechecked under the three-paper cap.
 
 ## Current computational execution check
 
-No R, DESeq2, or GSE167128 pool-sensitivity process is running. The pool-sensitivity tables were last written 2026-12-03 20:11 CET, about 17 hours 34 minutes before this check. The original process start time is not recorded, so runtime cannot be reconstructed. At inspection, system CPU was 2.44% user, 9.38% system, and 88.16% idle. No analysis process held CPU or memory; total system memory showed 15 GB used and 673 MB unused.
+Checked 2026-12-04 at 14:37 CET. No R, DESeq2, or GSE167128 pool-sensitivity process is running. Pool-sensitivity tables were last written 2026-12-03 at 20:11 CET, 18 hours 26 minutes earlier. The original start time is unrecorded, so total runtime is unknown. System CPU was 2.44% user, 9.79% system, and 87.75% idle. No analysis process held CPU or memory. System memory showed 15 GB used and 886 MB unused.
 
-Seven read-qualified singleton conditions are excluded from all three pool-adjusted fitted models. Their 14 COL5A1/COL5A2 rows are marked unanalyzed. The script guards count-matrix indexing with a minimum two-replicate condition and a fitted-model check. It caches each fitted model and contrast as an atomic RDS, then saves a per-run progress checkpoint. Existing caches and output tables are intact. No contrast was rerun. DESeq2 is unavailable in the current R library, so execution could not be repeated here; the existing results were inspected instead. The prespecified statistical method is unchanged.
+Seven read-qualified singleton conditions are excluded from all three pool-adjusted fitted models. Their 14 COL5A1/COL5A2 rows are marked unanalyzed. The script guards normalized-count indexing and contrasts at two replicates. It caches fitted models and contrasts atomically, then saves a progress checkpoint. Existing caches and tables remain intact. No contrasts were recalculated. DESeq2 is unavailable in the current R library, so no rerun was attempted. The prespecified statistical method is unchanged.
 
 ## Matrix proteomics audit: issue #97
 
