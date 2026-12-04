@@ -66,6 +66,16 @@ def safe_corr(left: np.ndarray, right: np.ndarray) -> float | None:
     return float(np.corrcoef(left, right)[0, 1])
 
 
+def retain_train_validation_rows(condition_splits: list[str], instance_condition_indices: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    retained_conditions = np.flatnonzero(np.isin(condition_splits, ("train", "validation")))
+    source_to_retained = np.full(len(condition_splits), -1, dtype=np.int32)
+    source_to_retained[retained_conditions] = np.arange(len(retained_conditions))
+    instance_splits = np.asarray(condition_splits)[instance_condition_indices]
+    retained_instances = np.isin(instance_splits, ("train", "validation"))
+    remapped_instance_conditions = source_to_retained[instance_condition_indices[retained_instances]]
+    return retained_conditions, retained_instances, remapped_instance_conditions
+
+
 def profile_results(data: dict, deltas: np.ndarray, method: str, splits: list[str],
                     condition_keys: list[tuple[str, str]], genes: list[str]) -> list[dict]:
     gene_index = {gene: index for index, gene in enumerate(genes)}
@@ -113,12 +123,10 @@ def load_inputs(data_path: Path, reference_dir: Path) -> tuple[dict, list[str], 
     input_hash = sha256_file(data_path)
     with np.load(data_path, allow_pickle=False) as archive:
         source_splits = archive["condition_splits"].tolist()
-        source_condition_indices = np.flatnonzero(np.isin(source_splits, ("train", "validation")))
-        source_to_retained = np.full(len(source_splits), -1, dtype=np.int32)
-        source_to_retained[source_condition_indices] = np.arange(len(source_condition_indices))
         source_instance_conditions = archive["instance_condition_indices"]
-        source_instance_splits = np.asarray(source_splits)[source_instance_conditions]
-        retained_instance_mask = np.isin(source_instance_splits, ("train", "validation"))
+        source_condition_indices, retained_instance_mask, remapped_instance_conditions = retain_train_validation_rows(
+            source_splits, source_instance_conditions
+        )
         data = {
             "genes": archive["genes"].copy(),
             "condition_runs": archive["condition_runs"][source_condition_indices].copy(),
@@ -128,7 +136,7 @@ def load_inputs(data_path: Path, reference_dir: Path) -> tuple[dict, list[str], 
             "instance_baselines": archive["instance_baselines"][retained_instance_mask].copy(),
             "instance_target_deltas": archive["instance_target_deltas"][retained_instance_mask].copy(),
             "instance_gene_indices": archive["instance_gene_indices"][retained_instance_mask].copy(),
-            "instance_condition_indices": source_to_retained[source_instance_conditions[retained_instance_mask]],
+            "instance_condition_indices": remapped_instance_conditions,
             "treatment_profiles": archive["treatment_profiles"][source_condition_indices].copy(),
             "control_profiles": archive["control_profiles"][source_condition_indices].copy(),
             "condition_baselines": archive["condition_baselines"][source_condition_indices].copy(),
@@ -204,6 +212,8 @@ def fit_variant(data: dict, provenance: dict, output_dir: Path, variant: dict, s
     val_b = torch.from_numpy(baselines[validation_mask])
     val_y = torch.from_numpy(targets[validation_mask])
     for epoch in range(completed_epoch, variant["epochs"]):
+        epoch_started = time.perf_counter()
+        epoch_cpu_started = time.process_time()
         model.train()
         permutation = torch.randperm(len(train_x), generator=generator)
         for start in range(0, len(train_x), variant["batch_size"]):
@@ -226,6 +236,8 @@ def fit_variant(data: dict, provenance: dict, output_dir: Path, variant: dict, s
                 "validation_residual_rmse": float(torch.mean((val_pred - val_y).square()).sqrt()),
                 "train_sign_agreement": float((torch.sign(train_pred) == torch.sign(train_y)).float().mean()),
                 "validation_sign_agreement": float((torch.sign(val_pred) == torch.sign(val_y)).float().mean()),
+                "elapsed_seconds": time.perf_counter() - epoch_started,
+                "cpu_seconds": time.process_time() - epoch_cpu_started,
             }
         history.append(epoch_record)
         state = {
@@ -363,6 +375,14 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
         "baseline_validation": baseline_summaries,
         "seed_summaries": summaries,
         "runs": all_runs,
+        "fitted_model_elapsed_seconds": float(sum(
+            epoch["elapsed_seconds"] for row in all_runs for epoch in row["history"]
+            if isinstance(epoch, dict) and "elapsed_seconds" in epoch
+        )),
+        "fitted_model_cpu_seconds": float(sum(
+            epoch["cpu_seconds"] for row in all_runs for epoch in row["history"]
+            if isinstance(epoch, dict) and "cpu_seconds" in epoch
+        )),
         "per_condition_metrics_path": str(per_condition_path),
         "per_condition_metrics_sha256": sha256_file(per_condition_path),
         "run_log_path": str(log_path),

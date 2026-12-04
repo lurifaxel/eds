@@ -3,7 +3,12 @@ import unittest
 import numpy as np
 import torch
 
-from scripts.ablate_gse167128_decoder import PANEL, profile_results, weighted_mse
+from scripts.ablate_gse167128_decoder import (
+    PANEL,
+    profile_results,
+    retain_train_validation_rows,
+    weighted_mse,
+)
 
 
 class DecoderAblationTests(unittest.TestCase):
@@ -38,6 +43,15 @@ class DecoderAblationTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["condition"], "validation")
         self.assertAlmostEqual(rows[0]["delta_rmse"], 0.1)
+
+    def test_partition_filter_excludes_test_conditions_and_instances(self):
+        conditions, instances, remapped = retain_train_validation_rows(
+            ["train", "validation", "test"], np.asarray([0, 1, 2, 2])
+        )
+
+        self.assertEqual(conditions.tolist(), [0, 1])
+        self.assertEqual(instances.tolist(), [True, True, False, False])
+        self.assertEqual(remapped.tolist(), [0, 1])
 
 
 if __name__ == "__main__":
