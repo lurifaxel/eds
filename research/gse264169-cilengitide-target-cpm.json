@@ -1,0 +1,63 @@
+{
+  "accession": "GSE264169",
+  "organism": "Mus musculus",
+  "tissue": "bulk wounded skin",
+  "genotype": "Col1a2-lineage conditional Col5a1 knockout for CKO groups",
+  "timepoint": "day 14, assigned from the primary paper and study design",
+  "count_file_sha256": "e9ef856d2c282011834f04e94e7b35b62d77b7f1d25279e7b59e184dae10cd5c",
+  "geo_sample_soft_sha256": "053ab3dab0615f9ec4d515027c5c1e4b320135e4c531ee791ba0e8408fd8b4b6",
+  "count_columns": 12,
+  "gene_rows": 22831,
+  "normalization": "CPM using the sum of the 22,831 supplied gene rows per sample",
+  "groups": {
+    "Col5a1": {
+      "WT vehicle": {
+        "n": 4,
+        "mean_cpm": 1540.0811843146716,
+        "median_cpm": 1512.903885839306,
+        "min_cpm": 480.33573267193754,
+        "max_cpm": 2654.181232908137
+      },
+      "Col5a1 CKO vehicle": {
+        "n": 4,
+        "mean_cpm": 687.0756835321065,
+        "median_cpm": 589.9437741266148,
+        "min_cpm": 201.5006386165729,
+        "max_cpm": 1366.9145472586235
+      },
+      "Col5a1 CKO cilengitide": {
+        "n": 4,
+        "mean_cpm": 479.32846214553535,
+        "median_cpm": 360.7188867980821,
+        "min_cpm": 239.20897934689302,
+        "max_cpm": 956.6670956390842
+      },
+      "cil_vs_vehicle_mean_cpm_ratio": 0.6976356078873467
+    },
+    "Col5a2": {
+      "WT vehicle": {
+        "n": 4,
+        "mean_cpm": 1210.5399456878306,
+        "median_cpm": 1222.250602290695,
+        "min_cpm": 325.472938418368,
+        "max_cpm": 2072.185639751565
+      },
+      "Col5a1 CKO vehicle": {
+        "n": 4,
+        "mean_cpm": 4696.626740355235,
+        "median_cpm": 5086.5004231762705,
+        "min_cpm": 1475.0035883435469,
+        "max_cpm": 7138.50252672485
+      },
+      "Col5a1 CKO cilengitide": {
+        "n": 4,
+        "mean_cpm": 2733.0997705689006,
+        "median_cpm": 2992.343957056505,
+        "min_cpm": 1816.8797971619285,
+        "max_cpm": 3130.831371000663
+      },
+      "cil_vs_vehicle_mean_cpm_ratio": 0.5819282480093744
+    }
+  },
+  "interpretation": "Descriptive only; no inferential test or causal treatment estimate."
+}

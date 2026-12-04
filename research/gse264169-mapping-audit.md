@@ -2,7 +2,7 @@
 
 **Issue:** [#1](https://github.com/lurifaxel/eds/issues/1)  
 **Track:** T03, with T02 data-analysis relevance  
-**Status:** Provisional source reconciliation; no treatment contrast or gene-expression summary has been calculated.  
+**Status:** Provisional group-level source reconciliation with descriptive target CPM summary; no treatment contrast has been calculated.
 **Checked:** 2026-12-04
 
 ## Research question and decision threshold
@@ -40,10 +40,25 @@ The three day-14 fibroblast-transfer columns closely match GEO titles `CKO_a_fib
 
 The day-19 count columns match the GEO titles `2a_WT_D19` through `2c_CKO_D19`. GEO labels all three conditional-knockout day-19 samples as `wounded+WT fibroblasts`. The paper's intervention RNA-seq description instead specifies day-14 harvest for fibroblast transfer. The day-19 treatment assignment is unresolved and will not be used for treatment analysis.
 
-The `GSE264169_cil_rnaseq2.txt.gz` file has 22,831 gene-symbol rows and 12 sample columns. Its three cilengitide sample names, four wild-type vehicle names, and four CKO vehicle names match GEO sample titles exactly. GEO Sample records omit the time field for cilengitide samples, while the primary paper and Series design identify the RNA-seq groups as day 14. Full sample-to-column reconciliation and a controlled gene-level summary remain pending.
+The `GSE264169_cil_rnaseq2.txt.gz` file has 22,831 unique gene-symbol rows and 12 sample columns. Every count-column label matches one GEO sample title exactly. The groups are four WT vehicle, four CKO vehicle, and four CKO cilengitide samples. GEO Sample records omit the cilengitide time field; the paper and Series design identify day 14. The public sample records do not give sex for these RNA-seq animals.
+
+The 23-column file has 21 title matches after punctuation normalization. The two remaining columns are `CKO1-f_D14` and `CKO2-g_D14`; candidate GEO records are `CKO_f_D14` and `CKO_g_D14`. Their group assignment is clear, but individual identities remain provisional. Three fibroblast-transfer titles match the day-14 count columns. GEO labels them only as wounded, while the primary paper independently identifies a three-replicate CKO plus wild-type fibroblast arm. This resolves the treatment group, not the GEO field conflict.
+
+Three day-19 CKO columns match their GEO titles, but GEO says they received wild-type fibroblasts. The paper describes day-14 harvest for its fibroblast-transfer RNA-seq. I retain the day-19 treatment assignment as unresolved and exclude it from analysis.
+
+## Descriptive target-gene summary
+
+The [reproducible script](../scripts/summarize_gse264169_cilengitide_targets.py) validates both input hashes, exact count-title matches, group labels, target presence, and count-table dimensions. It calculates CPM as each gene count divided by that sample's sum across the 22,831 supplied gene rows, multiplied by one million. The [saved summary](gse264169-cilengitide-target-cpm.json) preserves full precision and per-group summaries.
+
+| Mouse gene | WT vehicle mean CPM | CKO vehicle mean CPM | CKO + cilengitide mean CPM | Cilengitide / vehicle mean-CPM ratio |
+|---|---:|---:|---:|---:|
+| `Col5a1` | 1,540.1 | 687.1 | 479.3 | 0.698 |
+| `Col5a2` | 1,210.5 | 4,696.6 | 2,733.1 | 0.582 |
+
+Each group has four animals. The descriptive ranges overlap. No inferential test or differential-expression contrast was run. CPM over supplied gene rows is not the paper's DESeq2 analysis. Bulk wound composition, sex, and other uncontrolled differences can affect these values. The lower mean CPMs do not establish cilengitide suppression, collagen V protein changes, or functional restoration. They are compatible with a downstream wound effect that does not increase type V transcript abundance.
 
 ## Limits and next analysis
 
 The raw counts are derived from single-end, 50-bp sequencing mapped to mm9 and quantified over RefSeq exons in SeqMonk, according to the paper. Original analysis code was not reported. The paper states that additional reanalysis information is available from the lead contact on request; no contact has been made.
 
-Before calculating any gene response, finish a one-to-one count-column map, preserve the unresolved `CKO1/CKO2` labels, and exclude the disputed day-19 treatment group. If the exact day-14 cilengitide map remains valid, summarize only mouse `Col5a1` and `Col5a2` counts descriptively. Do not infer functional collagen V or human cEDS benefit.
+The next step is independent critical review. Do not calculate treatment effects for the raw-count file: individual CKO `f/g` identities and day-19 treatment fields remain unresolved. Do not infer functional collagen V or human cEDS benefit from the cilengitide CPM summary.
