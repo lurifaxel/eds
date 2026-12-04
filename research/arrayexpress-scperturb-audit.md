@@ -31,13 +31,17 @@ The SDRF and raw-count matrix contain 32 samples and 63,232 gene rows. Seven NNM
 
 The protocol identifies inhibitor NCGC00685960 at 5,000 nM for 72 hours. The dataset uses QuantSeq 3′ RNA-seq and reports raw gene counts. COL5A1 and COL5A2 are measured in all 32 columns. This is one compound in one study, not a broad drug-response panel.
 
+The archive SDRF maps seven source IDs to inhibitor/control samples: four labeled healthy and three SSc. The paper reports six donors: four healthy and two SSc. One SSc source ID is unexplained by the published count. Donor status and any exclusion remain unresolved. Do not treat all seven archive pairs as independent donors without reconciliation.
+
 E-MTAB-17206 also includes nine siNNMT and nine siControl libraries. These use another sample set and should not be pooled with the seven inhibitor pairs. E-MTAB-17207 is CUT&RUN data, not an RNA perturbation benchmark.
 
 ### Interpretation
 
-The NNMT study is a potentially useful, independently collected human dermal-fibroblast evaluation resource. Its single-cell model and perturbation context differ from GSE167128 RNAtag-seq and small-molecule LINCS signatures.
+The NNMT study is a potentially useful, independently collected human dermal-fibroblast evaluation resource. Its bulk RNA-seq and QuantSeq perturbations differ from GSE167128 RNAtag-seq and LINCS signatures.
 
-Classify it as a separate assay requiring its own calibration. It could support a future target-level evaluation after compound exposure, donor mapping, and scoring compatibility are resolved. It cannot validate cEDS response or functional collagen V. No expression effects were calculated in this screen.
+Classify it as a separate assay requiring its own calibration. It could support a target-level evaluation after donor mapping and scoring compatibility are resolved. It cannot validate cEDS response or functional collagen V. No new expression model was fit in this screen.
+
+The paper reports that NNMT knockdown attenuated TGFβ-induced COL5A1 expression in healthy dermal fibroblasts (four donors). It lists COL5A1 among suppressed genes but reports no COL5A2 result in the inspected text. This RNA result does not establish collagen V assembly, matrix function, or cEDS relevance. It is a countervailing signal for collagen-restoration rationale, though NNMT may influence fibrosis through other matrix pathways.
 
 ## Second candidate: hypertrophic-scar fibroblasts
 
@@ -65,7 +69,7 @@ BioStudies records inspected here did not state project-specific reuse licenses.
 
 No track score or candidate priority changed. No decoder was trained or evaluated. No drug ranking, clinical claim, or laboratory experiment was made.
 
-**Actionable follow-up:** Assess the donor-paired COL5A1/COL5A2 response to NNMT inhibition and siRNA in a separate exploratory task. Prespecify each dataset, donor unit, assay, contrast, uncertainty summary, and null interpretation. Keep SSc and healthy contexts distinct. Do not infer functional collagen V from RNA.
+**Actionable follow-up:** Assess donor-paired COL5A1/COL5A2 responses to NNMT inhibition and siRNA. Keep assays and healthy/SSc contexts separate. Resolve the inhibitor donor discrepancy first. Prespecify contrasts, uncertainty, and null interpretation. Treat reduced COL5A1 as potentially adverse for collagen restoration. Do not infer functional collagen V from RNA.
 
 ## Data provenance
 

@@ -293,8 +293,8 @@ These are useful for detectability and extraction planning only. Neither inspect
 
 ## ArrayExpress and scPerturb screen: issue #98
 
-The [bounded audit](research/arrayexpress-scperturb-audit.md) found a new 2026 study with direct COL5A1/COL5A2 counts in primary human dermal fibroblasts. E-MTAB-15932 includes four donor-matched siNNMT/siControl pairs under TGF-β. E-MTAB-17206 includes seven NNMT-inhibitor/control donor pairs, four healthy and three SSc donors.
+The [bounded audit](research/arrayexpress-scperturb-audit.md) found a 2026 study with direct COL5A1/COL5A2 counts in primary human dermal fibroblasts. E-MTAB-15932 includes four donor-matched siNNMT/siControl pairs under TGF-β. E-MTAB-17206 lists seven inhibitor/control source pairs, four healthy and three SSc.
 
-The study is a separate-assay evaluation lead, not a compatible replacement for the existing decoder tests. The data are non-cEDS. No collagen expression effect or decoder prediction was calculated. E-MTAB-9471 has six scar-fibroblast samples but lacks donor mapping. The inspected scPerturb release has no human dermal-fibroblast study.
+The study is a separate-assay evaluation lead, not a compatible replacement for existing decoder tests. It is non-cEDS. The paper reports NNMT knockdown attenuated TGFβ-induced COL5A1 RNA in four healthy donors. No expression model or decoder prediction was calculated here. E-MTAB-17206 archive metadata list seven inhibitor/control source pairs; the paper reports six donors, leaving one SSc source unresolved. E-MTAB-9471 lacks donor mapping. The inspected scPerturb release has no human dermal-fibroblast study.
 
-No track score changed. Independent critical review is pending. A bounded donor-paired target analysis may be valuable if it remains separate from efficacy claims.
+No track score changed. Independent critical review found an omitted paper result, a donor-count discrepancy, and one assay-description error. The report records all three. A bounded target analysis should wait until sample provenance is reconciled.
