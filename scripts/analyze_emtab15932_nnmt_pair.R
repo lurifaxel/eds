@@ -168,7 +168,8 @@ atomic_write_csv(target_results[, c("gene", "gene_id", "baseMean", "log2FoldChan
 atomic_write_csv(normalized_table, file.path(output_dir, "normalized-target-counts.csv"))
 atomic_write_csv(donor_effects, file.path(output_dir, "paired-donor-effects.csv"))
 atomic_write_csv(data.frame(sample = colnames(count_matrix), donor = sample_map$donor,
-                            treatment = sample_map$treatment, library_size = colSums(count_matrix),
+                            treatment = sample_map$treatment,
+                            filtered_feature_count_sum = colSums(count_matrix),
                             size_factor = sizeFactors(dds)),
                   file.path(output_dir, "library-qc.csv"))
 writeLines(c(paste("R", getRversion()), paste("Bioconductor", BiocManager::version()),

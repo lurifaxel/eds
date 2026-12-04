@@ -1,4 +1,4 @@
-"sample","donor","treatment","library_size","size_factor"
+"sample","donor","treatment","filtered_feature_count_sum","size_factor"
 "siCtrl_TGFb_DF1_PVIII_S143291","rep4","siControl",35284738,0.923806012603022
 "siNNMT_TGFb_DF1_PVIII_S143293","rep4","siNNMT",34007720,1.03977771141563
 "siCtrl_TGFb_DF6_PVIII_S143295","rep5","siControl",37184722,0.935486262623386
