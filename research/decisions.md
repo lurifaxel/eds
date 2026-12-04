@@ -369,5 +369,5 @@
 - **Decision:** Preserve the cilengitide arm as a mapped preclinical comparator. Do not rank it as a collagen V restoration candidate or infer human cEDS benefit.
 - **Evidence:** The [mapping audit](gse264169-mapping-audit.md) matches all 12 cilengitide count columns to GEO sample titles and reports directly measured day-14 `Col5a1` and `Col5a2` CPM summaries. Both CKO cilengitide group means are below CKO vehicle means [E140–E141].
 - **Uncertainty:** Four animals per group; bulk wound tissue; no sex metadata; count-row CPM is descriptive; day-19 treatment fields and two raw-count sample identities remain unresolved. The model is acute adult biallelic conditional deletion, not human haploinsufficiency.
-- **Methods:** No treatment contrast or statistical model was fit. No priority score or candidate status changed. The conclusions require independent critical review.
-- **Next action:** Complete independent review, update issue #1, and retain the unresolved sample limitations in the inventory.
+- **Methods:** No treatment contrast or statistical model was fit. No priority score or candidate status changed. A separate AI critical review found no material scientific or computational errors; qualified specialist review remains pending.
+- **Next action:** Close the bounded public mapping audit in issue #1 with the two unresolved identities and day-19 fields retained as explicit exclusions.

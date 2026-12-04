@@ -42,13 +42,9 @@ The day-19 count columns match the GEO titles `2a_WT_D19` through `2c_CKO_D19`. 
 
 The `GSE264169_cil_rnaseq2.txt.gz` file has 22,831 unique gene-symbol rows and 12 sample columns. Every count-column label matches one GEO sample title exactly. The groups are four WT vehicle, four CKO vehicle, and four CKO cilengitide samples. GEO Sample records omit the cilengitide time field; the paper and Series design identify day 14. The public sample records do not give sex for these RNA-seq animals.
 
-The 23-column file has 21 title matches after punctuation normalization. The two remaining columns are `CKO1-f_D14` and `CKO2-g_D14`; candidate GEO records are `CKO_f_D14` and `CKO_g_D14`. Their group assignment is clear, but individual identities remain provisional. Three fibroblast-transfer titles match the day-14 count columns. GEO labels them only as wounded, while the primary paper independently identifies a three-replicate CKO plus wild-type fibroblast arm. This resolves the treatment group, not the GEO field conflict.
-
-Three day-19 CKO columns match their GEO titles, but GEO says they received wild-type fibroblasts. The paper describes day-14 harvest for its fibroblast-transfer RNA-seq. I retain the day-19 treatment assignment as unresolved and exclude it from analysis.
-
 ## Descriptive target-gene summary
 
-The [reproducible script](../scripts/summarize_gse264169_cilengitide_targets.py) validates both input hashes, exact count-title matches, group labels, target presence, and count-table dimensions. It calculates CPM as each gene count divided by that sample's sum across the 22,831 supplied gene rows, multiplied by one million. The [saved summary](gse264169-cilengitide-target-cpm.json) preserves full precision and per-group summaries.
+The [reproducible script](../scripts/summarize_gse264169_cilengitide_targets.py) validates both input hashes, exact one-to-one count-title matches, group labels, target presence, and count-table dimensions. The [saved summary](gse264169-cilengitide-target-cpm.json) preserves the count-column, GSM, and GEO-characteristic mapping. CPM is each target count divided by its sample sum across the 22,831 supplied gene rows, multiplied by one million.
 
 | Mouse gene | WT vehicle mean CPM | CKO vehicle mean CPM | CKO + cilengitide mean CPM | Cilengitide / vehicle mean-CPM ratio |
 |---|---:|---:|---:|---:|
