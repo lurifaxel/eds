@@ -54,7 +54,7 @@ Issue [#96](https://github.com/lurifaxel/eds/issues/96) extends the GSE253089 au
 
 The [lab-review checklist for #104](research/lab-review-checklist.md) maps current model, provenance, protein, assembly, matrix, and function evidence to questions for a qualified laboratory. Independent AI review found no material error. This desk work does not satisfy #36 prerequisites or alter its Blocked status. Issue #38 remains blocked as well.
 
-The [#105 interpretation table](research/restoration-compensation-interpretation.md) separates added protein, endogenous restoration, and endpoint-specific compensation. It distinguishes missing measurements from qualified null results. Draft review is pending. Issues #36 and #38 remain blocked.
+The [#105 interpretation table](research/restoration-compensation-interpretation.md) separates added protein, endogenous restoration, and endpoint-specific compensation. Independent AI review prompted a clarification between unmeasured and qualified-null collagen V results. Issues #36 and #38 remain blocked.
 
 ## Collaboration and resource access
 
@@ -281,7 +281,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), [#103](https://github.com/lurifaxel/eds/issues/103), and [#104](https://github.com/lurifaxel/eds/issues/104) are complete. Issue [#105](https://github.com/lurifaxel/eds/issues/105) is in review. Issues #36 and #38 remain blocked on external prerequisites.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), [#103](https://github.com/lurifaxel/eds/issues/103), [#104](https://github.com/lurifaxel/eds/issues/104), and [#105](https://github.com/lurifaxel/eds/issues/105) are complete. Issues #36 and #38 remain blocked on external prerequisites.
 
 The P0 queue is empty. Open P1 tasks depend on human access, hardware access, or fresh compatible data. Open P2 issue #3 remains blocked by perfect case-date confounding in GSE117680. Resume when those dependencies change. Avoid repeating blocked searches.
 
