@@ -312,3 +312,13 @@
 - **Priority effect:** No track scores or issue priorities change. No new issue was created because remaining work repeats completed audits or depends on unavailable resources.
 - **Resume triggers:** Human-access responses for #70 and #71; qualified cells, assays, resources, or specialist review for #36–#38; new cis-regulatory data for #74; or an identifiable dataset for #3.
 - **Review:** No scientific claim changed in this queue reassessment. Existing blockers remain as recorded in GitHub.
+
+## D033: Record the new Col5a1 haploinsufficient bone study without changing priorities, 2026-12-04
+
+- **Decision:** Add the 2026 mouse bone study as a limited negative finding. Do not change T01–T05 priorities or create a treatment hypothesis from it.
+- **Evidence:** The publisher abstract reports no detected differences across tested bone measures in Col5a1+/− and wild-type mice at 8 weeks and 6 months in both sexes, with minimal tibial bulk RNA-seq changes in 8-week-old males [E134].
+- **Rationale:** The result challenges assumptions that Col5a1 haploinsufficiency necessarily causes a primary bone phenotype in mice. It does not challenge skin, tendon, or wound phenotypes and does not establish equivalence or human fracture risk.
+- **Limitations:** Only the abstract and one-page supplement were accessed. Statistical precision, exact sample sizes, full methods, and RNA-seq data availability were not verified. No analysis or clinical inference was performed.
+- **Priority effect:** None. No candidate advances and no issue was created because no public RNA-seq accession was identified in the sources checked and no treatment-relevant follow-up emerged.
+- **Next action:** Reassess only if the RNA-seq becomes publicly available or genotype-confirmed human bone outcome data create a consequential research question.
+- **Review:** Independent AI review confirmed the abstract-level claim and null interpretation. The reviewer did not inspect the supplement or full text; exact methods and data availability remain unverified. No laboratory work, purchase, or outreach occurred.
