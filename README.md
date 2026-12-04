@@ -48,3 +48,5 @@ Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_gse167128_pool_sensi
 ## Reproduce the E-MTAB-15932 NNMT paired analysis
 
 Download the processed count matrix and SDRF from the official [BioStudies record](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-15932) into `data/arrayexpress/E-MTAB-15932/`. Expected SHA-256 values are recorded in [the analysis report](research/emtab15932-nnmt-paired-response.md). Use R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_emtab15932_nnmt_pair.R`. The script verifies source hashes and donor pairing. It fits one donor-blocked contrast and caches the model and contrast. This non-cEDS RNA result does not establish collagen V protein or function.
+
+Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_emtab15932_nnmt_interaction.R` to test the TGF-β-by-siRNA interaction using all four matched conditions per donor. See the [interaction report](research/emtab15932-nnmt-interaction.md). This is one interaction contrast; it does not refit the TGF-only analysis.
