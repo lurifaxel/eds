@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-03. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-04. Bootstrap research is exploratory and has not produced treatment recommendations.
 
 ## Completed
 
@@ -207,11 +207,15 @@ The GSE167128 singleton guard passed a focused R check. Seven single-replicate c
 
 ## Research loop handover
 
-No unblocked operational issue remains after #79. Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding.
+Issue [#81](https://github.com/lurifaxel/eds/issues/81) is undergoing independent review after a bounded oracle reconstruction. A deterministic intervention-grouped split is locked in `research/gse167128-results/gse167128_decoder_split.csv`. It contains 55 eligible conditions and 156 wells, split into 37 training, 7 validation, and 11 test conditions. The source manifest SHA-256 is recorded per row.
 
-Issues #1 and #2 are parked historical audits. Resume them only when new records or a concrete analysis need changes their value. Do not repeat their broad searches.
+Ensembl GRCh37 release 116 resolved all 63,677 assay identifiers. The reproducible [mapping](research/gse167128-results/ensembl-grch37-release116.csv.gz) and provenance sidecar identify 20,452 unambiguous protein-coding symbols. Of those, 17,403 overlap the pinned Tahoe control profile; COL5A1 and COL5A2 are included. The source annotation release is unknown, and 87 ambiguous symbols are excluded.
 
-Resume the highest-priority blocked issue when its documented trigger changes. A CellGemma benchmark also requires a matched decoder, adequate compute, and verifiable perturbation overlap. No new issue was justified during this bounded reassessment.
+The official decoder recipe and preprocessing are documented in the [decoder protocol](research/gse167128-decoder-protocol.md). Existing DESeq2 models and 55 primary contrasts were reused from cache; no contrasts were refit. Training-only normalization and global mean shift produced 25,897 mapped oracle token instances over 46 conditions. The decoder and baselines are saved with predictions, metrics, and checksums. On the 11-condition test set, its Pearson was 0.2001 and RMSE 0.3277, compared with 0.1972 and 0.3281 for mean shift. Rank-to-effect and ridge scored materially better. The predeclared rule versus mean shift passed narrowly, but this oracle result does not support #82's end-to-end benchmark because simpler baselines outperform it. The split cannot measure transfer to a new run, donor, or cell model. Seven singleton conditions were excluded before fitting; treatment identifiers are intersected with normalized model columns, preventing invalid indexing.
+
+No analysis process is currently running. The last decoder evaluation completed in 1.14 seconds, reused its saved checkpoint, and peaked at 368 MB RSS. The original model-fit runtime is not recorded separately. Cached DESeq2 models, contrasts, and per-run progress checkpoints remain available for recovery. Independent critical review reproduced test Pearson and RMSE and found no material method or leakage issue. It noted that editing the R analysis script changes the cache key and can trigger refitting. Qualified human review remains pending.
+
+Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74 remains blocked, and #3 remains blocked by case-date confounding. Issues #1 and #2 are parked historical audits; resume them only when new records or a concrete analysis need changes their value.
 
 ## New cEDS-model bone study
 
