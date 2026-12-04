@@ -277,7 +277,7 @@ No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke
 
 ## Current operational queue
 
-Issue [#95](https://github.com/lurifaxel/eds/issues/95) remains blocked on #84's authorized hardware check. Issue [#96](https://github.com/lurifaxel/eds/issues/96) remains a P2 provenance task with review pending. Issue [#97](https://github.com/lurifaxel/eds/issues/97) is complete and closed. Issue [#98](https://github.com/lurifaxel/eds/issues/98) is the current unblocked task.
+Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#97](https://github.com/lurifaxel/eds/issues/97), and [#98](https://github.com/lurifaxel/eds/issues/98) are complete. Issue [#99](https://github.com/lurifaxel/eds/issues/99) is the current unblocked P2 task. Issues #84, #87, and #95 remain blocked.
 
 ## Current computational execution check
 
