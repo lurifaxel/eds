@@ -9,17 +9,19 @@ import hashlib
 import json
 import os
 import platform
+import sys
 import time
 from pathlib import Path
 
 import numpy as np
 import torch
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 from scripts.statistical_gse167128_decoder import sha256_file
 from scripts.train_gse167128_decoder import ExpressionDecoder
 
 
-ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "research/gse167128-results/gse167128_decoder_preprocessing.npz"
 DEFAULT_REFERENCE_DIR = ROOT / "research/gse167128-results/decoder"
 DEFAULT_OUTPUT_DIR = ROOT / "research/gse167128-results/decoder-ablation"
@@ -109,11 +111,27 @@ def metric_summary(rows: list[dict]) -> dict:
 def load_inputs(data_path: Path, reference_dir: Path) -> tuple[dict, list[str], list[tuple[str, str]], list[str], dict]:
     input_hash = sha256_file(data_path)
     with np.load(data_path, allow_pickle=False) as archive:
-        data = {key: archive[key].copy() for key in (
-            "genes", "condition_runs", "condition_names", "condition_splits", "features",
-            "instance_baselines", "instance_target_deltas", "instance_gene_indices",
-            "instance_condition_indices", "treatment_profiles", "control_profiles", "condition_baselines",
-        )}
+        source_splits = archive["condition_splits"].tolist()
+        source_condition_indices = np.flatnonzero(np.isin(source_splits, ("train", "validation")))
+        source_to_retained = np.full(len(source_splits), -1, dtype=np.int32)
+        source_to_retained[source_condition_indices] = np.arange(len(source_condition_indices))
+        source_instance_conditions = archive["instance_condition_indices"]
+        source_instance_splits = np.asarray(source_splits)[source_instance_conditions]
+        retained_instance_mask = np.isin(source_instance_splits, ("train", "validation"))
+        data = {
+            "genes": archive["genes"].copy(),
+            "condition_runs": archive["condition_runs"][source_condition_indices].copy(),
+            "condition_names": archive["condition_names"][source_condition_indices].copy(),
+            "condition_splits": np.asarray(source_splits)[source_condition_indices],
+            "features": archive["features"][retained_instance_mask].copy(),
+            "instance_baselines": archive["instance_baselines"][retained_instance_mask].copy(),
+            "instance_target_deltas": archive["instance_target_deltas"][retained_instance_mask].copy(),
+            "instance_gene_indices": archive["instance_gene_indices"][retained_instance_mask].copy(),
+            "instance_condition_indices": source_to_retained[source_instance_conditions[retained_instance_mask]],
+            "treatment_profiles": archive["treatment_profiles"][source_condition_indices].copy(),
+            "control_profiles": archive["control_profiles"][source_condition_indices].copy(),
+            "condition_baselines": archive["condition_baselines"][source_condition_indices].copy(),
+        }
     genes = data["genes"].tolist()
     splits = data["condition_splits"].tolist()
     condition_keys = list(zip(data["condition_runs"].tolist(), data["condition_names"].tolist()))
@@ -139,6 +157,7 @@ def load_inputs(data_path: Path, reference_dir: Path) -> tuple[dict, list[str], 
         "reference_checkpoint_sha256": artifacts["model"]["sha256"],
         "reference_predictions_path": str(ROOT / artifacts["predictions"]["path"]),
         "reference_predictions_sha256": artifacts["predictions"]["sha256"],
+        "source_condition_indices": source_condition_indices.tolist(),
         "train_mask": train_mask,
         "validation_mask": validation_mask,
         "instance_splits": instance_splits,
@@ -262,8 +281,12 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
     baseline_rows = [per_condition]
     predictions = np.load(provenance["reference_predictions_path"], allow_pickle=False)
     validation_idx = np.asarray([label == "validation" for label in splits])
+    validation_indices = np.flatnonzero(np.asarray(splits) == "validation")
+    validation_source_indices = np.asarray(provenance["source_condition_indices"])[validation_indices]
     for method, key in (("rank_to_effect", "rank_to_effect_deltas"), ("ridge", "ridge_deltas")):
-        baseline_rows.append(profile_results(data, predictions[key], method, splits, condition_keys, genes))
+        delta = np.zeros_like(data["condition_baselines"])
+        delta[validation_indices] = predictions[key][validation_source_indices]
+        baseline_rows.append(profile_results(data, delta, method, splits, condition_keys, genes))
 
     for variant in VARIANTS:
         for seed in SEEDS:
@@ -329,7 +352,8 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
         "validation_conditions": int(sum(split == "validation" for split in splits)),
         "train_instances": int(provenance["train_mask"].sum()),
         "validation_instances": int(provenance["validation_mask"].sum()),
-        "test_data_used": False,
+        "test_outcomes_used_for_fitting_or_metrics": False,
+        "partition_access": "Only train and validation rows are retained for downstream calculations. The source NPZ stores all partitions together.",
         "variants": list(VARIANTS),
         "seeds": list(SEEDS),
         "baseline_validation": baseline_summaries,
