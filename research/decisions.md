@@ -446,3 +446,12 @@
 - **Limitations:** Four healthy-labeled donors from one non-cEDS study; public disease fields are blank. The data are RNA-only and do not establish target engagement, protein, matrix function, or patient benefit. The unresolved SSc count discrepancy does not affect the selected healthy subset.
 - **Review and priority:** Independent AI critical review found no material error. Qualified human specialist review remains pending. No score or priority changed.
 - **Next action:** Close issue #102. Do not infer functional rescue or disease modification.
+
+## D047: Do not fit DESeq2 to incomplete RSEM gene estimates, 2026-12-04
+
+- **Decision:** Preserve GSE317322 as a directly measured but currently non-inferential resource. Do not fit the planned DESeq2 contrast from the merged gene matrix [E153].
+- **Evidence:** GEO labels the matrix as RSEM STAR gene quantification. It contains fractional estimates and no sample-specific transcript estimates or effective lengths. The inspected Bioconductor guidance recommends tximport for RSEM-derived gene-level inference.
+- **Rationale:** Rounding estimates or reconstructing length offsets would alter the prespecified method or require unsupported assumptions. The alternative requires processing about 55 GB of raw reads for three samples per group from one cell line.
+- **Limitations:** No effect direction or null result was estimated. This no-go is not evidence that II559 has no COL5A1 or COL5A2 response.
+- **Review and priority:** Independent critical review is pending. No track score or intervention priority changed. No human-access request was made.
+- **Next action:** Close issue #103 as a documented data-feasibility result. Reassess only if compatible transcript-level quantification becomes available or the resource becomes decision-critical.
