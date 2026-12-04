@@ -54,3 +54,7 @@ Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_emtab15932_nnmt_inte
 ## Reproduce the E-MTAB-17206 NNMT inhibitor analysis
 
 Download the processed count matrix and SDRF from the official [BioStudies record](https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-17206) into `data/arrayexpress/E-MTAB-17206/`. Run `R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_emtab17206_nnmt_inhibitor.R` with R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. The script verifies source hashes and four healthy source-labeled pairs. It fits one donor-blocked inhibitor-versus-control contrast and caches the model and contrast. See the [analysis report](research/emtab17206-nnmt-inhibitor-response.md). This is non-cEDS RNA evidence, not evidence of functional collagen V or treatment efficacy.
+
+## Audit the GSE317322 II559 dataset
+
+Download the GEO SOFT family file and processed count matrix into `data/geo/GSE317322/`. Run `python3 scripts/audit_gse317322_feasibility.py`. The audit verifies the nine-sample map, direct collagen genes, source hashes, and fractional RSEM values. See the [feasibility report](research/gse317322-ii559-feasibility.md). No inferential contrast was run because transcript-level RSEM estimates and effective lengths are absent.
