@@ -18,6 +18,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL_ID = "google/cellgemma-e4b"
 MODEL_REVISION = "6212145e0131d3744171739ea5232afc6aaa7c76"
+MAX_NEW_TOKENS = 128
+MAX_MPS_BYTES = 14 * 1024**3
 PROMPT_INSTRUCTION = (
     "Examine how the single-cell sample, captured in 'Source:', responds"
     " transcriptionally to the perturbation under the stated experimental"
@@ -79,8 +81,8 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("research/cellgemma-smoke-result.json"))
     parser.add_argument("--max-new-tokens", type=int, default=50)
     args = parser.parse_args()
-    if not 1 <= args.max_new_tokens <= 50:
-        parser.error("The smoke run is capped at 50 generated tokens.")
+    if not 1 <= args.max_new_tokens <= MAX_NEW_TOKENS:
+        parser.error(f"The smoke run is capped at {MAX_NEW_TOKENS} generated tokens.")
     if not torch.backends.mps.is_available():
         raise RuntimeError("Apple MPS is unavailable; this run requires MPS.")
 
@@ -99,6 +101,9 @@ def main():
         quantization_config=quantization, local_files_only=True,
     ).eval()
     load_seconds = time.perf_counter() - load_start
+    mps_after_load = int(torch.mps.driver_allocated_memory())
+    if mps_after_load > MAX_MPS_BYTES:
+        raise MemoryError(f"Model load exceeded 14 GiB MPS allocation ({mps_after_load} bytes)")
 
     controls = load_json(MODEL_ID, MODEL_REVISION, "controls_sample.json", cache_dir)
     mean_deltas = load_json(
@@ -143,9 +148,12 @@ def main():
             eos_token_id=[tokenizer.eos_token_id, eos_turn_id],
         )
     generation_seconds = time.perf_counter() - generation_start
-    response = tokenizer.decode(
-        outputs[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True,
-    ).strip()
+    generated_ids = outputs[0, inputs["input_ids"].shape[1]:]
+    response = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
+    truncated = (
+        len(generated_ids) >= args.max_new_tokens
+        and int(generated_ids[-1]) not in {tokenizer.eos_token_id, eos_turn_id}
+    )
 
     gene_to_index = {gene: index for index, gene in enumerate(genes)}
     signed, up, down = parse_response(response, gene_to_index)
@@ -169,9 +177,12 @@ def main():
         residual[indices] = deltas
     predicted_expression = baseline + residual
     expression_delta = predicted_expression - control_expression
+    mps_after_generation = int(torch.mps.driver_allocated_memory())
     memory = {
         "peak_process_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,
-        "mps_driver_allocated_after_generation_bytes": torch.mps.driver_allocated_memory(),
+        "mps_driver_allocated_after_model_load_bytes": mps_after_load,
+        "mps_driver_allocated_after_generation_bytes": mps_after_generation,
+        "mps_allocation_limit_bytes": MAX_MPS_BYTES,
     }
     result = {
         "model_id": MODEL_ID,
@@ -188,6 +199,10 @@ def main():
         "max_new_tokens": args.max_new_tokens,
         "prompt_tokens": int(inputs["input_ids"].shape[1]),
         "generated_tokens": int(outputs.shape[1] - inputs["input_ids"].shape[1]),
+        "truncated": bool(truncated),
+        "seed": 0,
+        "do_sample": True,
+        "temperature": 0.7,
         "generation_seconds": generation_seconds,
         "model_load_seconds": load_seconds,
         "total_seconds": time.perf_counter() - total_start,
@@ -199,7 +214,7 @@ def main():
         "collagen_v": {
             gene: {
                 "mean_global_baseline_delta_log1p_normalized_expression": float(mean_deltas[gene]),
-                "signed_residual_token_in_50_token_output": gene in up or gene in down,
+                f"signed_residual_token_in_{args.max_new_tokens}_token_output": gene in up or gene in down,
                 "reconstructed_expression_delta_from_control": float(
                     expression_delta[gene_to_index[gene]]
                 ),
@@ -219,6 +234,8 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
+    if mps_after_generation > MAX_MPS_BYTES:
+        raise MemoryError(f"Generation exceeded 14 GiB MPS allocation ({mps_after_generation} bytes)")
 
 
 if __name__ == "__main__":

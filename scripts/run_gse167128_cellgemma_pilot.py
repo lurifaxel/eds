@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_ID = "google/cellgemma-e4b"
 MODEL_REVISION = "6212145e0131d3744171739ea5232afc6aaa7c76"
 MAX_NEW_TOKENS = 50
+MAX_ALLOWED_NEW_TOKENS = 128
 SEED = 0
 TEMPERATURE = 0.7
 MAX_WALL_SECONDS = 900
@@ -35,6 +37,7 @@ DECODER = ROOT / "research/gse167128-results/decoder/gse167128_statistical_decod
 DECODER_METADATA = DECODER.with_suffix(".json")
 COMPOUNDS = ROOT / "research/gse167128-cellgemma-pilot-compounds.json"
 OUTPUT_DIR = ROOT / "research/gse167128-results/cellgemma-pilot"
+PROTOCOL_PATH = ROOT / "research/gse167128-cellgemma-pilot-protocol.md"
 PREDECLARED = {
     ("RNAtagTest4", "d13"),
     ("RNAtagTest5", "d37"),
@@ -137,9 +140,9 @@ def _write_npz_atomic(path: Path, **arrays) -> None:
     os.replace(temporary, path)
 
 
-def _case_paths(run: str, condition: str) -> tuple[Path, Path]:
+def _case_paths(run: str, condition: str, output_dir: Path = OUTPUT_DIR) -> tuple[Path, Path]:
     safe = f"{run}_{condition}"
-    return OUTPUT_DIR / f"{safe}.json", OUTPUT_DIR / f"{safe}.npz"
+    return output_dir / f"{safe}.json", output_dir / f"{safe}.npz"
 
 
 def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
@@ -148,7 +151,16 @@ def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
     return float(np.corrcoef(left, right)[0, 1])
 
 
-def run() -> dict:
+def run(
+    max_new_tokens: int = MAX_NEW_TOKENS,
+    output_dir: Path = OUTPUT_DIR,
+    protocol_path: Path = PROTOCOL_PATH,
+) -> dict:
+    if not 1 <= max_new_tokens <= MAX_ALLOWED_NEW_TOKENS:
+        raise ValueError(f"max_new_tokens must be between 1 and {MAX_ALLOWED_NEW_TOKENS}")
+    output_dir = Path(output_dir)
+    protocol_path = Path(protocol_path)
+    output_dir.mkdir(parents=True, exist_ok=True)
     runtime_start = time.perf_counter()
     cpu_start = time.process_time()
     import torch
@@ -206,7 +218,7 @@ def run() -> dict:
         "preprocessing_metadata_sha256": sha256_file(PREPROCESSING_METADATA),
         "preprocessing_code_sha256": sha256_file(ROOT / "scripts/prepare_gse167128_decoder.py"),
         "decoder_metadata_sha256": sha256_file(DECODER_METADATA),
-        "protocol_sha256": sha256_file(ROOT / "research/gse167128-cellgemma-pilot-protocol.md"),
+        "protocol_sha256": sha256_file(protocol_path),
     }
     instruction = (
         "Examine how the baseline expression profile in 'Source:' responds transcriptionally under the stated perturbation and experimental conditions. "
@@ -237,7 +249,7 @@ def run() -> dict:
     package_info = None
     cases = []
     for run_name, condition in selected:
-        case_json, case_npz = _case_paths(run_name, condition)
+        case_json, case_npz = _case_paths(run_name, condition, output_dir)
         prompt_data = prompt_rows[(run_name, condition)]
         expected_hashes = {
             "prompt_sha256": prompt_data["prompt_sha256"],
@@ -299,7 +311,7 @@ def run() -> dict:
             with torch.no_grad():
                 outputs = model.generate(
                     **input_ids,
-                    max_new_tokens=MAX_NEW_TOKENS,
+                    max_new_tokens=max_new_tokens,
                     do_sample=True,
                     temperature=TEMPERATURE,
                     pad_token_id=tokenizer.pad_token_id,
@@ -309,7 +321,7 @@ def run() -> dict:
             generation_seconds = time.perf_counter() - generation_start
             response = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
             truncated = (
-                len(generated_ids) >= MAX_NEW_TOKENS
+                len(generated_ids) >= max_new_tokens
                 and (not len(generated_ids) or int(generated_ids[-1]) not in eos_ids)
             )
             generated_mps = int(torch.mps.driver_allocated_memory())
@@ -337,7 +349,7 @@ def run() -> dict:
                 "model_id": MODEL_ID,
                 "model_revision": MODEL_REVISION,
                 "packages": package_info,
-                "generation": {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": MAX_NEW_TOKENS},
+                "generation": {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": max_new_tokens},
                 "created_utc": datetime.now(timezone.utc).isoformat(),
             }
             _write_json_atomic(case_json, metadata)
@@ -473,11 +485,27 @@ def run() -> dict:
             "RNA reconstruction does not measure functional collagen V or matrix repair.",
         ],
     }
-    _write_json_atomic(OUTPUT_DIR / "gse167128_cellgemma_pilot_metrics.json", report)
+    report["generation_config"] = {
+        "seed": SEED,
+        "do_sample": True,
+        "temperature": TEMPERATURE,
+        "max_new_tokens": max_new_tokens,
+    }
+    report["protocol_sha256"] = sha256_file(protocol_path)
+    _write_json_atomic(output_dir / "gse167128_cellgemma_pilot_metrics.json", report)
     print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] metrics saved", flush=True)
     return report
 
 
-if __name__ == "__main__":
-    result = run()
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
+    args = parser.parse_args()
+    result = run(args.max_new_tokens, args.output_dir, args.protocol)
     print(json.dumps({"conditions": len(result["conditions"]), "summary": result["summary"], "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"], "peak_process_rss_bytes": result["peak_process_rss_bytes"], "mps_driver_allocated_bytes": result["mps_driver_allocated_bytes"]}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
