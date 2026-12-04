@@ -90,6 +90,7 @@ def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
     sidecar_hash = sha256_file(preprocessing_metadata_path) if preprocessing_metadata else None
     code_hash = sha256_file(Path(__file__))
     fit_cli_path = Path(__file__).with_name("fit_gse167128_statistical_decoders.py")
+    fit_cli_hash = sha256_file(fit_cli_path)
     if preprocessing_metadata.get("output_npz_sha256", input_hash) != input_hash:
         raise ValueError("Preprocessing sidecar checksum does not match the NPZ input")
     if output_path.exists() and metadata_path.exists():
@@ -97,6 +98,7 @@ def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
         if (prior.get("method_version") == METHOD_VERSION and prior.get("decoder_code_sha256") == code_hash
                 and prior.get("preprocessing_sha256") == input_hash
                 and prior.get("preprocessing_metadata_sha256") == sidecar_hash
+                and prior.get("fit_cli_sha256") == fit_cli_hash
                 and prior.get("artifact_sha256") == sha256_file(output_path)):
             prior["reused_existing_artifact"] = True
             return prior
@@ -147,7 +149,7 @@ def fit_train_only_artifacts(data_path: Path, output_path: Path) -> dict:
         "mean_delta_global_sha256": hashlib.sha256(mean_delta_global.tobytes()).hexdigest(),
         "method_version": METHOD_VERSION,
         "decoder_code_sha256": code_hash,
-        "fit_cli_sha256": sha256_file(fit_cli_path),
+        "fit_cli_sha256": fit_cli_hash,
         "split_policy": "Fit only instances whose condition belongs to the locked train partition; no validation or test response is used.",
         "training_split_condition_count": split_condition_count,
         "training_condition_count_with_token_instances": len(train_conditions),
