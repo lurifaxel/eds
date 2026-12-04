@@ -363,3 +363,11 @@
 - **Alternatives:** Continue local CPU work for the decoder. Resolve #84 and define scientifically valid holdout criteria before reconsidering CellGemma inference. Confirm data and model terms before any cloud upload.
 - **Review:** Independent critical review is pending. No laboratory, clinical, cloud, or paid action occurred.
 - **Next review:** After owner review, #84 resolution, or a valid held-out benchmark and data-rights assessment. Recheck prices and budget controls before any authorized pilot.
+
+## D038: Reconcile GSE264169 groups without inferential treatment claims, 2026-12-04
+
+- **Decision:** Preserve the cilengitide arm as a mapped preclinical comparator. Do not rank it as a collagen V restoration candidate or infer human cEDS benefit.
+- **Evidence:** The [mapping audit](gse264169-mapping-audit.md) matches all 12 cilengitide count columns to GEO sample titles and reports directly measured day-14 `Col5a1` and `Col5a2` CPM summaries. Both CKO cilengitide group means are below CKO vehicle means [E140–E141].
+- **Uncertainty:** Four animals per group; bulk wound tissue; no sex metadata; count-row CPM is descriptive; day-19 treatment fields and two raw-count sample identities remain unresolved. The model is acute adult biallelic conditional deletion, not human haploinsufficiency.
+- **Methods:** No treatment contrast or statistical model was fit. No priority score or candidate status changed. A separate AI critical review found no material scientific or computational errors; qualified specialist review remains pending.
+- **Next action:** Close the bounded public mapping audit in issue #1 with the two unresolved identities and day-19 fields retained as explicit exclusions.

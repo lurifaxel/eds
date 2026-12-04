@@ -2,6 +2,8 @@
 
 Issue [#1](https://github.com/lurifaxel/eds/issues/1). Checked 2026-12-02. This is a metadata and header audit, not a differential expression analysis.
 
+**Update 2026-12-04:** The focused [GSE264169 mapping audit](gse264169-mapping-audit.md) resolved the day-14 cilengitide arm at group level and added a descriptive target-CPM summary. It does not resolve two individual raw-count identities or the conflicting day-19 transfer fields.
+
 ## Decision: human signature is confounded
 
 GSE117680 has four cEDS arrays and nine controls. All cases were scanned on 2016-06-08. Three controls were scanned on 2012-10-05 and six on 2014-09-02.
