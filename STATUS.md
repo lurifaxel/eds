@@ -212,3 +212,7 @@ No unblocked operational issue remains after #79. Issues #70, #71, and #36–#38
 Issues #1 and #2 are parked historical audits. Resume them only when new records or a concrete analysis need changes their value. Do not repeat their broad searches.
 
 Resume the highest-priority blocked issue when its documented trigger changes. A CellGemma benchmark also requires a matched decoder, adequate compute, and verifiable perturbation overlap. No new issue was justified during this bounded reassessment.
+
+## New cEDS-model bone study
+
+The 2026 Col5a1 haploinsufficient mouse study reports no detected differences in tested bone measures at 8 weeks or 6 months in either sex, and minimal tibial RNA-seq changes in 8-week-old males [E134]. Independent AI review confirmed this abstract-level interpretation but did not inspect the supplement or full text. It does not establish equivalence or human fracture risk. No RNA-seq accession was verified, so no reanalysis was performed. No research priority changed. Revisit only if the transcriptome becomes publicly accessible or genotype-confirmed human bone outcome data provide a decision-relevant lead.
