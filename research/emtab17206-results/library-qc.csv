@@ -1,0 +1,9 @@
+"sample","donor_source_id","treatment","filtered_feature_count_sum","size_factor"
+"WuXi_DF1_72h_HC","DF1_72h_HC","NNMT_inhibitor",3944546,1.00111639093701
+"Ctrl_DF1_72h_HC","DF1_72h_HC","vehicle_control",3858176,0.980057711499818
+"WuXi_DF10_72h_HC","DF10_72h_HC","NNMT_inhibitor",4072042,1.02053413924526
+"Ctrl_DF10_72h_HC","DF10_72h_HC","vehicle_control",3916756,0.97947149022819
+"WuXi_DF19_72h_HC","DF19_72h_HC","NNMT_inhibitor",3658557,0.925838954425103
+"Ctrl_DF19_72h_HC","DF19_72h_HC","vehicle_control",3992942,1.01151750606318
+"WuXi_DF20_72h_HC","DF20_72h_HC","NNMT_inhibitor",4082507,1.04954766551116
+"Ctrl_DF20_72h_HC","DF20_72h_HC","vehicle_control",4198223,1.0748467404625
