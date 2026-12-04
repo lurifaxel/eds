@@ -347,9 +347,9 @@
 ## D036: Stop neural decoder tuning pending independent validation, 2026-12-04
 
 - **Decision:** Preserve the bounded #87 ablation as exploratory. Do not continue hyperparameter tuning or advance the CellGemma benchmark without fresh, compatible held-out data.
-- **Evidence:** Three prespecified decoder settings modestly improved validation metrics over frozen mean-shift, rank-to-effect, and ridge predictions. Each setting used three seeds on seven validation conditions from one non-cEDS donor-derived line.
-- **Uncertainty:** Epoch count, batch size, and overprediction penalty changed in bundled settings. The results cannot attribute improvement to any one factor. Validation reuse and small sample size limit interpretation. COL5A1 has one validation oracle token; COL5A2 has none.
+- **Evidence:** All settings reduced response and panel RMSE against frozen comparators. All exceeded mean-shift Pearson, but only the lowest-penalty setting exceeded rank-to-effect Pearson. Each setting used three seeds on seven validation conditions from one non-cEDS donor-derived line.
+- **Uncertainty:** Epoch count, batch size, and overprediction penalty changed in bundled settings. The results cannot attribute improvement to any one factor. Feature scaling was requested but not tested; further tuning on the reused validation set risks selection bias. COL5A1 has one validation oracle token; COL5A2 has none.
 - **Methods:** The historical reference model and primary analysis remain unchanged. No test outcomes or DESeq2 contrasts were recalculated. The ablation is not a confirmatory or statistical-method replacement.
 - **Priority effect:** No treatment candidate or track score changes. Defer more neural tuning until a fresh, compatible held-out dataset becomes available. The #83 datasets do not currently supply cEDS samples or donor-held-out confirmation.
-- **Review:** Independent critical review is pending. Qualified human review remains necessary for validated scientific claims.
+- **Review:** Independent critical review requested accurate Pearson comparisons, an explicit feature-scaling limitation, and stronger checkpoint provenance. These changes are implemented and await reviewer confirmation. Qualified human review remains necessary for validated scientific claims.
 - **Next action:** Complete independent review and record it on issue #87 before integrating the report.

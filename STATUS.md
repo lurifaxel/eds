@@ -239,13 +239,13 @@ The exploratory results are in [the pilot report](research/gse167128-cellgemma-p
 
 The [bounded validation-only ablation](research/gse167128-decoder-ablation.md) completed three prespecified decoder settings across three seeds. It reused the reference checkpoint and frozen baseline predictions. Training used 37 conditions; evaluation used seven validation conditions. No test outcomes were evaluated.
 
-All three settings modestly improved validation response RMSE, Pearson correlation, and panel RMSE over frozen simple comparators. The ablation changes epochs, batch size, and penalty in bundled settings, so it cannot identify which factor drove the change. Seven validation conditions from one non-cEDS donor-derived line cannot confirm generalization. COL5A1 had one validation oracle token; COL5A2 had none. No treatment inference follows.
+All three settings reduced validation response RMSE and panel RMSE against frozen comparators. All exceeded mean-shift Pearson, but the first two remained below rank-to-effect Pearson. Only the lowest-penalty setting modestly exceeded all comparator Pearson values. The ablation changes epochs, batch size, and penalty in bundled settings, so it cannot identify which factor drove the change. The requested feature-scaling comparison was not run; that gate remains unmet because the seven-condition validation set is already reused. Seven conditions from one non-cEDS donor-derived line cannot confirm generalization. COL5A1 had one validation oracle token; COL5A2 had none. No treatment inference follows.
 
-The first fitting pass took 2.606 seconds wall and 2.47 CPU seconds, with 360.6 MB peak RSS. Nine checkpoints, histories, predictions, and metrics are persisted. A later resume check took 0.672 seconds and reused all models. No EDS analysis process is active.
+The final fitting pass took 4.079 seconds wall and 2.586 CPU seconds, with 360.6 MB peak RSS. Nine checkpoints, histories, predictions, and metrics are persisted. A later resume check took 0.570 seconds and reused all models. No EDS analysis process is active.
 
 The singleton check found no invalid normalized-matrix indexing. Both GSE167128 scripts use `drop = FALSE` for model construction, exclude conditions with fewer than two qualified treatment replicates from contrasts, and retain seven singleton conditions as unevaluable. Existing DESeq2 caches were preserved and no contrast was recalculated.
 
-Independent critical review is pending. Do not continue decoder tuning until a fresh compatible holdout is available. The reviewed #83 datasets do not provide cEDS samples or donor-held-out confirmation.
+Independent critical review requested comparison and provenance corrections. The report now describes the Pearson comparison accurately, marks the feature-scaling gate unmet, and validates checkpoints against model code and runtime hashes. A safe-load resume check reused all nine models. Review of these corrections remains pending. Do not continue decoder tuning until a fresh compatible holdout is available. The reviewed #83 datasets do not provide cEDS samples or donor-held-out confirmation.
 
 ## CellGemma token information loss: issue #88
 

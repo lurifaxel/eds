@@ -47,6 +47,23 @@ def atomic_json(path: Path, value: dict) -> None:
     os.replace(temporary, path)
 
 
+def checkpoint_provenance(input_hash: str, code_hash: str) -> dict:
+    return {
+        "input_sha256": input_hash,
+        "analysis_code_sha256": code_hash,
+        "model_code_sha256": sha256_file(ROOT / "scripts/train_gse167128_decoder.py"),
+        "python_version": platform.python_version(),
+        "numpy_version": np.__version__,
+        "torch_version": str(torch.__version__),
+        "requirements_sha256": sha256_file(ROOT / "requirements-gse167128-neural.txt"),
+        "python_version_pin_sha256": sha256_file(ROOT / ".python-version"),
+    }
+
+
+def checkpoint_matches_provenance(state: dict, expected: dict) -> bool:
+    return state.get("checkpoint_provenance") == expected
+
+
 def log_event(path: Path, message: str) -> None:
     line = json.dumps({"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "message": message})
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -174,7 +191,7 @@ def load_inputs(data_path: Path, reference_dir: Path) -> tuple[dict, list[str], 
 
 
 def fit_variant(data: dict, provenance: dict, output_dir: Path, variant: dict, seed: int,
-                code_hash: str, log_path: Path) -> tuple[ExpressionDecoder, list[dict]]:
+                code_hash: str, fit_provenance: dict, log_path: Path) -> tuple[ExpressionDecoder, list[dict]]:
     checkpoint_path = output_dir / "checkpoints" / f"{variant['name']}_seed{seed}.pt"
     torch.manual_seed(seed)
     torch.set_num_threads(1)
@@ -188,6 +205,7 @@ def fit_variant(data: dict, provenance: dict, output_dir: Path, variant: dict, s
         state = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
         if (state.get("input_sha256") != provenance["input_sha256"]
                 or state.get("code_sha256") != code_hash
+                or not checkpoint_matches_provenance(state, fit_provenance)
                 or state.get("variant") != variant or state.get("seed") != seed):
             raise ValueError(f"Checkpoint provenance mismatch: {checkpoint_path}")
         model.load_state_dict(state["model_state"])
@@ -243,6 +261,7 @@ def fit_variant(data: dict, provenance: dict, output_dir: Path, variant: dict, s
         state = {
             "input_sha256": provenance["input_sha256"],
             "code_sha256": code_hash,
+            "checkpoint_provenance": fit_provenance,
             "variant": variant,
             "seed": seed,
             "completed_epoch": epoch + 1,
@@ -279,6 +298,7 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
     cpu_started = time.process_time()
     code_hash = sha256_file(Path(__file__))
     data, genes, condition_keys, splits, provenance = load_inputs(data_path, reference_dir)
+    fit_provenance = checkpoint_provenance(provenance["input_sha256"], code_hash)
     output_dir.mkdir(parents=True, exist_ok=True)
     log_path = output_dir / "training.log.jsonl"
     log_event(log_path, f"run start input_sha256={provenance['input_sha256']} code_sha256={code_hash} train and validation only")
@@ -304,7 +324,9 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
 
     for variant in VARIANTS:
         for seed in SEEDS:
-            model, history = fit_variant(data, provenance, output_dir, variant, seed, code_hash, log_path)
+            model, history = fit_variant(
+                data, provenance, output_dir, variant, seed, code_hash, fit_provenance, log_path
+            )
             deltas = validation_deltas(data, provenance, model)
             method = f"{variant['name']}_seed{seed}"
             rows = profile_results(data, deltas, method, splits, condition_keys, genes)
@@ -318,10 +340,16 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
                 "history": history,
                 "metrics": metric_summary(rows),
                 "checkpoint_sha256": sha256_file(checkpoint),
+                "checkpoint_provenance": fit_provenance,
             }
             all_runs.append(record)
             baseline_rows.append(rows)
-            atomic_json(output_dir / "completed_runs.json", {"runs": all_runs, "input_sha256": provenance["input_sha256"], "analysis_code_sha256": code_hash})
+            atomic_json(output_dir / "completed_runs.json", {
+                "runs": all_runs,
+                "input_sha256": provenance["input_sha256"],
+                "analysis_code_sha256": code_hash,
+                "checkpoint_provenance": fit_provenance,
+            })
             log_event(log_path, f"completed variant={variant['name']} seed={seed} validation_rmse={record['metrics']['mean_delta_rmse']:.7g}")
 
     baseline_summaries = {name: metric_summary(rows) for name, rows in zip(("mean_shift", "rank_to_effect", "ridge"), baseline_rows)}
@@ -355,6 +383,7 @@ def run(data_path: Path, reference_dir: Path, output_dir: Path) -> dict:
         "status": "exploratory train-validation ablation; test conditions not evaluated",
         "input_sha256": provenance["input_sha256"],
         "analysis_code_sha256": code_hash,
+        "checkpoint_provenance": fit_provenance,
         "reference_checkpoint_sha256": provenance["reference_checkpoint_sha256"],
         "reference_predictions_sha256": provenance["reference_predictions_sha256"],
         "neural_requirements_sha256": sha256_file(ROOT / "requirements-gse167128-neural.txt"),

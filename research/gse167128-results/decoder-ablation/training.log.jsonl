@@ -156,3 +156,300 @@
 {"utc": "2026-12-04T08:08:05Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261205 validation_rmse=0.2710345"}
 {"utc": "2026-12-04T08:08:05Z", "message": "resume variant=epochs10_batch512_alpha1 seed=20261206 completed_epoch=10"}
 {"utc": "2026-12-04T08:08:05Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261206 validation_rmse=0.2710387"}
+{"utc": "2026-12-04T08:20:47Z", "message": "run start input_sha256=4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6 code_sha256=53506190a32b5da1eceab602bea4082c53786f4e7f28d4b3146c1b05433b9825 train and validation only"}
+{"utc": "2026-12-04T08:20:49Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261204 epochs=20"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=1 train_loss=0.6754597 validation_loss=0.3332342"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=2 train_loss=0.6624243 validation_loss=0.3236363"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=3 train_loss=0.6433013 validation_loss=0.3097489"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=4 train_loss=0.6166763 validation_loss=0.2905033"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=5 train_loss=0.5807871 validation_loss=0.2668838"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=6 train_loss=0.5369992 validation_loss=0.2443386"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=7 train_loss=0.4895179 validation_loss=0.2348477"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=8 train_loss=0.4500383 validation_loss=0.257568"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=9 train_loss=0.412778 validation_loss=0.2478286"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=10 train_loss=0.3730854 validation_loss=0.202722"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=11 train_loss=0.3355809 validation_loss=0.1781841"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=12 train_loss=0.3003346 validation_loss=0.164234"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=13 train_loss=0.2699871 validation_loss=0.1524721"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=14 train_loss=0.2450791 validation_loss=0.143101"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=15 train_loss=0.2233502 validation_loss=0.1389679"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=16 train_loss=0.2048285 validation_loss=0.1323324"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=17 train_loss=0.1874413 validation_loss=0.1256726"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=18 train_loss=0.1745589 validation_loss=0.1173548"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=19 train_loss=0.1606244 validation_loss=0.1144556"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=20 train_loss=0.1510425 validation_loss=0.1085091"}
+{"utc": "2026-12-04T08:20:49Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261204 validation_rmse=0.2721007"}
+{"utc": "2026-12-04T08:20:49Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261205 epochs=20"}
+{"utc": "2026-12-04T08:20:49Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=1 train_loss=0.6567127 validation_loss=0.3350235"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=2 train_loss=0.6249281 validation_loss=0.311639"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=3 train_loss=0.5801528 validation_loss=0.2833567"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=4 train_loss=0.528651 validation_loss=0.2535787"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=5 train_loss=0.4764669 validation_loss=0.2258561"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=6 train_loss=0.4254747 validation_loss=0.2033622"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=7 train_loss=0.3842092 validation_loss=0.2012658"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=8 train_loss=0.3535236 validation_loss=0.2113063"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=9 train_loss=0.3212034 validation_loss=0.1949684"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=10 train_loss=0.2886118 validation_loss=0.1698173"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=11 train_loss=0.2587459 validation_loss=0.1524263"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=12 train_loss=0.2321457 validation_loss=0.1451548"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=13 train_loss=0.2108797 validation_loss=0.1427111"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=14 train_loss=0.1938574 validation_loss=0.1335167"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=15 train_loss=0.1812953 validation_loss=0.1225249"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=16 train_loss=0.1717225 validation_loss=0.1171238"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=17 train_loss=0.1621519 validation_loss=0.1151426"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=18 train_loss=0.1536584 validation_loss=0.1108268"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=19 train_loss=0.1464398 validation_loss=0.1075308"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=20 train_loss=0.1399052 validation_loss=0.1032922"}
+{"utc": "2026-12-04T08:20:50Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261205 validation_rmse=0.2719367"}
+{"utc": "2026-12-04T08:20:50Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261206 epochs=20"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=1 train_loss=0.6967427 validation_loss=0.3446487"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=2 train_loss=0.6683106 validation_loss=0.3287645"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=3 train_loss=0.6442336 validation_loss=0.3113719"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=4 train_loss=0.6115028 validation_loss=0.2878002"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=5 train_loss=0.5682181 validation_loss=0.2601873"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=6 train_loss=0.5225353 validation_loss=0.242493"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=7 train_loss=0.4789256 validation_loss=0.2308583"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=8 train_loss=0.4475348 validation_loss=0.2240373"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=9 train_loss=0.4177826 validation_loss=0.2294222"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=10 train_loss=0.3847556 validation_loss=0.2070619"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=11 train_loss=0.3530071 validation_loss=0.1845189"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=12 train_loss=0.3226401 validation_loss=0.1709747"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=13 train_loss=0.293709 validation_loss=0.1583185"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=14 train_loss=0.2683573 validation_loss=0.1500053"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=15 train_loss=0.2467537 validation_loss=0.1441914"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=16 train_loss=0.2281733 validation_loss=0.1391187"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=17 train_loss=0.2111188 validation_loss=0.136686"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=18 train_loss=0.1945776 validation_loss=0.1274133"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=19 train_loss=0.1803353 validation_loss=0.1203998"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=20 train_loss=0.1684868 validation_loss=0.1148461"}
+{"utc": "2026-12-04T08:20:50Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261206 validation_rmse=0.2721937"}
+{"utc": "2026-12-04T08:20:50Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261204 epochs=10"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=1 train_loss=0.4698098 validation_loss=0.2423443"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=2 train_loss=0.2448197 validation_loss=0.1414429"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=3 train_loss=0.1742454 validation_loss=0.1340113"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=4 train_loss=0.1328275 validation_loss=0.09763969"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=5 train_loss=0.1228301 validation_loss=0.08815119"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=6 train_loss=0.1132801 validation_loss=0.08460187"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=7 train_loss=0.1076626 validation_loss=0.08193994"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=8 train_loss=0.1066737 validation_loss=0.08090548"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=9 train_loss=0.1065595 validation_loss=0.08762947"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=10 train_loss=0.09732447 validation_loss=0.07616362"}
+{"utc": "2026-12-04T08:20:50Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261204 validation_rmse=0.2718054"}
+{"utc": "2026-12-04T08:20:50Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261205 epochs=10"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=1 train_loss=0.3712611 validation_loss=0.2054988"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=2 train_loss=0.1969402 validation_loss=0.137532"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=3 train_loss=0.1461463 validation_loss=0.1073482"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=4 train_loss=0.1246283 validation_loss=0.09021666"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=5 train_loss=0.1124181 validation_loss=0.08079263"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=6 train_loss=0.1076383 validation_loss=0.08475251"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=7 train_loss=0.1034911 validation_loss=0.07582719"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=8 train_loss=0.1024676 validation_loss=0.07624263"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=9 train_loss=0.0962171 validation_loss=0.07249247"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=10 train_loss=0.09465318 validation_loss=0.07507942"}
+{"utc": "2026-12-04T08:20:50Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261205 validation_rmse=0.2718169"}
+{"utc": "2026-12-04T08:20:50Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261206 epochs=10"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=1 train_loss=0.462499 validation_loss=0.2178992"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=2 train_loss=0.2687578 validation_loss=0.153926"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=3 train_loss=0.1785004 validation_loss=0.1199107"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=4 train_loss=0.1469702 validation_loss=0.1016804"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=5 train_loss=0.1270889 validation_loss=0.09133495"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=6 train_loss=0.1199111 validation_loss=0.08762225"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=7 train_loss=0.1151053 validation_loss=0.0864139"}
+{"utc": "2026-12-04T08:20:50Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=8 train_loss=0.1075875 validation_loss=0.0797188"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=9 train_loss=0.1018465 validation_loss=0.07665454"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=10 train_loss=0.09949354 validation_loss=0.07532857"}
+{"utc": "2026-12-04T08:20:51Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261206 validation_rmse=0.2717629"}
+{"utc": "2026-12-04T08:20:51Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261204 epochs=10"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=1 train_loss=0.4208321 validation_loss=0.1623977"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=2 train_loss=0.1380063 validation_loss=0.08270533"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=3 train_loss=0.07611068 validation_loss=0.04567684"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=4 train_loss=0.05587763 validation_loss=0.03335501"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=5 train_loss=0.04844104 validation_loss=0.02860321"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=6 train_loss=0.04333163 validation_loss=0.02689048"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=7 train_loss=0.03976772 validation_loss=0.0268051"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=8 train_loss=0.03822117 validation_loss=0.02384404"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=9 train_loss=0.03629769 validation_loss=0.02350452"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=10 train_loss=0.03457153 validation_loss=0.02334854"}
+{"utc": "2026-12-04T08:20:51Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261204 validation_rmse=0.2710356"}
+{"utc": "2026-12-04T08:20:51Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261205 epochs=10"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=1 train_loss=0.2780699 validation_loss=0.111246"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=2 train_loss=0.1033444 validation_loss=0.06734886"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=3 train_loss=0.06979869 validation_loss=0.04754677"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=4 train_loss=0.05730688 validation_loss=0.04516263"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=5 train_loss=0.04830514 validation_loss=0.03194382"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=6 train_loss=0.04340619 validation_loss=0.02741493"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=7 train_loss=0.03962867 validation_loss=0.02585764"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=8 train_loss=0.03752919 validation_loss=0.02526538"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=9 train_loss=0.03526134 validation_loss=0.02408438"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=10 train_loss=0.03384686 validation_loss=0.02316722"}
+{"utc": "2026-12-04T08:20:51Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261205 validation_rmse=0.2710345"}
+{"utc": "2026-12-04T08:20:51Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261206 epochs=10"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=1 train_loss=0.4018804 validation_loss=0.1660861"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=2 train_loss=0.1599369 validation_loss=0.1024704"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=3 train_loss=0.0955993 validation_loss=0.05923969"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=4 train_loss=0.06459266 validation_loss=0.03862863"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=5 train_loss=0.05205836 validation_loss=0.03489748"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=6 train_loss=0.04570848 validation_loss=0.02732227"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=7 train_loss=0.0412024 validation_loss=0.02654926"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=8 train_loss=0.03819519 validation_loss=0.024935"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=9 train_loss=0.03698827 validation_loss=0.02657423"}
+{"utc": "2026-12-04T08:20:51Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=10 train_loss=0.03503551 validation_loss=0.02371416"}
+{"utc": "2026-12-04T08:20:51Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261206 validation_rmse=0.2710387"}
+{"utc": "2026-12-04T08:21:31Z", "message": "run start input_sha256=4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6 code_sha256=536614b46b2c4690411aa902cb4d426f386b8d963bca44cd43d5af96a71742f1 train and validation only"}
+{"utc": "2026-12-04T08:21:31Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261204 epochs=20"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=1 train_loss=0.6754597 validation_loss=0.3332342"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=2 train_loss=0.6624243 validation_loss=0.3236363"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=3 train_loss=0.6433013 validation_loss=0.3097489"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=4 train_loss=0.6166763 validation_loss=0.2905033"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=5 train_loss=0.5807871 validation_loss=0.2668838"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=6 train_loss=0.5369992 validation_loss=0.2443386"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=7 train_loss=0.4895179 validation_loss=0.2348477"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=8 train_loss=0.4500383 validation_loss=0.257568"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=9 train_loss=0.412778 validation_loss=0.2478286"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=10 train_loss=0.3730854 validation_loss=0.202722"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=11 train_loss=0.3355809 validation_loss=0.1781841"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=12 train_loss=0.3003346 validation_loss=0.164234"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=13 train_loss=0.2699871 validation_loss=0.1524721"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=14 train_loss=0.2450791 validation_loss=0.143101"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=15 train_loss=0.2233502 validation_loss=0.1389679"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=16 train_loss=0.2048285 validation_loss=0.1323324"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=17 train_loss=0.1874413 validation_loss=0.1256726"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=18 train_loss=0.1745589 validation_loss=0.1173548"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=19 train_loss=0.1606244 validation_loss=0.1144556"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261204 epoch=20 train_loss=0.1510425 validation_loss=0.1085091"}
+{"utc": "2026-12-04T08:21:31Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261204 validation_rmse=0.2721007"}
+{"utc": "2026-12-04T08:21:31Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261205 epochs=20"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=1 train_loss=0.6567127 validation_loss=0.3350235"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=2 train_loss=0.6249281 validation_loss=0.311639"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=3 train_loss=0.5801528 validation_loss=0.2833567"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=4 train_loss=0.528651 validation_loss=0.2535787"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=5 train_loss=0.4764669 validation_loss=0.2258561"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=6 train_loss=0.4254747 validation_loss=0.2033622"}
+{"utc": "2026-12-04T08:21:31Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=7 train_loss=0.3842092 validation_loss=0.2012658"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=8 train_loss=0.3535236 validation_loss=0.2113063"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=9 train_loss=0.3212034 validation_loss=0.1949684"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=10 train_loss=0.2886118 validation_loss=0.1698173"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=11 train_loss=0.2587459 validation_loss=0.1524263"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=12 train_loss=0.2321457 validation_loss=0.1451548"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=13 train_loss=0.2108797 validation_loss=0.1427111"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=14 train_loss=0.1938574 validation_loss=0.1335167"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=15 train_loss=0.1812953 validation_loss=0.1225249"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=16 train_loss=0.1717225 validation_loss=0.1171238"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=17 train_loss=0.1621519 validation_loss=0.1151426"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=18 train_loss=0.1536584 validation_loss=0.1108268"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=19 train_loss=0.1464398 validation_loss=0.1075308"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261205 epoch=20 train_loss=0.1399052 validation_loss=0.1032922"}
+{"utc": "2026-12-04T08:21:32Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261205 validation_rmse=0.2719367"}
+{"utc": "2026-12-04T08:21:32Z", "message": "start variant=epochs20_batch4096_alpha50 seed=20261206 epochs=20"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=1 train_loss=0.6967427 validation_loss=0.3446487"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=2 train_loss=0.6683106 validation_loss=0.3287645"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=3 train_loss=0.6442336 validation_loss=0.3113719"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=4 train_loss=0.6115028 validation_loss=0.2878002"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=5 train_loss=0.5682181 validation_loss=0.2601873"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=6 train_loss=0.5225353 validation_loss=0.242493"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=7 train_loss=0.4789256 validation_loss=0.2308583"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=8 train_loss=0.4475348 validation_loss=0.2240373"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=9 train_loss=0.4177826 validation_loss=0.2294222"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=10 train_loss=0.3847556 validation_loss=0.2070619"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=11 train_loss=0.3530071 validation_loss=0.1845189"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=12 train_loss=0.3226401 validation_loss=0.1709747"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=13 train_loss=0.293709 validation_loss=0.1583185"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=14 train_loss=0.2683573 validation_loss=0.1500053"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=15 train_loss=0.2467537 validation_loss=0.1441914"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=16 train_loss=0.2281733 validation_loss=0.1391187"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=17 train_loss=0.2111188 validation_loss=0.136686"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=18 train_loss=0.1945776 validation_loss=0.1274133"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=19 train_loss=0.1803353 validation_loss=0.1203998"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs20_batch4096_alpha50 seed=20261206 epoch=20 train_loss=0.1684868 validation_loss=0.1148461"}
+{"utc": "2026-12-04T08:21:32Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261206 validation_rmse=0.2721937"}
+{"utc": "2026-12-04T08:21:32Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261204 epochs=10"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=1 train_loss=0.4698098 validation_loss=0.2423443"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=2 train_loss=0.2448197 validation_loss=0.1414429"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=3 train_loss=0.1742454 validation_loss=0.1340113"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=4 train_loss=0.1328275 validation_loss=0.09763969"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=5 train_loss=0.1228301 validation_loss=0.08815119"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=6 train_loss=0.1132801 validation_loss=0.08460187"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=7 train_loss=0.1076626 validation_loss=0.08193994"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=8 train_loss=0.1066737 validation_loss=0.08090548"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=9 train_loss=0.1065595 validation_loss=0.08762947"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261204 epoch=10 train_loss=0.09732447 validation_loss=0.07616362"}
+{"utc": "2026-12-04T08:21:32Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261204 validation_rmse=0.2718054"}
+{"utc": "2026-12-04T08:21:32Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261205 epochs=10"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=1 train_loss=0.3712611 validation_loss=0.2054988"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=2 train_loss=0.1969402 validation_loss=0.137532"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=3 train_loss=0.1461463 validation_loss=0.1073482"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=4 train_loss=0.1246283 validation_loss=0.09021666"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=5 train_loss=0.1124181 validation_loss=0.08079263"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=6 train_loss=0.1076383 validation_loss=0.08475251"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=7 train_loss=0.1034911 validation_loss=0.07582719"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=8 train_loss=0.1024676 validation_loss=0.07624263"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=9 train_loss=0.0962171 validation_loss=0.07249247"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261205 epoch=10 train_loss=0.09465318 validation_loss=0.07507942"}
+{"utc": "2026-12-04T08:21:32Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261205 validation_rmse=0.2718169"}
+{"utc": "2026-12-04T08:21:32Z", "message": "start variant=epochs10_batch512_alpha50 seed=20261206 epochs=10"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=1 train_loss=0.462499 validation_loss=0.2178992"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=2 train_loss=0.2687578 validation_loss=0.153926"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=3 train_loss=0.1785004 validation_loss=0.1199107"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=4 train_loss=0.1469702 validation_loss=0.1016804"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=5 train_loss=0.1270889 validation_loss=0.09133495"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=6 train_loss=0.1199111 validation_loss=0.08762225"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=7 train_loss=0.1151053 validation_loss=0.0864139"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=8 train_loss=0.1075875 validation_loss=0.0797188"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=9 train_loss=0.1018465 validation_loss=0.07665454"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha50 seed=20261206 epoch=10 train_loss=0.09949354 validation_loss=0.07532857"}
+{"utc": "2026-12-04T08:21:32Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261206 validation_rmse=0.2717629"}
+{"utc": "2026-12-04T08:21:32Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261204 epochs=10"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=1 train_loss=0.4208321 validation_loss=0.1623977"}
+{"utc": "2026-12-04T08:21:32Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=2 train_loss=0.1380063 validation_loss=0.08270533"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=3 train_loss=0.07611068 validation_loss=0.04567684"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=4 train_loss=0.05587763 validation_loss=0.03335501"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=5 train_loss=0.04844104 validation_loss=0.02860321"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=6 train_loss=0.04333163 validation_loss=0.02689048"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=7 train_loss=0.03976772 validation_loss=0.0268051"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=8 train_loss=0.03822117 validation_loss=0.02384404"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=9 train_loss=0.03629769 validation_loss=0.02350452"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261204 epoch=10 train_loss=0.03457153 validation_loss=0.02334854"}
+{"utc": "2026-12-04T08:21:33Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261204 validation_rmse=0.2710356"}
+{"utc": "2026-12-04T08:21:33Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261205 epochs=10"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=1 train_loss=0.2780699 validation_loss=0.111246"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=2 train_loss=0.1033444 validation_loss=0.06734886"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=3 train_loss=0.06979869 validation_loss=0.04754677"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=4 train_loss=0.05730688 validation_loss=0.04516263"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=5 train_loss=0.04830514 validation_loss=0.03194382"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=6 train_loss=0.04340619 validation_loss=0.02741493"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=7 train_loss=0.03962867 validation_loss=0.02585764"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=8 train_loss=0.03752919 validation_loss=0.02526538"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=9 train_loss=0.03526134 validation_loss=0.02408438"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261205 epoch=10 train_loss=0.03384686 validation_loss=0.02316722"}
+{"utc": "2026-12-04T08:21:33Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261205 validation_rmse=0.2710345"}
+{"utc": "2026-12-04T08:21:33Z", "message": "start variant=epochs10_batch512_alpha1 seed=20261206 epochs=10"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=1 train_loss=0.4018804 validation_loss=0.1660861"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=2 train_loss=0.1599369 validation_loss=0.1024704"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=3 train_loss=0.0955993 validation_loss=0.05923969"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=4 train_loss=0.06459266 validation_loss=0.03862863"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=5 train_loss=0.05205836 validation_loss=0.03489748"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=6 train_loss=0.04570848 validation_loss=0.02732227"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=7 train_loss=0.0412024 validation_loss=0.02654926"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=8 train_loss=0.03819519 validation_loss=0.024935"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=9 train_loss=0.03698827 validation_loss=0.02657423"}
+{"utc": "2026-12-04T08:21:33Z", "message": "saved variant=epochs10_batch512_alpha1 seed=20261206 epoch=10 train_loss=0.03503551 validation_loss=0.02371416"}
+{"utc": "2026-12-04T08:21:33Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261206 validation_rmse=0.2710387"}
+{"utc": "2026-12-04T08:21:50Z", "message": "run start input_sha256=4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6 code_sha256=536614b46b2c4690411aa902cb4d426f386b8d963bca44cd43d5af96a71742f1 train and validation only"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs20_batch4096_alpha50 seed=20261204 completed_epoch=20"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261204 validation_rmse=0.2721007"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs20_batch4096_alpha50 seed=20261205 completed_epoch=20"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261205 validation_rmse=0.2719367"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs20_batch4096_alpha50 seed=20261206 completed_epoch=20"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs20_batch4096_alpha50 seed=20261206 validation_rmse=0.2721937"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha50 seed=20261204 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261204 validation_rmse=0.2718054"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha50 seed=20261205 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261205 validation_rmse=0.2718169"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha50 seed=20261206 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha50 seed=20261206 validation_rmse=0.2717629"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha1 seed=20261204 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261204 validation_rmse=0.2710356"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha1 seed=20261205 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261205 validation_rmse=0.2710345"}
+{"utc": "2026-12-04T08:21:50Z", "message": "resume variant=epochs10_batch512_alpha1 seed=20261206 completed_epoch=10"}
+{"utc": "2026-12-04T08:21:50Z", "message": "completed variant=epochs10_batch512_alpha1 seed=20261206 validation_rmse=0.2710387"}
