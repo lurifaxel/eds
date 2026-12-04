@@ -1,0 +1,69 @@
+{
+  "accession": "GSE264169",
+  "contrast": "Col5a1 CKO cilengitide versus Col5a1 CKO vehicle",
+  "design": "~ group across WT vehicle, CKO vehicle, and CKO cilengitide",
+  "biological_unit_n": {
+    "WT vehicle": 4,
+    "Col5a1 CKO vehicle": 4,
+    "Col5a1 CKO cilengitide": 4
+  },
+  "genes_tested": 19393,
+  "count_file_sha256": "e9ef856d2c282011834f04e94e7b35b62d77b7f1d25279e7b59e184dae10cd5c",
+  "mapping_artifact_sha256": "8463d250f9561f3ea2c85e3909b93e590253db3044f1a5af4370d36708619387",
+  "analysis_script_sha256": "5f0207f5550cc9d6a498cd03d6b0a8ac9f652f08fa8bb11e70974cd2744f9b90",
+  "r_version": "4.2.2",
+  "bioconductor_version": "3.16",
+  "deseq2_version": "1.38.3",
+  "jsonlite_version": "1.8.3",
+  "gene_filter": "rowSums(raw integer counts) > 1",
+  "multiple_testing": "DESeq2 default independent filtering; Benjamini-Hochberg adjustment",
+  "target_results": [
+    {
+      "gene": "Col5a1",
+      "base_mean": 52171.0375185074,
+      "log2_fold_change": -0.601753240842577,
+      "standard_error": 0.696606533406676,
+      "statistic": -0.863835195314306,
+      "p_value": 0.387678430657005,
+      "padj_bh": 0.54455604273683,
+      "normalized_counts": {
+        "9257plusCKO_cil": 51891.6473805839,
+        "4221plusCKO_cil": 13698.2194943765,
+        "4220plusCKO_cil": 14638.4819417129,
+        "3953-WT1": 154738.337867029,
+        "3959-WT2": 148916.872621368,
+        "4193-WT3": 27720.3403208,
+        "4194-WT1": 26480.7371368794,
+        "3617plusCKO": 77238.2648761224,
+        "4192plusCKO": 34272.3187286451,
+        "4223plusCKO": 14540.2960501144,
+        "4222plusCKO": 35614.8517868649,
+        "3960plusCKO_cil": 26302.0820175936
+      }
+    },
+    {
+      "gene": "Col5a2",
+      "base_mean": 166248.261767425,
+      "log2_fold_change": -0.833410784006706,
+      "standard_error": 0.61945107453624,
+      "statistic": -1.34540211207261,
+      "p_value": 0.178495413572434,
+      "padj_bh": 0.310972869384983,
+      "normalized_counts": {
+        "9257plusCKO_cil": 169822.917765877,
+        "4221plusCKO_cil": 170938.447993886,
+        "4220plusCKO_cil": 172851.755253965,
+        "3953-WT1": 126044.362006795,
+        "3959-WT2": 114104.892836312,
+        "4193-WT3": 23706.3854424796,
+        "4194-WT1": 17885.3537842583,
+        "3617plusCKO": 403365.045813448,
+        "4192plusCKO": 370809.256705514,
+        "4223plusCKO": 106436.331898217,
+        "4222plusCKO": 216773.911642312,
+        "3960plusCKO_cil": 102240.480066034
+      }
+    }
+  ],
+  "interpretation": "Mouse day-14 bulk wound RNA association only; not human cEDS, protein, fibril, functional, or causal treatment evidence."
+}

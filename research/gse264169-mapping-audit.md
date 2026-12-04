@@ -58,3 +58,5 @@ Each group has four animals. The descriptive ranges overlap. No inferential test
 The raw counts are derived from single-end, 50-bp sequencing mapped to mm9 and quantified over RefSeq exons in SeqMonk, according to the paper. Original analysis code was not reported. The paper states that additional reanalysis information is available from the lead contact on request; no contact has been made.
 
 The next step is independent critical review. Do not calculate treatment effects for the raw-count file: individual CKO `f/g` identities and day-19 treatment fields remain unresolved. Do not infer functional collagen V or human cEDS benefit from the cilengitide CPM summary.
+
+The prespecified day-14 cilengitide versus CKO vehicle RNA contrast is reported separately in [the issue #94 analysis](gse264169-cilengitide-deseq2.md). It uses only the mapped cilengitide gene-symbol count file and does not resolve or analyze disputed raw-count identities.
