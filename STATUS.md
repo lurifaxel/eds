@@ -310,3 +310,9 @@ This is non-cEDS RNA evidence from four donors. It does not show collagen V prot
 ## NNMT-by-TGF-beta interaction: issue #101
 
 The [factorial reanalysis](research/emtab15932-nnmt-interaction.md) tests whether siNNMT changes TGF-β induction beyond baseline effects. The donor-blocked interaction estimate is negative for both COL5A1 and COL5A2. Each donor has a negative difference-in-differences for both genes. This remains four-donor, non-cEDS RNA evidence without protein or matrix-function endpoints. Independent review found no material error. The SDRF stimulus label was clarified. No treatment ranking changed.
+
+## NNMT inhibitor response: issue #102, provisional
+
+The [bounded analysis](research/emtab17206-nnmt-inhibitor-response.md) uses four source-matched healthy-labeled pairs from E-MTAB-17206. It excludes all SSc inhibitor samples and siRNA libraries. The one donor-blocked DESeq2 contrast estimated lower COL5A1 and COL5A2 RNA after NCGC00685960. Neither target passed Benjamini-Hochberg correction across all retained genes. All four donor-level normalized-count ratios were below one for both genes.
+
+The inhibitor cohort is unstimulated in the inspected SDRF and differs from the #100/#101 siRNA context. This result is non-cEDS and RNA-only. It does not establish protein, matrix function, or benefit. Source disease fields are blank; healthy classification relies on `_HC` labels and the publication. Independent critical review is pending. No candidate ranking or track priority changed provisionally.
