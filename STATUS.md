@@ -44,6 +44,8 @@ A later primary paper linked GSE305928 to fibroblast-spreading and collagen-home
 
 [GSE320602](research/gse320602-baseline.md) directly measures COL5A1 and COL5A2 in fibroblast RNA-seq, but includes no cEDS or intervention samples. Reproducible within-line QC confirms pair mapping and gene-level differences. Whether paired samples reflect independent preparations remains unresolved.
 
+Issue [#83 dataset audit](research/independent-fibroblast-perturbation-datasets.md) verified GSE241261 and GSE253089, both with direct COL5A1/2 measurements in human dermal fibroblasts. Neither is a cEDS model or currently supports donor-held-out validation. GSE241261's normalized matrix has three all-gene-empty BPTES columns. GSE253089's donor map is unresolved and its perturbation is EPHB2 esiRNA, not genomic knockout. Acquisition, hashes, sample metadata, and one-to-one sample mappings are recorded in the ignored-data manifest. Focused tests pass. Independent AI review found no material scientific errors. No treatment inference or differential-expression analysis was performed; qualified specialist review remains pending.
+
 ## Functional assays
 
 [Issue #5 assessment](research/functional-collagen-assays.md) outlines a staged allele-to-matrix screen and its limitations. The [feasibility brief](research/assay-feasibility.md) identifies historical patient-cell leads and a proposed pilot. Actual cell access, assay performance, and total cost remain unknown. Independent AI reviews corrected design gates; qualified specialist review remains necessary.
