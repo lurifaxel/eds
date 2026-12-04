@@ -375,9 +375,9 @@
 ## D039: Keep cilengitide transcript findings descriptive in the acute mouse model, 2026-12-04
 
 - **Decision:** Preserve the single prespecified day-14 CKO cilengitide-versus-vehicle DESeq2 contrast. Do not advance cilengitide or change track priorities from this RNA result.
-- **Evidence:** In the [analysis](gse264169-cilengitide-deseq2.md), `Col5a1` and `Col5a2` estimates were negative but neither had BH-adjusted `p < 0.05` [E142].
+- **Evidence:** In the [analysis](gse264169-cilengitide-deseq2.md), `Col5a1` and `Col5a2` estimates were negative but neither had BH-adjusted `p < 0.05` [E142]. The multiple-testing set contains 19,392 annotated genes and one unannotated feature labeled `NA`.
 - **Rationale:** The result quantifies uncertainty around lower descriptive CPM means. It cannot establish the absence of an RNA effect, a protein change, or a mechanism for wound closure.
 - **Methods:** One three-group `~ group` model used four mice per group, raw integer counts, `rowSums(counts) > 1`, default independent filtering, and BH correction. Only one contrast was computed. The initial parser failure occurred before fitting and was fixed by preserving the literal `NA` gene symbol.
 - **Limitations:** Bulk wound composition, unreported sex, small groups, and the acute biallelic mouse genotype constrain interpretation. The model and contrast are saved in an ignored cache with input, script, and software version hashes. No older GSE167128 fits were repeated.
-- **Review:** Independent critical review is pending. Qualified specialist review remains necessary for translational interpretation.
+- **Review:** Independent critical review found no material model, mapping, result-extraction, or interpretation error. It identified the unannotated `NA` feature, now documented in the report. Qualified specialist review remains necessary for translational interpretation.
 - **Next action:** Complete independent review and close issue #94 with the null-adjusted result and its limitations.

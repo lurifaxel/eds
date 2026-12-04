@@ -2,7 +2,7 @@
 
 **Issue:** [#94](https://github.com/lurifaxel/eds/issues/94)  
 **Track:** T03, with T01 transcript context  
-**Status:** Exploratory, independent critical review pending  
+**Status:** Exploratory; independent critical review complete without material errors  
 **Checked:** 2026-12-04
 
 ## Question and design
@@ -24,7 +24,9 @@ No sex covariate was added because GEO does not report sex for these samples. No
 
 Both estimates are negative, matching the direction of the earlier descriptive CPM comparison. Neither gene meets BH-adjusted `p < 0.05`. The estimates are uncertain with four animals per group; this is not evidence that cilengitide has no transcript effect.
 
-The [saved target result](gse264169-results/cilengitide-collagen-v-deseq2.json) includes normalized counts for all 12 samples, estimates, input hashes, software versions, and the number of tested genes. It tested 19,393 genes after the prespecified count filter. The full model and single contrast are cached under the ignored `research/gse264169-results/cache/` directory. Cache keys include input, mapping, script, R, and DESeq2 versions. Checkpoints were written atomically.
+The [saved target result](gse264169-results/cilengitide-collagen-v-deseq2.json) includes normalized counts for all 12 samples, estimates, input hashes, software versions, and the tested-feature count. There were 19,393 retained count features after filtering: 19,392 annotated gene-symbol rows and one unannotated feature labeled `NA`. That feature remains in the fitted model and multiple-testing family; it is not a gene. The full model and single contrast are cached under the ignored `research/gse264169-results/cache/` directory. Cache keys include input, mapping, script, R, and DESeq2 versions. Checkpoints were written atomically.
+
+An independent reviewer confirmed the one-to-one mapping, the single contrast, cache behavior, the parser fix, and the statistical interpretation. The reviewer noted the unannotated `NA` row; it is now distinguished from annotated genes above. Qualified specialist review remains pending.
 
 ## Execution and reproducibility
 
