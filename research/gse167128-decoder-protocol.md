@@ -1,6 +1,6 @@
 # GSE167128 assay-matched decoder protocol
 
-Status: split locked before any decoder fitting; preprocessing and model fitting have not started.
+Status: intervention split, preprocessing, decoder and baselines complete; independent critical review pending.
 
 ## Question and limits
 
@@ -32,6 +32,30 @@ Do not change the seed, membership, or grouping after viewing response outcomes.
 - Compare the training-only mean-shift, rank-to-effect and regularized baselines with a capacity-limited decoder. Evaluate COL5A1/2, preselected ECM/stress genes and transcriptome-wide reconstruction on locked validation/test conditions.
 - Save parameters, preprocessing state, predictions, metrics, environment, input hashes, resource use, and model artifact checksums so failures do not require refitting completed stages.
 
+## Verified decoder recipe and assay adaptation
+
+The official CellGemma [model card](https://gemma.ai/models/cellgemma/model-card/) and [technical report](https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf) describe protein-coding count profiles scaled to a dataset-specific median library depth, then transformed with natural `log1p`. The report lists each training dataset's target depth, but not a bulk RNAtag-seq equivalent. The preprocessing code therefore estimates a new target depth as the median selected protein-coding library size across training treatment wells and qualified DMSO controls from the represented runs. Held-out treated wells do not affect that depth.
+
+The decoder input has 12 features: direction, within-direction rank, total up/down genes, and an eight-way task-type one-hot vector. It concatenates baseline expression, applies batch normalization, three 32-unit ReLU layers, a linear output, and a non-negative exponential bound. The report specifies asymmetric MSE weight `alpha=50` for predicted residuals whose magnitude exceeds the target, Adam at `1e-3`, batch size 4096, and one training epoch. For the global-mean residual task, the public reconstruction example uses the eighth one-hot index.
+
+The report describes direction as `+1/-1` and rank as starting at one. The executable model-card reconstruction example instead encodes up/down as `1/0` and ranks from zero. The public example is the primary compatibility reference for this assay decoder. This discrepancy must be retained in interpretation and checked before any end-to-end conclusion.
+
+Before opening test metrics, the operational advancement rule is: consider the separate end-to-end benchmark only if the oracle ExpressionDecoder improves both mean per-condition response Pearson and response RMSE over the mean-shift baseline on the locked test conditions, with the same direction of change on validation. Otherwise stop the CellGemma branch as a bounded no-advance result. This rule is a project decision, not a significance threshold; only 11 held-out conditions are available, so uncertainty must be reported and no generalization claim follows.
+
+For oracle targets, use the existing 55 cached DESeq2 primary contrasts. Export genes with the analysis's transcriptome-wide `padj < 0.05`; do not rerun or alter those contrasts. This is an assay-specific bulk adaptation to CellGemma's ranked-DEG targets. Rank mapped genes by absolute residual from the training-only global mean-shift baseline. The residual sign determines the up/down list. Genes outside that q-value set receive zero decoder residual during reconstruction. This does not imply that excluded genes lack biological response.
+
+The implemented representation uses 20,452 annotation-resolved protein-coding symbols across 55 conditions. The target depth is 977,706.5 counts. It contains 25,897 mapped oracle token instances across 46 conditions; nine conditions have no cached q<0.05 genes. The compressed matrices and provenance sidecar are `gse167128-results/gse167128_decoder_preprocessing.npz` and `.json`.
+
+## Decoder result and advancement decision
+
+The model trained once on 19,581 oracle instances from 37 conditions. The saved checkpoint was reused for evaluation. The evaluation run took 1.14 seconds and peaked at 368 MB RSS. Artifacts, input hashes, model weights, predictions, per-condition metrics, and checksums are saved under `gse167128-results/decoder/`.
+
+On 11 locked test conditions, the expression decoder had mean per-condition response Pearson 0.2001 and RMSE 0.3277. Mean shift scored 0.1972 and 0.3281. Paired bootstrap intervals show the decoder's small improvements: Pearson +0.0029 (95% interval 0.0009 to 0.0052) and RMSE reduction 0.00032 (0.00008 to 0.00063). Validation changes had the same direction but were similarly small.
+
+The train-only rank-to-effect and ridge baselines performed materially better on test: Pearson 0.2955 and 0.2818, RMSE 0.3133 and 0.3146. Their preselected ECM/stress-panel RMSEs were 0.3008 and 0.2956, versus 0.3833 for the decoder. The decoder therefore does not justify the #82 end-to-end CellGemma benchmark under that issue's meaningful-improvement criterion. The prespecified comparison with mean shift technically passed narrowly; this does not override the stronger simpler baselines or establish practical value. Treat this as a bounded no-advance result pending independent review.
+
+This is an oracle reconstruction using measured-response rankings, not an end-to-end prediction test. Its test conditions come from the same donor-derived GM00942 line and represented runs. It cannot establish cEDS relevance, treatment efficacy, or generalization to new donors, runs, cell types, or assays. The strongest next value is independent review and then deciding whether the baseline reconstruction task is useful enough to retain.
+
 ## Gene mapping and feature coverage
 
 The count matrix has 63,677 Ensembl identifiers. `scripts/fetch_ensembl_grch37_mapping.py` retrieves mappings from the official [Ensembl GRCh37 REST lookup](https://grch37.rest.ensembl.org/documentation/info/lookup_post), in documented batches of at most 1,000 identifiers. The pinned Ensembl data release is 116 and REST API release is 15.12. The archived GRCh37 service represents hg19 and remains available through the Ensembl stable archive. Source and output SHA-256 values, release, retrieval time, and licensing note are recorded in `gse167128-results/ensembl-grch37-release116.csv.gz.manifest.json`. Ensembl states project-generated data are available without restriction; third-party constraints can still apply.
@@ -42,4 +66,4 @@ The pinned CellGemma snapshot's Tahoe control profile lists 19,720 genes. After 
 
 The source study does not report the Ensembl annotation release used to create its count matrix. Release 116 is a reproducible mapping reference, but not verified as the original annotation release. A post hoc mapping QC found 23 ambiguous labels with nonzero counts in more than one Ensembl row among the 284 submitted GM00942 wells. The annotation rule excludes all ambiguous labels regardless of expression; no candidate selection or model fitting used these counts. Report the exclusion and old-annotation uncertainty.
 
-The next step is to implement the symbol-resolved raw-count preprocessing and inspect the resulting coverage and train-only baseline. Do not treat missing genes as measured zero. Report effective sample size as 55 intervention conditions from one non-cEDS donor-derived line, not 156 independent biological replicates.
+Do not treat missing genes as measured zero. Report effective sample size as 55 intervention conditions from one non-cEDS donor-derived line, not 156 independent biological replicates.
