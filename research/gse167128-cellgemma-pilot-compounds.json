@@ -1,0 +1,44 @@
+{
+  "retrieved_utc": "2026-12-04T06:31:27.749997+00:00",
+  "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5330790,11557040,11167602,5169/property/CanonicalSMILES,IsomericSMILES,IUPACName/JSON",
+  "requested_cids": [
+    5330790,
+    11557040,
+    11167602,
+    5169
+  ],
+  "records": [
+    {
+      "CID": 5330790,
+      "IUPACName": "4-[[5-amino-1-(2,6-difluorobenzoyl)-1,2,4-triazol-3-yl]amino]benzenesulfonamide",
+      "CanonicalSMILES": "C1=CC(=C(C(=C1)F)C(=O)N2C(=NC(=N2)NC3=CC=C(C=C3)S(=O)(=O)N)N)F",
+      "IsomericSMILES": "C1=CC(=C(C(=C1)F)C(=O)N2C(=NC(=N2)NC3=CC=C(C=C3)S(=O)(=O)N)N)F",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5330790"
+    },
+    {
+      "CID": 11557040,
+      "IUPACName": "N-[3-chloro-4-[(3-fluorophenyl)methoxy]phenyl]-6-[5-[(2-methylsulfonylethylamino)methyl]furan-2-yl]quinazolin-4-amine;bis(4-methylbenzenesulfonic acid);hydrate",
+      "CanonicalSMILES": "CC1=CC=C(C=C1)S(=O)(=O)O.CC1=CC=C(C=C1)S(=O)(=O)O.CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl.O",
+      "IsomericSMILES": "CC1=CC=C(C=C1)S(=O)(=O)O.CC1=CC=C(C=C1)S(=O)(=O)O.CS(=O)(=O)CCNCC1=CC=C(O1)C2=CC3=C(C=C2)N=CN=C3NC4=CC(=C(C=C4)OCC5=CC(=CC=C5)F)Cl.O",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11557040"
+    },
+    {
+      "CID": 11167602,
+      "IUPACName": "4-[4-[[4-chloro-3-(trifluoromethyl)phenyl]carbamoylamino]-3-fluorophenoxy]-N-methylpyridine-2-carboxamide",
+      "CanonicalSMILES": "CNC(=O)C1=NC=CC(=C1)OC2=CC(=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F)F",
+      "IsomericSMILES": "CNC(=O)C1=NC=CC(=C1)OC2=CC(=C(C=C2)NC(=O)NC3=CC(=C(C=C3)Cl)C(F)(F)F)F",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/11167602"
+    },
+    {
+      "CID": 5169,
+      "IUPACName": "4-[4-(4-fluorophenyl)-5-pyridin-4-yl-1H-imidazol-2-yl]phenol",
+      "CanonicalSMILES": "C1=CC(=CC=C1C2=NC(=C(N2)C3=CC=NC=C3)C4=CC=C(C=C4)F)O",
+      "IsomericSMILES": "C1=CC(=CC=C1C2=NC(=C(N2)C3=CC=NC=C3)C4=CC=C(C=C4)F)O",
+      "source_url": "https://pubchem.ncbi.nlm.nih.gov/compound/5169"
+    }
+  ],
+  "limitations": [
+    "PubChem name match does not establish exact supplier lot/formulation used in GSE167128.",
+    "CID 11557040 is a lapatinib ditosylate monohydrate record; the experimental hydrate is unknown."
+  ]
+}
