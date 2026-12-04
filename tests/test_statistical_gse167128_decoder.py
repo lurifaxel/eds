@@ -25,7 +25,22 @@ class StatisticalDecoderTests(unittest.TestCase):
         table, fallback = fit_rank_lookup(features, targets)
         np.testing.assert_allclose(apply_rank_lookup(features, table, fallback), [3, 3, -3, -1])
         state = fit_ridge(features, np.ones(4), targets)
-        self.assertEqual(apply_ridge(features, np.ones(4), state).shape, (4,))
+        x = np.column_stack((features, np.ones(4))).astype(np.float64)
+        mean = x.mean(axis=0)
+        scale = x.std(axis=0)
+        scale[scale == 0] = 1.0
+        design = np.column_stack((np.ones(len(x)), (x - mean) / scale))
+        penalty = np.eye(design.shape[1]) * 10.0
+        penalty[0, 0] = 0.0
+        reference_coefficients = np.linalg.solve(design.T @ design + penalty, design.T @ targets.astype(np.float64))
+        for observed, expected in zip(state, (mean, scale, reference_coefficients)):
+            np.testing.assert_allclose(observed, expected, rtol=0, atol=1e-12)
+        np.testing.assert_allclose(
+            apply_ridge(features, np.ones(4), state),
+            (design @ reference_coefficients).astype(np.float32),
+            rtol=0,
+            atol=1e-7,
+        )
 
     def test_parser_uses_filtered_order_ranks_and_reports_duplicates(self):
         parsed = parse_signed_tokens("+a -B +A +NOT_A_GENE +", ["A", "B"])
@@ -59,6 +74,8 @@ class StatisticalDecoderTests(unittest.TestCase):
         self.assertTrue(np.all(result["predicted_expression"] >= 0))
         empty = reconstruct_from_tokens("", np.ones(4), artifact, "ridge", truncated=False)
         self.assertEqual(empty["collagen_v"]["COL5A1"]["status"], "baseline_only_no_residual_token")
+        with self.assertRaises(TypeError):
+            reconstruct_from_tokens("", np.ones(4), artifact, "ridge")
 
     def test_recorded_cellgemma_smoke_tokens_parse_without_model_loading(self):
         import json
@@ -94,6 +111,11 @@ class StatisticalDecoderTests(unittest.TestCase):
             self.assertTrue(reused["reused_existing_artifact"])
             saved = json.loads(output_path.with_suffix(".json").read_text())
             self.assertEqual(saved["split_policy"], metadata["split_policy"])
+            sidecar_path = data_path.with_suffix(".json")
+            sidecar_path.write_text(json.dumps({"output_npz_sha256": metadata["preprocessing_sha256"], "note": "updated"}))
+            refreshed = fit_train_only_artifacts(data_path, output_path)
+            self.assertNotIn("reused_existing_artifact", refreshed)
+            self.assertNotEqual(refreshed["preprocessing_metadata_sha256"], metadata["preprocessing_metadata_sha256"])
 
 
 if __name__ == "__main__":
