@@ -417,5 +417,5 @@
 - **Evidence:** The deposited legends name NIH/3T3 and MC3T3-E1 reporter cells. The table lists mouse Col5a1 primers. The figure legends report n=3 but do not define its biological unit.
 - **Rationale:** The deposit clarifies reporter context and primer sourcing. It does not provide raw replicate measurements, cEDS patient-cell results, collagen V assembly, or matrix function.
 - **Priority effect:** No track score or intervention priority changed. The miR-29b lead remains conditional. Issue #70's fibroblast CLIP target list remains unavailable without the pending authorized response.
-- **Review:** Independent critical review pending. The #99 report remains provisional until repository linkage, file contents, and species are checked.
-- **Next action:** Close #99 after review. Update #71 with the discovered supplement and retain its remaining access needs.
+- **Review:** Independent critical review verified the repository linkage, file contents, species, and stated search limits. No material errors were found.
+- **Next action:** Close #99. Update #71 with the supplement and retain its remaining access needs.
