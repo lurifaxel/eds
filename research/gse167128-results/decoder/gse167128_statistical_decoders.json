@@ -1,0 +1,51 @@
+{
+  "artifact": "research/gse167128-results/decoder/gse167128_statistical_decoders.npz",
+  "artifact_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+  "preprocessing_input": "research/gse167128-results/gse167128_decoder_preprocessing.npz",
+  "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+  "preprocessing_metadata": "research/gse167128-results/gse167128_decoder_preprocessing.json",
+  "preprocessing_metadata_sha256": "ca16046dbab9d3402125f5b790de10c97143e468e07825178ce9ffd9870ed96d",
+  "preprocessing_source_hashes": {
+    "data/geo/GSE167128/GSE167128_analysis_counts.csv.gz": "40a0d7d62bf8cea3e94d46c54b3091b9449c86b6faddc8911a9910c33efe1a1d",
+    "research/gse167128-results/gse167128_sample_manifest.csv": "3451db6afac657e5e1a861d816b646431cc0388070cd5d550f22133ae1a38681",
+    "research/gse167128-results/gse167128_decoder_split.csv": "b6036bc96d8c49e6efd5f12959b6ec9365803e935f893bc4b497680972608287",
+    "research/gse167128-results/ensembl-grch37-release116.csv.gz": "6b9b5254b7bedeedbfac712d885660168324dc3d8b013b34ab38265e4a6daf33",
+    "research/gse167128-results/gse167128_decoder_degs.csv": "19d75f93a501ae680922485918a4829b9f83a2b7168a7d45fa2d95db8e182f8a"
+  },
+  "normalization": "Raw counts over selected unambiguous Ensembl GRCh37 release 116 protein-coding rows; per-well library-size scaling to the median depth across training treatment wells and all qualified same-run DMSO controls; natural log1p.",
+  "genes_sha256": "865f8b1202fe254765005b24a44e396650b443bdb0bbbb2381b9b0a5b4a1af42",
+  "mean_delta_global_sha256": "01156ea186fd02834f2caf878310896871fcef221a69965fa2b464474271204e",
+  "method_version": "1.0.0",
+  "split_policy": "Fit only instances whose condition belongs to the locked train partition; no validation or test response is used.",
+  "training_split_condition_count": 37,
+  "training_condition_count_with_token_instances": 31,
+  "training_instance_count": 19581,
+  "feature_order": [
+    "direction_up_1_down_0",
+    "within_direction_rank_zero_based",
+    "known_up_gene_count",
+    "known_down_gene_count",
+    "task_one_hot_0",
+    "task_one_hot_1",
+    "task_one_hot_2",
+    "task_one_hot_3",
+    "task_one_hot_4",
+    "task_one_hot_5",
+    "task_one_hot_6",
+    "task_one_hot_7"
+  ],
+  "baseline_scalar_appended_after_features": true,
+  "direction_encoding": {
+    "down": 0,
+    "up": 1
+  },
+  "rank_encoding": "zero-based within the filtered up or down list",
+  "task": "mean_global residual",
+  "task_one_hot_index": 7,
+  "rank_to_effect": "Mean absolute training residual by direction and exact rank; unseen ranks use the training direction-wide mean.",
+  "ridge_alpha": 10.0,
+  "ridge_standardization": "Training-instance feature mean and population standard deviation; zero scales replaced by one; intercept unpenalized.",
+  "expression_scale": "GSE167128 assay-specific protein-coding count normalization followed by natural log1p.",
+  "statistical_methods_only": true,
+  "created_utc": "2026-12-04T06:18:17.421440+00:00"
+}
