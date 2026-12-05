@@ -2,6 +2,7 @@ import ast
 import importlib.util
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -9,12 +10,16 @@ from types import SimpleNamespace
 import unittest
 from pathlib import Path
 
+os.environ.pop("EDS_CELLGEMMA_MODAL_APPROVED", None)
+os.environ.pop("MODAL_IS_REMOTE", None)
+
 from scripts.run_gse167128_cellgemma_modal import (
     CAPS,
     MODEL_REVISION,
     MODEL_ID,
     PROMPT_CASES,
     case_filename,
+    deadline_expired,
     load_frozen_prompts,
     require_remote_approval,
     sha256_text,
@@ -87,6 +92,38 @@ class ModalCellGemmaRunnerTests(unittest.TestCase):
                     repo_root=Path(temp_dir),
                 )
         self.assertEqual([], calls)
+
+    def test_modal_launcher_rejects_modified_prompt_hash_before_subprocess(self):
+        calls = []
+        root = Path(__file__).parents[1]
+        with tempfile.TemporaryDirectory() as temp_dir:
+            repo = Path(temp_dir)
+            for arm in (
+                "cellgemma-pilot-50token-m5-isolated",
+                "cellgemma-pilot-80token-m5-isolated",
+            ):
+                source = root / "research/gse167128-results" / arm
+                target = repo / "research/gse167128-results" / arm
+                shutil.copytree(source, target)
+            prompt_file = (
+                repo / "research/gse167128-results/cellgemma-pilot-50token-m5-isolated"
+                / case_filename(next(iter(PROMPT_CASES)))
+            )
+            record = json.loads(prompt_file.read_text(encoding="utf-8"))
+            record["prompt"] += " modified"
+            prompt_file.write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                launch_modal(
+                    ["--confirm-cloud-run"],
+                    run=lambda *args, **kwargs: calls.append(args),
+                    repo_root=repo,
+                )
+        self.assertEqual([], calls)
+
+    def test_execution_deadline_expires_at_or_after_limit(self):
+        self.assertFalse(deadline_expired(10, now=9.999))
+        self.assertTrue(deadline_expired(10, now=10))
+        self.assertTrue(deadline_expired(10, now=10.001))
 
     def test_volume_retrieval_requires_its_own_confirmation(self):
         calls = []

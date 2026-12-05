@@ -302,6 +302,16 @@ The safe local configuration dependency is met. The [protocol](research/gse16712
 
 The [optional Modal runner](research/gse167128-modal-runner.md) prepares a same-GPU 80 versus up-to-8,192-token comparison. It passes only the three frozen public prompts. The remote path generates and checkpoints text; response scoring stays local. PR #111 adds local preflight and interrupted-run recovery, an executable synthetic evaluator regression, and a resolved 61-package Python 3.12 runtime lock. Exact pinned Modal 1.7.0 API signatures were checked from its wheel. No Modal sign-in, resource, image build, upload, run, or cost occurred. Future use still requires separate data-rights and run approval.
 
+## Modal preflight and staged smoke: issue #113
+
+The [Stage A assessment](research/modal-smoke-readiness.md) verified the local CLI and active profile using read-only commands. Modal CLI 1.7.0 is installed. The active profile and workspace are `lurifaxel`; the active environment is `main`.
+
+The effective Image Builder version is `2023.12`: `main` inherits the workspace setting. Modal SDK 1.7.0 no longer supports Image Builder versions `2024.10` or earlier. This blocks CPU and GPU smoke image builds. Issue #113 forbids changing workspace settings, so no remote smoke ran.
+
+The owner reported a $0 net-spend limit, $30 remaining compute credits, and a $30 usage limit on 2026-12-05. Read-only CLI output did not expose those limits or remaining credits. The public rate page and authenticated billing-rate API disagree on A100-80GB price; planning uses the higher public rate.
+
+Offline Modal tests passed: 32 standard-library tests and 33 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, billing-manifest failures, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Issue #112 remains blocked until a compatible image builder is available, rights are reviewed, and its own explicit run approval is obtained.
+
 ## Current operational queue
 
 Issues [#96](https://github.com/lurifaxel/eds/issues/96), [#98](https://github.com/lurifaxel/eds/issues/98), [#99](https://github.com/lurifaxel/eds/issues/99), [#100](https://github.com/lurifaxel/eds/issues/100), [#101](https://github.com/lurifaxel/eds/issues/101), [#102](https://github.com/lurifaxel/eds/issues/102), [#103](https://github.com/lurifaxel/eds/issues/103), [#104](https://github.com/lurifaxel/eds/issues/104), and [#105](https://github.com/lurifaxel/eds/issues/105) are complete. Issue [#97](https://github.com/lurifaxel/eds/issues/97) has completed its bounded follow-up on the verified CC0 search archive. Its checksum matched PRIDE. The extracted tables expose run-level COL5A1/COL5A2 measurements and MaxQuant unique-peptide flags, but reveal 18 search run labels for GueCla and HLF4 absent from the official raw-file inventory and project description. Independent critical review found no material error; no raw spectra were fetched. Issue #97 is closed; issues #36 and #38 remain blocked on external prerequisites.
