@@ -16,6 +16,8 @@ The THBS1–LOX axis is mechanistically relevant but directionally unresolved. T
 
 The reviewed evidence does not justify advancing a matrix-component treatment candidate. Retain cellular fibronectin and collagen III as conditional comparators for a qualified donor-cell study after issue #36. The screen should measure matrix organization and a prespecified functional endpoint, while tracking EDA-positive fibronectin, collagen V, proliferation, viability, and adverse remodeling.
 
+A 2025 study of a recombinant COL5A1-derived peptide adds an adjacent comparator: in normal skin models, the fragment was associated with altered contraction and hardness of fibroblast-populated rat-tail collagen-I gels, generic collagen staining in reconstructed skin, and barrier-marker changes. It did not study cEDS cells or measure collagen V assembly or deposition. See the bounded [issue #108 assessment](issue-108-col5a1-peptide.md). The result does not change the conclusion above.
+
 ## Verified evidence
 
 | Route | Observation | Model and limits |
