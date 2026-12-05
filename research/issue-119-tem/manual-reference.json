@@ -1,0 +1,22 @@
+{
+  "status": "provisional manual annotations, not expert-labeled ground truth",
+  "panels": {
+    "A": {"region_xyxy": [0, 0, 250, 325], "scale_bar_pixels": 34, "scale_bar_nm": 100},
+    "B": {"region_xyxy": [255, 0, 500, 325], "scale_bar_pixels": 36, "scale_bar_nm": 100},
+    "C": {"region_xyxy": [510, 0, 765, 325], "scale_bar_pixels": 28, "scale_bar_nm": 100}
+  },
+  "profiles": [
+    {"panel": "A", "id": "A1", "center_xy": [82, 44], "radii_px": [14, 14]},
+    {"panel": "A", "id": "A2", "center_xy": [165, 52], "radii_px": [14, 14]},
+    {"panel": "A", "id": "A3", "center_xy": [88, 72], "radii_px": [13, 13]},
+    {"panel": "A", "id": "A4", "center_xy": [132, 104], "radii_px": [12, 12]},
+    {"panel": "A", "id": "A5", "center_xy": [103, 147], "radii_px": [13, 14]},
+    {"panel": "B", "id": "B1", "center_xy": [343, 40], "radii_px": [15, 15]},
+    {"panel": "B", "id": "B2", "center_xy": [310, 53], "radii_px": [14, 15]},
+    {"panel": "B", "id": "B3", "center_xy": [383, 93], "radii_px": [14, 15]},
+    {"panel": "B", "id": "B4", "center_xy": [368, 120], "radii_px": [13, 13]},
+    {"panel": "B", "id": "B5", "center_xy": [375, 171], "radii_px": [14, 14]}
+  ],
+  "threshold_offsets": [-10, 0, 10],
+  "exclusions": ["panel letters", "arrowheads", "insets", "bar scale markers", "partial edge profiles", "merged or clearly out-of-focus profiles"]
+}

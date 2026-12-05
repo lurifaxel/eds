@@ -218,6 +218,14 @@
 - **Uncertainty:** The datasets differ by tissue, reagent, platform, and sample unit. Neither tests cEDS cells, direct binding, assembled collagen V, or matrix function.
 - **Priority effect:** No track score changes. H6 remains untested; H7 remains exploratory; H8 remains conditional. Issue #41 is complete.
 - **Review:** Independent review reproduced mappings, sample units, and conclusions. It flagged reused-file timestamps. The acquisition script preserves prior retrieval times only when input hashes match.
+
+## D023: Reject published composite TEM images for quantitative comparisons, 2026-12-05
+
+- **Decision:** Complete the bounded #119 prototype as a technical feasibility no-go for group or treatment comparisons using published composite TEM figures.
+- **Evidence:** Ten selected profiles matched provisional manual ellipses at the central threshold, but only six remained within 15% diameter range after small threshold shifts. See [the assessment](issue-119-tem-assessment.md).
+- **Limitations:** The reference ellipses are not expert contours. Panels A and B depict different people, and panel B is not a clinical cEDS case. This is not biological validation.
+- **Priority effect:** No track score changed. Keep #120 as the next unblocked issue by priority. Reconsider automated fibril measurements only with original-resolution calibrated fields and expert contours.
+- **Review:** A separate AI reviewer found no material errors and confirmed the scoped no-go. Cutoff shifts do not test robustness to image rescaling, contrast changes, or acquisition differences. No laboratory work, outreach, or treatment inference occurred.
 - **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
 
 ## D023: Preserve the GSE149917 result as bounded RNA evidence, 2026-12-03
