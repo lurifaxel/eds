@@ -1,0 +1,53 @@
+{
+  "status": "runner_api_error_before_decoder_step",
+  "attempt": 1,
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "software": {
+    "python": "3.13.15",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.3.dev26+g3c5fda5c2",
+    "mlx_lm_source_commit": "3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca",
+    "transformers": "5.26.0"
+  },
+  "tokenizer_parity": {
+    "count": 4128,
+    "same_all_ids": true,
+    "same_special_ids": true,
+    "sha256_prompt_ids": "3472b8b12e9a315dd540acfabdc9b6e15ca67ebd55c263b1aa16bc27396e1f77",
+    "special_ids": {
+      "<bos>": 2,
+      "<|turn>": 105,
+      "<turn|>": 106,
+      "<|turn|>": 3,
+      "<eos>": 1
+    }
+  },
+  "model_load_completed": true,
+  "load_seconds": 3.6541942499461584,
+  "decoder_step_completed": false,
+  "failure": "TypeError(\"generate_step() got an unexpected keyword argument 'temp'\")",
+  "failure_stage": "runner call; unsupported temp kwarg rejected before generate_step",
+  "resource_samples": [
+    {
+      "utc": "2026-12-05T00:31:04Z",
+      "free_percent": 84,
+      "swap": "vm.swapusage: total = 3072.00M  used = 2315.56M  free = 756.44M  (encrypted)",
+      "max_rss_raw": 97615872
+    },
+    {
+      "utc": "2026-12-05T00:31:06Z",
+      "free_percent": 54,
+      "swap": "vm.swapusage: total = 3072.00M  used = 2315.56M  free = 756.44M  (encrypted)",
+      "max_rss_raw": 8123236352
+    },
+    {
+      "utc": "2026-12-05T00:31:08Z",
+      "free_percent": 34,
+      "swap": "vm.swapusage: total = 4096.00M  used = 3303.00M  free = 793.00M  (encrypted)",
+      "max_rss_raw": 8123236352
+    }
+  ],
+  "resource_interpretation": "System-free memory stayed above 25% (minimum sampled 34%); no threshold stop. Peak max RSS from ru_maxrss was 8123236352 bytes (~7.57 GiB).",
+  "retry_plan": "One corrected run, using MLX-LM default greedy sampler with no sampling kwarg, one decoder step max, 25% free-memory and 180-second caps."
+}

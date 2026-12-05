@@ -1,0 +1,53 @@
+{
+  "status": "resource_no_go_at_512_token_prefill",
+  "attempt": 4,
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "software": {
+    "python": "3.13.15",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.3.dev26+g3c5fda5c2",
+    "mlx_lm_source_commit": "3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca",
+    "transformers": "5.26.0"
+  },
+  "tokenizer_parity": {
+    "count": 4128,
+    "same_all_ids": true,
+    "same_special_ids": true
+  },
+  "model_load_completed": true,
+  "load_seconds": 3.3401762500288896,
+  "prefill_step_size": 512,
+  "decoder_step_completed": false,
+  "generated_tokens": 0,
+  "resource_samples": [
+    {
+      "utc": "2026-12-05T00:34:04Z",
+      "free_percent": 85,
+      "swap": "vm.swapusage: total = 5120.00M  used = 3781.75M  free = 1338.25M  (encrypted)",
+      "max_rss_raw": 97615872
+    },
+    {
+      "utc": "2026-12-05T00:34:06Z",
+      "free_percent": 63,
+      "swap": "vm.swapusage: total = 5120.00M  used = 3781.75M  free = 1338.25M  (encrypted)",
+      "max_rss_raw": 8982560768
+    },
+    {
+      "utc": "2026-12-05T00:34:08Z",
+      "free_percent": 23,
+      "swap": "vm.swapusage: total = 5120.00M  used = 3781.75M  free = 1338.25M  (encrypted)",
+      "max_rss_raw": 8982560768
+    },
+    {
+      "utc": "2026-12-05T00:34:09Z",
+      "free_percent": 21,
+      "swap": "vm.swapusage: total = 5120.00M  used = 3781.75M  free = 1338.25M  (encrypted)",
+      "max_rss_raw": 8982560768
+    }
+  ],
+  "post_exit_system_free_percent": 85,
+  "post_exit_swap": "3781.75 MiB used of 5120 MiB",
+  "max_process_rss_bytes": 8982560768,
+  "interpretation": "System-free memory fell below the prespecified 25% floor (minimum 21%) before a decoder step completed. Lowering prefill_step_size from 2048 to 512 did not prevent the memory stop. The model weights loaded and tokenizer parity was exact; this is a bounded resource no-go, not evidence of architecture incompatibility or prediction quality. No retry below the threshold is planned."
+}

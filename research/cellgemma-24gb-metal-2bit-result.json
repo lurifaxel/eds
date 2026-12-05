@@ -1,0 +1,64 @@
+{
+  "status": "compatibility_no_go",
+  "question": "Can the pinned CellGemma snapshot run with Transformers Metal 2-bit quantization on MPS?",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "quantization": {
+    "method": "Transformers Metal affine",
+    "bits": 2,
+    "group_size": 64,
+    "compute_dtype": "bfloat16"
+  },
+  "software": {
+    "python": "3.14.5",
+    "torch": "2.15.0",
+    "transformers": "5.25.1",
+    "kernels": "0.19.1"
+  },
+  "model_load_completed": true,
+  "post_load_mps_limit_check_passed": true,
+  "post_load_mps_bytes": null,
+  "post_load_mps_note": "The runner passed its 14 GiB post-load check and proceeded to generation, but the exact allocation was not persisted when the first forward failed.",
+  "prompt_tokens": 4128,
+  "requested_new_tokens": 50,
+  "generated_tokens": 0,
+  "failure_stage": "first model forward during generation; lazy Metal kernel load",
+  "failure": "Transformers 5.25.1 requests kernels-community/mlx-quantization-metal-kernels version 1. No version-1 build matches Torch 2.15. The repository reported a compatible Torch 2.15 build only in version 2. No output tokens were generated.",
+  "elapsed_under_wall_limit": true,
+  "system_memory_free_min_percent": 21,
+  "system_memory_samples": [
+    {
+      "utc": "2026-12-05T00:15:32Z",
+      "system_memory_free_percent": 82,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 1747.50M  free = 1324.50M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:15:36Z",
+      "system_memory_free_percent": 49,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 1747.50M  free = 1324.50M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:15:38Z",
+      "system_memory_free_percent": 28,
+      "swap_usage": "vm.swapusage: total = 4096.00M  used = 2982.12M  free = 1113.88M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:15:40Z",
+      "system_memory_free_percent": 21,
+      "swap_usage": "vm.swapusage: total = 7168.00M  used = 6374.19M  free = 793.81M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:15:42Z",
+      "system_memory_free_percent": 22,
+      "swap_usage": "vm.swapusage: total = 7168.00M  used = 6358.19M  free = 809.81M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:15:44Z",
+      "system_memory_free_percent": 22,
+      "swap_usage": "vm.swapusage: total = 7168.00M  used = 6350.19M  free = 817.81M  (encrypted)"
+    }
+  ],
+  "post_exit_system_memory_free_percent": 84,
+  "post_exit_swap_usage": "2700.38 MiB used of 4096 MiB",
+  "prediction_metrics_evaluated": false
+}
