@@ -495,6 +495,14 @@
 - **Next action:** Close #84. Reassess local quantization only if Transformers ships a Torch-compatible Metal kernel or a demonstrably lower-memory MLX checkpoint path becomes available. Do not retry under current MLX memory conditions.
 
 
+## D052: Treat GTEx V10 COL5A2 fine-mapping as a broad population cis signal, 2026-12-05
+
+- **Decision:** Complete the bounded GTEx V10 SuSiE extraction for COL5A2 cultured fibroblasts. Retain the 44-variant credible set as observational evidence; do not nominate one causal variant, advance an intervention, or change T01/T04 priority.
+- **Evidence:** The official V10 archive contains one reported 44-variant set for ENSG00000204262.14. Its maximum PIP is 0.230783, tied by rs72912286 and rs7564429; the prior V8 fibroblast lead rs62182421 also appears at PIP 0.004975. All three are exact GRCh38 REF/ALT overlaps with the existing GTEx/GENCORD lead comparison. The API returned no records for the exact gene/release/tissue filters although the archive contains the set.
+- **Alternatives:** The signal may reflect a linked haplotype or unresolved multiple-variant structure. GTEx V10/V11 share WGS data; GENCORD's COL5A2 gene-level p_beta is not significant at 0.05. The API/archive disagreement may be endpoint coverage or query behavior and remains unexplained.
+- **Priority effect:** No track score changes; the result adds resolution to natural cis-regulatory evidence but does not support allele-selective cEDS restoration or functional collagen V improvement.
+- **Limitations:** Non-EDS population fibroblasts; no cEDS GWAS/QTL colocalization, causal validation, genotype-defined cells, allele-specific effect, protein assembly, matrix function, or treatment outcome. The maximum PIP is not high enough to select one variant. Independent AI review found no material extraction/crosswalk issue; specialist review remains pending.
+- **Next actions:** No further GTEx/GENCORD mining without a new decision-relevant question. Preserve the archive/API discrepancy. Reassess if compatible cEDS genetics, independent fibroblast fine-mapping, or functional validation data become available.
 ## D053: Inspect only PXD026645's CC0 search-output archive, 2026-12-05
 
 - **Decision:** Reopen issue #97 for one bounded extraction of the processed `txt.zip` SEARCH archive. Do not download the archive's raw `.raw` spectra or re-run proteomic searches.
