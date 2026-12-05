@@ -22,6 +22,10 @@ The Mac currently has 24 GiB unified memory and over 400 GiB free disk. The prev
 4. Sample system free memory and swap every 2 seconds from before load until exit. Stop the process if system free memory falls below 25%, wall time exceeds 180 seconds, or the process becomes unstable. Capture peak process RSS where available and any MLX/Metal allocation indicators. A stop-triggered failure is a resource result, not a model incompatibility.
 5. On completion, document whether all checkpoint weights loaded, tokenizer/prompt parity, first-step success, cold load/step/total time, peak RSS, free-memory/swap trace, and any failures. This one-token smoke cannot establish signed-gene validity, prediction quality, useful throughput, or scientific accuracy.
 
+## Resource-adaptive follow-up
+
+The first correctly invoked decoder attempt loaded the checkpoint and matched tokenizer IDs, but the default 2,048-token prefill chunk crossed the 25% free-memory stop (minimum observed 19%) before completing the first step. No token was generated. One resource-adaptive repeat is prespecified using the supported `prefill_step_size=512`, retaining the same local-only checkpoint, exact token-ID parity, one greedy step maximum, 25% system-free-memory floor, and 180-second wall cap. This tests lower-memory prompt chunking; it does not relax the safety threshold. Preserve a new failure if the smaller chunk still crosses the cutoff.
+
 ## Completion criteria
 
 Complete when the isolated environment and artifacts are reproducible and either (a) the exact local checkpoint/tokenizer completes the bounded load and one-step smoke within all limits, or (b) a specific compatibility/resource no-go is documented. Before a 50-token run, update this issue and prespecify output validation and corresponding memory/time thresholds.
