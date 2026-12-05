@@ -1,0 +1,14 @@
+{
+  "retrieved_utc": "2026-12-05T01:35:18Z",
+  "http_status": 200,
+  "request_url": "https://gtexportal.org/api/v2/association/fineMapping?gencodeId=ENSG00000204262.14&datasetId=gtex_v10&tissueSiteDetailId=Cells_Cultured_fibroblasts&page=0&itemsPerPage=250",
+  "response_body": {
+    "data": [],
+    "paging_info": {
+      "numberOfPages": 0,
+      "page": 0,
+      "maxItemsPerPage": 250,
+      "totalNumberOfItems": 0
+    }
+  }
+}
