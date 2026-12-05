@@ -543,3 +543,13 @@
 - **Limitations:** Cross-implementation output agreement remains unknown. Runtime success does not establish prediction accuracy, cEDS biology, or treatment relevance.
 - **Review:** Bounded runtime decision; no material scientific inference is made and independent scientific review is not required.
 - **Next action:** Reopen only if an authorized compatible system can run the exact reference with the same prompt and safeguards. Otherwise retain the MLX result as a technical option and do not rank its gene output.
+
+
+## D057: Do not reanalyze the 2026 Col5a1 bone transcriptome without sample-level data, 2026-12-05
+
+- **Decision:** Close the bounded public-data feasibility check in issue #107 as a no-go. The publisher's accessible one-page supplement contains only a group-level bone-parameter table, and no sample-level tibial RNA-seq files or metadata were located in exact-title/identifier searches of GEO, SRA, and ENA.
+- **Evidence:** The abstract reports minimal RNA-seq changes in 8-week-old male tibiae and no detected differences in listed bone measures across ages and sexes. Europe PMC records no accession cross-reference; exact GEO/SRA `zjag110` searches returned zero records; the ENA exact-title `read_study` search was empty [E160].
+- **Limitations:** The full article body and data-availability statement were not available in the public page view. The search was bounded; a non-linked/unindexed deposit cannot be excluded. No sample design, library count, raw reads, normalized values, or sample map were available. Abstract-level non-significance does not establish equivalence, and mouse bone findings do not establish human fracture risk.
+- **Priority effect:** No treatment candidate or track score changes; no 24 GB compute was needed.
+- **Review:** Access and metadata feasibility finding only; no differential-expression analysis or material biological inference was made.
+- **Next action:** Do not repeat searches unless an accession, public full-text data statement, or author-provided public link becomes available.
