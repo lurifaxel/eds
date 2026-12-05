@@ -6,7 +6,7 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 
 - **Issue #121:** Completed a bounded assessment of skin measures for tracking change in cEDS. The report finds no currently supported whole-skin extensibility endpoint for longitudinal efficacy studies. POSAS remains a conditional exploratory scar-specific option, without cEDS validation.
 - **Review and validation:** Independent critical review corrected the POSAS responsiveness summary and found no remaining material issues. New source/evidence references and CSV formatting were checked. No patient data, experiments, or clinical recommendations were involved.
-- **Queue after #121:** Open issues #3, #36–#38, #70–#71, #87, and #122 are blocked on documented data, access, resource, or laboratory prerequisites. A portfolio reassessment is needed before selecting or creating the next unblocked task.
+- **Queue after #121:** Open issues #3, #36–#38, #70–#71, #87, and #122 are blocked on documented data, access, resource, or laboratory prerequisites. A bounded portfolio reassessment found no new task with a credible path to consequential information without duplicating recent work or crossing those prerequisites. No speculative issue was added.
 
 ## Completed
 

@@ -157,14 +157,6 @@
 - **Priority effect:** Track allocations and scores are unchanged. No new issue is needed because #36 covers cell and assay qualification. No treatment direction, laboratory work, or drug ranking is advanced. Assessment #45 merged in PR #50.
 - **Review:** Independent review verified all 36 GEO sample mappings and 48 descriptive summaries. Corrections to the mechanical interpretation and CSV quoting were incorporated.
 
-## D018: Do not advance skin extensibility as a cEDS longitudinal efficacy endpoint, 2026-12-05
-
-- **Decision:** Complete #121 with a measurement-evidence no-go for skin extensibility as a longitudinal treatment-response endpoint in genetically defined cEDS. This means it is not yet validated, not inherently unsuitable. Retain POSAS only as a conditional exploratory measure for a specific scar, not generalized disease activity.
-- **Evidence:** E170–E172 show cross-sectional diagnostic discrimination and mixed reliability findings, without cEDS longitudinal responsiveness, measurement error, or clinically meaningful change. E173 and S328 identify preliminary observer-POSAS responsiveness in general scar settings, which does not establish cEDS validity or treatment responsiveness.
-- **Alternatives and dependencies:** A future genotype-confirmed cEDS validation study would require standardized site and technique, repeatability and smallest detectable change estimates, and association with wound or patient-function outcomes. No experiment or patient data collection was proposed.
-- **Review:** Independent AI review identified and corrected the POSAS responsiveness nuance. The reviewer verified source identity and agreed with the no-go scope. Qualified clinical measurement and specialist review remain necessary before endpoint adoption.
-- **Priority effect:** No track score changed. After #121, currently open issues are blocked; reassess for high-information desk work before selecting a new task.
-- **Next review:** When cEDS longitudinal measurement evidence or qualified endpoint-validation access becomes available.
 - **Next review:** When #36 gains suitable cells, qualified assays, and specialist input.
 
 ## D018: Keep regeneration exploratory pending cEDS-relevant functional evidence, 2026-12-03
@@ -622,3 +614,13 @@
 - **Priority effect:** No change to H17, T03 scoring, or treatment ranking.
 - **Review:** No independent biological review was requested because the conclusion is a bounded access/feasibility decision with no material mechanistic inference.
 - **Next action:** Reopen only if a verified sample-to-animal crosswalk, author cell annotations, and the exact Figure 7D gene list become accessible.
+
+
+## D062: Pause new task selection after blocked-queue reassessment, 2026-12-05
+
+- **Decision:** Complete #121 and pause creation of a new issue. The current open queue has no unblocked task with a credible path to consequential information.
+- **Evidence:** #121 found no validated longitudinal skin-extensibility endpoint in genotype-defined cEDS; POSAS responsiveness remains preliminary and scar-specific. The #112 CellGemma experiment increased token coverage but worsened both decoders and failed its prespecified improvement rule. Its report recommends against broader screening without independent validation.
+- **Alternatives considered:** T01 and T03 experimental work remains dependent on qualified cells, assays, reagents, or laboratory access (#36, #38, #122). T02 disease-signature and decoder work remains blocked by missing identifiable or independent held-out data (#3, #87). T04's variant-specific lead lacks endogenous patient RNA and intervention evidence (#37). T05 remains exploratory, with no new decision-relevant evidence.
+- **Priority effect:** No track scores or scientific claims changed. No speculative issue was added. Existing blocked issues retain their documented resumption triggers.
+- **Review and limitations:** This is a bounded queue and effort reassessment, not a systematic search for every possible research direction. Recent work showed diminishing returns in accessible public data. Continue when a named external dependency changes or genuinely new decision-relevant evidence appears.
+- **Next review:** Reassess upon a qualified dataset, lawful access, lab partnership, or new cEDS functional study; otherwise review by the existing portfolio date.
