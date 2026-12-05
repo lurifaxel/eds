@@ -45,6 +45,10 @@ Because the matched MPS reference did not produce output, this work reports no g
 
 The pre-quantized MLX checkpoint is a feasible 24 GB M5 runtime path for this capped example while retaining the 25% memory margin. It completed with 39% minimum sampled system-free memory, whereas the earlier BF16 MLX prefill attempts crossed the floor at 19% and 21% under their respective conditions. Those runs were not controlled comparisons, so they do not quantify relative memory savings. This is a runtime feasibility result only. It does not show that the quantized output is accurate, biologically useful, or suitable for cEDS prioritization.
 
+## Official reference snapshot integrity addendum
+
+After the run, the three official base-model shards in the local snapshot at revision `6212145e0131d3744171739ea5232afc6aaa7c76` were independently hashed with SHA-256 and checked against the pinned Hugging Face model API manifest [S300]. All sizes and hashes matched: `model-00001-of-00003.safetensors`, 4,953,075,430 bytes, `d32c67754e1bf17fe98d5905fe069f31e4d713dd22851bb8e45ee54ff8bbe5b9`; `model-00002-of-00003.safetensors`, 6,069,289,112 bytes, `1169c1e380b2058920ef491f7d2ce07349d29ff0d7e8b7d628b65a287eeed088`; `model-00003-of-00003.safetensors`, 4,438,775,486 bytes, `8ca25d2f8050af10a6837ff7b281f2e7a890b800f39284ec2c50687eeb5bae37`. This confirms integrity of the official model weights used for the bounded MPS reference attempt; it does not change the threshold stop or provide a generated comparator response.
+
 ## Decision
 
 Close the bounded #106 comparison as infeasible on the currently authorized 24 GB M5. The exact matched greedy MPS reference crossed the prespecified 25% free-memory floor at 22% before producing a token. The issue's completion rule explicitly permits closing when a safeguarded reference cannot be obtained on authorized hardware. Do not retry by lowering the floor or reducing the prompt. Reopen only if another authorized, compatible system becomes available that can run the exact greedy reference under the same safeguards.
