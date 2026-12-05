@@ -63,4 +63,4 @@ The article is CC BY. No article text or participant-level data are reproduced h
 
 ## Independent critical review
 
-Pending. The reviewer should check the design summary, reported outcomes, statistical cautions, conflict context, and limits on cEDS inference.
+Independent review found no material errors in the study summary or interpretation. The reviewer confirmed that NCT05354141 concerns ARDS, not EDS. The FDA summary is appropriately limited to US regulation. No corrections were required.
