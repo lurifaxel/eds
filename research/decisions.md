@@ -576,3 +576,13 @@
 - **Priority effect:** No treatment ranking or T03 score changes. Add H17 as an exploratory, model-specific hypothesis; retain the shared cell/assay and receptor-specificity gates.
 - **Review:** Independent AI critical review confirmed the model, timing, dual-receptor limitation, group overlap, and GEO sample designs. No material correction was needed. Qualified human specialist review remains pending.
 - **Next action:** Close the bounded assessment. Revisit only with independent target-specific evidence or genotype-confirmed cEDS functional data.
+
+
+## D060: Retain Zhang et al. as abstract/supplement-only pending lawful full text, 2026-12-05
+
+- **Decision:** Keep the Zhang et al. article unresolved under #71. The PubMed abstract and DOI-linked CC BY supplement remain useful for limited experimental context; neither substitutes for the full methods and results.
+- **Evidence:** The publisher landing page was not accessible from this runtime. OpenAlex labels the record closed and reports no repository full-text location. A targeted Oita University repository search surfaced a same-title conference abstract, not the journal article. The linked Figshare deposit contains plotted reporter figures, figure legends, and a primer table, not a full article or raw replicate values [S19, S266, S307].
+- **Rationale:** Full-text access could resolve experimental design and replication details, but no verified authorized copy was found in the bounded search. An incomplete index result is not proof that no author manuscript exists.
+- **Priority effect:** No track score or biological conclusion changes. Continue to request lawful publisher/library access or a confirmed author/institutional copy; do not purchase or rely on unverified third-party PDFs.
+- **Limitations and review:** This is an access/provenance result, not a new mechanistic appraisal. Repository coverage is incomplete. No independent biological review is required for the access check; the underlying evidence remains abstract/supplement-only.
+- **Next action:** Reassess only if a verified full text becomes available; keep Zhang pending in #71.
