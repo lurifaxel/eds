@@ -1,7 +1,9 @@
 # Pre-quantized CellGemma MLX feasibility on the 24 GB M5
 
-**Issue:** [#106](https://github.com/lurifaxel/eds/issues/106)  
-**Date:** 2026-12-05  
+**Issue:** [#106](https://github.com/lurifaxel/eds/issues/106)
+
+**Date:** 2026-12-05
+
 **Conclusion:** This pinned third-party MLX 4-bit checkpoint completed the 50-token official Tahoe quickstart within the prespecified 25% system-free-memory floor. A matched greedy MPS reference did not complete because it crossed the same floor before producing a token. No model-accuracy or cEDS result is available.
 
 ## Candidate and provenance
