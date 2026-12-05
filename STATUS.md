@@ -6,7 +6,9 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 
 - **Issue #119:** Published TEM measurement prototype completed; **3 of 4** prespecified engineering gates passed. Threshold robustness failed, so these published composite images are a no-go for group or treatment comparisons. Four focused tests pass. Independent critical review found no material errors and confirmed the scoped no-go.
 - **Queue after #119:** #120 is the next unblocked issue (P2), followed by exploratory #121 (P3). #36–#38 and #70–#71 remain blocked by external prerequisites; documents alone do not unblock them.
-- **Next gate:** Obtain independent review, resolve material findings, integrate #119, then reassess #120 against the current queue.
+- **Issue #120:** Bounded assessment finds that available collagen I/V cell-free models test initial co-assembly, not addition to a mature matrix. Conditional late-addition follow-up is documented; independent review is pending.
+- **Queue after #120:** #121 is the next unblocked issue (P3). New task #122 is P2 but blocked pending qualified laboratory access and characterized collagen V.
+- **Next gate:** Obtain independent review, resolve material findings, integrate #120, then reassess #121 against the current queue.
 
 ## Completed
 
