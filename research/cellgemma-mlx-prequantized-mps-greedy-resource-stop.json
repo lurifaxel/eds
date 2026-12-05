@@ -1,0 +1,66 @@
+{
+  "status": "stopped_by_memory_floor",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "reference_backend": "Transformers 5.25.1 / PyTorch 2.15.0 / bitsandbytes 0.50.2, explicit Apple MPS, 4-bit weights, BF16 compute",
+  "decoding": {
+    "greedy": true,
+    "max_new_tokens": 50
+  },
+  "prompt": "Official Tahoe Panobinostat 0.5 uM prompt; expected 4,128 tokens with same base tokenizer IDs as candidate MLX run",
+  "stop_rule": {
+    "minimum_system_free_percent": 25,
+    "max_wall_seconds": 180,
+    "mps_driver_allocation_limit_bytes": 15032385536
+  },
+  "observed_process_exit_code": 130,
+  "observed_stop": "Resource monitor sent SIGINT after system-wide free memory fell to 22%, below the 25% floor, during the first model forward. No generated response or greedy reference was produced.",
+  "preflight_free_memory_percent": 83,
+  "minimum_sampled_free_memory_percent": 22,
+  "memory_samples": [
+    {
+      "utc": "2026-12-05T02:53:24Z",
+      "system_memory_free_percent": 83,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:27Z",
+      "system_memory_free_percent": 83,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:29Z",
+      "system_memory_free_percent": 83,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:31Z",
+      "system_memory_free_percent": 49,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:33Z",
+      "system_memory_free_percent": 39,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:35Z",
+      "system_memory_free_percent": 34,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2072.69M  free = 999.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:37Z",
+      "system_memory_free_percent": 50,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2072.69M  free = 999.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:39Z",
+      "system_memory_free_percent": 22,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2072.69M  free = 999.31M  (encrypted)"
+    }
+  ],
+  "post_exit_system_free_memory_percent": 80,
+  "process_peak_rss_bytes": null,
+  "mps_allocation_bytes": null,
+  "limitation": "The runner interruption path preserved its progress sidecar but did not save model-load RSS or MPS allocation. The resource stop is sufficient to explain why this comparator was unavailable; do not retry under the same protocol."
+}
