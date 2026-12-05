@@ -1,0 +1,73 @@
+{
+  "status": "succeeded",
+  "stage": "gpu",
+  "run_id": "gpu-20261205T200326Z-ea632084",
+  "account_preflight": {
+    "modal_cli": "modal client version: 1.7.0",
+    "active_profile": "lurifaxel",
+    "workspace": "lurifaxel",
+    "active_environment": "main",
+    "image_builder_version": "2026.10"
+  },
+  "billing_summary_before": {
+    "metered_cost": "0.16510971",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "reservation_adjustment": "-0E-8",
+      "free_storage": "-0.00011506",
+      "network_egress_allowance": "-0.04499465",
+      "credits": "-0.12000000",
+      "plan_cost": "0E-8"
+    },
+    "metered_cost_breakdown": {
+      "volumes": "0.00011506",
+      "llm_tokens": "0E-8",
+      "network_egress": "0.04499465",
+      "ephemeral_apps": "0.11620846"
+    }
+  },
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "synthetic_input_sha256": "b6882b0ada574e6c555c579181a86236a85d8882d97aea127a04f7a3b68bce81",
+  "max_new_tokens": 16,
+  "function_timeout_seconds": 600,
+  "startup_timeout_seconds": 600,
+  "client_timeout_seconds": 1800,
+  "persistent_volume": false,
+  "automatic_retries": 0,
+  "result_returned": true,
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "transformers": "5.25.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_bytes": 85123137536,
+  "dtype": "bfloat16",
+  "download_seconds": 52.506480354000004,
+  "model_load_seconds": 5.181247788999997,
+  "generation_seconds": 1.5183147420000012,
+  "generated_tokens": 16,
+  "response_sha256": "c9b0fe4b874847814d1e235cd13f7ed9ffe1cd74fc99e95af362530dac233419",
+  "cuda_peak_allocated_bytes": 15480093696,
+  "cuda_peak_reserved_bytes": 15493758976,
+  "checkpointed": false,
+  "billing_summary_after": {
+    "metered_cost": "0.19314602",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "reservation_adjustment": "-0E-8",
+      "free_storage": "-0.00011506",
+      "network_egress_allowance": "-0.05303096",
+      "credits": "-0.14000000",
+      "plan_cost": "0E-8"
+    },
+    "metered_cost_breakdown": {
+      "volumes": "0.00011506",
+      "llm_tokens": "0E-8",
+      "network_egress": "0.05303096",
+      "ephemeral_apps": "0.13762468"
+    }
+  },
+  "billing_visibility": "delta_observed",
+  "workspace_metered_cost_delta": "0.02803631"
+}

@@ -2,7 +2,7 @@
 
 **Issue:** [#113](https://github.com/lurifaxel/eds/issues/113)
 **Assessed:** 2026-12-05
-**Status:** Stage A, CPU smoke, and synthetic GPU smoke passed. The CPU result counts as passed despite delayed billing visibility. The full #112 comparison is running on one A100.
+**Status:** Stage A, CPU smoke, and synthetic GPU smoke passed. The bounded #112 comparison completed and received independent AI critical review. All apps stopped; the temporary cache was deleted.
 
 ## Scope and reading
 
@@ -111,16 +111,17 @@ The GPU smoke used one A100-80GB, zero retries, a 600-second function timeout, a
 - The fix converts PyTorch's version object to plain text before returning metadata.
 - Final smoke billing summary showed `$0.26640520` metered and `$0` billed. Billing summaries can lag and can change between checks.
 
-### Full #112 run in progress
+### Full #112 run: completed
 
 - Run ID: `20261205T200558Z-976ce48c`; app `ap-baoIFhdIDvrfz8YG77XPZw`.
 - The approved version-2 cache was created. It holds the pinned model and per-case generation checkpoints.
 - All three 80-token generations completed at 80 tokens and were cap-truncated.
 - In the 8,192-token arm, `RNAtagTest4/d13` stopped naturally after 1,227 tokens and 119.77 seconds.
 - `RNAtagTest5/d37` reached 8,192 tokens after 791.17 seconds and was cap-truncated.
-- `RNAtagTest6/pair_10` remains in progress. The hard one-hour deadline applies to the whole batch.
-- Last billing summary: `$1.31861915` metered and `$0` billed. This is workspace-wide, delayed usage, not final attribution.
-- Local evaluation has not started. No scientific conclusion is drawn from partial output.
+- `RNAtagTest6/pair_10` completed at 8,192 tokens and was cap-truncated. All three 8,192-token cases returned; one other case stopped naturally at 1,227 tokens.
+- Local evaluation completed after all outputs were retrieved. The longer cap worsened both decoders' aggregate RMSE, Pearson, and ECM/stress RMSE versus the 80-token cap. See the [experiment report](gse167128-cellgemma-modal-results.md) and versioned [run artifacts](cellgemma-modal-2026-12-05/run/).
+- An independent AI reviewer checked the manifests, hashes, case coverage, metrics, and collagen V interpretation. It found no material error. This is not qualified human review.
+- Final workspace summary: `$1.61861917` metered and `$0` billed. This workspace-wide amount can include unrelated usage and delayed charges. It is below the authorized `$10` credit ceiling. The apps stopped, and the task-specific cache was deleted after retrieval.
 
 ### Stage B1: CPU-only dispatch
 
@@ -180,4 +181,4 @@ The `$1.00` smoke estimate conservatively counts startup and execution at the pu
 
 Stage A passed. The prior CPU result counts as passed despite delayed billing. The synthetic GPU smoke passed on its second attempt. Both GPU smoke apps are stopped. Issue #113 is ready for completion.
 
-Issue #112 is running under the frozen protocol. Three 80-token cases and two 8,192-token cases are checkpointed. The final long-cap case remains underway. Do not interpret partial results.
+Issues #112 and #113 are ready to close after the result changes are integrated. The run is a bounded negative benchmark: token coverage rose, but predictive performance did not improve. Do not treat gene-expression reconstruction as functional collagen V or patient benefit.

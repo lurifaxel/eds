@@ -1,6 +1,6 @@
 # GSE167128 CellGemma longer-output comparison
 
-Status: exploratory matched-device 50/80-token comparison complete (2026-12-05); Tahoe preflight and per-case MPS limits passed. See the results report. No confirmatory inference.
+Status: exploratory M5 50/80-token comparison complete (2026-12-05). A separate BF16 Modal A100 80/8,192-token experiment is also complete; see [Modal results](gse167128-cellgemma-modal-results.md). These are distinct comparisons with different hardware and precision. No confirmatory inference.
 
 ## Question and interpretation
 

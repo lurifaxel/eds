@@ -1,0 +1,73 @@
+{
+  "status": "exploratory; no confirmatory inference",
+  "run_id": "20261205T200558Z-976ce48c",
+  "caps": {
+    "80": {
+      "no_change": {
+        "mean_condition_delta_rmse": 0.2723967631657918,
+        "mean_condition_delta_pearson": null,
+        "mean_condition_ecm_stress_delta_rmse": 0.3092639048894246
+      },
+      "mean_shift": {
+        "mean_condition_delta_rmse": 0.274064764380455,
+        "mean_condition_delta_pearson": 0.15773937668557084,
+        "mean_condition_ecm_stress_delta_rmse": 0.2949858258167903
+      },
+      "cellgemma_ridge": {
+        "mean_condition_delta_rmse": 0.275575652718544,
+        "mean_condition_delta_pearson": 0.14995709578644476,
+        "mean_condition_ecm_stress_delta_rmse": 0.30448588728904724
+      },
+      "cellgemma_rank_to_effect": {
+        "mean_condition_delta_rmse": 0.28034165501594543,
+        "mean_condition_delta_pearson": 0.1312844078427746,
+        "mean_condition_ecm_stress_delta_rmse": 0.39371031522750854
+      }
+    },
+    "8192": {
+      "no_change": {
+        "mean_condition_delta_rmse": 0.2723967631657918,
+        "mean_condition_delta_pearson": null,
+        "mean_condition_ecm_stress_delta_rmse": 0.3092639048894246
+      },
+      "mean_shift": {
+        "mean_condition_delta_rmse": 0.274064764380455,
+        "mean_condition_delta_pearson": 0.15773937668557084,
+        "mean_condition_ecm_stress_delta_rmse": 0.2949858258167903
+      },
+      "cellgemma_ridge": {
+        "mean_condition_delta_rmse": 0.3378551204999288,
+        "mean_condition_delta_pearson": 0.09816643465722423,
+        "mean_condition_ecm_stress_delta_rmse": 0.3971683780352275
+      },
+      "cellgemma_rank_to_effect": {
+        "mean_condition_delta_rmse": 0.3246373136838277,
+        "mean_condition_delta_pearson": 0.09606006356879641,
+        "mean_condition_ecm_stress_delta_rmse": 0.4399548868338267
+      }
+    }
+  },
+  "higher_cap_minus_80": {
+    "no_change": {
+      "mean_condition_delta_rmse": 0.0,
+      "mean_condition_delta_pearson": null,
+      "mean_condition_ecm_stress_delta_rmse": 0.0
+    },
+    "mean_shift": {
+      "mean_condition_delta_rmse": 0.0,
+      "mean_condition_delta_pearson": 0.0,
+      "mean_condition_ecm_stress_delta_rmse": 0.0
+    },
+    "cellgemma_ridge": {
+      "mean_condition_delta_rmse": 0.06227946778138477,
+      "mean_condition_delta_pearson": -0.051790661129220525,
+      "mean_condition_ecm_stress_delta_rmse": 0.09268249074618023
+    },
+    "cellgemma_rank_to_effect": {
+      "mean_condition_delta_rmse": 0.044295658667882265,
+      "mean_condition_delta_pearson": -0.03522434427397818,
+      "mean_condition_ecm_stress_delta_rmse": 0.046244571606318174
+    }
+  },
+  "interpretation": "Descriptive comparison only; no significance testing or therapeutic inference."
+}

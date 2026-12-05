@@ -1,0 +1,57 @@
+{
+  "status": "result_returned_usage_unconfirmed",
+  "stage": "cpu",
+  "run_id": "cpu-20261205T165358Z-3fa75eb0",
+  "account_preflight": {
+    "modal_cli": "modal client version: 1.7.0",
+    "active_profile": "lurifaxel",
+    "workspace": "lurifaxel",
+    "active_environment": "main",
+    "image_builder_version": "2026.10"
+  },
+  "billing_summary_before": {
+    "metered_cost": "0.00011506",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "reservation_adjustment": "-0E-8",
+      "free_storage": "-0.00011506",
+      "network_egress_allowance": "0E-8",
+      "credits": "-0E-8",
+      "plan_cost": "0E-8"
+    },
+    "metered_cost_breakdown": {
+      "volumes": "0.00011506",
+      "llm_tokens": "0E-8",
+      "network_egress": "0E-8"
+    }
+  },
+  "model_id": null,
+  "model_revision": null,
+  "synthetic_input_sha256": "5ee0b5bcedd250a413ca9c835716f3667f35e8be578cf8d34c0e69adfe7b82d7",
+  "max_new_tokens": 0,
+  "function_timeout_seconds": 60,
+  "startup_timeout_seconds": 60,
+  "client_timeout_seconds": 300,
+  "persistent_volume": false,
+  "automatic_retries": 0,
+  "result_returned": true,
+  "python": "3.12.16",
+  "checkpointed": false,
+  "billing_summary_after": {
+    "metered_cost": "0.00011506",
+    "billed_cost": "0E-8",
+    "adjustments": {
+      "reservation_adjustment": "-0E-8",
+      "free_storage": "-0.00011506",
+      "network_egress_allowance": "0E-8",
+      "credits": "-0E-8",
+      "plan_cost": "0E-8"
+    },
+    "metered_cost_breakdown": {
+      "volumes": "0.00011506",
+      "llm_tokens": "0E-8",
+      "network_egress": "0E-8"
+    }
+  },
+  "usage_visibility_error": "Workspace metered usage did not increase"
+}
