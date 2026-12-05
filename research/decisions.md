@@ -226,6 +226,14 @@
 - **Limitations:** The reference ellipses are not expert contours. Panels A and B depict different people, and panel B is not a clinical cEDS case. This is not biological validation.
 - **Priority effect:** No track score changed. Keep #120 as the next unblocked issue by priority. Reconsider automated fibril measurements only with original-resolution calibrated fields and expert contours.
 - **Review:** A separate AI reviewer found no material errors and confirmed the scoped no-go. Cutoff shifts do not test robustness to image rescaling, contrast changes, or acquisition differences. No laboratory work, outreach, or treatment inference occurred.
+
+## D024: Separate collagen co-assembly from post-assembly repair, 2026-12-05
+
+- **Decision:** Complete #120 as a bounded assessment. Do not interpret existing cell-free collagen I/V co-assembly results as repair of a mature matrix.
+- **Evidence:** Purified-protein studies show collagen V-dependent assembly effects. A 2026 preprint also reports structural and indentation-modulus differences after co-assembly. See the [assessment](issue-120-cell-free-collagen-assessment.md).
+- **Uncertainty:** Delayed collagen V addition has not been tested in the reviewed sources. Surface association during co-assembly does not establish late binding or mechanical benefit.
+- **Priority effect:** No track score changed. Open blocked issue #122 for a narrowly defined early-versus-late timing test. It does not require patient cells.
+- **Review:** A separate AI reviewer found no material scientific errors. Wording and the hydrogel-loading limitation were clarified. No laboratory work or resource commitment occurred.
 - **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
 
 ## D023: Preserve the GSE149917 result as bounded RNA evidence, 2026-12-03
