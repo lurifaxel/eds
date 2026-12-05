@@ -270,12 +270,17 @@ def run(
         }
         if case_json.exists():
             cached = json.loads(case_json.read_text(encoding="utf-8"))
-            if cached.get("input_hashes") != expected_hashes or cached.get("model_revision") != MODEL_REVISION:
+            cached_hashes = cached.get("input_hashes", {})
+            cached_comparable = {key: value for key, value in cached_hashes.items() if key != "runner_code_sha256"}
+            expected_comparable = {key: value for key, value in expected_hashes.items() if key != "runner_code_sha256"}
+            expected_generation = {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": max_new_tokens}
+            if (cached_comparable != expected_comparable or cached.get("model_revision") != MODEL_REVISION
+                    or cached.get("generation") != expected_generation):
                 raise ValueError(f"Stale pilot checkpoint cannot be reused: {case_json}")
             if (case_npz.exists() and cached.get("arrays_sha256") == sha256_file(case_npz)
                     and cached.get("ridge_collagen_status") is not None):
                 print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] reusing {run_name}/{condition}", flush=True)
-                cases.append({"metadata": cached, "arrays_path": case_npz, "cached": True})
+                cases.append({"metadata": cached, "arrays_path": case_npz, "json_path": case_json, "cached": True})
                 continue
             response = cached["response"]
             truncated = bool(cached["truncated"])
@@ -391,7 +396,7 @@ def run(
             "tokenizer_sha256": sha256_file(Path(model_dir) / "tokenizer.json"),
         })
         _write_json_atomic(case_json, metadata)
-        cases.append({"metadata": metadata, "arrays_path": case_npz, "cached": False})
+        cases.append({"metadata": metadata, "arrays_path": case_npz, "json_path": case_json, "cached": False})
         if actual_mps > MAX_MPS_BYTES:
             raise MemoryError(f"MPS allocation exceeded 14 GiB ({actual_mps} bytes); completed case checkpoint preserved")
         if time.perf_counter() - runtime_start > max_wall_seconds:
@@ -401,6 +406,18 @@ def run(
         raise RuntimeError(f"Expected {len(selected)} completed generations, found {len(cases)}")
 
     if generate_only:
+        case_manifest_paths = [output_dir / f"generation_manifest_{case["json_path"].stem}.json" for case in cases]
+        if len(selected) > 1 and all(path.exists() for path in case_manifest_paths):
+            case_manifests = [json.loads(path.read_text(encoding="utf-8")) for path in case_manifest_paths]
+            total_generation_runtime = sum(float(item["total_pilot_runtime_seconds"]) for item in case_manifests)
+            peak_process_rss = max(int(item["peak_process_rss_bytes"]) for item in case_manifests)
+            peak_mps = max(int(item["mps_driver_allocated_bytes"]) for item in case_manifests)
+            runtime_provenance = [str(path.relative_to(ROOT)) for path in case_manifest_paths]
+        else:
+            total_generation_runtime = time.perf_counter() - runtime_start
+            peak_process_rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            peak_mps = int(torch.mps.driver_allocated_memory()) if model is not None else 0
+            runtime_provenance = []
         generation_record = {
             "conditions": [case["metadata"] for case in cases],
             "generation_config": {
@@ -411,9 +428,10 @@ def run(
             },
             "wall_time_limit_seconds": max_wall_seconds,
             "protocol_sha256": sha256_file(protocol_path),
-            "total_pilot_runtime_seconds": time.perf_counter() - runtime_start,
-            "peak_process_rss_bytes": int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),
-            "mps_driver_allocated_bytes": int(torch.mps.driver_allocated_memory()) if model is not None else 0,
+            "total_pilot_runtime_seconds": total_generation_runtime,
+            "peak_process_rss_bytes": peak_process_rss,
+            "mps_driver_allocated_bytes": peak_mps,
+            "case_runtime_manifests": runtime_provenance,
             "prediction_metrics_evaluated": False,
         }
         if len(selected) == 1:
@@ -443,16 +461,25 @@ def run(
             control = control_profiles[i]
             observed_delta = truth - control
             arrays = np.load(case["arrays_path"], allow_pickle=False)
-            case_json, _ = _case_paths(*key)
+            case_json = case["json_path"]
+            parsed = parse_signed_tokens(meta["response"], gene_list)
             entry = {
                 "run": key[0],
                 "condition": key[1],
                 "truncated": meta["truncated"],
                 "generated_tokens": meta["generated_tokens"],
+                "generation_seconds": meta["generation_seconds"],
+                "mps_driver_allocated_bytes": meta["mps_driver_allocated_bytes"],
+                "peak_process_rss_bytes": meta["peak_process_rss_bytes"],
+                "valid_signed_tokens": len(parsed["up"]) + len(parsed["down"]),
+                "unknown_signed_tokens": parsed["unknown"],
+                "malformed_signed_tokens": parsed["malformed"],
+                "duplicate_tokens": parsed["duplicates"],
+                "ridge_collagen_status": meta["ridge_collagen_status"],
                 "raw_output_checkpoint": str(case_json.relative_to(ROOT)),
                 "raw_output_checkpoint_sha256": sha256_file(case_json),
+                "generation_runner_code_sha256": meta.get("runner_code_sha256"),
             }
-            parsed = parse_signed_tokens(meta["response"], gene_list)
             token_signs = {record["gene"]: 1 for record in parsed["up"]}
             token_signs.update({record["gene"]: -1 for record in parsed["down"]})
             observed_by_index = {gene: float(observed_delta[gene_index[gene]]) for gene in token_signs}
