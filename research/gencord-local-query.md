@@ -11,12 +11,15 @@ Can a local copy of the public eQTL Catalogue GENCORD fibroblast gene-expression
 - Dataset: eQTL Catalogue release 7, QTS000012/QTD000100, GENCORD primary fibroblasts, gene-level expression (`ge`), 186 catalogue samples.
 - Query only the existing GRCh38 one-megabase TSS-centered windows: chr9:133,641,803–135,641,803 (COL5A1) and chr2:188,225,312–190,225,312 (COL5A2).
 - Preserve distinct variants and molecular traits; deduplicate rows only if the catalogue format documents duplicated rsIDs for the same variant. ALT is the effect allele per the catalogue documentation.
+- The frozen windows are written as one-based, closed intervals. Convert to `pysam.TabixFile.fetch` coordinates as zero-based, half-open (`start - 1`, `end`) and confirm the exact contig names exposed by the downloaded index before extraction.
 - Report rows returned by the all-association table, significance fields and effect estimates without treating row counts as independent signals. Verify coordinates, variant ID, reference/alternate alleles and molecular-trait identity before comparing direction.
 - No broadened loci, causal-variant claim, colocalization, cEDS inference, or intervention recommendation.
 
 ## Inputs, provenance, and licensing
 
 The official eQTL Catalogue data-access page links the release 7 metadata and tabix file manifest and states that summary files are available by FTP. It recommends full-file downloads when many indexed requests would otherwise be made. It warns that frequent incomplete tabix requests can trigger firewall blocking. The official licence page states that catalogue data are CC BY 4.0.
+
+The official format documentation describes the nominal file fields (`variant`, `gene_id`, `molecular_trait_id`, `pvalue`, `beta`, `se`, `an`, `ac`, `chromosome`, `position`, `ref`, `alt`, `type`, `rsid`, among others); ALT is the effect allele. It warns that one variant can appear on multiple rows when multiple rsIDs map to it. These are nominal associations, not independent loci or fine-mapping results.
 
 - Metadata: [release 7 dataset metadata](https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/data_tables/dataset_metadata_r7.tsv)
 - Official tabix FTP manifest: [tabix_ftp_paths.tsv](https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/tabix/tabix_ftp_paths.tsv)
@@ -37,6 +40,8 @@ At scoping on 2026-12-05, the metadata listed QTD000100 as GENCORD fibroblasts, 
 ## Results
 
 Pending acquisition and local validation.
+
+The index downloaded successfully on 2026-12-05; its SHA-256 is `cebaabf5f28c047f0b86696415cc453cad0928e98e9d1cc00110c67c89c7fdd3`. The summary-statistics transfer is in progress and supports resuming with `curl --continue-at -`. No summary-file checksum or regional result is available yet.
 
 ## Dependencies and next actions
 
