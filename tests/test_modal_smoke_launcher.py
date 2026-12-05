@@ -274,6 +274,16 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 require_successful_cpu_manifest(path)
 
+    def test_cpu_manifest_gate_accepts_legacy_returned_result_with_unconfirmed_billing(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manifest.json"
+            path.write_text(json.dumps({
+                "stage": "cpu", "status": "result_returned_usage_unconfirmed",
+                "result_returned": True,
+            }))
+            self.assertEqual("result_returned_usage_unconfirmed",
+                             require_successful_cpu_manifest(path)["status"])
+
     def test_cpu_manifest_gate_does_not_require_post_run_billing(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "manifest.json"
