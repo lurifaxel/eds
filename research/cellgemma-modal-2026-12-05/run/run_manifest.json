@@ -1,0 +1,19 @@
+{
+  "status": "generation_complete",
+  "run_id": "20261205T200558Z-976ce48c",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "python": "3.12.16",
+  "torch": "2.15.0+cu132",
+  "torch_cuda": "13.2",
+  "transformers": "5.25.1",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_bytes": 85123137536,
+  "dtype": "bfloat16",
+  "batch_runtime_seconds": 1835.24282857,
+  "volume_run_path": "/model-cache/runs/20261205T200558Z-976ce48c",
+  "caps": {
+    "80": "20261205T200558Z-976ce48c/cap_80/generation_manifest.json",
+    "8192": "20261205T200558Z-976ce48c/cap_8192/generation_manifest.json"
+  }
+}

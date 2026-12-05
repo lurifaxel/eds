@@ -147,7 +147,7 @@ class ModalSmokeLauncherTests(unittest.TestCase):
         self.assertEqual(1, len(run_calls))
         self.assertEqual(["--profile", "lurifaxel", "--env", "main"], run_calls[0][2:6])
 
-    def test_preserves_run_result_when_post_run_billing_is_unavailable(self):
+    def test_post_run_billing_unavailable_does_not_fail_returned_result(self):
         cli = fake_cli()
         billing_calls = 0
         def run(command, **kwargs):
@@ -161,12 +161,13 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
                         run=run, output_root=Path(temp_dir))
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
-            self.assertEqual("result_returned_billing_unavailable", manifest["status"])
+            self.assertEqual("succeeded", manifest["status"])
+            self.assertEqual("summary_unavailable", manifest["billing_visibility"])
             self.assertTrue(manifest["result_returned"])
             self.assertIn("billing_summary_after_error", manifest)
-            self.assertEqual(1, code)
+            self.assertEqual(0, code)
 
-    def test_post_run_billing_timeout_preserves_result_manifest(self):
+    def test_post_run_billing_timeout_does_not_fail_returned_result(self):
         cli = fake_cli()
         billing_calls = 0
         def run(command, **kwargs):
@@ -180,12 +181,13 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
                         run=run, output_root=Path(temp_dir))
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
-            self.assertEqual(1, code)
-            self.assertEqual("result_returned_billing_unavailable", manifest["status"])
+            self.assertEqual(0, code)
+            self.assertEqual("succeeded", manifest["status"])
+            self.assertEqual("summary_unavailable", manifest["billing_visibility"])
             self.assertTrue(manifest["result_returned"])
             self.assertIn("TimeoutExpired", manifest["billing_summary_after_error"])
 
-    def test_requires_visible_metered_increase_to_pass_a_smoke_stage(self):
+    def test_delayed_or_rounded_billing_does_not_fail_returned_smoke_result(self):
         cli = fake_cli()
         def run(command, **kwargs):
             if command[1:3] == ["billing", "summary"]:
@@ -194,9 +196,11 @@ class ModalSmokeLauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
                         run=run, output_root=Path(temp_dir))
-            self.assertEqual(1, code)
+            self.assertEqual(0, code)
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
-            self.assertEqual("result_returned_usage_unconfirmed", manifest["status"])
+            self.assertEqual("succeeded", manifest["status"])
+            self.assertEqual("no_delta_observed", manifest["billing_visibility"])
+            self.assertIn("delayed or rounded", manifest["billing_visibility_note"])
             self.assertTrue(manifest["result_returned"])
 
     def test_rejects_mismatched_returned_stage_manifest(self):
@@ -270,27 +274,35 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 require_successful_cpu_manifest(path)
 
-    def test_cpu_manifest_gate_requires_valid_post_run_billing(self):
+    def test_cpu_manifest_gate_accepts_legacy_returned_result_with_unconfirmed_billing(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manifest.json"
+            path.write_text(json.dumps({
+                "stage": "cpu", "status": "result_returned_usage_unconfirmed",
+                "result_returned": True,
+            }))
+            self.assertEqual("result_returned_usage_unconfirmed",
+                             require_successful_cpu_manifest(path)["status"])
+
+    def test_cpu_manifest_gate_does_not_require_post_run_billing(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "manifest.json"
             path.write_text(json.dumps({
                 "stage": "cpu", "status": "succeeded", "result_returned": True,
-                "billing_summary_before": BILLING_BEFORE,
-                "billing_summary_after": {},
+                "billing_visibility": "no_delta_observed",
             }))
-            with self.assertRaisesRegex(ValueError, "missing usage fields"):
-                require_successful_cpu_manifest(path)
+            self.assertEqual("succeeded", require_successful_cpu_manifest(path)["status"])
 
-    def test_cpu_manifest_gate_requires_detectable_usage_increase(self):
+    def test_cpu_manifest_gate_accepts_billing_delay(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             path = Path(temp_dir) / "manifest.json"
             path.write_text(json.dumps({
                 "stage": "cpu", "status": "succeeded", "result_returned": True,
                 "billing_summary_before": BILLING_BEFORE,
                 "billing_summary_after": BILLING_BEFORE,
+                "billing_visibility": "no_delta_observed",
             }))
-            with self.assertRaisesRegex(ValueError, "visible CPU-stage metered usage"):
-                require_successful_cpu_manifest(path)
+            self.assertEqual("succeeded", require_successful_cpu_manifest(path)["status"])
 
     def test_billing_summary_rejects_empty_or_nonnumeric_breakdown(self):
         from scripts.modal_smoke_common import validate_billing_summary

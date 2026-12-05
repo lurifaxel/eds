@@ -1,0 +1,17 @@
+{
+  "case_id": "RNAtagTest4/d13",
+  "prompt_sha256": "36764402695366a228ba9d2136ec821603366cee8c89d7f84fdce81234bce759",
+  "response": "+FTH1 -COL1A1 +HLA-B -CAV1 +VEGFA -FLNA +BHLHE40 -SLC38A2 +MT2A -LGALS1 +SLC25A37 -SERPINE2 +STC1 -AHNAK +SLC6A6 -EIF4G2 +CADM1 -CCND1 +SNRNP70 -COL5A2 +XPO1 -VEGFC +ZNF292 -POU2F2 +HLA-A -FBN2 +MT-ND2 -PRSS23 +SOD2 -MMP14 +RBPJ -CLTC +USP53 -ELK3 +CPEB2 -NTM +NPM1 -CKAP4 +YBX1 -DCBLD2",
+  "response_sha256": "a276911c36ef2c0d55c56aab323b01691e926c9a238535672fbec73e03ba6d30",
+  "prompt_tokens": 4198,
+  "generated_tokens": 80,
+  "truncated": true,
+  "generation_seconds": 8.695206448000008,
+  "cuda_peak_allocated_bytes": 16168143872,
+  "cuda_peak_reserved_bytes": 16261316608,
+  "stopped_at_batch_deadline": false,
+  "max_new_tokens": 80,
+  "seed": 0,
+  "do_sample": true,
+  "temperature": 0.7
+}

@@ -248,7 +248,7 @@ if modal is not None:
                 raise RuntimeError(f"Expected the pinned CUDA 13.2 PyTorch wheel, found {torch.version.cuda}")
             runtime = {
                 "python": platform.python_version(),
-                "torch": torch.__version__,
+                "torch": str(torch.__version__),
                 "torch_cuda": torch.version.cuda,
                 "transformers": transformers.__version__,
                 "gpu": properties.name,
@@ -339,7 +339,7 @@ if modal is not None:
                 "model_id": MODEL_ID,
                 "model_revision": MODEL_REVISION,
                 "python": platform.python_version(),
-                "torch": torch.__version__,
+                "torch": str(torch.__version__),
                 "torch_cuda": torch.version.cuda,
                 "transformers": transformers.__version__,
                 "gpu": properties.name,
