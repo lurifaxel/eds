@@ -80,7 +80,7 @@ The one GENCORD exon-unit row is in [`data/gencord-fibroblast-col5-eqtls.json`](
 ## Feasibility and next actions
 
 - **Feasible now:** reproducible targeted GTEx association extraction, release-specific gene mapping, and gene/tissue-level comparison. This was executed.
-- **Completed:** checksum-verified local query of QTD000100 nominal associations and the gene-level permutation summary at the two frozen GRCh38 windows. Neither target passes the empirical significance criteria described above. Independent critical review is pending.
+- **Completed:** checksum-verified local query of QTD000100 nominal associations and the gene-level permutation summary at the two frozen GRCh38 windows. Neither target passes the empirical significance criteria described above. Independent critical review of the regional query and GTEx fine-mapping is complete; no material extraction or interpretation errors remain.
 - **Not supported by current evidence:** causal variant nomination, allele-selective COL5A1 upregulation, functional collagen V rescue, or a treatment claim.
 - **Highest-value follow-up:** no broad additional GENCORD or GTEx mining is justified now. The V10 fine-mapping follow-up found a broad COL5A2 credible set; LD and colocalization would require compatible independent genotype/LD and trait summary inputs. Revisit only when those inputs or genotype-defined cEDS functional data become available. Resolve the 183-versus-186 sample discrepancy before treating GENCORD as exact replication of the original analysis.
 - **Experimental dependency:** genotype-confirmed fibroblasts and qualified collagen V assembly/deposition assays remain tracked in issue [#36](https://github.com/lurifaxel/eds/issues/36).
