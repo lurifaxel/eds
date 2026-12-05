@@ -36,10 +36,12 @@ For issue #36, use these datasets to inform detectability and extraction plannin
 - [PXD015057 primary article](https://doi.org/10.1016/j.mbplus.2019.100016)
 - [PXD015057 full text and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC7852214/)
 - [PXD026645 project record](https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD026645-2)
+- [Official PRIDE API project record](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026645) (license: CC0)
+- [Official PRIDE API file inventory](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026645/files) (the processed `txt.zip` SEARCH file is 2,223,391,428 bytes; SHA-1 recorded in #97)
 - [PXD026645 primary article](https://doi.org/10.15252/emmm.201911814)
 - [PXD026645 full text and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC8819497/)
-- Supplementary files were inspected through the official NCBI PMC BioC service. No raw files or restricted materials were downloaded or redistributed.
-- Inspected PRIDE metadata did not establish reuse licenses. Check source terms before future reuse.
+- Supplementary files were inspected through the official NCBI PMC BioC service. The PXD026645 project record declares CC0; the targeted SEARCH archive is being downloaded for inspection. No raw mass-spectrometry spectra or restricted materials are being downloaded or redistributed.
+- The PXD015057 dataset's file-level reuse terms remain unresolved; the current follow-up concerns only PXD026645.
 
 ## Limitations and next action
 
