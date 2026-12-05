@@ -352,7 +352,7 @@
 - **Methods:** The historical reference model and primary analysis remain unchanged. No test outcomes or DESeq2 contrasts were recalculated. The ablation is not a confirmatory or statistical-method replacement.
 - **Priority effect:** No treatment candidate or track score changes. Defer more neural tuning until a fresh, compatible held-out dataset becomes available. The #83 datasets do not currently supply cEDS samples or donor-held-out confirmation.
 - **Review:** Independent critical review confirmed the corrected Pearson comparison, explicit feature-scaling limitation, and checkpoint provenance. The reviewer verified hashes and train-validation isolation but could not rerun safe loading without the pinned packages. The primary environment passed four focused tests and a safe-load resume. Qualified human review remains necessary for validated scientific claims.
-- **Next action:** Complete independent review and record it on issue #87 before integrating the report.
+- **Next action:** Keep #87 blocked until a compatible fresh held-out dataset or genuinely untouched conditions become available. Independent review is complete and recorded on #87. The requested feature-scaling comparison remains untested; do not run it on the reused validation set or resume decoder tuning without new validation data.
 
 ## D037: Complete pricing-only Modal assessment without cloud execution, 2026-12-04
 
