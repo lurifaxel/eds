@@ -32,6 +32,7 @@ from scripts.modal_smoke_common import (
     require_successful_cpu_manifest,
     sha256_text,
     supported_image_builder,
+    validate_billing_summary,
     validate_run_id,
     write_json_atomic,
 )
@@ -46,10 +47,10 @@ def _read_cli(run: Callable, command: list[str]) -> str:
 
 def _billing_summary(run: Callable) -> dict:
     raw = _read_cli(run, ["modal", "billing", "summary", "--for", "this month", "--json"])
-    summary = json.loads(raw)
-    if not isinstance(summary, dict):
-        raise RuntimeError("Modal billing summary did not return a JSON object")
-    return summary
+    try:
+        return validate_billing_summary(json.loads(raw))
+    except (json.JSONDecodeError, ValueError) as exc:
+        raise RuntimeError(f"Invalid Modal billing summary: {exc}") from exc
 
 
 def _account_preflight(run: Callable) -> dict:
@@ -174,6 +175,8 @@ def main(
         manifest["billing_summary_after"] = _billing_summary(run)
     except Exception as exc:
         manifest["billing_summary_after_error"] = f"{type(exc).__name__}: {exc}"
+        if manifest["status"] == "succeeded":
+            manifest["status"] = "result_returned_billing_unavailable"
     write_json_atomic(manifest_path, manifest)
     print(f"Smoke manifest: {manifest_path}")
     return 0 if manifest["status"] == "succeeded" else 1

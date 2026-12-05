@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 25 tests passed
+# 27 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 26 tests passed
+# 28 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
@@ -103,7 +103,7 @@ python3 scripts/launch_modal_cellgemma_smoke.py \
   --cpu-result-manifest research/modal-smoke-runs/<cpu-run-id>/manifest.json
 ```
 
-The launcher pins the `lurifaxel` profile and `main` environment. It records before-and-after billing summaries in stage manifests under `research/modal-smoke-runs/`. It fails closed if pre-run billing visibility is unavailable. A missing post-run summary is recorded as an error without discarding the smoke result. Do not rerun failed stages automatically.
+The launcher pins the `lurifaxel` profile and `main` environment. It records before-and-after billing summaries in stage manifests under `research/modal-smoke-runs/`. It requires metered cost, billed cost, credit adjustments, and a usage breakdown. It fails closed if pre-run visibility is unavailable. Missing post-run usage preserves the result but makes the stage fail. GPU execution requires a successful CPU result and valid post-run usage. Do not rerun failed stages automatically.
 
 ### Stage B1: CPU-only dispatch
 
