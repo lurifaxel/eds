@@ -12,6 +12,8 @@
 - Verify primary publications, database records, dataset identifiers, and links directly. Cite exact sources for each substantive claim.
 - Record contrary evidence, uncertainty, limitations, and negative results. Never invent citations, data, methods, results, or mechanisms.
 - Distinguish COL5A1 haploinsufficiency from dominant-negative variants. Expression alone does not establish functional collagen production.
+- For research stratification, follow the proposed 2026 dyadic framework when phenotype and causal variant are established. It does not replace clinical diagnosis or variant interpretation. A variant in an EDS-associated gene alone does not establish that clinical disorder.
+- Preserve historical cohort labels and state whether molecular cause, clinical phenotype, and variant mechanism are known. Do not retroactively reclassify participants from incomplete published metadata.
 - Do not assume that correcting the primary molecular defect is necessary for functional improvement. Evaluate alternative mechanisms independently, with mechanism-appropriate functional endpoints and adverse-effect controls. Increased collagen V is not a mandatory success criterion for an independent compensation hypothesis.
 - State hypotheses, alternatives, falsification criteria, and decision thresholds before analysis. Signature reversal does not prove disease reversal.
 - Track source version, access date, licensing, provenance, transformations, and checksums. Do not commit sensitive or restricted data.
