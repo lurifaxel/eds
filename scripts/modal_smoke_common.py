@@ -64,8 +64,32 @@ def require_successful_cpu_manifest(path: Path) -> dict[str, Any]:
             or manifest.get("status") != "succeeded"
             or manifest.get("result_returned") is not True):
         raise ValueError("GPU smoke requires a successful CPU smoke result manifest")
-    validate_billing_summary(manifest.get("billing_summary_after"))
+    before = validate_billing_summary(manifest.get("billing_summary_before"))
+    after = validate_billing_summary(manifest.get("billing_summary_after"))
+    if Decimal(after["metered_cost"]) <= Decimal(before["metered_cost"]):
+        raise ValueError("GPU smoke requires visible CPU-stage metered usage")
     return manifest
+
+
+def _decimal_amount(value: Any) -> Decimal:
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        raise ValueError("Modal billing summary has a nonnumeric amount")
+    try:
+        amount = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise ValueError("Modal billing summary has a nonnumeric amount") from exc
+    if not amount.is_finite():
+        raise ValueError("Modal billing summary has a nonnumeric amount")
+    return amount
+
+
+def _validate_numeric_breakdown(value: Any) -> bool:
+    if isinstance(value, dict):
+        return bool(value) and all(_validate_numeric_breakdown(item) for item in value.values())
+    if isinstance(value, list):
+        return bool(value) and all(_validate_numeric_breakdown(item) for item in value)
+    _decimal_amount(value)
+    return True
 
 
 def validate_billing_summary(value: Any) -> dict[str, Any]:
@@ -78,18 +102,11 @@ def validate_billing_summary(value: Any) -> dict[str, Any]:
     adjustments = value["adjustments"]
     if not isinstance(adjustments, dict) or "credits" not in adjustments:
         raise ValueError("Modal billing summary is missing credit usage")
-    if not isinstance(value["metered_cost_breakdown"], dict):
+    if (not isinstance(value["metered_cost_breakdown"], dict)
+            or not _validate_numeric_breakdown(value["metered_cost_breakdown"])):
         raise ValueError("Modal billing summary has invalid usage breakdown")
-    for field in ("metered_cost", "billed_cost", "credits"):
-        raw = adjustments[field] if field == "credits" else value[field]
-        if not isinstance(raw, (str, int, float)):
-            raise ValueError(f"Modal billing summary has invalid {field}")
-        try:
-            amount = Decimal(str(raw))
-        except InvalidOperation as exc:
-            raise ValueError(f"Modal billing summary has invalid {field}") from exc
-        if not amount.is_finite():
-            raise ValueError(f"Modal billing summary has invalid {field}")
+    for raw in (value["metered_cost"], value["billed_cost"], adjustments["credits"]):
+        _decimal_amount(raw)
     return value
 
 

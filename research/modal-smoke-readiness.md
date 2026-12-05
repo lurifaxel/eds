@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 28 tests passed
+# 31 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 29 tests passed
+# 32 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
@@ -103,7 +103,7 @@ python3 scripts/launch_modal_cellgemma_smoke.py \
   --cpu-result-manifest research/modal-smoke-runs/<cpu-run-id>/manifest.json
 ```
 
-The launcher pins the `lurifaxel` profile and `main` environment. It records before-and-after billing summaries in stage manifests under `research/modal-smoke-runs/`. It requires metered cost, billed cost, credit adjustments, and a usage breakdown. It fails closed if pre-run visibility is unavailable. Missing post-run usage preserves the result but makes the stage fail. GPU execution requires a successful CPU result and valid post-run usage. Do not rerun failed stages automatically.
+The launcher pins the `lurifaxel` profile and `main` environment. It records before-and-after billing summaries in stage manifests under `research/modal-smoke-runs/`. It requires numeric metered and billed costs, credit adjustments, and a numeric usage breakdown. It fails closed if pre-run visibility is unavailable. Missing post-run usage preserves the result but makes the stage fail. A passing stage requires increased workspace metered cost. GPU execution requires a successful CPU result and increased usage. This monthly workspace aggregate can include concurrent activity, so record other workspace runs during the smoke. Do not rerun failed stages automatically.
 
 ### Stage B1: CPU-only dispatch
 
@@ -123,6 +123,7 @@ Run only if Stage B1 succeeds and separate approval covers B2.
 - Use one synthetic fibroblast-like prompt with generic gene symbols and a fictional perturbation label. Generate at most 16 tokens.
 - Enforce a 600-second function timeout, a separate 600-second startup timeout, and the default 60-second idle window. The function timeout covers model download, load, and generation.
 - At the current public list rate of `$0.000747` per A100-80GB second, plus one CPU and 32 GiB RAM, 1,260 seconds compute is about `$1.0473`. Round known compute to `$1.06` for this stage.
+- Require a positive change in workspace metered cost before calling a stage operationally successful. This is aggregate usage, so concurrent workspace activity limits attribution.
 - Do not repeat a failed stage. Record versions, GPU, timing, memory, generated-token count, returned manifest, workspace billing summary, credits, and any error.
 
 The current public Modal rate page lists A100-80GB at `$0.000747/second`. The authenticated `modal billing rates` command returned `$2.50/hour`, equivalent to about `$0.000694/second`. This assessment uses the higher public rate. Recheck both before approval.

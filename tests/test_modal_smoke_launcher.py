@@ -13,11 +13,16 @@ os.environ.pop("MODAL_IS_REMOTE", None)
 from scripts.launch_modal_cellgemma_smoke import _account_preflight, main
 from scripts.modal_smoke_common import CPU_PAYLOAD, GPU_PROMPT, require_successful_cpu_manifest, sha256_text
 
-BILLING_SUMMARY = {
+BILLING_BEFORE = {
     "metered_cost": "0.00011506",
     "billed_cost": "0E-8",
     "adjustments": {"credits": "0E-8"},
     "metered_cost_breakdown": {"volumes": "0.00011506"},
+}
+BILLING_AFTER = {
+    **BILLING_BEFORE,
+    "metered_cost": "0.00031506",
+    "metered_cost_breakdown": {"volumes": "0.00031506"},
 }
 
 
@@ -26,7 +31,9 @@ def result(stdout="", returncode=0):
 
 
 def fake_cli(profile="lurifaxel", workspace="lurifaxel", builder="2026.10", environment="main"):
+    billing_calls = 0
     def run(command, **kwargs):
+        nonlocal billing_calls
         if command[1:] == ["--version"]:
             return result("modal client version: 1.7.0")
         if command[1:3] == ["profile", "current"]:
@@ -43,7 +50,9 @@ def fake_cli(profile="lurifaxel", workspace="lurifaxel", builder="2026.10", envi
                 "name": environment, "image_builder_version": None, "active": "True"
             }]))
         if command[1:3] == ["billing", "summary"]:
-            return result(json.dumps(BILLING_SUMMARY))
+            billing_calls += 1
+            summary = BILLING_BEFORE if billing_calls == 1 else BILLING_AFTER
+            return result(json.dumps(summary))
         if command[0:2] == ["modal", "run"]:
             run_id = command[command.index("--run-id") + 1]
             marker = {
@@ -129,9 +138,11 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertEqual("succeeded", data["status"])
             self.assertTrue(data["result_returned"])
             self.assertEqual("lurifaxel", data["account_preflight"]["workspace"])
-            self.assertEqual(BILLING_SUMMARY, data["billing_summary_before"])
+            self.assertEqual(BILLING_BEFORE, data["billing_summary_before"])
+            self.assertEqual("0.00020000", data["workspace_metered_cost_delta"])
             self.assertFalse(data["persistent_volume"])
             self.assertEqual(0, data["automatic_retries"])
+            self.assertEqual("succeeded", require_successful_cpu_manifest(manifests[0])["status"])
 
         self.assertEqual(1, len(run_calls))
         self.assertEqual(["--profile", "lurifaxel", "--env", "main"], run_calls[0][2:6])
@@ -149,12 +160,25 @@ class ModalSmokeLauncherTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp_dir:
             code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
                         run=run, output_root=Path(temp_dir))
-            self.assertEqual(1, code)
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
             self.assertEqual("result_returned_billing_unavailable", manifest["status"])
             self.assertTrue(manifest["result_returned"])
             self.assertIn("billing_summary_after_error", manifest)
             self.assertEqual(1, code)
+
+    def test_requires_visible_metered_increase_to_pass_a_smoke_stage(self):
+        cli = fake_cli()
+        def run(command, **kwargs):
+            if command[1:3] == ["billing", "summary"]:
+                return result(json.dumps(BILLING_BEFORE))
+            return cli(command, **kwargs)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
+                        run=run, output_root=Path(temp_dir))
+            self.assertEqual(1, code)
+            manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
+            self.assertEqual("result_returned_usage_unconfirmed", manifest["status"])
+            self.assertTrue(manifest["result_returned"])
 
     def test_rejects_mismatched_returned_stage_manifest(self):
         cli = fake_cli()
@@ -182,7 +206,7 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertEqual(1, code)
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
             self.assertEqual("failed", manifest["status"])
-            self.assertEqual(BILLING_SUMMARY, manifest["billing_summary_after"])
+            self.assertEqual(BILLING_AFTER, manifest["billing_summary_after"])
 
     def test_modal_smoke_modules_do_not_import_modal_without_approval(self):
         root = Path(__file__).parents[1]
@@ -217,10 +241,29 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             path = Path(temp_dir) / "manifest.json"
             path.write_text(json.dumps({
                 "stage": "cpu", "status": "succeeded", "result_returned": True,
+                "billing_summary_before": BILLING_BEFORE,
                 "billing_summary_after": {},
             }))
             with self.assertRaisesRegex(ValueError, "missing usage fields"):
                 require_successful_cpu_manifest(path)
+
+    def test_cpu_manifest_gate_requires_detectable_usage_increase(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manifest.json"
+            path.write_text(json.dumps({
+                "stage": "cpu", "status": "succeeded", "result_returned": True,
+                "billing_summary_before": BILLING_BEFORE,
+                "billing_summary_after": BILLING_BEFORE,
+            }))
+            with self.assertRaisesRegex(ValueError, "visible CPU-stage metered usage"):
+                require_successful_cpu_manifest(path)
+
+    def test_billing_summary_rejects_empty_or_nonnumeric_breakdown(self):
+        from scripts.modal_smoke_common import validate_billing_summary
+        for summary in ({}, {**BILLING_BEFORE,
+                              "metered_cost_breakdown": {"compute": "not-a-number"}}):
+            with self.subTest(summary=summary), self.assertRaises(ValueError):
+                validate_billing_summary(summary)
 
 
 if __name__ == "__main__":
