@@ -166,6 +166,25 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertIn("billing_summary_after_error", manifest)
             self.assertEqual(1, code)
 
+    def test_post_run_billing_timeout_preserves_result_manifest(self):
+        cli = fake_cli()
+        billing_calls = 0
+        def run(command, **kwargs):
+            nonlocal billing_calls
+            if command[1:3] == ["billing", "summary"]:
+                billing_calls += 1
+                if billing_calls == 2:
+                    raise subprocess.TimeoutExpired(command, timeout=20)
+            return cli(command, **kwargs)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
+                        run=run, output_root=Path(temp_dir))
+            manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
+            self.assertEqual(1, code)
+            self.assertEqual("result_returned_billing_unavailable", manifest["status"])
+            self.assertTrue(manifest["result_returned"])
+            self.assertIn("TimeoutExpired", manifest["billing_summary_after_error"])
+
     def test_requires_visible_metered_increase_to_pass_a_smoke_stage(self):
         cli = fake_cli()
         def run(command, **kwargs):

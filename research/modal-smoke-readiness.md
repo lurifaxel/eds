@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 31 tests passed
+# 32 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 32 tests passed
+# 33 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
