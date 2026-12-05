@@ -1,0 +1,17 @@
+{
+  "case_id": "RNAtagTest6/pair_10",
+  "prompt_sha256": "9f04e6fc2c1b0d2c2ea5cae88cac4c340ebd6102df5199568c9c7f7e7e6bf9fc",
+  "response": "+VEGFA -MYH9 +MRTFA -DST +SLC6A6 -SERPINE2 +BHLHE40 -NNT +SNRNP70 -SLFN5 +SLC25A37 -RND3 +CLEC16A -NDUFA12 +CREBZF -UBB +ZMIZ1 -KANSL2 +SRF -RPL19 +KMT2C -OSBP +PCBP2 -H1-10 +PPP1R18 -UBXN1 +MIDEAS -DNAJA1 +AGAP1 -TAF7 +KANSL1 -TPBG +CYB5R3 -BNIP2 +BCL9L -LRP1B +CRYBB2 -RPS4X +FAM219B -GALNT1",
+  "response_sha256": "d35c5c76934b8ca9b806e633f155e32aa04f0b3d86110a2a327f399a9e35c65b",
+  "prompt_tokens": 4216,
+  "generated_tokens": 80,
+  "truncated": true,
+  "generation_seconds": 7.9635930009999925,
+  "cuda_peak_allocated_bytes": 16170300928,
+  "cuda_peak_reserved_bytes": 16347299840,
+  "stopped_at_batch_deadline": false,
+  "max_new_tokens": 80,
+  "seed": 0,
+  "do_sample": true,
+  "temperature": 0.7
+}

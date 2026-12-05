@@ -1,0 +1,288 @@
+{
+  "status": "exploratory; no confirmatory inference",
+  "run_id": "20261205T200558Z-976ce48c",
+  "max_new_tokens": 80,
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "generation_manifest_sha256": "15ed3f2bb769a4a387cb2ed162504bc8953069d8a62f6aa065853fdcf443ff6d",
+  "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+  "decoder_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+  "prediction_metrics_evaluated_locally": true,
+  "conditions": [
+    {
+      "case_id": "RNAtagTest4/d13",
+      "prompt_sha256": "36764402695366a228ba9d2136ec821603366cee8c89d7f84fdce81234bce759",
+      "generated_tokens": 80,
+      "truncated": true,
+      "generation_seconds": 8.695206448000008,
+      "valid_signed_token_occurrences": 40,
+      "unique_valid_signed_genes": 40,
+      "unknown_signed_tokens": [],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [],
+      "observed_collagen_v_delta": {
+        "COL5A1": -0.2285776138305664,
+        "COL5A2": -0.2371540069580078
+      },
+      "collagen_v_interpretation": {
+        "ridge": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.862618923187256,
+            "mean_shift_baseline": 7.7799177169799805,
+            "predicted_expression": 7.7799177169799805,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "decoded_token",
+            "control_expression": 7.178358554840088,
+            "mean_shift_baseline": 7.12335205078125,
+            "predicted_expression": 6.461662292480469,
+            "predicted_change_from_control": -0.7166962623596191
+          }
+        },
+        "rank_to_effect": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.862618923187256,
+            "mean_shift_baseline": 7.7799177169799805,
+            "predicted_expression": 7.7799177169799805,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "decoded_token",
+            "control_expression": 7.178358554840088,
+            "mean_shift_baseline": 7.12335205078125,
+            "predicted_expression": 5.699881553649902,
+            "predicted_change_from_control": -1.4784770011901855
+          }
+        }
+      },
+      "metrics": {
+        "cellgemma_ridge": {
+          "delta_rmse": 0.3065349757671356,
+          "delta_pearson": 0.19609999479390622,
+          "ecm_stress_delta_rmse": 0.2464291751384735,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.7166962623596191
+        },
+        "cellgemma_rank_to_effect": {
+          "delta_rmse": 0.31082624197006226,
+          "delta_pearson": 0.17268099103477302,
+          "ecm_stress_delta_rmse": 0.5141024589538574,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -1.4784770011901855
+        },
+        "no_change": {
+          "delta_rmse": 0.3106708526611328,
+          "delta_pearson": null,
+          "ecm_stress_delta_rmse": 0.27785614132881165,
+          "COL5A1_delta": 0.0,
+          "COL5A2_delta": 0.0
+        },
+        "mean_shift": {
+          "delta_rmse": 0.30517247319221497,
+          "delta_pearson": 0.20567255588391883,
+          "ecm_stress_delta_rmse": 0.21792899072170258,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        }
+      }
+    },
+    {
+      "case_id": "RNAtagTest5/d37",
+      "prompt_sha256": "f58d13e1765123d12a69a4488dae67687ff9b3826e38c1b79b120c1743e19125",
+      "generated_tokens": 80,
+      "truncated": true,
+      "generation_seconds": 7.7493863990000165,
+      "valid_signed_token_occurrences": 38,
+      "unique_valid_signed_genes": 38,
+      "unknown_signed_tokens": [
+        "+MIDEAS",
+        "+DEPP1"
+      ],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [],
+      "observed_collagen_v_delta": {
+        "COL5A1": 0.008493423461914062,
+        "COL5A2": 0.04398775100708008
+      },
+      "collagen_v_interpretation": {
+        "ridge": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.691095352172852,
+            "mean_shift_baseline": 7.608394145965576,
+            "predicted_expression": 7.608394145965576,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.153016567230225,
+            "mean_shift_baseline": 7.098010063171387,
+            "predicted_expression": 7.098010063171387,
+            "predicted_change_from_control": -0.05500650405883789
+          }
+        },
+        "rank_to_effect": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.691095352172852,
+            "mean_shift_baseline": 7.608394145965576,
+            "predicted_expression": 7.608394145965576,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.153016567230225,
+            "mean_shift_baseline": 7.098010063171387,
+            "predicted_expression": 7.098010063171387,
+            "predicted_change_from_control": -0.05500650405883789
+          }
+        }
+      },
+      "metrics": {
+        "cellgemma_ridge": {
+          "delta_rmse": 0.2731919586658478,
+          "delta_pearson": 0.24096615278115513,
+          "ecm_stress_delta_rmse": 0.3810199499130249,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        },
+        "cellgemma_rank_to_effect": {
+          "delta_rmse": 0.27819177508354187,
+          "delta_pearson": 0.20842323066374055,
+          "ecm_stress_delta_rmse": 0.3810199499130249,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        },
+        "no_change": {
+          "delta_rmse": 0.28196191787719727,
+          "delta_pearson": null,
+          "ecm_stress_delta_rmse": 0.38111168146133423,
+          "COL5A1_delta": 0.0,
+          "COL5A2_delta": 0.0
+        },
+        "mean_shift": {
+          "delta_rmse": 0.2714419960975647,
+          "delta_pearson": 0.2562071445531219,
+          "ecm_stress_delta_rmse": 0.3810199499130249,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        }
+      }
+    },
+    {
+      "case_id": "RNAtagTest6/pair_10",
+      "prompt_sha256": "9f04e6fc2c1b0d2c2ea5cae88cac4c340ebd6102df5199568c9c7f7e7e6bf9fc",
+      "generated_tokens": 80,
+      "truncated": true,
+      "generation_seconds": 7.9635930009999925,
+      "valid_signed_token_occurrences": 37,
+      "unique_valid_signed_genes": 37,
+      "unknown_signed_tokens": [
+        "+MRTFA",
+        "-H1-10",
+        "+MIDEAS"
+      ],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [],
+      "observed_collagen_v_delta": {
+        "COL5A1": -0.06879758834838867,
+        "COL5A2": -0.43712520599365234
+      },
+      "collagen_v_interpretation": {
+        "ridge": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.836792945861816,
+            "mean_shift_baseline": 7.754091739654541,
+            "predicted_expression": 7.754091739654541,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.2206645011901855,
+            "mean_shift_baseline": 7.165657997131348,
+            "predicted_expression": 7.165657997131348,
+            "predicted_change_from_control": -0.05500650405883789
+          }
+        },
+        "rank_to_effect": {
+          "COL5A1": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.836792945861816,
+            "mean_shift_baseline": 7.754091739654541,
+            "predicted_expression": 7.754091739654541,
+            "predicted_change_from_control": -0.08270120620727539
+          },
+          "COL5A2": {
+            "status": "unknown_due_to_truncation",
+            "control_expression": 7.2206645011901855,
+            "mean_shift_baseline": 7.165657997131348,
+            "predicted_expression": 7.165657997131348,
+            "predicted_change_from_control": -0.05500650405883789
+          }
+        }
+      },
+      "metrics": {
+        "cellgemma_ridge": {
+          "delta_rmse": 0.24700002372264862,
+          "delta_pearson": 0.0128051397842729,
+          "ecm_stress_delta_rmse": 0.2860085368156433,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        },
+        "cellgemma_rank_to_effect": {
+          "delta_rmse": 0.2520069479942322,
+          "delta_pearson": 0.012749001829810265,
+          "ecm_stress_delta_rmse": 0.2860085368156433,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        },
+        "no_change": {
+          "delta_rmse": 0.2245575189590454,
+          "delta_pearson": null,
+          "ecm_stress_delta_rmse": 0.26882389187812805,
+          "COL5A1_delta": 0.0,
+          "COL5A2_delta": 0.0
+        },
+        "mean_shift": {
+          "delta_rmse": 0.2455798238515854,
+          "delta_pearson": 0.011338429619671797,
+          "ecm_stress_delta_rmse": 0.2860085368156433,
+          "COL5A1_delta": -0.08270120620727539,
+          "COL5A2_delta": -0.05500650405883789
+        }
+      }
+    }
+  ],
+  "summary": {
+    "no_change": {
+      "mean_condition_delta_rmse": 0.2723967631657918,
+      "mean_condition_delta_pearson": null,
+      "mean_condition_ecm_stress_delta_rmse": 0.3092639048894246
+    },
+    "mean_shift": {
+      "mean_condition_delta_rmse": 0.274064764380455,
+      "mean_condition_delta_pearson": 0.15773937668557084,
+      "mean_condition_ecm_stress_delta_rmse": 0.2949858258167903
+    },
+    "cellgemma_ridge": {
+      "mean_condition_delta_rmse": 0.275575652718544,
+      "mean_condition_delta_pearson": 0.14995709578644476,
+      "mean_condition_ecm_stress_delta_rmse": 0.30448588728904724
+    },
+    "cellgemma_rank_to_effect": {
+      "mean_condition_delta_rmse": 0.28034165501594543,
+      "mean_condition_delta_pearson": 0.1312844078427746,
+      "mean_condition_ecm_stress_delta_rmse": 0.39371031522750854
+    }
+  },
+  "limitations": [
+    "Three previously inspected test conditions come from one non-cEDS donor-derived fibroblast line.",
+    "This local re-evaluation is exploratory and is not an independent test.",
+    "Truncated output makes absent COL5A1/COL5A2 tokens unknown, not zero-response observations.",
+    "RNA reconstruction does not measure functional collagen V or matrix repair."
+  ]
+}
