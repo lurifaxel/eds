@@ -40,7 +40,7 @@ The same source table has no COL5A2 row. That means no COL5A2 exon-unit associat
 
 ## Regional all-association access attempt
 
-The eQTL Catalogue documents GRCh38 variant coordinates. GTEx V10 gene records place the genes at chr9:134,641,803–134,844,843 and chr2:189,031,898–189,225,312. Candidate one-megabase windows around their transcription start sites were chr9:133,641,803–135,641,803 and chr2:188,225,312–190,225,312.
+The eQTL Catalogue documents GRCh38 variant coordinates. GTEx V10 gene records place the genes at chr9:134,641,803–134,844,843 and chr2:189,031,898–189,225,312. Candidate windows extending 1 Mb on either side of the respective transcription start sites (2 Mb total per interval) were chr9:133,641,803–135,641,803 and chr2:188,225,312–190,225,312.
 
 On 2026-12-03, I installed Pysam 0.23.3 under a temporary directory and tested remote indexed access. Initial exploratory intervals used GRCh37 positions against GRCh38 data and were discarded without interpretation. Requests for the candidate GRCh38 windows then failed with an htslib illegal-seek error. A subsequent connection attempt was refused. The cause is unconfirmed. The Catalogue warns that frequent incomplete tabix requests can trigger firewall blocks, so further requests stopped.
 
