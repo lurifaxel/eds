@@ -44,6 +44,14 @@ def _read_cli(run: Callable, command: list[str]) -> str:
     return result.stdout.strip()
 
 
+def _billing_summary(run: Callable) -> dict:
+    raw = _read_cli(run, ["modal", "billing", "summary", "--for", "this month", "--json"])
+    summary = json.loads(raw)
+    if not isinstance(summary, dict):
+        raise RuntimeError("Modal billing summary did not return a JSON object")
+    return summary
+
+
 def _account_preflight(run: Callable) -> dict:
     sdk_version = _read_cli(run, ["modal", "--version"])
     if sdk_version != "modal client version: 1.7.0":
@@ -105,6 +113,7 @@ def main(
         require_successful_cpu_manifest(args.cpu_result_manifest)
 
     account = _account_preflight(run)
+    billing_before = _billing_summary(run)
     stage = args.stage
     run_id = validate_run_id(new_run_id(stage))
     stage_timeout = CPU_TIMEOUT_SECONDS if stage == "cpu" else GPU_TIMEOUT_SECONDS
@@ -117,6 +126,7 @@ def main(
         "stage": stage,
         "run_id": run_id,
         "account_preflight": account,
+        "billing_summary_before": billing_before,
         "model_id": MODEL_ID if stage == "gpu" else None,
         "model_revision": MODEL_REVISION if stage == "gpu" else None,
         "synthetic_input_sha256": input_sha256,
@@ -160,12 +170,10 @@ def main(
         manifest.update({"status": "client_timeout", "error": "Local Modal client timeout; inspect workspace usage before any rerun"})
     except OSError as exc:
         manifest.update({"status": "failed", "error": f"{type(exc).__name__}: {exc}"})
-    billing = run(["modal", "billing", "summary", "--for", "this month", "--json"],
-                  capture_output=True, text=True, timeout=20, check=False)
-    if billing.returncode == 0:
-        manifest["billing_summary_after"] = json.loads(billing.stdout)
-    else:
-        manifest["billing_summary_after_error"] = f"exit_code_{billing.returncode}"
+    try:
+        manifest["billing_summary_after"] = _billing_summary(run)
+    except Exception as exc:
+        manifest["billing_summary_after_error"] = f"{type(exc).__name__}: {exc}"
     write_json_atomic(manifest_path, manifest)
     print(f"Smoke manifest: {manifest_path}")
     return 0 if manifest["status"] == "succeeded" else 1

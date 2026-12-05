@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 23 tests passed
+# 25 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 24 tests passed
+# 26 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
@@ -103,7 +103,7 @@ python3 scripts/launch_modal_cellgemma_smoke.py \
   --cpu-result-manifest research/modal-smoke-runs/<cpu-run-id>/manifest.json
 ```
 
-The launcher pins the `lurifaxel` profile and `main` environment. It records stage manifests under `research/modal-smoke-runs/`. Do not rerun failed stages automatically.
+The launcher pins the `lurifaxel` profile and `main` environment. It records before-and-after billing summaries in stage manifests under `research/modal-smoke-runs/`. It fails closed if pre-run billing visibility is unavailable. A missing post-run summary is recorded as an error without discarding the smoke result. Do not rerun failed stages automatically.
 
 ### Stage B1: CPU-only dispatch
 
