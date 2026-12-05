@@ -1,7 +1,9 @@
 # CellGemma pre-quantized MLX M5 follow-up
 
-**Issue:** [#106](https://github.com/lurifaxel/eds/issues/106)  
-**Date:** 2026-12-05  
+**Issue:** [#106](https://github.com/lurifaxel/eds/issues/106)
+
+**Date:** 2026-12-05
+
 **Status:** The pre-quantized MLX 4-bit candidate completed the bounded M5 run. A greedy MPS reference was stopped at the 25% memory floor before generation, so cross-implementation concordance remains unmeasured.
 
 ## Question and rationale
