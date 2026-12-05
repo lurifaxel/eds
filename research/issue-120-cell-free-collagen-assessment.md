@@ -24,7 +24,7 @@ There is a conditional rationale for a cell-free timing comparison. Compare coll
 - **Surface-interaction alternative:** Collagen V may bind existing fibril surfaces or junctions and alter network mechanics without replacing fibril-core molecules.
 - **New-assembly confound:** A late-added preparation could form new aggregates or fibrils. Retention alone would not prove repair of pre-existing fibrils.
 
-The 2001 homotrimer result supports collagen I binding at fibril surfaces, but collagen I and V were co-mixed before fibrillogenesis. It does not distinguish delayed binding from assembly-stage association. The 2026 preprint separates cell-surface coating experiments from acellular co-assembled hydrogels; its fibroblast effects do not show matrix repair.
+At the endpoint after co-assembly, the 2001 homotrimer localized at fibril surfaces and junctions. Collagen I and V were mixed before fibrillogenesis, so the study does not test delayed binding. The 2026 preprint separates cell-surface coating experiments from acellular co-assembled hydrogels; its fibroblast effects do not show matrix repair.
 
 ## Feasibility and discriminating experiment question
 
@@ -38,10 +38,10 @@ The experiment is technically plausible but not ready for execution. The reviewe
 
 ## Limitations and next action
 
-The selected studies use different species, tissues, collagen forms, buffers, and fibril readouts. None reproduces skin's cellular assembly machinery, crosslinks, proteoglycans, turnover, or loading. The 2026 preprint used 10–20% collagen V by mass; this approaches the high range reported for cornea and exceeds typical dermal proportions. Its fibril counts and force curves are not independent biological replicates.
+The selected studies use different species, tissues, collagen forms, buffers, and fibril readouts. None reproduces skin's cellular assembly machinery, crosslinks, proteoglycans, turnover, or loading. The 2026 preprint used 10–20% collagen V by mass, a high loading whose dermal relevance remains uncertain. Its fibril counts and force curves are not independent biological replicates.
 
 Issue [#122](https://github.com/lurifaxel/eds/issues/122) tracks the blocked cell-free timing experiment. It does not depend on patient cells in #36 or donor cells in #38. No assay, reagent, purchase, or laboratory access has been validated. No outreach or experiment occurred.
 
-## Review
+## Independent critical review
 
-Independent critical review is pending. This assessment does not change track scores or establish clinical benefit. See [#42](collagen-v-dose-function.md) for dose-response limits and [#47](adult-reversibility-assessment.md) for adult-tissue reversal limits; those reviews are not repeated here.
+A separate AI reviewer verified the primary claims and confirmed that the studies test co-assembly rather than delayed addition. It found no material scientific errors. The review prompted wording clarification about the endpoint timing in the 2001 study and a softer statement about hydrogel loading relevance. This assessment does not change track scores or establish clinical benefit. See [#42](collagen-v-dose-function.md) for dose-response limits and [#47](adult-reversibility-assessment.md) for adult-tissue reversal limits; those reviews are not repeated here.
