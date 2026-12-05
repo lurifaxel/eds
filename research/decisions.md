@@ -553,3 +553,14 @@
 - **Priority effect:** No treatment candidate or track score changes; no 24 GB compute was needed.
 - **Review:** Access and metadata feasibility finding only; no differential-expression analysis or material biological inference was made.
 - **Next action:** Do not repeat searches unless an accession, public full-text data statement, or author-provided public link becomes available.
+
+## D058: Retain the COL5A1-derived peptide as an adjacent exploratory lead, 2026-12-05
+
+- **Decision:** Classify the 2025 hCOLVp paper as adjacent non-cEDS matrix-modulation evidence, not collagen V restoration or cEDS functional compensation. Do not advance it as a treatment candidate.
+- **Evidence:** In normal human dermal fibroblast systems, a recombinant COL5A1-derived fragment was associated with collagen I-gel contraction, SEM appearance, and gel-hardness changes; reconstructed skin showed generic collagen staining and barrier-marker changes. The small clinical arm enrolled 20 healthy women. No cEDS cell model or collagen V assembly/deposition endpoint was used [E161].
+- **Rationale:** These endpoints introduce a distinct matrix-modulation comparator, but cannot establish replacement of functional collagen V or rescue of a cEDS defect. The clinical trial also has unresolved allocation and paired-analysis limitations.
+- **Alternatives:** Keep H3 exploratory; do not merge this with full-length collagen V replacement or with the previously assessed collagen III/fibronectin supplementation results.
+- **Limitations:** The peptide supplement is linked but its DOCX did not load in this runtime, so exact optimized sequence strings were not independently checked. All authors are affiliated with the company that developed and supplied the peptide. No qualified human review, experiment, or author contact occurred.
+- **Priority effect:** No track score, candidate ranking, threshold, or experimental plan changes. The existing #36 model/assay gate remains.
+- **Review:** Independent AI critical review confirmed the interpretation and identified the trial’s contradictory “randomized/allocated” table wording versus a narrative nonrandomized design; this is recorded in the assessment. This is not qualified human specialist review.
+- **Next action:** Close the bounded assessment. Revisit only if independent, genotype-defined cEDS results with a prespecified functional endpoint become available.
