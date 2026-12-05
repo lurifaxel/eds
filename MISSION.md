@@ -8,4 +8,4 @@ Investigate direct genetic correction, protein production and preservation, matr
 
 Our long-term goal is reproducible research suitable for academic collaboration and experimental validation. Computational signals are hypotheses, not clinical recommendations.
 
-For research stratification, use gene-specific cEDS terminology when phenotype and causative molecular diagnosis are both established. Preserve historical study labels and distinguish COL5A1 haploinsufficiency from dominant-negative variants.
+For research stratification, follow the proposed 2026 dyadic framework when phenotype and causative molecular diagnosis are established. It does not replace clinical diagnosis or variant interpretation. Preserve historical study labels and distinguish COL5A1 haploinsufficiency from dominant-negative variants.
