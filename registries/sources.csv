@@ -9,7 +9,7 @@ S7,database,Every Cure MATRIX releases,https://docs.dev.everycure.org/releases/p
 S8,database,Open Targets Platform,https://platform.opentargets.org/,2026-12-02,Target disease evidence resource
 S9,article,Col5a1 haploinsufficient mouse fibrils,https://pubmed.ncbi.nlm.nih.gov/16492673/,2026-12-02,Primary mouse study
 S10,article,Collagen V heterotrimer skin matrix,https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/,2026-12-02,Col5a2 mutant mouse study
-S11,article,Collagen supplementation and fibronectin in EDS fibroblasts,https://pubmed.ncbi.nlm.nih.gov/22705941/,2026-12-02,Human fibroblast study
+S11,article,Collagen supplementation and fibronectin in EDS fibroblasts,https://pubmed.ncbi.nlm.nih.gov/22705941/,2026-12-05,"PubMed abstract reviewed; a public PDF copy was found on a third-party host but authorization was not verified. The copy states © 2012 Elsevier B.V., all rights reserved. Do not treat it as lawful full-text access; detailed claims remain provisional pending publisher/library access or a confirmed author/institutional copy."
 S12,article,Allele specific siRNA in vascular EDS fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC3290443/,2026-12-02,Different gene and EDS subtype
 S13,article,Transient reprogramming of human fibroblasts,https://pmc.ncbi.nlm.nih.gov/articles/PMC9023058/,2026-12-02,Not studied in cEDS
 S14,article,L1000 Connectivity Map platform,https://pmc.ncbi.nlm.nih.gov/articles/PMC5990023/,2026-12-02,Subramanian et al.
@@ -32,7 +32,7 @@ S30,article,COL5A1 expressed splice variant,https://journals.plos.org/plosone/ar
 S31,article,ADAMTS14 and lung fibroblast matrix,https://pmc.ncbi.nlm.nih.gov/articles/PMC13586800/,2026-12-02,Ganzleben et al.
 S35,article,Stage-specific Col5a1 knockdown during tendon healing,https://pmc.ncbi.nlm.nih.gov/articles/PMC13207416/,2026-12-02,Taylor et al.; timing and control limitations
 S34,article,Constitutive Col5a2 null mouse model,https://pmc.ncbi.nlm.nih.gov/articles/PMC4483463/,2026-12-02,Embryonic fibrils; partial compensation inferred
-S32,article,"Bouma et al. 2001 COL5A1 splice-acceptor null allele",https://www.sciencedirect.com/science/article/pii/S0021925819344618,2026-12-05,"Publisher-hosted full text; page identifies article as Open Access under a Creative Commons license, but exact license URI not verified; four clinically affected relatives described, detailed molecular/protein studies in one family branch; no PDF retained"
+S32,article,"Bouma et al. 2001 COL5A1 splice-acceptor null allele",https://www.sciencedirect.com/science/article/pii/S0021925819344618,2026-12-05,"Publisher-indexed full-text excerpts assessed; article page failed to open and direct PDF endpoint returned HTTP 403. Publisher page identifies article as Open Access under a Creative Commons license, but exact license URI not verified. Four affected relatives across two branches were genotyped; transcript/protein assays centered on III-3 and her sons. No PDF retained"
 S33,article,Collagen matrix deposition in COL5A1 haploinsufficiency,https://pubmed.ncbi.nlm.nih.gov/15095409/,2026-12-02,Wenstrup et al.; abstract reviewed
 S36,article,L1000 transcriptional age analysis,https://pmc.ncbi.nlm.nih.gov/articles/PMC12266757/,2026-12-02,Describes LINCS 1HAE as normal fibroblasts
 S37,article,Airway epithelial 1HAE abbreviation,https://pmc.ncbi.nlm.nih.gov/articles/PMC4521469/,2026-12-02,Different experimental context; identity with LINCS sample unverified

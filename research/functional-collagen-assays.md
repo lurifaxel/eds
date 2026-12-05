@@ -33,4 +33,4 @@ The proposed sequence does not establish feasibility, efficacy, or safety. No do
 
 ## Review
 
-An independent automated reviewer identified the overly broad RNA gate. The sequence now distinguishes RNA-directed and protein-directed mechanisms. The 2004 fibroblast study was assessed from its indexed abstract. Bouma et al. 2001 was reassessed from its publisher-hosted full text; independent review remains pending. This review is targeted, not systematic.
+An independent automated reviewer identified the overly broad RNA gate. The sequence now distinguishes RNA-directed and protein-directed mechanisms. The 2004 fibroblast study was assessed from its indexed abstract. Bouma et al. 2001 was reassessed from publisher-indexed full-text passages; the article page and direct PDF could not be opened from this runtime. An independent AI critical review found no material scientific errors, with the access-scope clarification incorporated. This review is targeted, not systematic.
