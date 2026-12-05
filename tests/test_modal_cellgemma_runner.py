@@ -77,6 +77,17 @@ class ModalCellGemmaRunnerTests(unittest.TestCase):
         self.assertIn("--confirm-cloud-run", command)
         self.assertEqual("1", kwargs["env"]["EDS_CELLGEMMA_MODAL_APPROVED"])
 
+    def test_modal_launcher_rejects_missing_prompt_files_before_subprocess(self):
+        calls = []
+        with tempfile.TemporaryDirectory() as temp_dir:
+            with self.assertRaises(FileNotFoundError):
+                launch_modal(
+                    ["--confirm-cloud-run"],
+                    run=lambda *args, **kwargs: calls.append(args),
+                    repo_root=Path(temp_dir),
+                )
+        self.assertEqual([], calls)
+
     def test_volume_retrieval_requires_its_own_confirmation(self):
         calls = []
         with self.assertRaises(SystemExit):

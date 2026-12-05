@@ -34,7 +34,7 @@ The function accepts exactly three checked prompt records, in fixed order. The 8
 
 The runner checks that each prompt plus the larger cap fits the 16,384-token context. A stopping criterion observes the one-hour deadline during generation. Modal also sets a 3,600-second function timeout and 600-second startup timeout. It configures zero retries and one maximum container.
 
-The supported entrypoint is the local launcher below. It checks the explicit approval flag before invoking the Modal CLI. The app module creates its Modal objects only when that preflight marker is present or inside a Modal container. The Modal entrypoint repeats the explicit run-flag check.
+The supported entrypoint is the local launcher below. It verifies all frozen prompt files and hashes before invoking the Modal CLI. It also checks the explicit approval flag. The app module creates Modal objects only after preflight or inside a Modal container. The Modal entrypoint repeats the run-flag check.
 
 Each cap has its own generation manifest and case files on the model-cache Volume. The function commits after every case. After success, local copies go under `research/gse167128-results/modal-cellgemma-runs/<run-id>/cap_80/` and `cap_8192/`.
 
@@ -84,7 +84,7 @@ This command requires separate volume-read approval and runs `modal volume get`.
 
 ## Offline validation
 
-Standard-library tests validate three prompt hashes and the input allowlist. They also check the run and retrieval gates, run-ID safety, partial recovery, and local-only evaluation. A synthetic numerical regression runs the documented evaluator command with small fixtures and checks both cap reports and null Pearson differences. Tests do not authenticate with Modal or access the network.
+Standard-library tests validate three prompt hashes and the input allowlist. They also check approval gates, preflight rejection for missing prompts, run-ID safety, partial recovery, and local-only evaluation. A synthetic numerical regression runs the documented evaluator command with small fixtures and checks both cap reports and null Pearson differences. Tests do not authenticate with Modal or access the network.
 
 Run the focused checks from the repository root:
 
