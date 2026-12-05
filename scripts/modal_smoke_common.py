@@ -97,7 +97,9 @@ def extract_result_marker(stdout: str) -> dict[str, Any] | None:
     prefix = "EDS_MODAL_SMOKE_RESULT="
     for line in reversed(stdout.splitlines()):
         if line.startswith(prefix):
-            value = json.loads(line[len(prefix):])
-            if isinstance(value, dict):
-                return value
+            try:
+                value = json.loads(line[len(prefix):])
+            except json.JSONDecodeError:
+                return None
+            return value if isinstance(value, dict) else None
     return None
