@@ -45,4 +45,8 @@ Because the matched MPS reference did not produce output, this work reports no g
 
 The pre-quantized MLX checkpoint is a feasible 24 GB M5 runtime path for this capped example while retaining the 25% memory margin. It completed with 39% minimum sampled system-free memory, whereas the earlier BF16 MLX prefill attempts crossed the floor at 19% and 21% under their respective conditions. Those runs were not controlled comparisons, so they do not quantify relative memory savings. This is a runtime feasibility result only. It does not show that the quantized output is accurate, biologically useful, or suitable for cEDS prioritization.
 
-Issue #106 remains open for the output-concordance question. Under the current protocol, the 4-bit/BF16 MPS reference exceeded the safety floor. Do not retry by lowering the floor or reducing the prompt. Reassess the comparison only if another authorized, compatible system can run the exact greedy reference while preserving the same prompt and safeguards.
+## Decision
+
+Close the bounded #106 comparison as infeasible on the currently authorized 24 GB M5. The exact matched greedy MPS reference crossed the prespecified 25% free-memory floor at 22% before producing a token. The issue's completion rule explicitly permits closing when a safeguarded reference cannot be obtained on authorized hardware. Do not retry by lowering the floor or reducing the prompt. Reopen only if another authorized, compatible system becomes available that can run the exact greedy reference under the same safeguards.
+
+The pre-quantized MLX 4-bit path remains a demonstrated runtime option for this capped example. Cross-implementation concordance remains unknown; this decision does not validate accuracy, biology, or a cEDS use case.
