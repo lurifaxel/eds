@@ -6,7 +6,7 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 
 - **Issue #121:** Completed a bounded assessment of skin measures for tracking change in cEDS. The report finds no currently supported whole-skin extensibility endpoint for longitudinal efficacy studies. POSAS remains a conditional exploratory scar-specific option, without cEDS validation.
 - **Review and validation:** Independent critical review corrected the POSAS responsiveness summary and found no remaining material issues. New source/evidence references and CSV formatting were checked. No patient data, experiments, or clinical recommendations were involved.
-- **Issue #123:** A new 2026 consensus update made a previously unavailable, decision-relevant task actionable. The review distinguishes COL5A1-related and COL5A2-related cEDS, while preserving cEDS as an umbrella and requiring phenotype plus molecular diagnosis for gene-specific classification. The task is active on a research branch; independent review is pending.
+- **Issue #123:** Reviewed three 2026 expert publications and their implications for cEDS research stratification. The proposed dyadic framework distinguishes COL5A1-related and COL5A2-related cEDS, while preserving historical cohort labels. Independent review found no material scientific errors and clarified that this proposal does not replace clinical diagnosis or variant interpretation. The branch is ready for integration.
 - **Queue after #123:** The other open issues #3, #36–#38, #70–#71, #87, and #122 remain blocked on documented data, access, resource, or laboratory prerequisites. The new issue was created after new consortium publications appeared; it does not duplicate prior work.
 
 ## Completed

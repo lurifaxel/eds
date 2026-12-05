@@ -4,7 +4,7 @@ Each claim must identify its source, population, model, intervention, comparator
 
 ## Disease and genotype classification
 
-Use the 2026 dyadic nomenclature when both a compatible clinical diagnosis and causative molecular diagnosis are established. Retain the cEDS umbrella when gene-level resolution is unavailable, and state that uncertainty explicitly.
+For research stratification, follow the proposed 2026 dyadic framework when compatible clinical and causative molecular diagnoses are established. It does not replace clinical diagnosis or variant interpretation. Retain the cEDS umbrella when gene-level resolution is unavailable, and state uncertainty explicitly.
 
 Separate COL5A1-related cEDS from COL5A2-related cEDS and from specific COL1A1-related disorders with overlapping phenotypes. Within COL5A1-related cEDS, distinguish quantitative or functional haploinsufficiency from dominant-negative mechanisms.
 
