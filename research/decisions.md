@@ -586,3 +586,14 @@
 - **Priority effect:** No track score or biological conclusion changes. Continue to request lawful publisher/library access or a confirmed author/institutional copy; do not purchase or rely on unverified third-party PDFs.
 - **Limitations and review:** This is an access/provenance result, not a new mechanistic appraisal. Repository coverage is incomplete. No independent biological review is required for the access check; the underlying evidence remains abstract/supplement-only.
 - **Next action:** Reassess only if a verified full text becomes available; keep Zhang pending in #71.
+
+
+## D061: Treat the renal single-cell follow-up as a per-sample feasibility no-go, 2026-12-05
+
+- **Decision:** Do not claim that the day-14 fibroblast ECM response to cilengitide persists at the animal level. Close the bounded #110 analysis as a feasibility no-go; retain only the explicitly approximate per-GEO-sample target summaries.
+- **Evidence:** GSE290664 provides 11 separately titled filtered matrices with condition labels, but the inspected GEO sample metadata do not establish a one-matrix-to-one-animal crosswalk. The author fibroblast annotation and exact 18-gene Figure 7D set were unavailable. At the marker-high candidate cluster, per-sample `Itgav` CPM was directionally lower after treatment across tested Leiden resolutions, while `Itgb3` was sparse and `Itgb5`/`Col5a1` results were not stable across cell-cluster resolutions [E164].
+- **Rationale:** The explicit stop criterion in #110 requires verified biological-unit grouping and an interpretable population/module comparison. Cells cannot substitute for animals, and a reconstructed cluster or hand-picked ECM panel cannot reproduce the published module.
+- **Limitations:** The small marker-high cluster is an approximation, includes myofibroblast signal, and varies in cell count across libraries. No inferential test or genome-wide DE was performed. These same-study data are not independent validation, do not establish receptor engagement, and do not support cEDS treatment inference.
+- **Priority effect:** No change to H17, T03 scoring, or treatment ranking.
+- **Review:** No independent biological review was requested because the conclusion is a bounded access/feasibility decision with no material mechanistic inference.
+- **Next action:** Reopen only if a verified sample-to-animal crosswalk, author cell annotations, and the exact Figure 7D gene list become accessible.
