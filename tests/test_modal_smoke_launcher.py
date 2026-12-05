@@ -13,6 +13,13 @@ os.environ.pop("MODAL_IS_REMOTE", None)
 from scripts.launch_modal_cellgemma_smoke import _account_preflight, main
 from scripts.modal_smoke_common import CPU_PAYLOAD, GPU_PROMPT, require_successful_cpu_manifest, sha256_text
 
+BILLING_SUMMARY = {
+    "metered_cost": "0.00011506",
+    "billed_cost": "0E-8",
+    "adjustments": {"credits": "0E-8"},
+    "metered_cost_breakdown": {"volumes": "0.00011506"},
+}
+
 
 def result(stdout="", returncode=0):
     return SimpleNamespace(stdout=stdout, stderr="", returncode=returncode)
@@ -36,7 +43,7 @@ def fake_cli(profile="lurifaxel", workspace="lurifaxel", builder="2026.10", envi
                 "name": environment, "image_builder_version": None, "active": "True"
             }]))
         if command[1:3] == ["billing", "summary"]:
-            return result("{}")
+            return result(json.dumps(BILLING_SUMMARY))
         if command[0:2] == ["modal", "run"]:
             run_id = command[command.index("--run-id") + 1]
             marker = {
@@ -81,6 +88,15 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             main(["--stage", "cpu", "--confirm-cpu-smoke"], run=run)
         self.assertFalse(any(command[1:2] == ["run"] for command in calls))
 
+    def test_rejects_empty_pre_run_billing_summary(self):
+        cli = fake_cli()
+        def run(command, **kwargs):
+            if command[1:3] == ["billing", "summary"]:
+                return result("{}")
+            return cli(command, **kwargs)
+        with self.assertRaisesRegex(RuntimeError, "missing usage fields"):
+            main(["--stage", "cpu", "--confirm-cpu-smoke"], run=run)
+
     def test_requires_the_verified_main_environment(self):
         with self.assertRaisesRegex(RuntimeError, "main Modal environment"):
             _account_preflight(fake_cli(environment="staging"))
@@ -113,7 +129,7 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertEqual("succeeded", data["status"])
             self.assertTrue(data["result_returned"])
             self.assertEqual("lurifaxel", data["account_preflight"]["workspace"])
-            self.assertEqual({}, data["billing_summary_before"])
+            self.assertEqual(BILLING_SUMMARY, data["billing_summary_before"])
             self.assertFalse(data["persistent_volume"])
             self.assertEqual(0, data["automatic_retries"])
 
@@ -128,16 +144,17 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             if command[1:3] == ["billing", "summary"]:
                 billing_calls += 1
                 if billing_calls == 2:
-                    return result("{invalid", returncode=0)
+                    return result("{}", returncode=0)
             return cli(command, **kwargs)
         with tempfile.TemporaryDirectory() as temp_dir:
             code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
                         run=run, output_root=Path(temp_dir))
-            self.assertEqual(0, code)
+            self.assertEqual(1, code)
             manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
-            self.assertEqual("succeeded", manifest["status"])
+            self.assertEqual("result_returned_billing_unavailable", manifest["status"])
             self.assertTrue(manifest["result_returned"])
             self.assertIn("billing_summary_after_error", manifest)
+            self.assertEqual(1, code)
 
     def test_rejects_mismatched_returned_stage_manifest(self):
         cli = fake_cli()
@@ -179,6 +196,16 @@ class ModalSmokeLauncherTests(unittest.TestCase):
                 "stage": "cpu", "status": "succeeded", "result_returned": False
             }))
             with self.assertRaises(ValueError):
+                require_successful_cpu_manifest(path)
+
+    def test_cpu_manifest_gate_requires_valid_post_run_billing(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manifest.json"
+            path.write_text(json.dumps({
+                "stage": "cpu", "status": "succeeded", "result_returned": True,
+                "billing_summary_after": {},
+            }))
+            with self.assertRaisesRegex(ValueError, "missing usage fields"):
                 require_successful_cpu_manifest(path)
 
 

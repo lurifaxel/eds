@@ -7,6 +7,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from typing import Any
 
@@ -63,7 +64,33 @@ def require_successful_cpu_manifest(path: Path) -> dict[str, Any]:
             or manifest.get("status") != "succeeded"
             or manifest.get("result_returned") is not True):
         raise ValueError("GPU smoke requires a successful CPU smoke result manifest")
+    validate_billing_summary(manifest.get("billing_summary_after"))
     return manifest
+
+
+def validate_billing_summary(value: Any) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError("Missing Modal billing summary")
+    if not all(key in value for key in (
+        "metered_cost", "billed_cost", "adjustments", "metered_cost_breakdown"
+    )):
+        raise ValueError("Modal billing summary is missing usage fields")
+    adjustments = value["adjustments"]
+    if not isinstance(adjustments, dict) or "credits" not in adjustments:
+        raise ValueError("Modal billing summary is missing credit usage")
+    if not isinstance(value["metered_cost_breakdown"], dict):
+        raise ValueError("Modal billing summary has invalid usage breakdown")
+    for field in ("metered_cost", "billed_cost", "credits"):
+        raw = adjustments[field] if field == "credits" else value[field]
+        if not isinstance(raw, (str, int, float)):
+            raise ValueError(f"Modal billing summary has invalid {field}")
+        try:
+            amount = Decimal(str(raw))
+        except InvalidOperation as exc:
+            raise ValueError(f"Modal billing summary has invalid {field}") from exc
+        if not amount.is_finite():
+            raise ValueError(f"Modal billing summary has invalid {field}")
+    return value
 
 
 def extract_result_marker(stdout: str) -> dict[str, Any] | None:
