@@ -493,3 +493,13 @@
 - **Limitations:** The example has no independent accuracy benchmark; the output did not include gene-specific COL5A1/COL5A2 residual tokens. Full BF16, released compatible Metal alternatives, controlled warm-start timing, and separate prefill throughput remain unmeasured. No treatment or cEDS conclusion follows.
 - **Review:** Runtime-only conclusion; no independent scientific review was required. The bounded result is not specialist-validated and supports no efficacy claim.
 - **Next action:** Close #84. Reassess local quantization only if Transformers ships a Torch-compatible Metal kernel or a demonstrably lower-memory MLX checkpoint path becomes available. Do not retry under current MLX memory conditions.
+
+
+## D053: Inspect only PXD026645's CC0 search-output archive, 2026-12-05
+
+- **Decision:** Reopen issue #97 for one bounded extraction of the processed `txt.zip` SEARCH archive. Do not download the archive's raw `.raw` spectra or re-run proteomic searches.
+- **Evidence:** The official PRIDE Archive V2 API now explicitly lists the project license as CC0 and identifies `txt.zip` as 2,223,391,428 bytes with a SHA-1 checksum. The file is search-engine output, not raw spectra. Earlier issue #97 work stopped because terms were not established and explicitly excluded bulk raw-file downloads.
+- **Rationale:** Processed protein/peptide tables may resolve whether chain-specific sequences and sample-level abundance/replicate structure are present. This could improve technical detectability and extraction planning for #36, but cannot resolve cEDS effects or donor-level biological variance.
+- **Alternatives:** The supplementary group summaries remain sufficient for a narrow detectability reference. Do not proceed if source checksum or license cannot be verified or if relevant tables cannot be selectively extracted.
+- **Limits:** No biological effect estimate, assay qualification, cEDS claim, intervention recommendation, paid compute, or external contact. Multiple injections or matrix preparations must not be counted as independent donors.
+- **Next actions:** Complete the targeted transfer, verify the published size and SHA-1, inspect only relevant search outputs, obtain independent critical review, and retain the dataset as a non-cEDS technical reference unless stronger metadata support otherwise.
