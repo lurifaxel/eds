@@ -1,0 +1,177 @@
+{
+  "candidate_repo": "pratikgx/cellgemma-e4b-MLX-4bit",
+  "candidate_revision": "ff849b43bae9a275008d96a6b2818a5365561f79",
+  "base_repo": "google/cellgemma-e4b",
+  "base_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "candidate_config_model_type": "gemma4_text",
+  "candidate_quantization": {
+    "group_size": 64,
+    "bits": 4,
+    "mode": "affine"
+  },
+  "checksums": {
+    "model-00001-of-00003.safetensors": {
+      "sha256": "d2508c602bb0420a37e5a67b8f0502df2f130fae09a64f5a5c4d9bbaf9ef5b43",
+      "matches_hub_lfs_sha256": true
+    },
+    "model-00002-of-00003.safetensors": {
+      "sha256": "f58f1c952a7bf940b384d846d3d044f331e5ec31bff524a7b642cf82eac578de",
+      "matches_hub_lfs_sha256": true
+    },
+    "model-00003-of-00003.safetensors": {
+      "sha256": "8606f1c240fff619ef3704acd662954f2c8d1f2d8a550b8128893fa8e71c23c6",
+      "matches_hub_lfs_sha256": true
+    },
+    "tokenizer.json": {
+      "sha256": "70a0687845650b46ebf14dfab645e654f43d404f739b4896ccd97c57b6920096",
+      "matches_hub_lfs_sha256": true
+    }
+  },
+  "tokenizer_check": {
+    "base_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+    "candidate_revision": "ff849b43bae9a275008d96a6b2818a5365561f79",
+    "base_vocab_size": 282240,
+    "candidate_vocab_size": 282240,
+    "full_vocab_mapping_identical": true,
+    "prompt_token_count_base": 4128,
+    "prompt_token_count_candidate": 4128,
+    "prompt_ids_identical": true,
+    "base_prompt_ids_sha256": "1b3d83409c3bcec2eb7adb14a32a8a38e20daf11ced253dc8bff575bda4de09f",
+    "candidate_prompt_ids_sha256": "1b3d83409c3bcec2eb7adb14a32a8a38e20daf11ced253dc8bff575bda4de09f",
+    "base_special_token_ids": {
+      "<bos>": 2,
+      "<|turn>": 105,
+      "<turn|>": 106
+    },
+    "candidate_special_token_ids": {
+      "<bos>": 2,
+      "<|turn>": 105,
+      "<turn|>": 106
+    }
+  },
+  "hardware": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "mlx_version": "0.32.5",
+  "mlx_metal_version": "0.32.5",
+  "mlx_lm_source": "3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca",
+  "transformers_version": "5.26.0",
+  "max_new_tokens": 50,
+  "start_free_percent_required": 50,
+  "min_free_percent": 25,
+  "max_wall_seconds": 180.0,
+  "available_disk_bytes_before_load": 432771198976,
+  "memory_samples": [
+    {
+      "utc": "2026-12-05T02:52:57Z",
+      "system_memory_free_percent": 86,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:52:59Z",
+      "system_memory_free_percent": 40,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:01Z",
+      "system_memory_free_percent": 39,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:01Z",
+      "system_memory_free_percent": 40,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T02:53:02Z",
+      "system_memory_free_percent": 39,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    }
+  ],
+  "status": "completed",
+  "load_seconds": 1.042750666034408,
+  "loaded_model_config_model_type": "gemma4_text",
+  "mlx_active_memory_bytes_after_load": 9869531340,
+  "mlx_peak_memory_bytes_after_load": 9869531340,
+  "one_token_check": {
+    "completed": true,
+    "system_memory": {
+      "utc": "2026-12-05T02:53:01Z",
+      "system_memory_free_percent": 40,
+      "swap_usage": "vm.swapusage: total = 3072.00M  used = 2096.69M  free = 975.31M  (encrypted)"
+    },
+    "generation_tokens": 1,
+    "prompt_tokens": 4128,
+    "prompt_tokens_per_second": 1320.8034583753195,
+    "mlx_peak_memory_bytes": 10789169344
+  },
+  "finish_reason": "length",
+  "prompt_tokens_per_second": 1320.8034583753195,
+  "generation_tokens_per_second": 31.258961709841728,
+  "generation_seconds": 4.744345041981433,
+  "response": "+HSP90B1 -MDM2 +HSPA5 -SMAD3 +PDIA4 -PTPRJ +CALR -CA12 +H1-0 -FNDC3B +H3-3B -GRB10 +MYH9 -SOD2 +HSP90AA1 -GBE1 +AREG -SPTBN1 +SAT1 -NDRG1 +DHRS2 -PTK2 +ARL6IP1 -USP34 +JPT1",
+  "generated_token_ids": [
+    236862,
+    263197,
+    753,
+    263701,
+    900,
+    267929,
+    753,
+    269601,
+    900,
+    272680,
+    753,
+    265763,
+    900,
+    272367,
+    753,
+    279305,
+    900,
+    269953,
+    753,
+    272976,
+    900,
+    278761,
+    753,
+    277770,
+    900,
+    278162,
+    753,
+    268277,
+    900,
+    277136,
+    753,
+    262350,
+    900,
+    263053,
+    753,
+    278636,
+    900,
+    279560,
+    753,
+    265863,
+    900,
+    272278,
+    753,
+    265704,
+    900,
+    271136,
+    753,
+    265246,
+    900,
+    264408
+  ],
+  "generated_tokens_observed": 50,
+  "signed_token_validation": {
+    "signed_tokens": 25,
+    "valid_signed_tokens": 25,
+    "invalid_signed_tokens": [],
+    "unique_valid_genes": 25,
+    "duplicate_valid_tokens": 0
+  },
+  "mlx_active_memory_bytes_after_generation": 9870685306,
+  "mlx_peak_memory_bytes_after_generation": 10789169344,
+  "peak_process_rss_bytes": 9016328192,
+  "stop_reason": null,
+  "total_seconds": 5.804657291970216
+}
