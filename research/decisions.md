@@ -564,3 +564,14 @@
 - **Priority effect:** No track score, candidate ranking, threshold, or experimental plan changes. The existing #36 model/assay gate remains.
 - **Review:** Independent AI critical review confirmed the interpretation and identified the trial’s contradictory “randomized/allocated” table wording versus a narrative nonrandomized design; this is recorded in the assessment. This is not qualified human specialist review.
 - **Next action:** Close the bounded assessment. Revisit only if independent, genotype-defined cEDS results with a prespecified functional endpoint become available.
+
+
+## D059: Extend the integrin hypothesis to renal injury while retaining context limits, 2026-12-05
+
+- **Decision:** Update #40 to classify cilengitide/integrin blockade as a context-specific preclinical tissue-injury hypothesis supported by related skin and kidney conditional-loss models. It remains neither a cEDS treatment candidate nor collagen V restoration evidence.
+- **Evidence:** In adult `Col1a2CreERT;Col5a1fl/fl` mice, fibroblast-specific conditional Col5a1 loss worsened kidney function and fibrosis after adenine injury; cilengitide over the injury period improved BUN/creatinine and fibrosis. A separate UUO model supported the knockout-associated fibrosis phenotype but did not test cilengitide rescue [E162].
+- **Rationale:** Renal function outcomes add a second tissue and outcome to the earlier wound study. The studies share authors and use the same general inducible fibroblast-specific conditional-loss strategy, so this is a related-group extension, not independent replication. The deletion model differs from lifelong heterozygous cEDS; cilengitide blocks both αvβ3 and αvβ5, began during injury, and was not assessed for fibroblast survival.
+- **Alternatives and dependencies:** Benefit may depend on kidney or skin injury context, non-fibroblast populations, αvβ5, acute adult deletion, or treatment timing. The human CKD associations are observational and not cEDS-specific. GSE290663 and GSE290664 are same-study datasets and do not provide independent validation.
+- **Priority effect:** No treatment ranking or T03 score changes. Add H17 as an exploratory, model-specific hypothesis; retain the shared cell/assay and receptor-specificity gates.
+- **Review:** Independent AI critical review confirmed the model, timing, dual-receptor limitation, group overlap, and GEO sample designs. No material correction was needed. Qualified human specialist review remains pending.
+- **Next action:** Close the bounded assessment. Revisit only with independent target-specific evidence or genotype-confirmed cEDS functional data.
