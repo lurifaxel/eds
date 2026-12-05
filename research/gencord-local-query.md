@@ -85,7 +85,7 @@ The permutation summary reports 10,405 variants tested for COL5A1 and 6,099 for 
 
 The `.all.tsv.gz` file's nominal FastQTL p-values and beta values differ from the `.permuted.tsv.gz` row for the same lead-variant IDs. The official workflow uses FastQTL for the nominal pass and QTLtools for the permutation pass, so these are distinct estimates. We use the all-file beta only for its nominal variant association rows and the permutation file's p_beta only for gene-level empirical significance; the two beta estimates are not pooled or harmonized. The Catalogue's gene-expression methods apply conditional quantile normalization followed by inverse-normal transformation, so these beta estimates are normalized association units, not absolute transcript or protein-output changes.
 
-The catalogue metadata and per-variant `an=372` imply 186 samples in these results, while the original GENCORD paper reports 183 post-QC fibroblast samples. The exact reason for this difference is unresolved, so comparability with the paper's sample set is also unresolved. Nominal row totals include duplicated rsID annotations; unique variant counts use variant IDs. No row count is interpreted as independent evidence.
+Each queried catalogue row reports `an=372`, equivalent to 186 diploid genotype observations if all samples are diploid. The original GENCORD paper reports 183 post-QC fibroblast samples. Whether the catalogue denominator reflects a distinct 186-person analysis set or differs because of metadata, QC, or processing remains unresolved; exact comparability with the paper's sample set is not established. Nominal row totals include duplicated rsID annotations; unique variant counts use variant IDs. No row count is interpreted as independent evidence.
 
 ## Independent critical review
 
@@ -95,4 +95,4 @@ This analysis does not identify a causal variant, regulatory element, allele-spe
 
 ## Dependencies and next actions
 
-The bounded extraction and independent critical review are complete. A remaining bounded opportunity is to inspect whether GTEx COL5A2 fibroblast fine-mapping supports a credible variant set; proceed only if the official files/API support a reproducible, decision-relevant query. Do not repeat the large GENCORD download or query additional regions without a new question. Qualified specialist review and cEDS-specific functional validation remain separate dependencies.
+The bounded extraction and independent critical reviews are complete. The GTEx V10 fine-mapping follow-up found one broad 44-variant COL5A2 set, with no causal variant singled out. No further GENCORD or GTEx mining is justified without compatible independent LD/colocalization inputs or genotype-defined cEDS functional data. Qualified specialist review and cEDS-specific functional validation remain separate dependencies.
