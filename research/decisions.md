@@ -233,7 +233,7 @@
 - **Evidence:** Purified-protein studies show collagen V-dependent assembly effects. A 2026 preprint also reports structural and indentation-modulus differences after co-assembly. See the [assessment](issue-120-cell-free-collagen-assessment.md).
 - **Uncertainty:** Delayed collagen V addition has not been tested in the reviewed sources. Surface association during co-assembly does not establish late binding or mechanical benefit.
 - **Priority effect:** No track score changed. Open blocked issue #122 for a narrowly defined early-versus-late timing test. It does not require patient cells.
-- **Review:** Independent review is pending. No laboratory work or resource commitment occurred.
+- **Review:** A separate AI reviewer found no material scientific errors. Wording and the hydrogel-loading limitation were clarified. No laboratory work or resource commitment occurred.
 - **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
 
 ## D023: Preserve the GSE149917 result as bounded RNA evidence, 2026-12-03
