@@ -19,7 +19,12 @@ DATA_URL = (
     "QTS000012/QTD000100/QTD000100.all.tsv.gz"
 )
 INDEX_URL = DATA_URL + ".tbi"
+PERMUTED_URL = (
+    "ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/"
+    "QTS000012/QTD000100/QTD000100.permuted.tsv.gz"
+)
 EXPECTED_SIZE = 3_482_845_425
+EXPECTED_PERMUTED_SIZE = 670_929
 TARGETS = {
     "COL5A1": {"gene_id": "ENSG00000130635", "chromosome": "9", "start": 133_641_803, "end": 135_641_803},
     "COL5A2": {"gene_id": "ENSG00000204262", "chromosome": "2", "start": 188_225_312, "end": 190_225_312},
@@ -47,6 +52,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=Path("data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz"))
     parser.add_argument("--index", type=Path, default=Path("data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz.tbi"))
+    parser.add_argument("--permuted", type=Path, default=Path("data/raw/eQTL-Catalogue-QTD000100-permuted.tsv.gz"))
     parser.add_argument("--out", type=Path, default=Path("data/gencord-QTD000100-regions.json"))
     args = parser.parse_args()
 
@@ -55,6 +61,8 @@ def main() -> None:
     actual_size = args.data.stat().st_size
     if actual_size != EXPECTED_SIZE:
         raise SystemExit(f"Summary file size {actual_size} != expected FTP size {EXPECTED_SIZE}; refusing query.")
+    if not args.permuted.is_file() or args.permuted.stat().st_size != EXPECTED_PERMUTED_SIZE:
+        raise SystemExit(f"Gene-level permutation summary must exist and be {EXPECTED_PERMUTED_SIZE} bytes.")
 
     with gzip.open(args.data, "rt", encoding="utf-8", newline="") as handle:
         header_line = handle.readline().rstrip("\r\n")
@@ -65,6 +73,20 @@ def main() -> None:
     missing = required.difference(header)
     if missing:
         raise SystemExit(f"Unexpected summary-statistics schema; missing fields: {sorted(missing)}")
+
+    with gzip.open(args.permuted, "rt", encoding="utf-8", newline="") as handle:
+        permutation_reader = csv.DictReader(handle, delimiter="\t")
+        permutation_header = permutation_reader.fieldnames or []
+        permutation_required = {"molecular_trait_id", "variant", "pvalue", "beta", "p_perm", "p_beta"}
+        missing_permutation = permutation_required.difference(permutation_header)
+        if missing_permutation:
+            raise SystemExit(f"Unexpected permutation-summary schema; missing fields: {sorted(missing_permutation)}")
+        permutation_rows = {}
+        target_gene_ids = {target["gene_id"] for target in TARGETS.values()}
+        for row in permutation_reader:
+            gene_id = stable_gene_id(row["molecular_trait_id"])
+            if gene_id in target_gene_ids:
+                permutation_rows.setdefault(gene_id, []).append(row)
 
     extracted: dict[str, dict] = {}
     with pysam.TabixFile(str(args.data), index=str(args.index)) as tabix:
@@ -99,6 +121,7 @@ def main() -> None:
                 "row_count": len(rows),
                 "unique_variant_count": len({row["variant"] for row in rows}),
                 "nominal_p_lt_0_05_rows": sum(float(row["pvalue"]) < 0.05 for row in rows if row["pvalue"] not in {"", "NA"}),
+                "gene_level_permutation_rows": permutation_rows.get(target["gene_id"], []),
                 "rows": rows,
             }
 
@@ -114,8 +137,12 @@ def main() -> None:
         "source_sha256": sha256(args.data),
         "index_bytes": args.index.stat().st_size,
         "index_sha256": sha256(args.index),
+        "permutation_source_url": PERMUTED_URL,
+        "permutation_source_bytes": args.permuted.stat().st_size,
+        "permutation_source_sha256": sha256(args.permuted),
         "software": {"python": __import__("platform").python_version(), "pysam": pysam.__version__, "htslib": pysam.__samtools_version__},
         "schema_fields": header,
+        "permutation_schema_fields": permutation_header,
         "interpretation_limit": "Nominal summary associations in non-cEDS neonatal fibroblasts; returned rows are not independent loci, fine-mapped causal variants, or therapeutic evidence. Zero returned rows would not establish a biological null.",
         "targets": extracted,
     }
