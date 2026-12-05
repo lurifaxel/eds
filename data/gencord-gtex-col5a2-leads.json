@@ -1,0 +1,63 @@
+{
+  "analysis_run_utc": "2026-12-05T01:25:03.877832+00:00",
+  "gtex_input_sha256": "43a21b04844bd37762f651f2834294ed17ba7d8885042ef11283e3d4e8986f6e",
+  "gencord_regional_output_sha256": "a759253e4d4702a8a0b68f5a2971d6c0f204895addc9d33d94310b062760e41e",
+  "software": {
+    "python": "3.14.5"
+  },
+  "effect_allele_sources": {
+    "GTEx": "https://www.gtexportal.org/home/faq",
+    "eQTL_Catalogue": "https://github.com/eQTL-Catalogue/eQTL-Catalogue-resources/blob/master/tabix/Columns.md"
+  },
+  "targets": {
+    "gtex_v8": {
+      "gtex_dataset": "gtex_v8",
+      "tissue": "Cells_Cultured_fibroblasts",
+      "gene": "COL5A2",
+      "variant_id_grch38_ref_alt": "chr2_189145696_T_C",
+      "rsid": "rs62182421",
+      "ref": "T",
+      "alt_effect_allele": "C",
+      "gtex_nes_alt_vs_ref": 0.246176,
+      "gtex_nominal_p": 3.11732e-22,
+      "gencord_fastqtl_beta_alt_vs_ref": 0.221442,
+      "gencord_nominal_p": 0.00653925,
+      "gencord_maf": 0.196237,
+      "direction_concordant": true,
+      "gencord_gene_level_p_beta": "0.0594624"
+    },
+    "gtex_v10": {
+      "gtex_dataset": "gtex_v10",
+      "tissue": "Cells_Cultured_fibroblasts",
+      "gene": "COL5A2",
+      "variant_id_grch38_ref_alt": "chr2_189299811_A_C",
+      "rsid": "rs72912286",
+      "ref": "A",
+      "alt_effect_allele": "C",
+      "gtex_nes_alt_vs_ref": 0.22813808917999268,
+      "gtex_nominal_p": 1.7323236013459637e-25,
+      "gencord_fastqtl_beta_alt_vs_ref": 0.227352,
+      "gencord_nominal_p": 0.00561878,
+      "gencord_maf": 0.198925,
+      "direction_concordant": true,
+      "gencord_gene_level_p_beta": "0.0594624"
+    },
+    "gtex_v11": {
+      "gtex_dataset": "gtex_v11",
+      "tissue": "Cells_Cultured_fibroblasts",
+      "gene": "COL5A2",
+      "variant_id_grch38_ref_alt": "chr2_189301345_A_T",
+      "rsid": "rs7564429",
+      "ref": "A",
+      "alt_effect_allele": "T",
+      "gtex_nes_alt_vs_ref": 0.22227886319160461,
+      "gtex_nominal_p": 2.9500860470877597e-24,
+      "gencord_fastqtl_beta_alt_vs_ref": 0.227796,
+      "gencord_nominal_p": 0.00552902,
+      "gencord_maf": 0.198925,
+      "direction_concordant": true,
+      "gencord_gene_level_p_beta": "0.0594624"
+    }
+  },
+  "interpretation_limit": "Exact GRCh38 REF/ALT variant matches; both sources define effects for ALT versus REF. GTEx releases and neighboring variants are correlated and are not independent replications. The GENCORD gene-level permutation p_beta does not pass 0.05; nominal direction matches do not establish colocalization, a causal variant, cEDS relevance, or functional collagen V change. Effect magnitudes use different normalization pipelines and are not directly comparable."
+}

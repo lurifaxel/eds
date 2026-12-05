@@ -21,6 +21,8 @@ The official eQTL Catalogue data-access page links the release 7 metadata and ta
 
 The official [summary-statistics format documentation](https://github.com/eQTL-Catalogue/eQTL-Catalogue-resources/blob/master/tabix/Columns.md) describes the nominal file fields (`variant`, `gene_id`, `molecular_trait_id`, `pvalue`, `beta`, `se`, `an`, `ac`, `chromosome`, `position`, `ref`, `alt`, `type`, `rsid`, among others); ALT is the effect allele. It warns that one variant can appear on multiple rows when multiple rsIDs map to it. The permutation summary includes nominal `pvalue`, `beta`, empirical `p_perm`, and beta-approximated empirical `p_beta`, which its documentation recommends for filtering. Nominal rows alone do not establish significance or independent loci.
 
+The official [QTL mapping workflow](https://github.com/eQTL-Catalogue/qtlmap/blob/1f28925ead1da5b8967c31c48530112d43b0a87c/modules/map_qtls.nf) runs the permutation pass with QTLtools cis and the nominal pass with FastQTL. These are separate analysis passes. Do not expect their nominal p-values or beta estimates for the same variant to match exactly, and do not substitute the permutation summary's lead-variant beta for the all-file variant association estimate.
+
 - Metadata: [release 7 dataset metadata](https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/data_tables/dataset_metadata_r7.tsv)
 - Official tabix FTP manifest: [tabix_ftp_paths.tsv](https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/tabix/tabix_ftp_paths.tsv)
 - Data file: `ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.all.tsv.gz`
@@ -40,10 +42,53 @@ At scoping on 2026-12-05, the metadata listed QTD000100 as GENCORD fibroblasts, 
 
 ## Results
 
-Pending acquisition and local validation.
+The public transfer completed on 2026-12-05. The compressed all-association file matches the official directory size (3,482,845,425 bytes); `gzip -t` passed. The index is 2,026,938 bytes. The permutation summary is 670,929 bytes. SHA-256 values:
 
-The index downloaded successfully on 2026-12-05; its SHA-256 is `cebaabf5f28c047f0b86696415cc453cad0928e98e9d1cc00110c67c89c7fdd3`. The permutation summary downloaded and matches the advertised 670,929-byte size; SHA-256 is `2f744d0bdf68d2b7791ac51b23f50562fcd4facfde54e1691f31e97b5425b3a2`. The large all-association file is transferring and supports resuming with `curl --continue-at -`. No summary-file checksum or regional result is available yet.
+- All-association file: `55bc16f1a6b9aa1a6fd5a2cbdbbff95027c190469efc4793b62ac9eb17e2b9e0`
+- Tabix index: `cebaabf5f28c047f0b86696415cc453cad0928e98e9d1cc00110c67c89c7fdd3`
+- Permutation summary: `2f744d0bdf68d2b7791ac51b23f50562fcd4facfde54e1691f31e97b5425b3a2`
+
+The local extraction script is [`scripts/query_gencord_local.py`](../scripts/query_gencord_local.py); the output is [`data/gencord-QTD000100-regions.json`](../data/gencord-QTD000100-regions.json). It uses the official tabix index, verifies expected sizes and schemas, converts the frozen one-based inclusive intervals to zero-based half-open query coordinates, filters to the exact release-7 gene IDs, records checksums, and retains row-level target associations. Raw source files remain excluded from Git.
+
+Reproduce the acquisition and extraction with:
+
+```sh
+curl --fail --location --retry 3 --continue-at - --output data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz 'ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.all.tsv.gz'
+curl --fail --location --retry 3 --output data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz.tbi 'ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.all.tsv.gz.tbi'
+curl --fail --location --retry 3 --output data/raw/eQTL-Catalogue-QTD000100-permuted.tsv.gz 'ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.permuted.tsv.gz'
+gzip -t data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz
+uv run --with-requirements requirements-gencord-query.txt python scripts/query_gencord_local.py
+```
+
+The saved regional JSON has SHA-256 `a759253e4d4702a8a0b68f5a2971d6c0f204895addc9d33d94310b062760e41e` for the recorded run.
+
+For both genes, the number of unique variant IDs returned by the frozen windows exactly matches the corresponding `n_variants` count in the QTLtools permutation summary (10,405 for COL5A1; 6,099 for COL5A2). This supports that the local extraction covered the full set of variants tested for each target in this dataset.
+
+| Target | FastQTL all-file rows | Unique variants | Nominal p<0.05 rows | Minimum nominal p-value in all file | Beta / effect allele | QTLtools p_perm | QTLtools p_beta | BH q across 18,333 gene objects | Holm p over the two targets |
+| --- | ---: | ---: | ---: | --- | --- | ---: | ---: | ---: | ---: |
+| COL5A1 | 11,145 | 10,405 | 737 | 1.86525e-4 at rs9695256 | -0.370085 per ALT T | 0.642358 | 0.644784 | 0.849930 | 0.644784 |
+| COL5A2 | 6,660 | 6,099 | 1,020 | 8.37054e-5 at rs698604 | +0.571871 per ALT C | 0.0569431 | 0.0594624 | 0.264529 | 0.118925 |
+
+### Exact-allele comparison with GTEx fibroblast leads
+
+The three existing GTEx release-specific top COL5A2 fibroblast variants were exact GRCh38 REF/ALT matches in the GENCORD regional file. Both resources define effects for ALT versus REF. All three top variants had positive GTEx NES and positive GENCORD nominal FastQTL beta:
+
+| GTEx release | Lead variant (rsID) | GTEx NES; p-value | GENCORD beta; nominal p-value |
+| --- | --- | --- | --- |
+| V8 | chr2_189145696_T_C (rs62182421) | +0.246176; 3.12e-22 | +0.221442; 0.00654 |
+| V10 | chr2_189299811_A_C (rs72912286) | +0.228138; 1.73e-25 | +0.227352; 0.00562 |
+| V11 | chr2_189301345_A_T (rs7564429) | +0.222279; 2.95e-24 | +0.227796; 0.00553 |
+
+The reproducible exact-variant comparison is in [`scripts/compare_gencord_gtex_leads.py`](../scripts/compare_gencord_gtex_leads.py) and [`data/gencord-gtex-col5a2-leads.json`](../data/gencord-gtex-col5a2-leads.json) (SHA-256 `93748f60f4f308f7b9be09abf243728eb94aefdbdac886fb22118ff1334e3b12`). These direction matches are a useful cross-resource check, but not independent statistical replication: GTEx V10/V11 share underlying WGS variants, release rows are correlated, and the compared variants may tag one LD signal. GENCORD's nominal p-values do not pass its gene-level permutation threshold, and the normalized effect magnitudes are not directly comparable. No LD or colocalization analysis was performed.
+
+The permutation summary reports 10,405 variants tested for COL5A1 and 6,099 for COL5A2. The target-level p_beta values do not pass 0.05; COL5A2 is near that threshold before correction. Neither target passes the exploratory BH adjustment across the full QTD000100 gene-level permutation family or the two-target Holm correction. This is an absence of evidence at the tested level and thresholds, not evidence that either gene has no regulatory biology. The targeted family correction is exploratory because target p_beta values were inspected before the multiplicity rule was added; the family choice and sequence are disclosed in the issue and output JSON.
+
+The `.all.tsv.gz` file's nominal FastQTL p-values and beta values differ from the `.permuted.tsv.gz` row for the same lead-variant IDs. The official workflow uses FastQTL for the nominal pass and QTLtools for the permutation pass, so these are distinct estimates. We use the all-file beta only for its nominal variant association rows and the permutation file's p_beta only for gene-level empirical significance; the two beta estimates are not pooled or harmonized. The Catalogue's gene-expression methods apply conditional quantile normalization followed by inverse-normal transformation, so these beta estimates are normalized association units, not absolute transcript or protein-output changes.
+
+The catalogue metadata and per-variant `an=372` imply 186 samples in these results, while the original GENCORD paper reports 183 post-QC fibroblast samples. The exact reason for this difference is unresolved; treat the catalogue result as its own reprocessed 186-sample dataset, not as an exact replication of the paper's sample set. Nominal row totals include duplicated rsID annotations; unique variant counts use variant IDs. No row count is interpreted as independent evidence.
+
+The output is provisional pending independent review. This analysis does not identify a causal variant, regulatory element, allele-specific effect, cEDS mechanism, functional collagen V change, or therapeutic effect.
 
 ## Dependencies and next actions
 
-Download the public summary file and index only after confirming the exact official manifest paths and CC BY 4.0 licence (confirmed). Then validate checksums/schema, inspect the table fields, and make the two frozen regional queries. Stop if transfer integrity or index compatibility fails. Keep any result provisional until independent review.
+Obtain independent critical review of the extraction, multiplicity calculations, source discrepancies, and interpretation. Do not repeat the large download or query additional regions without a new decision-relevant question. The broad issue may close after review if no specific unresolved source or analysis question remains; qualified specialist review and cEDS-specific functional validation remain separate dependencies.
