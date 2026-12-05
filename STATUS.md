@@ -229,7 +229,7 @@ The official decoder recipe and preprocessing are documented in the [decoder pro
 
 No analysis process is currently running. The last decoder evaluation completed in 1.14 seconds, reused its saved checkpoint, and peaked at 368 MB RSS. The original model-fit runtime is not recorded separately. Cached DESeq2 models, contrasts, and per-run progress checkpoints remain available for recovery. Independent critical review reproduced test Pearson and RMSE and found no material method or leakage issue. It noted that editing the R analysis script changes the cache key and can trigger refitting. Qualified human review remains pending.
 
-Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74's bounded local query and independent critical review are complete; the broader regulatory question remains open for any decision-relevant fine-mapping opportunity. Issue #3 remains blocked by case-date confounding. Issue #1's focused GSE264169 mapping task is complete with residual ambiguities recorded. Issue #2 remains parked unless new records or a concrete analysis need changes its value.
+Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74's bounded GENCORD regional query, GTEx V10 COL5A2 fine-mapping, and independent AI critical review are complete; it is closed pending new independent genetics or genotype-defined functional inputs. Issue #3 remains blocked by case-date confounding. Issue #1's focused GSE264169 mapping task is complete with residual ambiguities recorded. Issue #2 remains parked unless new records or a concrete analysis need changes its value.
 
 ## New cEDS-model bone study
 
