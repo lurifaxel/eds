@@ -2,7 +2,7 @@
 
 **Issue:** [#113](https://github.com/lurifaxel/eds/issues/113)
 **Assessed:** 2026-12-05
-**Status:** Stage A complete. Stage B is blocked. No cloud job or image build ran.
+**Status:** Stage A complete. Builder compatibility is resolved. Stage B remains unapproved because total image-build cost is unmeasured. No cloud job or image build ran.
 
 ## Scope and reading
 
@@ -26,19 +26,19 @@ modal billing rates --json
 modal billing summary --for 'this month' --json
 ```
 
-The active `main` environment reports no environment-level image-builder override. It inherits the workspace's `image-builder-version` setting, `2023.12`. The workspace settings output exposed no usage limit, spend limit, or remaining-credit fields.
+The initial read-only check found no environment-level builder override. `main` inherited workspace Image Builder `2023.12`. The workspace settings output exposed no usage limit, spend limit, or remaining-credit fields.
 
 The current-month billing summary reported `$0.00011506` metered volume usage and `$0` billed cost. Its free-storage adjustment offset the metered amount. The credits adjustment was `$0`. This summary does not reveal the remaining credit balance or configured limits.
 
-The owner reported on 2026-12-05 that this workspace has a `$0` net-spend limit, `$30` remaining compute credits, and a `$30` usage limit. These are owner-provided values, not independently visible in CLI output. Recheck them before any future remote run.
+The owner reported a `$0` net-spend limit, `$30` remaining compute credits, and a `$30` usage limit. These are owner-provided values, not independently visible in CLI output. Recheck them before any remote run.
 
-## Material blocker
+## Follow-up workspace check
 
-Modal's [SDK 1.7.0 release notes](https://modal.com/docs/sdk/py/releases) say Image Builder versions `2024.10` or earlier are unsupported. A compatible version must be configured at workspace or environment level. The active environment inherits `2023.12`.
+On 2026-12-05, a follow-up read-only check found workspace Image Builder `2026.10`. The active `main` environment has no override and inherits that setting. Modal CLI and SDK version `1.7.0` support `2026.10`; Modal lists this builder as requiring client version `1.6.3` or later. [Release notes](https://modal.com/docs/sdk/py/releases), [migration guide](https://modal.com/docs/guide/migrate-image-builder).
 
-Both proposed smoke stages require a Modal function image. Stage B1 cannot validate dispatch until the builder setting changes. Stage B2 cannot test the pinned runtime until the same blocker is resolved. Issue #113 prohibits changing account settings, so this assessment made no change.
+This resolves the previous builder-version blocker. The setting was already updated when checked; this assessment made no account changes. No image build or remote function ran.
 
-The next account-side step is for the owner to select a currently supported image builder. The current Modal release notes identify `2026.10` as a supported builder version. Then repeat the read-only settings check.
+The migration guide says the next deployment may rebuild images and take longer. The full image-build resource cost is still unmeasured, so a complete stage-cost estimate is not ready.
 
 ## Terms and research-data boundary
 
@@ -88,7 +88,7 @@ No Modal app, image, volume, or remote function was started. No GPU, account res
 
 ## Bounded smoke plan for a later approval
 
-After the owner selects a supported image builder, reviews total build and runtime cost, and approves Stage B1, run:
+After image-build cost is bounded and the owner separately approves Stage B1, run:
 
 ```sh
 python3 scripts/launch_modal_cellgemma_smoke.py \
@@ -110,7 +110,8 @@ The launcher pins the `lurifaxel` profile and `main` environment. It records bef
 - One ephemeral CPU function; no volume, service, retries, or project data.
 - Request the platform minimum: 0.125 physical CPU cores and 128 MiB memory.
 - Set 60-second startup and execution timeouts. Allow one default 60-second post-input idle interval in the estimate.
-- At current public rates, the compute estimate is approximately `$0.00035`. Round planning usage to `$0.001`.
+- At current public rates, 180 seconds of startup, execution, and idle compute is approximately `$0.000345`. Round known compute to `$0.001`.
+- This estimate does not include any separately billed image-build work. No full total is available until that cost is bounded.
 - Confirm the result returns and inspect workspace usage immediately afterward.
 
 ### Stage B2: synthetic GPU generation
@@ -123,15 +124,16 @@ Run only if Stage B1 succeeds and separate approval covers B2.
 - Use one synthetic fibroblast-like prompt with generic gene symbols and a fictional perturbation label. Generate at most 16 tokens.
 - Enforce a 600-second function timeout, a separate 600-second startup timeout, and the default 60-second idle window. The function timeout covers model download, load, and generation.
 - At the current public list rate of `$0.000747` per A100-80GB second, plus one CPU and 32 GiB RAM, 1,260 seconds compute is about `$1.0473`. Round known compute to `$1.06` for this stage.
+- This excludes image-build work. No complete Stage B2 total is available until that cost is bounded.
 - Require a positive change in workspace metered cost before calling a stage operationally successful. This is aggregate usage, so concurrent workspace activity limits attribution.
 - Do not repeat a failed stage. Record versions, GPU, timing, memory, generated-token count, returned manifest, workspace billing summary, credits, and any error.
 
 The current public Modal rate page lists A100-80GB at `$0.000747/second`. The authenticated `modal billing rates` command returned `$2.50/hour`, equivalent to about `$0.000694/second`. This assessment uses the higher public rate. Recheck both before approval.
 
-These estimates cover known function startup, execution, idle time, CPU, GPU, and memory. Image-build costs remain unbounded because the active builder is unsupported. Issue #113 forbids changing it. Wait for the owner to select a supported version, review build costs, and separately approve each stage.
+These estimates cover known function startup, execution, idle time, CPU, GPU, and memory. They exclude unmeasured image-build work. Ask the owner to approve each stage separately after total costs are bounded.
 
 ## Decision and next actions
 
-Stage A passes its offline validation. Stage B is a no-go until the owner changes the image-builder setting outside this task and current spend controls are rechecked. This assessment does not authorize either cloud smoke.
+Stage A passes its offline validation. The compatible builder is now configured. Stage B remains a no-go until image-build costs and current spend controls are verified, then each stage receives separate approval. This assessment does not authorize cloud smoke.
 
 Issue #112 remains blocked. Start #112 only after a successful approved Stage B2 smoke, verified data-use rights, institutional review, and separate explicit approval for the frozen research run.
