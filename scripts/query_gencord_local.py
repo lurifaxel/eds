@@ -82,11 +82,42 @@ def main() -> None:
         if missing_permutation:
             raise SystemExit(f"Unexpected permutation-summary schema; missing fields: {sorted(missing_permutation)}")
         permutation_rows = {}
+        all_permutation_rows = []
         target_gene_ids = {target["gene_id"] for target in TARGETS.values()}
         for row in permutation_reader:
+            if row["p_beta"] not in {"", "NA"}:
+                row["p_beta_numeric"] = float(row["p_beta"])
+                if not 0 <= row["p_beta_numeric"] <= 1:
+                    raise SystemExit(f"Out-of-range p_beta: {row['p_beta']}")
+                all_permutation_rows.append(row)
             gene_id = stable_gene_id(row["molecular_trait_id"])
             if gene_id in target_gene_ids:
                 permutation_rows.setdefault(gene_id, []).append(row)
+
+    object_ids = [row["molecular_trait_object_id"] for row in all_permutation_rows]
+    if len(object_ids) != len(set(object_ids)):
+        raise SystemExit("Permutation summary has duplicate molecular-trait objects; inspect before defining the BH family.")
+    ranked_permutation = sorted(all_permutation_rows, key=lambda row: row["p_beta_numeric"])
+    n_permutation_tests = len(ranked_permutation)
+    bh_q_by_gene = {}
+    running_q = 1.0
+    for index in range(n_permutation_tests - 1, -1, -1):
+        row = ranked_permutation[index]
+        rank = index + 1
+        running_q = min(running_q, row["p_beta_numeric"] * n_permutation_tests / rank)
+        bh_q_by_gene[stable_gene_id(row["molecular_trait_id"])] = min(1.0, running_q)
+
+    target_p_values = {
+        symbol: min(float(row["p_beta"]) for row in permutation_rows.get(target["gene_id"], []) if row["p_beta"] not in {"", "NA"})
+        for symbol, target in TARGETS.items()
+        if any(row["p_beta"] not in {"", "NA"} for row in permutation_rows.get(target["gene_id"], []))
+    }
+    holm_adjusted = {}
+    ordered_targets = sorted(target_p_values.items(), key=lambda item: item[1])
+    running_holm = 0.0
+    for index, (symbol, p_value) in enumerate(ordered_targets):
+        running_holm = max(running_holm, (len(ordered_targets) - index) * p_value)
+        holm_adjusted[symbol] = min(1.0, running_holm)
 
     extracted: dict[str, dict] = {}
     with pysam.TabixFile(str(args.data), index=str(args.index)) as tabix:
@@ -121,7 +152,12 @@ def main() -> None:
                 "row_count": len(rows),
                 "unique_variant_count": len({row["variant"] for row in rows}),
                 "nominal_p_lt_0_05_rows": sum(float(row["pvalue"]) < 0.05 for row in rows if row["pvalue"] not in {"", "NA"}),
-                "gene_level_permutation_rows": permutation_rows.get(target["gene_id"], []),
+                "gene_level_permutation_rows": [
+                    {key: value for key, value in row.items() if key != "p_beta_numeric"}
+                    | {"p_beta_bh_q_value": bh_q_by_gene.get(target["gene_id"])}
+                    for row in permutation_rows.get(target["gene_id"], [])
+                ],
+                "two_target_holm_adjusted_p_beta": holm_adjusted.get(symbol),
                 "rows": rows,
             }
 
@@ -133,6 +169,10 @@ def main() -> None:
         "index_url": INDEX_URL,
         "license": "CC BY 4.0",
         "source_attribution": "Kerimov et al., Nature Genetics 2021, doi:10.1038/s41588-021-00913-z; eQTL Catalogue GENCORD QTD000100",
+        "nominal_association_method": "FastQTL nominal pass in eQTL-Catalogue/qtlmap",
+        "permutation_association_method": "QTLtools cis permutation pass (1,000 permutations) in eQTL-Catalogue/qtlmap",
+        "workflow_source_commit": "1f28925ead1da5b8967c31c48530112d43b0a87c",
+        "gene_expression_normalization": "Conditional quantile normalization followed by inverse-normal transformation, per eQTL Catalogue methods",
         "source_bytes": actual_size,
         "source_sha256": sha256(args.data),
         "index_bytes": args.index.stat().st_size,
@@ -143,6 +183,12 @@ def main() -> None:
         "software": {"python": __import__("platform").python_version(), "pysam": pysam.__version__, "htslib": pysam.__samtools_version__},
         "schema_fields": header,
         "permutation_schema_fields": permutation_header,
+        "multiple_testing": {
+            "bh_family": "all non-missing gene-level p_beta rows in QTD000100.permuted.tsv.gz; one row per molecular_trait_object_id",
+            "bh_family_size": n_permutation_tests,
+            "two_target_sensitivity": "Holm adjustment over available target-gene p_beta values",
+            "exploratory_note": "Target raw p_beta values were inspected during extraction validation before the global adjustment rule was added; adjusted values are exploratory, not preregistered.",
+        },
         "interpretation_limit": "Nominal summary associations in non-cEDS neonatal fibroblasts; returned rows are not independent loci, fine-mapped causal variants, or therapeutic evidence. Zero returned rows would not establish a biological null.",
         "targets": extracted,
     }
