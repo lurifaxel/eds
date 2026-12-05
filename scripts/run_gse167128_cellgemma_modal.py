@@ -35,6 +35,10 @@ def sha256_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
+def deadline_expired(deadline_epoch: float, now: float | None = None) -> bool:
+    return (time.time() if now is None else now) >= deadline_epoch
+
+
 def case_filename(case_id: str) -> str:
     return case_id.replace("/", "_") + ".json"
 
@@ -261,7 +265,7 @@ if modal is not None:
 
             class DeadlineStoppingCriteria(StoppingCriteria):
                 def __call__(self, input_ids, scores, **kwargs):
-                    return time.time() >= deadline
+                    return deadline_expired(deadline)
 
             turn_id = tokenizer.convert_tokens_to_ids("<turn|>")
             eos_ids = {tokenizer.eos_token_id, turn_id}
