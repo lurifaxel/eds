@@ -4,15 +4,14 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 
 ## Active execution
 
-- **Issue #119:** Published TEM measurement prototype completed; **3 of 4** prespecified engineering gates passed. Threshold robustness failed, so these published composite images are a no-go for group or treatment comparisons. Four focused tests pass. Independent critical review found no material errors and confirmed the scoped no-go.
-- **Queue after #119:** #120 is the next unblocked issue (P2), followed by exploratory #121 (P3). #36–#38 and #70–#71 remain blocked by external prerequisites; documents alone do not unblock them.
-- **Issue #120:** Bounded assessment finds that available collagen I/V cell-free models test initial co-assembly, not addition to a mature matrix. Independent review found no material errors; follow-up timing experiment is tracked as blocked #122.
-- **Queue after #120:** #121 is the next unblocked issue (P3). New task #122 is P2 but blocked pending qualified laboratory access and characterized collagen V.
-- **Next gate:** Obtain independent review, resolve material findings, integrate #120, then reassess #121 against the current queue.
+- **Issue #121:** Completed a bounded assessment of skin measures for tracking change in cEDS. The report finds no currently supported whole-skin extensibility endpoint for longitudinal efficacy studies. POSAS remains a conditional exploratory scar-specific option, without cEDS validation.
+- **Review and validation:** Independent critical review corrected the POSAS responsiveness summary and found no remaining material issues. New source/evidence references and CSV formatting were checked. No patient data, experiments, or clinical recommendations were involved.
+- **Queue after #121:** Open issues #3, #36–#38, #70–#71, #87, and #122 are blocked on documented data, access, resource, or laboratory prerequisites. A portfolio reassessment is needed before selecting or creating the next unblocked task.
 
 ## Completed
 
 - Established research instructions, evidence standards, registries, templates, and a prioritized roadmap.
+- Completed three consecutive bounded investigations in this loop: #119 (TEM feasibility), #120 (cell-free collagen V models), and #121 (skin outcome measurement). All three were independently reviewed and integrated; #122 remains blocked.
 - Reviewed primary studies and public dataset records in [the initial assessment](research/initial-assessment.md).
 - Retrieved GEO series and sample records for GSE117680 and GSE264169. [The manifest](research/geo-acquisition-2026-12-02.json) records the executed run.
 - Verified that COL5A1 and COL5A2 are inferred in LINCS 2020, not directly measured landmark genes.
