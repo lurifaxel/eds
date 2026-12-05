@@ -6,8 +6,15 @@ import hashlib
 import json
 import os
 import platform
+import re
 
-from scripts.modal_smoke_common import CPU_PAYLOAD, sha256_text, validate_run_id
+CPU_PAYLOAD = "eds-modal-smoke-cpu-synthetic-v1"
+
+
+def validate_run_id(run_id: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}", run_id):
+        raise ValueError("Invalid smoke run ID")
+    return run_id
 
 if os.environ.get("EDS_MODAL_SMOKE_APPROVED") == "1" or os.environ.get("MODAL_IS_REMOTE") == "1":
     import modal

@@ -6,15 +6,23 @@ import json
 import hashlib
 import os
 import platform
+import re
 import time
 
-from scripts.modal_smoke_common import (
-    GPU_PROMPT,
-    MAX_NEW_TOKENS,
-    MODEL_ID,
-    MODEL_REVISION,
-    validate_run_id,
+GPU_PROMPT = (
+    "Predict residual expression changes for a synthetic fibroblast-like cell after the fictional "
+    "non-biological perturbation SYNTHETIC_SMOKE_ONLY. Source: ACTB, GAPDH, RPLP0. "
+    "Mean Global prediction: +ACTB. Return up to 16 signed gene symbols as +GENE or -GENE."
 )
+MAX_NEW_TOKENS = 16
+MODEL_ID = "google/cellgemma-e4b"
+MODEL_REVISION = "6212145e0131d3744171739ea5232afc6aaa7c76"
+
+
+def validate_run_id(run_id: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,80}", run_id):
+        raise ValueError("Invalid smoke run ID")
+    return run_id
 
 if os.environ.get("EDS_MODAL_SMOKE_APPROVED") == "1" or os.environ.get("MODAL_IS_REMOTE") == "1":
     import modal

@@ -2,7 +2,7 @@
 
 **Issue:** [#113](https://github.com/lurifaxel/eds/issues/113)
 **Assessed:** 2026-12-05
-**Status:** Stage A complete. Builder compatibility is resolved. Stage B remains unapproved because total image-build cost is unmeasured. No cloud job or image build ran.
+**Status:** Stage A passed. One conditionally approved Stage B1 attempt timed out during remote import. Its ephemeral app was stopped. The immediate billing summary showed no metered increase. No retry is authorized.
 
 ## Scope and reading
 
@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 32 tests passed
+# 33 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 33 tests passed
+# 34 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
@@ -88,7 +88,7 @@ No Modal app, image, volume, or remote function was started. No GPU, account res
 
 ## Bounded smoke plan for a later approval
 
-After image-build cost is bounded and the owner separately approves Stage B1, run:
+The owner conditionally approved one Stage B1 attempt after the cost plan was posted to #113. That single attempt has been used. Do not rerun without new explicit owner approval.
 
 ```sh
 python3 scripts/launch_modal_cellgemma_smoke.py \
@@ -111,8 +111,23 @@ The launcher pins the `lurifaxel` profile and `main` environment. It records bef
 - Request the platform minimum: 0.125 physical CPU cores and 128 MiB memory.
 - Set 60-second startup and execution timeouts. Allow one default 60-second post-input idle interval in the estimate.
 - At current public rates, 180 seconds of startup, execution, and idle compute is approximately `$0.000345`. Round known compute to `$0.001`.
-- This estimate does not include any separately billed image-build work. No full total is available until that cost is bounded.
+- The CPU module declares no custom `modal.Image`, install layer, model download, or external dataset. It uses Modal's default Debian/Python runtime.
+- The 60-second startup timeout bounds application/container loading in this estimate. A separate default-image build charge is not visible in the preflight billing API.
+- The `$0.001` ceiling therefore assumes no separately billed default-image build outside the startup allowance. Modal's builder-update documentation warns that image rebuilds may take longer.
 - Confirm the result returns and inspect workspace usage immediately afterward.
+
+### Stage B1 attempt: 2026-12-05
+
+- The command was `python3 scripts/launch_modal_cellgemma_smoke.py --stage cpu --confirm-cpu-smoke`.
+- Account preflight passed for profile/workspace `lurifaxel`, environment `main`, and builder `2026.10`.
+- The local client timed out at its 300-second limit. The ignored local manifest was `research/modal-smoke-runs/cpu-20261205T161402Z-49f20a13/manifest.json`.
+- Modal logs show `ModuleNotFoundError: No module named 'scripts'` while importing `/root/modal_cpu_smoke.py`. The function entered a startup crash loop; no result returned.
+- App `ap-cqobi4BWt3noSU5ZA1KCts` had zero tasks and was explicitly stopped. `modal app list` confirmed state `stopped`.
+- The immediate post-stop summary remained `$0.00011506` metered and `$0` billed. Its breakdown contained only the previous volume amount. Billing data can be delayed, so this is not a final invoice.
+- The same helper-import defect affected the unrun GPU smoke module. Both modules now define their small shared constants and run-ID validator locally.
+- An isolated-file test now simulates Modal's uploaded module without the repository package. Focused offline validation passes 33 tests, or 34 with NumPy 2.5.5.
+- `py_compile` and `git diff --check` pass. No second cloud attempt occurred.
+- A new explicit approval is required before any repeat Stage B1 attempt. Stage B2, cache creation, research prompts, and #112 remain unapproved.
 
 ### Stage B2: synthetic GPU generation
 
@@ -128,12 +143,12 @@ Run only if Stage B1 succeeds and separate approval covers B2.
 - Require a positive change in workspace metered cost before calling a stage operationally successful. This is aggregate usage, so concurrent workspace activity limits attribution.
 - Do not repeat a failed stage. Record versions, GPU, timing, memory, generated-token count, returned manifest, workspace billing summary, credits, and any error.
 
-The current public Modal rate page lists A100-80GB at `$0.000747/second`. The authenticated `modal billing rates` command returned `$2.50/hour`, equivalent to about `$0.000694/second`. This assessment uses the higher public rate. Recheck both before approval.
+The current [public Modal rate page](https://modal.com/pricing) lists A100-80GB at `$0.000747/second`. The authenticated `modal billing rates` command returned `$2.50/hour`, equivalent to about `$0.000694/second`. This assessment uses the higher public rate. Recheck both before approval.
 
-These estimates cover known function startup, execution, idle time, CPU, GPU, and memory. They exclude unmeasured image-build work. Ask the owner to approve each stage separately after total costs are bounded.
+These estimates cover known function startup, execution, idle time, CPU, GPU, and memory. They exclude unmeasured custom image-build work. The CPU runner defines no custom image or build layer. Modal's [image guide](https://modal.com/docs/guide/images) says builder changes can lengthen the next image build. The [budget guide](https://modal.com/docs/guide/budgets) distinguishes gross usage limits from net spend limits. Ask the owner to approve each stage separately after total costs are bounded.
 
 ## Decision and next actions
 
-Stage A passes its offline validation. The compatible builder is now configured. Stage B remains a no-go until image-build costs and current spend controls are verified, then each stage receives separate approval. This assessment does not authorize cloud smoke.
+Stage A passed. The one conditional Stage B1 attempt failed during remote import, and its app is stopped. The known compute ceiling was `$0.001`; the builder-specific separate-charge uncertainty remains documented above. Do not retry without new owner approval.
 
 Issue #112 remains blocked. Start #112 only after a successful approved Stage B2 smoke, verified data-use rights, institutional review, and separate explicit approval for the frozen research run.
