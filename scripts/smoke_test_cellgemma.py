@@ -98,6 +98,8 @@ def main():
     parser.add_argument("--max-new-tokens", type=int, default=50)
     parser.add_argument("--quantization", choices=("bnb4", "metal2"), default="bnb4")
     parser.add_argument("--max-wall-seconds", type=float, default=900.0)
+    parser.add_argument("--greedy", action="store_true", help="Use deterministic greedy decoding.")
+    parser.add_argument("--min-system-free-percent", type=int, default=20)
     args = parser.parse_args()
     if not 1 <= args.max_new_tokens <= MAX_NEW_TOKENS:
         parser.error(f"The smoke run is capped at {MAX_NEW_TOKENS} generated tokens.")
@@ -105,8 +107,12 @@ def main():
         raise RuntimeError("Apple MPS is unavailable; this run requires MPS.")
 
     initial_memory = system_memory_snapshot()
-    if initial_memory["system_memory_free_percent"] is not None and initial_memory["system_memory_free_percent"] < 20:
-        raise MemoryError("Initial system-wide free memory was below the 20% stop threshold")
+    if not 1 <= args.min_system_free_percent <= 99:
+        parser.error("--min-system-free-percent must be between 1 and 99.")
+    if initial_memory["system_memory_free_percent"] is not None and initial_memory["system_memory_free_percent"] < args.min_system_free_percent:
+        raise MemoryError(
+            f"Initial system-wide free memory was below the {args.min_system_free_percent}% stop threshold"
+        )
     memory_samples = [initial_memory]
     monitor_stop = threading.Event()
     progress_path = args.output.with_suffix(args.output.suffix + ".progress.json")
@@ -123,7 +129,7 @@ def main():
             progress_path.parent.mkdir(parents=True, exist_ok=True)
             progress_path.write_text(json.dumps({"memory_samples": memory_samples}, indent=2) + "\n", encoding="utf-8")
             free_percent = sample.get("system_memory_free_percent")
-            if free_percent is not None and free_percent < 20:
+            if free_percent is not None and free_percent < args.min_system_free_percent:
                 os.kill(os.getpid(), signal.SIGINT)
                 return
 
@@ -193,8 +199,9 @@ def main():
     generation_start = time.perf_counter()
     with torch.no_grad():
         outputs = model.generate(
-            **inputs, max_new_tokens=args.max_new_tokens, do_sample=True,
-            temperature=0.7, pad_token_id=tokenizer.pad_token_id,
+            **inputs, max_new_tokens=args.max_new_tokens, do_sample=not args.greedy,
+            **({} if args.greedy else {"temperature": 0.7}),
+            pad_token_id=tokenizer.pad_token_id,
             eos_token_id=[tokenizer.eos_token_id, eos_turn_id],
         )
     generation_seconds = time.perf_counter() - generation_start
@@ -213,10 +220,18 @@ def main():
     monitor_thread.join(timeout=3)
     final_memory = system_memory_snapshot()
     memory_samples.append(final_memory)
-    if final_memory["system_memory_free_percent"] is not None and final_memory["system_memory_free_percent"] < 20:
-        raise MemoryError("Final system-wide free memory was below the 20% stop threshold")
-    if any(item.get("system_memory_free_percent") is not None and item["system_memory_free_percent"] < 20 for item in memory_samples):
-        raise MemoryError("System-wide free memory crossed the 20% stop threshold during inference")
+    if final_memory["system_memory_free_percent"] is not None and final_memory["system_memory_free_percent"] < args.min_system_free_percent:
+        raise MemoryError(
+            f"Final system-wide free memory was below the {args.min_system_free_percent}% stop threshold"
+        )
+    if any(
+        item.get("system_memory_free_percent") is not None
+        and item["system_memory_free_percent"] < args.min_system_free_percent
+        for item in memory_samples
+    ):
+        raise MemoryError(
+            f"System-wide free memory crossed the {args.min_system_free_percent}% stop threshold during inference"
+        )
 
     gene_to_index = {gene: index for index, gene in enumerate(genes)}
     signed, up, down = parse_response(response, gene_to_index)
@@ -259,6 +274,9 @@ def main():
         "device": str(model.device),
         "device_map": "explicit MPS placement",
         "quantization": quantization_name,
+        "do_sample": not args.greedy,
+        "temperature": None if args.greedy else 0.7,
+        "minimum_system_free_percent": args.min_system_free_percent,
         "metal_config": {"bits": 2, "group_size": 64} if args.quantization == "metal2" else None,
         "max_wall_seconds": args.max_wall_seconds,
         "model_load_mps_driver_allocated_bytes": mps_after_load,
