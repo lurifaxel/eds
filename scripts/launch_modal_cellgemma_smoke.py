@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+from decimal import Decimal
 from pathlib import Path
 from typing import Callable
 
@@ -173,6 +174,14 @@ def main(
         manifest.update({"status": "failed", "error": f"{type(exc).__name__}: {exc}"})
     try:
         manifest["billing_summary_after"] = _billing_summary(run)
+        if manifest["status"] == "succeeded":
+            before_cost = Decimal(billing_before["metered_cost"])
+            after_cost = Decimal(manifest["billing_summary_after"]["metered_cost"])
+            if after_cost <= before_cost:
+                manifest["status"] = "result_returned_usage_unconfirmed"
+                manifest["usage_visibility_error"] = "Workspace metered usage did not increase"
+            else:
+                manifest["workspace_metered_cost_delta"] = str(after_cost - before_cost)
     except Exception as exc:
         manifest["billing_summary_after_error"] = f"{type(exc).__name__}: {exc}"
         if manifest["status"] == "succeeded":
