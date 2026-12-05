@@ -533,3 +533,13 @@
 - **Priority effect:** No treatment ranking or track score changes. T02 accuracy work remains under its separate dataset-validation gates.
 - **Review:** Runtime and provenance finding only; no independent scientific review required. No clinical or experimental claim is supported.
 - **Next action:** Complete or explicitly park the output-concordance question if a compatible high-memory reference becomes available; retain the bounded MLX path only as a technical execution option.
+
+
+## D056: Close the CellGemma cross-implementation comparison as infeasible, 2026-12-05
+
+- **Decision:** Close issue #106's bounded concordance comparison as infeasible on the currently authorized 24 GB M5. Retain the pre-quantized MLX 4-bit result solely as a runtime-feasibility observation. D056 supersedes D055's instruction to keep the comparison open.
+- **Evidence:** The official 4-bit/BF16 greedy MPS reference crossed the prespecified 25% system-free-memory floor at 22% during its first forward and produced no token. The post-exit free-memory sample recovered to 80%. The issue's completion criteria permit closure when a safeguarded reference cannot be obtained on authorized hardware. No other compatible authorized system is currently available.
+- **Rationale:** Lowering the memory floor or shortening the prompt would change the predeclared comparison. The existing stochastic MPS output and the community card's self-reported result on a 64 GB M5 Pro are not substitutes for the matched greedy reference.
+- **Limitations:** Cross-implementation output agreement remains unknown. Runtime success does not establish prediction accuracy, cEDS biology, or treatment relevance.
+- **Review:** Bounded runtime decision; no material scientific inference is made and independent scientific review is not required.
+- **Next action:** Reopen only if an authorized compatible system can run the exact reference with the same prompt and safeguards. Otherwise retain the MLX result as a technical option and do not rank its gene output.
