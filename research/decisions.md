@@ -634,3 +634,13 @@
 - **Priority effect:** No treatment candidate, hypothesis, or track score changes. Issue #123 records the bounded appraisal. The updates improve future study stratification without creating new therapeutic evidence.
 - **Review:** Independent critical review verified the sources and core interpretation. It requested clearer language that the dyadic framework is a proposal, not universally adopted clinical nomenclature. These publications are classification and expert reviews, not intervention studies. Exact open-access reuse licenses were not verified.
 - **Next review:** Reassess when major classification resources update or new genotype-confirmed cEDS datasets become available.
+
+
+## D064: Keep T05 exploratory after the hEDS secretome pilot, 2026-12-05
+
+- **Decision:** Retain T05's exploratory status. Do not advance DB2Q or infer cEDS benefit from the hEDS pilot.
+- **Evidence:** The single-site, open-label, nonrandomized study reported subjective symptom changes in ten people with hEDS. It used variable dosing and an unvalidated questionnaire, with no matrix or collagen V endpoints [E106]. The cited Phase 3 trial is for ARDS [E177]. FDA guidance states no exosome products are FDA-approved in the United States [E178].
+- **Rationale:** An uncontrolled symptom signal in hEDS does not establish causal benefit, functional matrix change, disease modification, cEDS efficacy, or long-term safety. The pilot has no molecularly characterized cEDS cohort. The product's ongoing trial in another indication does not bridge this evidence gap.
+- **Priority effect:** No hypotheses, treatment candidates, or track scores changed. Issue #124 completes the independent critical appraisal and closes the review gap in existing E106.
+- **Review and limitations:** Independent critical review found no material errors. The US FDA statement is not a determination of authorization in other jurisdictions. The report does not reproduce participant-level data.
+- **Next review:** Reassess T05 if independent controlled studies or genotype-defined cEDS functional evidence emerge.
