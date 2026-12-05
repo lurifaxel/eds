@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-04. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-05. Bootstrap research is exploratory and has not produced treatment recommendations.
 
 ## Completed
 
