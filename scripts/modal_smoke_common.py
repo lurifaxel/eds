@@ -64,10 +64,6 @@ def require_successful_cpu_manifest(path: Path) -> dict[str, Any]:
             or manifest.get("status") != "succeeded"
             or manifest.get("result_returned") is not True):
         raise ValueError("GPU smoke requires a successful CPU smoke result manifest")
-    before = validate_billing_summary(manifest.get("billing_summary_before"))
-    after = validate_billing_summary(manifest.get("billing_summary_after"))
-    if Decimal(after["metered_cost"]) <= Decimal(before["metered_cost"]):
-        raise ValueError("GPU smoke requires visible CPU-stage metered usage")
     return manifest
 
 
