@@ -493,3 +493,23 @@
 - **Limitations:** The example has no independent accuracy benchmark; the output did not include gene-specific COL5A1/COL5A2 residual tokens. Full BF16, released compatible Metal alternatives, controlled warm-start timing, and separate prefill throughput remain unmeasured. No treatment or cEDS conclusion follows.
 - **Review:** Runtime-only conclusion; no independent scientific review was required. The bounded result is not specialist-validated and supports no efficacy claim.
 - **Next action:** Close #84. Reassess local quantization only if Transformers ships a Torch-compatible Metal kernel or a demonstrably lower-memory MLX checkpoint path becomes available. Do not retry under current MLX memory conditions.
+
+
+## D053: Inspect only PXD026645's CC0 search-output archive, 2026-12-05
+
+- **Decision:** Reopen issue #97 for one bounded extraction of the processed `txt.zip` SEARCH archive. Do not download the archive's raw `.raw` spectra or re-run proteomic searches.
+- **Evidence:** The official PRIDE Archive V2 API now explicitly lists the project license as CC0 and identifies `txt.zip` as 2,223,391,428 bytes with a SHA-1 checksum. The file is search-engine output, not raw spectra. Earlier issue #97 work stopped because terms were not established and explicitly excluded bulk raw-file downloads.
+- **Rationale:** Processed protein/peptide tables may resolve whether chain-specific sequences and sample-level abundance/replicate structure are present. This could improve technical detectability and extraction planning for #36, but cannot resolve cEDS effects or donor-level biological variance.
+- **Alternatives:** The supplementary group summaries remain sufficient for a narrow detectability reference. Do not proceed if source checksum or license cannot be verified or if relevant tables cannot be selectively extracted.
+- **Limits:** No biological effect estimate, assay qualification, cEDS claim, intervention recommendation, paid compute, or external contact. Multiple injections or matrix preparations must not be counted as independent donors.
+- **Next actions:** Complete the targeted transfer, verify the published size and SHA-1, inspect only relevant search outputs, obtain independent critical review, and retain the dataset as a non-cEDS technical reference unless stronger metadata support otherwise.
+
+
+## D054: Retain PXD026645 as a run-level technical reference with unresolved provenance, 2026-12-05
+
+- **Decision:** Preserve the extracted COL5A1/COL5A2 run-level search results as a technical detectability and extraction-planning reference. Do not treat run labels as independent donors or use the measurements to infer cEDS effects, assembled collagen V, or function [E158].
+- **Evidence:** The official size and SHA-1 matched the CC0 archive inventory. `proteinGroups.txt` contains two target groups; `peptides.txt` contains 59 COL5A1-only and 65 COL5A2-only entries marked unique by MaxQuant. Per-run Intensity, LFQ, and iBAQ columns are present. Of 54 distinct run labels in `summary.txt`, 36 match the official 36-file raw inventory. Eighteen labels belong to GueCla and HLF4, not named by the project description or present in the official raw inventory.
+- **Rationale:** The processed output provides additional run-level signal and reported peptide assignments beyond the published group summary. However, the extra source groups and injection metadata conflict prevent confident biological-unit attribution.
+- **Limitations:** PRIDE metadata name the searched 2018 human SwissProt subset and contaminants, but that FASTA is absent from `txt.zip`; MaxQuant uniqueness flags were not independently revalidated. Metadata describe triplicate injections in one passage and duplicate injections in another. No donor mapping is established. This non-cEDS study does not qualify an assay or establish absolute abundance, trimer assembly, matrix function, or therapeutic benefit.
+- **Review:** Independent critical review verified the checksum interpretation, extraction counts and flags, and run-label reconciliation. It identified two stale statements in the report, now corrected, and found no other material scientific or provenance error. No qualified specialist review, experiment, outreach, or candidate prioritization occurred.
+- **Next action:** Close the bounded follow-up and keep #36 blocked on its existing model and assay prerequisites. Revisit the missing crosswalk or search FASTA only if they become decision-relevant.
