@@ -8,6 +8,7 @@ data/raw/eQTL-Catalogue-QTD000100-permuted.tsv.gz
 data/raw/GTEx_v10_SuSiE_eQTL.tar
 data/raw/PXD026645-search-output-txt.zip
 research/gse167128-results/cache/
+research/gse167128-results/modal-cellgemma-runs/
 research/gse264169-results/cache/
 research/emtab15932-results/cache/
 research/emtab15932-interaction-results/cache/
