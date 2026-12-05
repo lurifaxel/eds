@@ -455,3 +455,13 @@
 - **Limitations:** No effect direction or null result was estimated. This no-go is not evidence that II559 has no COL5A1 or COL5A2 response.
 - **Review and priority:** Independent critical review confirmed the sample mapping and RSEM limitation; it found no material error. No track score or intervention priority changed. No human-access request was made.
 - **Next action:** Close issue #103 as a documented data-feasibility result. Reassess only if compatible transcript-level quantification becomes available or the resource becomes decision-critical.
+
+
+## D048: Measure a bounded Metal 2-bit CellGemma path, 2026-12-05
+
+- **Decision:** Continue the open P1 hardware task #84 with one prespecified 2-bit Metal MPS feasibility run on the 24 GB M5. Do not attempt full BF16 or 8-bit on this machine under the current 14 GiB MPS budget.
+- **Evidence:** Existing M5 4-bit CellGemma generation reached 13.62 GB post-generation MPS allocation and system free memory fell to 22% during loading. Official Transformers documentation exposes a Metal affine 2-bit path on Apple Silicon; official CellGemma docs caution that 4-bit accuracy has not been formally benchmarked.
+- **Rationale:** A bounded low-bit check can resolve whether a documented path is practically compatible and may reduce pressure. It does not answer model accuracy. The test stops at 14 GiB MPS, 20% system-free memory, or 180 seconds.
+- **Alternatives and dependencies:** Deferring #84 and pursuing #74 regulatory variation has higher direct biological relevance but does not use the newly verified RAM capacity. The 2-bit result must not alter candidate ranking or track scores. #74 remains in the queue.
+- **Review:** No scientific hypothesis or treatment conclusion is being advanced. Independent review will be proportional to any material result; no qualified human review is implied.
+- **Next review:** After the bounded run or a compatibility/resource no-go.

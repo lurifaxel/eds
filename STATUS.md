@@ -213,6 +213,12 @@ The observed 15-minute process was an idle directory search for DESeq2, not a ru
 
 The GSE167128 singleton guard passed a focused R check. Seven single-replicate conditions remain unevaluable. Existing model, contrast, and progress caches remain intact; no prespecified statistical method changed.
 
+## CellGemma M5 fallback: issue #84
+
+The separate 24 GB M5 is verified and the pinned model snapshot is cached and verified outside Git. The original 50-token Tahoe run completed in 22.22 seconds with 13.62 GB post-generation MPS allocation; an 80-token Tahoe preflight completed in 16.32 seconds with 13.63 GB. See the [benchmark checkpoint](https://github.com/lurifaxel/eds/tree/research/issue-84-cellgemma-24gb) and [report](https://github.com/lurifaxel/eds/blob/research/issue-84-cellgemma-24gb/research/cellgemma-24gb-benchmark.md).
+
+Issue #84 remains open for measured limits. A bounded follow-up in [the Metal 2-bit plan](research/cellgemma-24gb-metal-2bit-plan.md) tests the officially documented low-bit quantizer on the same local snapshot and quickstart. The task is runtime/memory feasibility only, with 14 GiB MPS, 20% system-free memory and 180-second stop limits. The pinned environment currently exposes Transformers `MetalConfig` 2-bit support and `kernels` 0.19.1; MPS is available, the cache resolves locally, and system-wide free memory was 81% before inference. No new quantized inference has run yet.
+
 ## Research loop handover
 
 Issue [#81](https://github.com/lurifaxel/eds/issues/81) is undergoing independent review after a bounded oracle reconstruction. A deterministic intervention-grouped split is locked in `research/gse167128-results/gse167128_decoder_split.csv`. It contains 55 eligible conditions and 156 wells, split into 37 training, 7 validation, and 11 test conditions. The source manifest SHA-256 is recorded per row.
@@ -275,7 +281,7 @@ The [bounded analysis](research/gse167128-token-information-loss.md) separates D
 
 The pricing-only assessment is documented in [the dated report](research/modal-cost-assessment.md). Current Modal list prices and official runtime, budget, regional, and preemption documentation were checked on 2026-12-04. No cloud account, credentials, data upload, job, payment method, or deployment was used.
 
-The report separates CPU-only decoder fitting from large-model inference and gives low/base/high runtime and cost sensitivities. These are assumptions, not cloud measurements. The local decoder fit took 4.079 seconds wall time and 2.586 CPU seconds. The 16 GB M1 Pro CellGemma smoke took 101 seconds for 50 tokens and reached 13.08 GB MPS allocation. The second Mac's specifications and access remain unverified under #84.
+The report separates CPU-only decoder fitting from large-model inference and gives low/base/high runtime and cost sensitivities. These are assumptions, not cloud measurements. The local decoder fit took 4.079 seconds wall time and 2.586 CPU seconds. The 16 GB M1 Pro CellGemma smoke took 101 seconds for 50 tokens and reached 13.08 GB MPS allocation. The second Mac's M5/24 GB specifications and access were verified under #84; the report and remaining runtime limits are linked in the CellGemma M5 fallback section above.
 
 No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke is estimated at $0.24 nominal compute, with proposed $1 workspace usage and spend limits. GSE167128 reuse terms, an independent held-out CellGemma benchmark, and model compatibility remain unresolved. Do not upload data or run cloud work without explicit approval. Recheck prices and budget controls before any future authorization. Issue #85 closed after the assessment merged. The conditional envelope is documentation only; it authorizes no compute.
 
