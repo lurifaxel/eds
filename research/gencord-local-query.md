@@ -85,10 +85,14 @@ The permutation summary reports 10,405 variants tested for COL5A1 and 6,099 for 
 
 The `.all.tsv.gz` file's nominal FastQTL p-values and beta values differ from the `.permuted.tsv.gz` row for the same lead-variant IDs. The official workflow uses FastQTL for the nominal pass and QTLtools for the permutation pass, so these are distinct estimates. We use the all-file beta only for its nominal variant association rows and the permutation file's p_beta only for gene-level empirical significance; the two beta estimates are not pooled or harmonized. The Catalogue's gene-expression methods apply conditional quantile normalization followed by inverse-normal transformation, so these beta estimates are normalized association units, not absolute transcript or protein-output changes.
 
-The catalogue metadata and per-variant `an=372` imply 186 samples in these results, while the original GENCORD paper reports 183 post-QC fibroblast samples. The exact reason for this difference is unresolved; treat the catalogue result as its own reprocessed 186-sample dataset, not as an exact replication of the paper's sample set. Nominal row totals include duplicated rsID annotations; unique variant counts use variant IDs. No row count is interpreted as independent evidence.
+The catalogue metadata and per-variant `an=372` imply 186 samples in these results, while the original GENCORD paper reports 183 post-QC fibroblast samples. The exact reason for this difference is unresolved, so comparability with the paper's sample set is also unresolved. Nominal row totals include duplicated rsID annotations; unique variant counts use variant IDs. No row count is interpreted as independent evidence.
 
-The output is provisional pending independent review. This analysis does not identify a causal variant, regulatory element, allele-specific effect, cEDS mechanism, functional collagen V change, or therapeutic effect.
+## Independent critical review
+
+A separate AI reviewer checked query coordinates, variant-count reconciliation, multiple-testing calculations, exact REF/ALT matching, pipeline-pass distinction, and interpretation. It found no extraction or calculation error. It identified an unsupported explanation for the 183-versus-186 sample difference in the prior report; that statement is corrected above. The reviewer has no verified clinical or laboratory credentials; qualified specialist review remains outstanding.
+
+This analysis does not identify a causal variant, regulatory element, allele-specific effect, cEDS mechanism, functional collagen V change, or therapeutic effect.
 
 ## Dependencies and next actions
 
-Obtain independent critical review of the extraction, multiplicity calculations, source discrepancies, and interpretation. Do not repeat the large download or query additional regions without a new decision-relevant question. The broad issue may close after review if no specific unresolved source or analysis question remains; qualified specialist review and cEDS-specific functional validation remain separate dependencies.
+The bounded extraction and independent critical review are complete. A remaining bounded opportunity is to inspect whether GTEx COL5A2 fibroblast fine-mapping supports a credible variant set; proceed only if the official files/API support a reproducible, decision-relevant query. Do not repeat the large GENCORD download or query additional regions without a new question. Qualified specialist review and cEDS-specific functional validation remain separate dependencies.
