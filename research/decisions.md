@@ -473,4 +473,13 @@
 - **Evidence:** Current upstream MLX-LM contains a `gemma4_text` implementation with per-layer input and shared-KV handling that aligns with the pinned CellGemma config and weight names. The local snapshot contains the standard `tokenizer.json`; the current quickstart uses explicit Gemma turn tokens.
 - **Rationale:** This is a credible local alternative that could help assess the 24 GB machine's bounded inference capacity. A source-level architecture match does not establish exact weight loading, tokenizer equivalence, output compatibility, memory fit, or useful runtime.
 - **Limitations:** No MLX package was installed, no model was loaded or converted, and no generation or prediction evaluation was performed. The prior 2-bit Metal attempt reached 21% system-free memory and about 6.23 GiB swap; full-precision MLX loading/conversion must not be assumed safe.
-- **Next action:** Update issue #84 and the protocol before substantive execution. First define package/runtime pins, preflight available disk and memory, verify token IDs and prompt prefix against the frozen baseline, then attempt a bounded loader-only check with conservative stops.
+- **Next action:** Completed the pinned tokenizer/load/one-step check. Exact prompt IDs matched, but a decoder step crossed the 25% free-memory stop with both default and 512-token prefill chunks. Do not retry under the same 24 GB resource conditions; reassess only if hardware, memory availability, or a separately justified lower-memory checkpoint path changes.
+
+
+## D050: Stop the MLX CellGemma one-step path at the memory floor, 2026-12-05
+
+- **Decision:** Preserve the MLX-LM check as a bounded resource no-go under the current 24 GB M5 conditions. Do not retry with smaller prefill chunks or lower the 25% free-memory threshold.
+- **Evidence:** MLX-LM loaded the local checkpoint; the MLX and frozen Hugging Face tokenizers matched all 4,128 prompt IDs and inspected special-token IDs. One-step prefill reached 19% free at the default 2,048-token chunk and 21% with a 512-token chunk. Processes exited; free memory recovered to 85%.
+- **Rationale:** The threshold stop occurred before a generated token. The check did not establish decoder-output compatibility or prediction utility; repeated lower-chunk attempts did not remain within the agreed memory margin.
+- **Limitations:** No token was produced; no throughput, validity, accuracy, or biological inference is available. Model load plus prompt prefill may be responsible; the samples do not isolate the precise allocation source.
+- **Next action:** Keep measured 4-bit MPS as the only completed M5 inference configuration. Reassess MLX only if a validated lower-memory load/quantized checkpoint path or materially more available unified memory can be evaluated without violating the same safety margin.

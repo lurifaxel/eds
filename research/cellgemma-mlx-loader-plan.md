@@ -1,6 +1,6 @@
 # CellGemma MLX-LM bounded loader/decoder check
 
-**Status:** Prespecified; not run.
+**Status:** Completed with a resource no-go at the one-step prefill gate.
 
 **Date:** 2026-12-05
 
@@ -35,3 +35,8 @@ Complete when the isolated environment and artifacts are reproducible and either
 - [MLX-LM release v0.32.2](https://github.com/ml-explore/mlx-lm/releases/tag/v0.32.2)
 - [Pinned upstream source commit](https://github.com/ml-explore/mlx-lm/commit/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca)
 - [Gemma4 text implementation at the pinned commit](https://github.com/ml-explore/mlx-lm/tree/3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca/mlx_lm/models/gemma4_text)
+
+
+## Result
+
+The isolated environment installed successfully and exposed the pinned `gemma4_text` implementation. The baseline and MLX-loaded tokenizers produced identical IDs for the exact 4,128-token Tahoe prompt and identical inspected special-token IDs. `mlx_lm.load(..., lazy=False)` returned successfully in about 3.3–3.7 seconds. However, the first prefill step crossed the 25% system-free-memory floor before one output token was generated. With default 2,048-token prefill chunks the sampled minimum was 19%; repeating with supported `prefill_step_size=512` still reached 21%. Each process was interrupted under the stop rule; after exit free memory recovered to 85%, and no MLX process remained. See the [attempt records](cellgemma-mlx-one-step-attempt1.json), [second attempt record](cellgemma-mlx-one-step-attempt2.json), [default-prefill stop](cellgemma-mlx-one-step-attempt3.json), and [final result](cellgemma-mlx-one-step-result.json). No decoder token, signed-gene validity, prediction, or biological result was obtained. No further retry below the stop threshold is planned.
