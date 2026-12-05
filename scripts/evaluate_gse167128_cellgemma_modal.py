@@ -6,13 +6,19 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from scripts.run_gse167128_cellgemma_modal import (
     CAPS,
+    MODEL_ID,
     MODEL_REVISION,
     PROMPT_CASES,
     case_filename,
@@ -26,7 +32,6 @@ from scripts.statistical_gse167128_decoder import (
     sha256_file,
 )
 
-ROOT = Path(__file__).resolve().parents[1]
 PREPROCESSING = ROOT / "research/gse167128-results/gse167128_decoder_preprocessing.npz"
 DECODER = ROOT / "research/gse167128-results/decoder/gse167128_statistical_decoders.npz"
 
@@ -67,13 +72,17 @@ def _load_generation(run_dir: Path, cap: int) -> tuple[dict[str, Any], dict[str,
     return manifest, outputs
 
 
-def evaluate_run(run_dir: Path) -> dict[str, Any]:
+def evaluate_run(
+    run_dir: Path,
+    preprocessing_path: Path = PREPROCESSING,
+    decoder_path: Path = DECODER,
+) -> dict[str, Any]:
     run_dir = Path(run_dir)
     run_manifest_path = run_dir / "run_manifest.json"
     run_manifest = json.loads(run_manifest_path.read_text(encoding="utf-8"))
     run_id = validate_run_id(run_manifest.get("run_id", ""))
     if (run_manifest.get("status") != "generation_complete"
-            or run_manifest.get("model_id") != "google/cellgemma-e4b"
+            or run_manifest.get("model_id") != MODEL_ID
             or run_manifest.get("model_revision") != MODEL_REVISION):
         raise ValueError("Modal outputs are incomplete or do not use the pinned CellGemma model")
 
@@ -85,8 +94,8 @@ def evaluate_run(run_dir: Path) -> dict[str, Any]:
         if generated[CAPS[0]][case_id]["prompt_sha256"] != generated[CAPS[1]][case_id]["prompt_sha256"]:
             raise ValueError(f"Prompt hashes differ between token caps for {case_id}")
 
-    artifact = load_artifact(DECODER)
-    with np.load(PREPROCESSING, allow_pickle=False) as data:
+    artifact = load_artifact(decoder_path)
+    with np.load(preprocessing_path, allow_pickle=False) as data:
         genes = data["genes"].tolist()
         runs = data["condition_runs"].tolist()
         conditions = data["condition_names"].tolist()
@@ -169,8 +178,8 @@ def evaluate_run(run_dir: Path) -> dict[str, Any]:
                 "model_id": run_manifest["model_id"],
                 "model_revision": MODEL_REVISION,
                 "generation_manifest_sha256": sha256_file(run_dir / f"cap_{cap}" / "generation_manifest.json"),
-                "preprocessing_sha256": sha256_file(PREPROCESSING),
-                "decoder_sha256": sha256_file(DECODER),
+                "preprocessing_sha256": sha256_file(preprocessing_path),
+                "decoder_sha256": sha256_file(decoder_path),
                 "prediction_metrics_evaluated_locally": True,
                 "conditions": scored,
                 "summary": summary,
@@ -190,8 +199,10 @@ def evaluate_run(run_dir: Path) -> dict[str, Any]:
         "caps": {str(cap): results[str(cap)]["summary"] for cap in CAPS},
         "higher_cap_minus_80": {
             method: {
-                metric: results[str(CAPS[1])]["summary"][method][metric]
-                - results[str(CAPS[0])]["summary"][method][metric]
+                metric: _difference(
+                    results[str(CAPS[1])]["summary"][method][metric],
+                    results[str(CAPS[0])]["summary"][method][metric],
+                )
                 for metric in ("mean_condition_delta_rmse", "mean_condition_delta_pearson", "mean_condition_ecm_stress_delta_rmse")
             }
             for method in results[str(CAPS[0])]["summary"]
@@ -202,11 +213,19 @@ def evaluate_run(run_dir: Path) -> dict[str, Any]:
     return comparison
 
 
+def _difference(higher: float | None, lower: float | None) -> float | None:
+    if higher is None or lower is None:
+        return None
+    return higher - lower
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run_dir", type=Path, help="Completed local Modal output directory for one run")
+    parser.add_argument("--preprocessing", type=Path, default=PREPROCESSING)
+    parser.add_argument("--decoder", type=Path, default=DECODER)
     args = parser.parse_args()
-    print(json.dumps(evaluate_run(args.run_dir), indent=2))
+    print(json.dumps(evaluate_run(args.run_dir, args.preprocessing, args.decoder), indent=2))
 
 
 if __name__ == "__main__":

@@ -50,6 +50,11 @@ def require_remote_approval(confirmed: bool) -> None:
         raise SystemExit("No remote work started. Reinvoke with --confirm-cloud-run after approval.")
 
 
+def require_local_preflight() -> None:
+    if os.environ.get("EDS_CELLGEMMA_MODAL_APPROVED") != "1":
+        raise SystemExit("Use scripts/launch_gse167128_cellgemma_modal.py for local preflight.")
+
+
 def validate_prompts(prompts: list[dict[str, str]]) -> list[dict[str, str]]:
     expected_ids = list(PROMPT_CASES)
     if [row.get("case_id") for row in prompts] != expected_ids:
@@ -135,9 +140,14 @@ def write_local_outputs(result: dict[str, Any], output_root: Path = LOCAL_OUTPUT
     return run_root
 
 
-try:
-    import modal
-except ImportError:  # Keep the offline protocol tests independent of the SDK.
+if (os.environ.get("EDS_CELLGEMMA_MODAL_APPROVED") == "1"
+        or os.environ.get("MODAL_IS_REMOTE") == "1"):
+    try:
+        import modal
+    except ImportError:
+        modal = None
+else:
+    # Local analysis imports use the protocol helpers without initializing Modal.
     modal = None
 
 
@@ -145,7 +155,7 @@ if modal is not None:
     runtime_image = (
         modal.Image.debian_slim(python_version="3.12")
         .pip_install_from_requirements(
-            str(ROOT / "requirements-modal-cellgemma-runtime.txt"),
+            str(ROOT / "requirements-modal-cellgemma-runtime.lock.txt"),
             index_url="https://download.pytorch.org/whl/cu132",
             extra_index_url="https://pypi.org/simple",
         )
@@ -355,12 +365,26 @@ if modal is not None:
     @app.local_entrypoint()
     def main(confirm_cloud_run: bool = False) -> None:
         require_remote_approval(confirm_cloud_run)
+        require_local_preflight()
         prompts = load_frozen_prompts()
         run_id = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:8]
         deadline_epoch = time.time() + BATCH_BUDGET_SECONDS
+        pending_path = LOCAL_OUTPUT_ROOT / ".pending" / f"{run_id}.json"
+        _write_json_atomic(pending_path, {
+            "status": "submitted",
+            "run_id": run_id,
+            "volume": VOLUME_NAME,
+            "remote_path": f"runs/{run_id}",
+            "recovery_command": f"python3 scripts/retrieve_gse167128_cellgemma_modal.py --confirm-volume-read {run_id}",
+        })
         print(f"Starting approved one-off run {run_id} with exactly three frozen prompts.", flush=True)
-        result = generate_batch.remote(prompts, run_id, deadline_epoch)
-        output_path = write_local_outputs(result)
-        print(f"Generation manifests saved locally under {output_path}.", flush=True)
+        try:
+            result = generate_batch.remote(prompts, run_id, deadline_epoch)
+            output_path = write_local_outputs(result)
+            pending_path.unlink(missing_ok=True)
+            print(f"Generation manifests saved locally under {output_path}.", flush=True)
+        except BaseException:
+            print(f"Recover any committed outputs with: python3 scripts/retrieve_gse167128_cellgemma_modal.py --confirm-volume-read {run_id}", flush=True)
+            raise
 else:
     app = None

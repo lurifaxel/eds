@@ -16,19 +16,25 @@ These are previously inspected conditions from one non-cEDS fibroblast line. Met
 
 ## Pinned runtime
 
-The optional local SDK is pinned in `requirements-modal-cellgemma.txt`. The remote environment uses Python 3.12 and PyTorch 2.15.0 from the CUDA 13.2 wheel index. It also pins Transformers 5.25.1 and Accelerate 1.16.0. The Hub and tokenizer packages are pinned too.
+The optional local SDK is pinned in `requirements-modal-cellgemma.txt`. Direct remote package pins are in `requirements-modal-cellgemma-runtime.txt`. The complete 61-package Python 3.12 Linux x86_64 resolution is locked in `requirements-modal-cellgemma-runtime.lock.txt`.
 
 Python 3.12 matches the pinned NumPy 2.5.5 minimum. PyTorch 2.15.0 requires Python 3.11 or newer. These release constraints were checked against PyPI on 2026-12-05.
 
 The model ID and revision match the completed local evaluation. Before generation, the runner verifies CUDA 13.2 and exactly one A100. It requires at least 74 GiB reported memory, BF16 support, and BF16 model weights.
 
-Modal API choices were checked against its official [GPU guide](https://modal.com/docs/guide/gpu), [image reference](https://modal.com/docs/sdk/py/latest/Image), and [Volume guide](https://modal.com/docs/guide/volumes) on 2026-12-05. We also checked its [timeouts](https://modal.com/docs/guide/timeouts), [retries](https://modal.com/docs/guide/retries), and [entrypoint guide](https://modal.com/docs/guide/apps). The Modal SDK pin follows its [PyPI 1.7.0 release](https://pypi.org/project/modal/1.7.0/). PyTorch’s [stable installation selector](https://pytorch.org/get-started/) lists CUDA 13.2 for the pinned release. The official [CellGemma card](https://huggingface.co/google/cellgemma-e4b) identifies BF16 weights and a 16K context.
+The exact Modal 1.7.0 wheel was downloaded locally and its source signatures checked. Its SHA-256 is `bdabc75f7946dbf0666f5f466cdda1c86878747856e4b807ac91abd44f1bd859`. Checked APIs include `Volume.from_name(version, create_if_missing)`, image requirements indexes, and function GPU, volume, retry, timeout, startup, and container arguments. The wheel is listed on [PyPI](https://pypi.org/project/modal/1.7.0/). Official API references cover [images](https://modal.com/docs/sdk/py/latest/Image), [Volumes](https://modal.com/docs/sdk/py/latest/Volume), [App functions](https://modal.com/docs/sdk/py/latest/App), and [`modal volume get`](https://modal.com/docs/cli/latest/volume).
+
+`uv pip compile` resolved all 61 runtime packages for CPython 3.12 and Linux x86_64 using the configured PyTorch CUDA 13.2 index and PyPI. The pinned [PyTorch selector](https://pytorch.org/get-started/) lists version 2.15.0 with CUDA 13.2. NVIDIA lists A100 at compute capability 8.0, which CUDA supports. See NVIDIA's [GPU table](https://developer.nvidia.com/cuda/gpus). These are package and hardware metadata checks, not a built-image or executed-GPU test.
+
+The public [CellGemma model card](https://huggingface.co/google/cellgemma-e4b) documents `AutoTokenizer` and `AutoModelForCausalLM`, BF16 weights, Apache-2.0 licensing, and a 16K context. No Hub token is embedded. Download access to the pinned checkpoint was not tested. Verify current access terms and availability before a separately approved run.
 
 ## Batch and output behavior
 
 The function accepts exactly three checked prompt records, in fixed order. The 80-token and 8,192-token caps run on one explicit `A100-80GB`. No GPU fallback is configured. Each generation resets seed 0 and samples at temperature 0.7, matching the pilot settings.
 
 The runner checks that each prompt plus the larger cap fits the 16,384-token context. A stopping criterion observes the one-hour deadline during generation. Modal also sets a 3,600-second function timeout and 600-second startup timeout. It configures zero retries and one maximum container.
+
+The supported entrypoint is the local launcher below. It checks the explicit approval flag before invoking the Modal CLI. The app module creates its Modal objects only when that preflight marker is present or inside a Modal container. The Modal entrypoint repeats the explicit run-flag check.
 
 Each cap has its own generation manifest and case files on the model-cache Volume. The function commits after every case. After success, local copies go under `research/gse167128-results/modal-cellgemma-runs/<run-id>/cap_80/` and `cap_8192/`.
 
@@ -42,16 +48,21 @@ Modal Volumes persist model files and generation checkpoints. Storage and comput
 
 First verify research data-use terms, account spend controls, current prices, and institutional review requirements. The previous [cost assessment](modal-cost-assessment.md) does not authorize compute or prompt transfer.
 
-After those gates and explicit run approval, an authorized operator may install the SDK, create the cache volume, and start the one-off run:
+After those gates and explicit run approval, an authorized operator may install the SDK and create the cache volume.
 
 ```sh
 python3 -m pip install -r requirements-modal-cellgemma.txt
 modal setup
 modal volume create eds-cellgemma-model-cache-v2 --version=2
-modal run scripts/run_gse167128_cellgemma_modal.py --confirm-cloud-run
 ```
 
-The command requires the explicit confirmation flag. It runs one ephemeral batch. The repository defines no deployment, scheduled function, service, or CI-triggered GPU job.
+Then start the one-off run through its preflight launcher:
+
+```sh
+python3 scripts/launch_gse167128_cellgemma_modal.py --confirm-cloud-run
+```
+
+The launcher is the only supported run command. It requires explicit confirmation before starting the Modal CLI. The Modal entrypoint checks the flag again. It runs one ephemeral batch. The repository defines no deployment, schedule, service, or CI-triggered GPU job.
 
 After the generation manifests are saved locally, evaluate them separately:
 
@@ -62,17 +73,25 @@ python scripts/evaluate_gse167128_cellgemma_modal.py \
 
 Replace `RUN_ID` with the generated run identifier.
 
-For a failed or timed-out run, inspect committed manifests before acting. Retrieve output files with `modal volume get`. Do not reuse the run ID.
+For a failed or timed-out run, retrieve committed checkpoints without invoking inference:
+
+```sh
+python3 scripts/retrieve_gse167128_cellgemma_modal.py \
+  --confirm-volume-read RUN_ID
+```
+
+This command requires separate volume-read approval and runs `modal volume get`. It preserves complete and partial case files under the ignored output directory. Its recovery manifest identifies each cap's state and case count. A partial batch cannot be scored; local evaluation accepts only complete manifests with all three cases per cap. Never reuse a recovered run ID.
 
 ## Offline validation
 
-Standard-library tests validate three prompt hashes and the input allowlist. They also check the explicit run gate, run-ID safety, separate manifests, and local evaluation boundary. Tests do not authenticate with Modal or access the network.
+Standard-library tests validate three prompt hashes and the input allowlist. They also check the run and retrieval gates, run-ID safety, partial recovery, and local-only evaluation. A synthetic numerical regression runs the documented evaluator command with small fixtures and checks both cap reports and null Pearson differences. Tests do not authenticate with Modal or access the network.
 
 Run the focused checks from the repository root:
 
 ```sh
 python3 -m unittest tests/test_modal_cellgemma_runner.py
-python3 -m py_compile scripts/run_gse167128_cellgemma_modal.py scripts/evaluate_gse167128_cellgemma_modal.py
+uv run --with numpy==2.5.5 python3 -m unittest tests/test_modal_cellgemma_runner.py tests/test_modal_cellgemma_evaluation.py
+python3 -m py_compile scripts/run_gse167128_cellgemma_modal.py scripts/launch_gse167128_cellgemma_modal.py scripts/retrieve_gse167128_cellgemma_modal.py scripts/evaluate_gse167128_cellgemma_modal.py
 ```
 
-Numerical evaluator tests require the repository’s pinned NumPy and model-analysis dependencies. No GPU or Modal execution is part of these offline checks.
+The numerical regression uses only NumPy and synthetic fixtures. It does not read or alter research results. No Modal login, resource, image build, upload, GPU execution, or cloud cost is part of these checks.
