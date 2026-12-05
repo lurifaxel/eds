@@ -242,6 +242,21 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             )
             subprocess.run([sys.executable, "-c", code], cwd=root, env=env, check=True)
 
+    def test_smoke_modules_import_without_the_repository_package(self):
+        root = Path(__file__).parents[1]
+        env = os.environ.copy()
+        env.pop("EDS_MODAL_SMOKE_APPROVED", None)
+        env.pop("MODAL_IS_REMOTE", None)
+        env.pop("PYTHONPATH", None)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            isolated = Path(temp_dir)
+            for name in ("modal_cpu_smoke.py", "modal_cellgemma_gpu_smoke.py"):
+                source = root / "scripts" / name
+                target = isolated / name
+                target.write_bytes(source.read_bytes())
+                subprocess.run([sys.executable, "-I", str(target)], cwd=isolated,
+                               env=env, check=True)
+
     def test_synthetic_gpu_prompt_has_no_dataset_prompt_dependency(self):
         self.assertIn("SYNTHETIC_SMOKE_ONLY", GPU_PROMPT)
         self.assertNotIn("GSE167128", GPU_PROMPT)
