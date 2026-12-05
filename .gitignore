@@ -4,6 +4,7 @@ data/geo/
 data/arrayexpress/
 data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz
 data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz.tbi
+data/raw/eQTL-Catalogue-QTD000100-permuted.tsv.gz
 research/gse167128-results/cache/
 research/gse264169-results/cache/
 research/emtab15932-results/cache/

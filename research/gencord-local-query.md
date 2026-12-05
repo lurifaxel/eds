@@ -25,14 +25,15 @@ The official format documentation describes the nominal file fields (`variant`, 
 - Official tabix FTP manifest: [tabix_ftp_paths.tsv](https://raw.githubusercontent.com/eQTL-Catalogue/eQTL-Catalogue-resources/master/tabix/tabix_ftp_paths.tsv)
 - Data file: `ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.all.tsv.gz`
 - Tabix index: `ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.all.tsv.gz.tbi`
+- Gene-level permutation summary: `ftp://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000012/QTD000100/QTD000100.permuted.tsv.gz`
 - Data licence: [eQTL Catalogue licence](https://www.ebi.ac.uk/eqtl/License/)
 
-At scoping on 2026-12-05, the metadata listed QTD000100 as GENCORD fibroblasts, 186 samples, `ge`, study PMID 23755361. The public FTP directory listed the summary file at 3,482,845,425 bytes (last modified 2023-04-06) and index at 2,026,938 bytes. The server did not expose a checksum in the directory listing; compute and record SHA-256 after transfer. Raw data and index are excluded from Git.
+At scoping on 2026-12-05, the metadata listed QTD000100 as GENCORD fibroblasts, 186 samples, `ge`, study PMID 23755361. The public FTP directory listed the all-association file at 3,482,845,425 bytes, its index at 2,026,938 bytes, and the per-gene permutation summary at 670,929 bytes (last modified 2023-04-06). The server did not expose a checksum in the directory listing; compute and record SHA-256 after transfer. Raw data and index are excluded from Git.
 
 ## Acceptance criteria
 
 - Preserve the file and index outside version control; record actual bytes, retrieval time, source URL, file SHA-256, index SHA-256 and software versions.
-- Confirm the compressed file integrity, index association and table schema before querying.
+- Confirm the compressed file integrity, index association and table schemas before querying. Use the per-gene `p_perm` and `p_beta` fields to assess empirical significance; nominal rows from the all-association file alone do not establish significance.
 - Extract the two frozen windows; retain commands and row-level results with source checksum and query parameters.
 - Interpret returned rows within the limitations of non-EDS neonatal primary fibroblasts and summary-level association statistics. A zero returned row count is not evidence that the region is untested or biologically null.
 - Obtain independent critical review before promoting a material scientific conclusion.
@@ -41,7 +42,7 @@ At scoping on 2026-12-05, the metadata listed QTD000100 as GENCORD fibroblasts, 
 
 Pending acquisition and local validation.
 
-The index downloaded successfully on 2026-12-05; its SHA-256 is `cebaabf5f28c047f0b86696415cc453cad0928e98e9d1cc00110c67c89c7fdd3`. The summary-statistics transfer is in progress and supports resuming with `curl --continue-at -`. No summary-file checksum or regional result is available yet.
+The index downloaded successfully on 2026-12-05; its SHA-256 is `cebaabf5f28c047f0b86696415cc453cad0928e98e9d1cc00110c67c89c7fdd3`. The permutation summary downloaded and matches the advertised 670,929-byte size; SHA-256 is `2f744d0bdf68d2b7791ac51b23f50562fcd4facfde54e1691f31e97b5425b3a2`. The large all-association file is transferring and supports resuming with `curl --continue-at -`. No summary-file checksum or regional result is available yet.
 
 ## Dependencies and next actions
 
