@@ -225,7 +225,7 @@
 - **Evidence:** Ten selected profiles matched provisional manual ellipses at the central threshold, but only six remained within 15% diameter range after small threshold shifts. See [the assessment](issue-119-tem-assessment.md).
 - **Limitations:** The reference ellipses are not expert contours. Panels A and B depict different people, and panel B is not a clinical cEDS case. This is not biological validation.
 - **Priority effect:** No track score changed. Keep #120 as the next unblocked issue by priority. Reconsider automated fibril measurements only with original-resolution calibrated fields and expert contours.
-- **Review:** Independent critical review is pending. No laboratory work, outreach, or treatment inference occurred.
+- **Review:** A separate AI reviewer found no material errors and confirmed the scoped no-go. Cutoff shifts do not test robustness to image rescaling, contrast changes, or acquisition differences. No laboratory work, outreach, or treatment inference occurred.
 - **Next review:** Reassess after genotype-verified functional evidence, accessible CLIP target data, or materially improved dataset availability.
 
 ## D023: Preserve the GSE149917 result as bounded RNA evidence, 2026-12-03

@@ -42,7 +42,7 @@ The overlay shows the ten manual ellipses in yellow and threshold boundaries in 
 
 ## Limits
 
-The reference contours are hand-placed ellipses, not independent expert traces. Selecting near-round isolated profiles favors high agreement and under-tests shape metrics. The image is a compressed composite with unknown original acquisition and resampling history.
+The reference contours are hand-placed ellipses, not independent expert traces. Selecting near-round isolated profiles favors high agreement and under-tests shape metrics. The image is a compressed composite with unknown original acquisition and resampling history. Threshold shifts test cutoff sensitivity only; they do not measure robustness to rescaling, contrast changes, or acquisition differences.
 
 Panels A and B represent different individuals and genotypes. Panel B is not a clinical cEDS case. Panel C's genotype and sampling provenance are not established in the inspected figure. Fibrils within one image are nested observations, not independent biological replicates.
 
@@ -59,4 +59,6 @@ The source figure, CC BY attribution, manually placed references, results, and o
 
 Before experimental use, replace compressed figure panels with original-resolution, calibrated images. Include blinded expert traces of both round and irregular profiles, and assess inter-rater agreement. Do not infer patient-level statistics from fibril counts. This desk analysis did not access specimens, contact authors, purchase materials, or run cloud jobs.
 
-An independent critical review is pending. No track score or research priority changed. Qualified laboratory review remains necessary before method adoption.
+## Independent critical review
+
+A separate AI reviewer checked the source interpretation, segmentation metrics, gate logic, and overlay. It found no material errors and confirmed that the no-go is supported within this prototype's scope. It clarified that threshold shifts test cutoff sensitivity only, not robustness to other image transformations or acquisition differences. No numerical priority changed. Qualified laboratory review remains necessary before method adoption.
