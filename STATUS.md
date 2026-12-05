@@ -285,7 +285,7 @@ The M5 completed the pinned 50-token Tahoe smoke in 22.22 seconds total (11.07 s
 
 ## Longer-output pilot: issue #95
 
-The safe local configuration dependency is met. The [protocol](research/gse167128-cellgemma-longer-output-protocol.md) froze an 80-token arm and matched-device 50-token M5 control before inference. A first cumulative 50-token attempt exceeded the 14 GiB MPS limit; its outputs are preserved and were not scored. Under an amended per-condition fresh-process plan, all three cases passed at both caps (peak MPS 13.69 GB at 50 tokens, 13.70 GB at 80). The [exploratory comparison](research/gse167128-cellgemma-longer-output-results.md) found 72 versus 110 valid signed genes, with no improvement in RMSE or correlation at the longer cap. All six responses truncated, so COL5A1/COL5A2 remain unknown. No statistical or therapeutic claim is supported.
+The safe local configuration dependency is met. The [protocol](research/gse167128-cellgemma-longer-output-protocol.md) froze an 80-token arm and matched-device 50-token M5 control before inference. A first cumulative 50-token attempt exceeded the 14 GiB MPS limit; its outputs are preserved and were not scored. Under an amended per-condition fresh-process plan, all three cases passed at both caps (peak MPS 13.69 GB at 50 tokens, 13.70 GB at 80). The [exploratory comparison](research/gse167128-cellgemma-longer-output-results.md) found 71 versus 109 unique valid signed genes, with no improvement in RMSE or correlation at the longer cap. All six responses truncated, so COL5A1/COL5A2 remain unknown. No statistical or therapeutic claim is supported.
 
 ## Current operational queue
 
