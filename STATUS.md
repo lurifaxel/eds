@@ -306,11 +306,11 @@ The [optional Modal runner](research/gse167128-modal-runner.md) prepares a same-
 
 The [Stage A assessment](research/modal-smoke-readiness.md) verified the local CLI and active profile using read-only commands. Modal CLI 1.7.0 is installed. The active profile and workspace are `lurifaxel`; the active environment is `main`.
 
-The effective Image Builder version is `2023.12`: `main` inherits the workspace setting. Modal SDK 1.7.0 no longer supports Image Builder versions `2024.10` or earlier. This blocks CPU and GPU smoke image builds. Issue #113 forbids changing workspace settings, so no remote smoke ran.
+The follow-up read-only check found workspace Image Builder `2026.10`. Active environment `main` inherits it, and Modal SDK 1.7.0 supports this version. No setting change was needed during the check. No remote smoke or image build ran.
 
 The owner reported a $0 net-spend limit, $30 remaining compute credits, and a $30 usage limit on 2026-12-05. Read-only CLI output did not expose those limits or remaining credits. The public rate page and authenticated billing-rate API disagree on A100-80GB price; planning uses the higher public rate.
 
-Offline Modal tests passed: 32 standard-library tests and 33 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, billing-manifest failures, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Issue #112 remains blocked until a compatible image builder is available, rights are reviewed, and its own explicit run approval is obtained.
+Offline Modal tests passed: 32 standard-library tests and 33 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, billing-manifest failures, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Stage B remains unapproved because image-build cost is unmeasured. Issue #112 remains blocked pending its other prerequisites and separate run approval.
 
 ## Current operational queue
 
