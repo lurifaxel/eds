@@ -310,7 +310,7 @@ The effective Image Builder version is `2023.12`: `main` inherits the workspace 
 
 The owner reported a $0 net-spend limit, $30 remaining compute credits, and a $30 usage limit on 2026-12-05. Read-only CLI output did not expose those limits or remaining credits. The public rate page and authenticated billing-rate API disagree on A100-80GB price; planning uses the higher public rate.
 
-Offline Modal tests passed: 23 standard-library tests and 24 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Issue #112 remains blocked until a compatible image builder is available, rights are reviewed, and its own explicit run approval is obtained.
+Offline Modal tests passed: 25 standard-library tests and 26 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, billing-manifest failures, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Issue #112 remains blocked until a compatible image builder is available, rights are reviewed, and its own explicit run approval is obtained.
 
 ## Current operational queue
 

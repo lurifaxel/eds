@@ -70,6 +70,17 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             main(["--stage", "cpu", "--confirm-cpu-smoke"], run=run)
         self.assertFalse(any(command[1:2] == ["run"] for command in calls))
 
+    def test_requires_pre_run_billing_visibility(self):
+        calls = []
+        def run(command, **kwargs):
+            calls.append(command)
+            if command[1:3] == ["billing", "summary"]:
+                return result("unavailable", returncode=1)
+            return fake_cli()(command, **kwargs)
+        with self.assertRaisesRegex(RuntimeError, "preflight failed"):
+            main(["--stage", "cpu", "--confirm-cpu-smoke"], run=run)
+        self.assertFalse(any(command[1:2] == ["run"] for command in calls))
+
     def test_requires_the_verified_main_environment(self):
         with self.assertRaisesRegex(RuntimeError, "main Modal environment"):
             _account_preflight(fake_cli(environment="staging"))
@@ -102,11 +113,31 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertEqual("succeeded", data["status"])
             self.assertTrue(data["result_returned"])
             self.assertEqual("lurifaxel", data["account_preflight"]["workspace"])
+            self.assertEqual({}, data["billing_summary_before"])
             self.assertFalse(data["persistent_volume"])
             self.assertEqual(0, data["automatic_retries"])
 
         self.assertEqual(1, len(run_calls))
         self.assertEqual(["--profile", "lurifaxel", "--env", "main"], run_calls[0][2:6])
+
+    def test_preserves_run_result_when_post_run_billing_is_unavailable(self):
+        cli = fake_cli()
+        billing_calls = 0
+        def run(command, **kwargs):
+            nonlocal billing_calls
+            if command[1:3] == ["billing", "summary"]:
+                billing_calls += 1
+                if billing_calls == 2:
+                    return result("{invalid", returncode=0)
+            return cli(command, **kwargs)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
+                        run=run, output_root=Path(temp_dir))
+            self.assertEqual(0, code)
+            manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
+            self.assertEqual("succeeded", manifest["status"])
+            self.assertTrue(manifest["result_returned"])
+            self.assertIn("billing_summary_after_error", manifest)
 
     def test_rejects_mismatched_returned_stage_manifest(self):
         cli = fake_cli()
