@@ -61,7 +61,10 @@ def supported_image_builder(version: str) -> bool:
 def require_successful_cpu_manifest(path: Path) -> dict[str, Any]:
     manifest = json.loads(Path(path).read_text(encoding="utf-8"))
     if (manifest.get("stage") != "cpu"
-            or manifest.get("status") != "succeeded"
+            or manifest.get("status") not in {
+                "succeeded", "result_returned_usage_unconfirmed",
+                "result_returned_billing_unavailable",
+            }
             or manifest.get("result_returned") is not True):
         raise ValueError("GPU smoke requires a successful CPU smoke result manifest")
     return manifest
