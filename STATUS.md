@@ -8,6 +8,7 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 - **Review and validation:** Independent critical review corrected the POSAS responsiveness summary and found no remaining material issues. New source/evidence references and CSV formatting were checked. No patient data, experiments, or clinical recommendations were involved.
 - **Issue #123:** Reviewed three 2026 expert publications and their implications for cEDS research stratification. The proposed dyadic framework distinguishes COL5A1-related and COL5A2-related cEDS, while preserving historical cohort labels. Independent review found no material scientific errors and clarified that this proposal does not replace clinical diagnosis or variant interpretation. Integrated into `main`; no treatment ranking changed.
 - **Queue after #123:** All eight remaining open issues (#3, #36–#38, #70–#71, #87, and #122) are blocked on documented data, access, resource, or laboratory prerequisites. Reassess when a listed dependency changes or decision-relevant evidence emerges.
+- **Issue #124:** Reassessing the existing hEDS secretome evidence row E106 after discovering a new 2026 pilot was already summarized. This task fills its pending critical-review gap and checks regulatory context. No cEDS inference or candidate advancement is presumed.
 
 ## Completed
 
