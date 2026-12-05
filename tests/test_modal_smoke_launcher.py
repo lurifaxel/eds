@@ -170,6 +170,20 @@ class ModalSmokeLauncherTests(unittest.TestCase):
             self.assertEqual("failed", manifest["status"])
             self.assertFalse(manifest["result_returned"])
 
+    def test_malformed_result_marker_still_records_billing_and_failure(self):
+        cli = fake_cli()
+        def run(command, **kwargs):
+            if command[0:2] == ["modal", "run"]:
+                return result("EDS_MODAL_SMOKE_RESULT={truncated")
+            return cli(command, **kwargs)
+        with tempfile.TemporaryDirectory() as temp_dir:
+            code = main(["--stage", "cpu", "--confirm-cpu-smoke"],
+                        run=run, output_root=Path(temp_dir))
+            self.assertEqual(1, code)
+            manifest = json.loads(next(Path(temp_dir).glob("*/manifest.json")).read_text())
+            self.assertEqual("failed", manifest["status"])
+            self.assertEqual(BILLING_SUMMARY, manifest["billing_summary_after"])
+
     def test_modal_smoke_modules_do_not_import_modal_without_approval(self):
         root = Path(__file__).parents[1]
         env = os.environ.copy()
