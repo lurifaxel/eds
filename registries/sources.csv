@@ -38,7 +38,7 @@ S36,article,L1000 transcriptional age analysis,https://pmc.ncbi.nlm.nih.gov/arti
 S37,article,Airway epithelial 1HAE abbreviation,https://pmc.ncbi.nlm.nih.gov/articles/PMC4521469/,2026-12-02,Different experimental context; identity with LINCS sample unverified
 S39,article,Nuclear IL-33 and fibroblast matrix phenotype,https://pmc.ncbi.nlm.nih.gov/articles/PMC7794291/,2026-12-02,Gatti et al.; pooled dermal fibroblasts
 S40,geo,GSE149917 human fibroblast IL-33 perturbation,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149917,2026-12-02,Cytokine-activated fibroblast microarrays
-S38,article,Fibroblast scratch repair and collagen V supplementation,https://pubmed.ncbi.nlm.nih.gov/18305566/,2026-12-02,Viglio et al.; abstract reviewed; primary full text not accessed
+S38,article,Fibroblast scratch repair and collagen V supplementation,https://www.jidonline.org/article/S0022202X15339932/pdf,2026-12-05,"Viglio et al. 2008; publisher-hosted full text accessed 2026-12-05; PubMed labels free article; no article-specific reuse license identified; three pediatric cEDS fibroblast strains; two frameshift variants and one unresolved causal variant; qualitative collagen V scratch-closure result at 5 μg/mL; no treatment effect estimate, replication count, or proliferation control"
 S41,geo,GSE45564 miR-29a inhibition in dermal fibroblasts,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45564,2026-12-02,Six arrays; donor independence unresolved
 S42,geo,GPL6244 transcript cluster annotation,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL6244,2026-12-02,Current gene symbol annotation
 S43,article,miR-29 regulation of TET and TDG,https://pmc.ncbi.nlm.nih.gov/articles/PMC3767426/,2026-12-02,GSE45564 source study
