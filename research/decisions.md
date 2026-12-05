@@ -156,6 +156,15 @@
 - **Dependencies:** #36 holds qualified cells and assay validation. Measure active and total latent TGF-β, collagen V assembly and deposition, cell state, viability, and a prespecified function before testing a specific direction.
 - **Priority effect:** Track allocations and scores are unchanged. No new issue is needed because #36 covers cell and assay qualification. No treatment direction, laboratory work, or drug ranking is advanced. Assessment #45 merged in PR #50.
 - **Review:** Independent review verified all 36 GEO sample mappings and 48 descriptive summaries. Corrections to the mechanical interpretation and CSV quoting were incorporated.
+
+## D018: Do not advance skin extensibility as a cEDS longitudinal efficacy endpoint, 2026-12-05
+
+- **Decision:** Complete #121 with a measurement-evidence no-go for skin extensibility as a longitudinal treatment-response endpoint in genetically defined cEDS. This means it is not yet validated, not inherently unsuitable. Retain POSAS only as a conditional exploratory measure for a specific scar, not generalized disease activity.
+- **Evidence:** E170–E172 show cross-sectional diagnostic discrimination and mixed reliability findings, without cEDS longitudinal responsiveness, measurement error, or clinically meaningful change. E173 and S328 identify preliminary observer-POSAS responsiveness in general scar settings, which does not establish cEDS validity or treatment responsiveness.
+- **Alternatives and dependencies:** A future genotype-confirmed cEDS validation study would require standardized site and technique, repeatability and smallest detectable change estimates, and association with wound or patient-function outcomes. No experiment or patient data collection was proposed.
+- **Review:** Independent AI review identified and corrected the POSAS responsiveness nuance. The reviewer verified source identity and agreed with the no-go scope. Qualified clinical measurement and specialist review remain necessary before endpoint adoption.
+- **Priority effect:** No track score changed. After #121, currently open issues are blocked; reassess for high-information desk work before selecting a new task.
+- **Next review:** When cEDS longitudinal measurement evidence or qualified endpoint-validation access becomes available.
 - **Next review:** When #36 gains suitable cells, qualified assays, and specialist input.
 
 ## D018: Keep regeneration exploratory pending cEDS-relevant functional evidence, 2026-12-03
