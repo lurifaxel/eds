@@ -85,7 +85,7 @@ The [#48 collaboration brief](research/collaboration-resource-brief.md) found no
 
 ## Compensation comparison
 
-[Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. A full-text same-author report presents qualitative assay details but is not independent replication. The primary journal report remains abstract-only. Cell availability, qualified assays, and specialist review remain open.
+[Issue #6](research/compensation-comparison.md) contrasts extracellular supplementation, mouse wound intervention, and endogenous restoration. The publisher-hosted full text for Viglio et al. is now assessed under [the fibroblast appraisal](research/fibroblast-compensation-appraisal.md): three pediatric cEDS fibroblast strains, two frameshift variants and one unresolved causal variant, with qualitative scratch closure after 5 μg/mL exogenous type V collagen. The 48-hour assay reports no collagen V effect estimate, replicate count, or proliferation control. This partially resolves issue #71's full-text access task but does not establish tissue function or change priorities; the remaining requested papers still need access and appraisal. Cell availability, qualified assays, and specialist review remain open.
 
 ## Integrin blockade and survival
 
@@ -235,7 +235,7 @@ The official decoder recipe and preprocessing are documented in the [decoder pro
 
 No analysis process is currently running. The last decoder evaluation completed in 1.14 seconds, reused its saved checkpoint, and peaked at 368 MB RSS. The original model-fit runtime is not recorded separately. Cached DESeq2 models, contrasts, and per-run progress checkpoints remain available for recovery. Independent critical review reproduced test Pearson and RMSE and found no material method or leakage issue. It noted that editing the R analysis script changes the cache key and can trigger refitting. Qualified human review remains pending.
 
-Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. Issue #74's bounded GENCORD regional query, GTEx V10 COL5A2 fine-mapping, and independent AI critical review are complete; it is closed pending new independent genetics or genotype-defined functional inputs. Issue #3 remains blocked by case-date confounding. Issue #1's focused GSE264169 mapping task is complete with residual ambiguities recorded. Issue #2 remains parked unless new records or a concrete analysis need changes its value.
+Issues #70, #71, and #36–#38 await human access, source replies, cells, assays, or specialist review. The public full text for Viglio et al. in #71 has been assessed; the other requested #71 papers remain pending. Issue #74's bounded GENCORD regional query, GTEx V10 COL5A2 fine-mapping, and independent AI critical review are complete; it is closed pending new independent genetics or genotype-defined functional inputs. Issue #3 remains blocked by case-date confounding. Issue #1's focused GSE264169 mapping task is complete with residual ambiguities recorded. Issue #2 remains parked unless new records or a concrete analysis need changes its value.
 
 ## New cEDS-model bone study
 
