@@ -1,6 +1,6 @@
 # Human fibroblast matrix supplementation: critical appraisal
 
-Issue [#6](https://github.com/lurifaxel/eds/issues/6). Updated 2026-12-05 after full-text access under issue #71. Independent critical review of the new details is pending.
+Issue [#6](https://github.com/lurifaxel/eds/issues/6). Updated 2026-12-05 after Viglio's publisher-hosted PDF, publisher-indexed full-text excerpts for Bouma, and a source-provenance check for Zoppi under issue #71. Zoppi's PubMed abstract is usable, but its detailed full-text claims remain unverified pending authorized access.
 
 ## Decision
 
@@ -14,18 +14,16 @@ In a scraped-monolayer assay, cells were grown to confluence and maintained with
 
 A same-author [short report](https://pmc.ncbi.nlm.nih.gov/articles/PMC5849222/) presents qualitative 0- and 48-hour scratch-assay images. It reports improved migration with collagen V supplementation and no response to IGFBP-1 in cEDS strains. It does not report collagen concentration, replicate counts, quantitative migration effects, or proliferation controls. The report explicitly cites the primary study. Donor and culture overlap are not documented. Treat both publications as one evidence cluster, not independent replication.
 
-[Zoppi et al.](https://pubmed.ncbi.nlm.nih.gov/22705941/) examined fibronectin organization and integrin-associated signaling in cultured skin fibroblasts. Their [full paper](https://www.afadoc.it/wp22/wp-content/uploads/2012/06/S0304416512001717-main.pdf) identifies a principal cEDS strain with a COL5A1 glycine substitution. Five additional cEDS strains with COL5A1 or COL5A2 variants were included in some experiments. Some variant details were unpublished. These strains must not all be assumed haploinsufficient.
+[Zoppi et al.](https://pubmed.ncbi.nlm.nih.gov/22705941/) used cultured fibroblasts to study collagen and fibronectin organization. The PubMed abstract reports that purified collagen V in cEDS cells and collagen III in vEDS cells modulated EDA-positive fibronectin and associated integrin/FAK findings. It does not report the tested genotypes, number of strains, quantitative effect sizes, or detailed assay conditions.
 
-The authors report restoration of a fibrillar fibronectin matrix after adding purified human collagen V. They also report altered integrin localization and FAK-associated measurements. These are culture observations, not proof of durable tissue function or a specific clinical mechanism.
-
-A useful contrast appears in the same paper. Adding collagen III to five cEDS strains reportedly restored total fibronectin matrix organization, but not the EDA-positive fibronectin network. Thus, one matrix readout can improve while another remains abnormal. The paper does not establish that this difference predicts tissue function.
+A publicly accessible PDF copy was encountered on the third-party AFADOC domain, not on the publisher or a verified author/institutional repository. The copy states © 2012 Elsevier B.V., all rights reserved; no authorization to distribute it was established. This appraisal therefore uses only the PubMed abstract for Zoppi. Detailed genotype, strain-count, and collagen-III-versus-EDA-network statements transcribed from that copy earlier are provisional and not relied on pending publisher/library access or a confirmed author/institutional copy. Issue #71 remains open for this paper.
 
 ## Limitations and competing explanations
 
 - The Viglio and Zoppi studies may share donor strains or laboratory methods. Do not count them as independent cohort replication without verifying provenance.
 - The primary Viglio article and same-author short report provide qualitative collagen V rescue images, not donor-level estimates. Scratch closure can reflect proliferation as well as migration. Cell tracking, proliferation controls, and matched starting conditions are needed to separate these contributions. The two Viglio publications are one evidence cluster; donor overlap is undocumented.
 - Added extracellular protein can alter substrate and cell adhesion directly. It does not show correction of the causal allele, endogenous collagen V assembly, or existing tissue architecture.
-- Culture conditions, genotype, donor variation, and assay sensitivity can change the observed phenotype. The 2012 study used mixed genetic mechanisms and some experiments used fewer strains.
+- Culture conditions, genotype, donor variation, and assay sensitivity can change the observed phenotype. The PubMed abstract does not define the 2012 study's genotype mix or biological replicate counts.
 - The IGFBP-1 result is specific to the reported conditions. It does not exclude activity under other conditions or establish equivalence.
 
 ## Next test

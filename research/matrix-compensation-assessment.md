@@ -6,7 +6,7 @@ Issue [#43](https://github.com/lurifaxel/eds/issues/43). Bounded primary-literat
 
 The reviewed cell studies show that extracellular matrix supplementation can reorganize selected fibroblast matrix readouts. They do not establish functional compensation for COL5A1 haploinsufficiency.
 
-Type III collagen is a limited comparator. In cEDS fibroblasts, it restored total fibronectin fibrils in one study, but not the EDA-positive network. The cell strains had mixed or incompletely reported COL5A1/COL5A2 variants. No mechanical or tissue-function endpoint was measured.
+Type III collagen is a limited comparator. The PubMed abstract for Zoppi et al. reports collagen and fibronectin matrix modulation in EDS fibroblasts, but does not disaggregate the collagen-III response in cEDS or report EDA-positive versus total fibronectin outcomes. Detailed claims that collagen III restored total fibronectin but not the EDA-positive network in cEDS came from a PDF on an unverified third-party host and remain provisional under issue #71. No mechanical or tissue-function endpoint is reported in the abstract.
 
 Do not attribute the collagen-V arm's EDA-positive fibronectin and integrin findings to the heterologous collagen-III arm in cEDS. The former addresses the deficient matrix component. It does not show that increasing endogenous collagen III would improve cEDS.
 
@@ -24,7 +24,7 @@ A 2025 study of a recombinant COL5A1-derived peptide adds an adjacent comparator
 | --- | --- | --- |
 | Cellular fibronectin | Added cellular, but not plasma, fibronectin restored an apparently normal fibronectin matrix. | Human EDS fibroblasts. The abstract focuses on older EDS types III and IV. It does not genotype the samples or measure function. [S94](https://pubmed.ncbi.nlm.nih.gov/1802403/) |
 | Fibronectin versus collagen supplementation | In type I EDS fibroblasts with COL5A1 G1181C, type V collagen restored collagen/fibronectin and integrin patterns. Fibronectin alone did not. | Human cells with a structural COL5A1 variant, not haploinsufficiency. Type III collagen rescued the separate COL3A1 vEDS strain. [S95](https://pubmed.ncbi.nlm.nih.gov/14970208/) |
-| Heterologous collagen III | Collagen III restored total fibrillar fibronectin in five cEDS strains, but did not induce EDA-positive fibronectin fibrils. | Mixed COL5A1/COL5A2 variants; some details unpublished. Supplementation was 5 μg/mL for 48 hours. No migration, mechanics, or tissue endpoint was measured. [S11](https://pubmed.ncbi.nlm.nih.gov/22705941/) |
+| Heterologous collagen III | The PubMed abstract reports collagen-III-associated matrix modulation in EDS fibroblasts, but does not provide a cEDS-specific collagen-III result or distinguish total from EDA-positive fibronectin for that arm. | Detailed five-strain cEDS and EDA-specific claims remain provisional until publisher/library access or a confirmed author/institutional copy is available. The abstract does not report functional migration, mechanics, or tissue endpoints. [S11](https://pubmed.ncbi.nlm.nih.gov/22705941/) |
 | EDA-positive fibronectin | EDA exon exclusion impaired mouse skin wound healing. Constitutive inclusion lowered fibronectin in many tissues and shortened lifespan. | Mouse models unrelated to cEDS. This supports regulated composition, not indiscriminate EDA-positive matrix augmentation. [S99](https://pubmed.ncbi.nlm.nih.gov/12847088/) |
 | Fibrotic tradeoff | EDA-containing fibronectin was required for TGF-β1-driven myofibroblast induction in the tested fibroblast systems. | Not cEDS. Higher EDA-positive matrix may promote repair or fibrosis depending on context. [S98](https://pubmed.ncbi.nlm.nih.gov/9700173/) |
 | THBS1 and collagen crosslinking | THBS1 was reduced in Col5a1-haploinsufficient mouse skin and tendon. Thbs1-null skin had reduced collagen crosslinking and altered LOX processing. | Mouse loss models, not rescue studies. The Col5a1 and Thbs1-null crosslink patterns differed despite some shared tissue features. [S15](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232/) [S97](https://pubmed.ncbi.nlm.nih.gov/29844053/) |
@@ -33,7 +33,7 @@ A 2025 study of a recombinant COL5A1-derived peptide adds an adjacent comparator
 
 - Matrix appearance is not mechanical rescue. None of the non-collagen-V supplementation studies tested tissue strength or durable wound outcomes in cEDS.
 - The fibronectin studies disagree on whether exogenous fibronectin restores matrix phenotype. They used different cohorts, classification systems, and endpoints.
-- The collagen III result suggests that total fibronectin fibrils can improve while EDA-positive assembly remains abnormal.
+- The reported collagen-III versus EDA-positive-fibronectin contrast in cEDS is provisional pending lawful full-text access; do not use it to rank matrix comparators yet.
 - EDA-positive fibronectin is not an unqualified success marker. It participates in wound repair and TGF-β-dependent myofibroblast differentiation.
 - THBS1 loss and Col5a1 haploinsufficiency share selected matrix features, but their crosslink measurements differ. This argues against assuming one shared deficiency mechanism.
 - In the reviewed studies, no result supports increasing total collagen, fibronectin, crosslinking, or THBS1 without measuring composition and function.
