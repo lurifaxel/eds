@@ -1,6 +1,6 @@
 # Public matrix proteomics and collagen V evidence
 
-Bounded audit for [issue #97](https://github.com/lurifaxel/eds/issues/97), accessed 2026-12-04. It checks direct COL5A1 and COL5A2 protein evidence for assay planning in [issue #36](https://github.com/lurifaxel/eds/issues/36). It does not repeat the prior PXD010747 cell-lysate analysis.
+Bounded audit for [issue #97](https://github.com/lurifaxel/eds/issues/97), original sources accessed 2026-12-04 and processed-archive follow-up on 2026-12-05. It checks direct COL5A1 and COL5A2 protein evidence for assay planning in [issue #36](https://github.com/lurifaxel/eds/issues/36). It does not repeat the prior PXD010747 cell-lysate analysis.
 
 ## PXD015057: human dermis, scar, and keloid
 
@@ -37,19 +37,25 @@ For issue #36, use these datasets to inform detectability and extraction plannin
 - [PXD015057 full text and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC7852214/)
 - [PXD026645 project record](https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD026645-2)
 - [Official PRIDE API project record](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026645) (license: CC0)
-- [Official PRIDE API file inventory](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026645/files) (the processed `txt.zip` SEARCH file is 2,223,391,428 bytes; SHA-1 recorded in #97)
+- [Official PRIDE API file inventory](https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD026645/files) (the processed `txt.zip` SEARCH file is 2,223,391,428 bytes; its published and observed SHA-1 is `df2bc2ec2392b1912c520543ffe73061c95b155b`)
 - [PXD026645 primary article](https://doi.org/10.15252/emmm.201911814)
 - [PXD026645 full text and supplements](https://pmc.ncbi.nlm.nih.gov/articles/PMC8819497/)
-- Supplementary files were inspected through the official NCBI PMC BioC service. The PXD026645 project record declares CC0; the targeted SEARCH archive is being downloaded for inspection. No raw mass-spectrometry spectra or restricted materials are being downloaded or redistributed.
+- Supplementary files were inspected through the official NCBI PMC BioC service. The PXD026645 project record declares CC0. The bounded follow-up downloaded only the SEARCH archive; no raw spectra or restricted materials were downloaded or redistributed.
 - The PXD015057 dataset's file-level reuse terms remain unresolved; the current follow-up concerns only PXD026645.
 
 ## Limitations and next action
 
-The audit did not inspect peptide sequences, spectrum-level identifications, or per-sample protein abundance. These omissions prevent peptide uniqueness review and donor-level variance estimation.
+The targeted SEARCH archive contains two COL5A1/COL5A2 protein-group records and 131 peptide records. In `peptides.txt`, MaxQuant marks 59 COL5A1-only and 65 COL5A2-only peptide entries as unique to both protein groups and proteins; seven additional target-containing peptide entries also carry other gene names. This is database-search software output, not independent peptide re-identification. PRIDE project metadata specify the searched human SwissProt subset (release dated 2018-09-19, 20,394 entries) plus contaminants, but that FASTA is not in the inspected `txt.zip`, so sequence uniqueness was not independently recomputed.
+
+**Reproducibility:** The official archive size and SHA-1 were verified before selective extraction; `ZipFile.testzip()` reported no CRC failures. Command: `python3 scripts/extract_pxd026645_proteomics.py --archive data/raw/PXD026645-search-output-txt.zip --file-inventory data/pxd026645-pride-file-inventory.json --output data/pxd026645-col5-target-rows.json`. The archive is git-ignored and not committed. The file-inventory and project-metadata snapshots have SHA-256 `827c6edb0e1de54132707303e9f6e8d9e23e14a8adea81972e9b7401f58013fd` and `7f4b11d0f955505bd31454d5cd2f9dffc3b0f56cd639285d74804472ead55390`. The extracted target artifact SHA-256 is `92ff283d4f8f3f8336efdb1ec8d92cecefd3e568d8ba5629f2325b0f6b9485a2`; script SHA-256 is `cd44d95f37e1ef81c81819faa7dc4e5fd3eee30650ddaaabe7482b13d9e75090`.
+
+The processed tables expose per-run Intensity, LFQ, and iBAQ columns. The official raw-file inventory lists 36 `.raw` files from four described sample labels (Garlau, HSF2, HLF2, HLF5); `summary.txt` contains 54 raw-file labels across six groups. Thirty-six labels match the official inventory. The other 18 belong to GueCla and HLF4, which are present in the search-output tables but absent from the project description and raw-file inventory. Their provenance cannot be resolved from these files. The metadata describes four matrix sources but its processing text mentions triplicate preparations and thrice-injected samples, then separately says duplicate injection. Three preparation labels each carry three run suffixes in the tables. These labels support a run-level map, but do not establish donor identities or independent donors.
+
+These observations improve detectability and extraction planning, but unresolved extra groups and injection/preparation details prevent clean biological-unit attribution. The archive does not provide donor-level inference. The selected records and provenance are persisted in [`data/pxd026645-col5-target-rows.json`](../data/pxd026645-col5-target-rows.json), extracted by [`scripts/extract_pxd026645_proteomics.py`](../scripts/extract_pxd026645_proteomics.py). The source archive itself remains uncommitted.
 
 The public summaries answer the bounded detectability question. They cannot qualify a quantitative assay.
 
-**Next action:** Retain both projects as non-cEDS technical references in issue #36. Request peptide-level tables only if a future assay decision depends on sequence uniqueness or sample-level variance. No outreach, raw-file download, experiment, or candidate prioritization occurred.
+**Next action:** Retain both projects as non-cEDS technical references in issue #36. Use the PXD026645 run-level values only for exploratory analytical planning; do not aggregate runs as donors or compare its six table groups as if their provenance were verified. Request the missing sample crosswalk or original search FASTA only if a future assay decision depends on those details. No outreach, raw-file download, experiment, or candidate prioritization occurred.
 
 ## Independent review
 
