@@ -644,3 +644,13 @@
 - **Priority effect:** No hypotheses, treatment candidates, or track scores changed. Issue #124 completes the independent critical appraisal and closes the review gap in existing E106.
 - **Review and limitations:** Independent critical review found no material errors. The US FDA statement is not a determination of authorization in other jurisdictions. The report does not reproduce participant-level data.
 - **Next review:** Reassess T05 if independent controlled studies or genotype-defined cEDS functional evidence emerge.
+
+
+## D065: Pause task selection after the post-#124 queue reassessment, 2026-12-05
+
+- **Decision:** Pause new task selection. All eight open issues are blocked, and the bounded reassessment found no new autonomous task with a credible path to consequential information.
+- **Evidence:** T01 and T03 tasks require qualified cells, assays, reagents, or laboratory support (#36, #38, #122). T02 needs a defensible disease contrast or independent held-out data (#3, #87). T04 requires genotype-specific patient material for its validation task (#37). The new hEDS secretome study does not supply cEDS evidence [E106]. The 2026 classification assessment changes research stratification, not treatment evidence [E174–E176].
+- **Alternatives considered:** Rechecked current issue statuses, recent findings, unresolved hypotheses, available perturbation datasets, and the under-covered T05 lead. The hEDS pilot was already catalogued; its fuller review found no cEDS advancement basis. No new candidate screen or speculative issue was added.
+- **Priority effect:** No hypotheses, compound rankings, track scores, or scientific conclusions changed. Close completed issues #123 and #124; retain blocked issues with their existing resumption triggers.
+- **Limits and review:** This is a bounded queue reassessment, not an exhaustive search of all literature or datasets. No new mechanistic conclusion requires separate review.
+- **Next review:** Resume after a documented dependency changes, a qualified independent dataset appears, or new controlled genotype-defined cEDS functional evidence becomes available.
