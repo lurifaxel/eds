@@ -116,6 +116,10 @@ class ModalCellGemmaEvaluationTests(unittest.TestCase):
                 evaluation = json.loads((run_dir / f"cap_{cap}" / "local_evaluation.json").read_text())
                 self.assertEqual(3, len(evaluation["conditions"]))
                 self.assertIn("cellgemma_ridge", evaluation["summary"])
+                observed = evaluation["conditions"][0]["observed_collagen_v_delta"]
+                self.assertEqual({"COL5A1", "COL5A2"}, set(observed))
+                self.assertAlmostEqual(0.2, observed["COL5A1"])
+                self.assertAlmostEqual(-0.2, observed["COL5A2"])
 
 
 if __name__ == "__main__":

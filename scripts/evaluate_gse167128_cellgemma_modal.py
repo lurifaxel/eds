@@ -140,6 +140,10 @@ def evaluate_run(
                     "unknown_signed_tokens": parsed["unknown"],
                     "malformed_signed_tokens": parsed["malformed"],
                     "duplicate_tokens": parsed["duplicates"],
+                    "observed_collagen_v_delta": {
+                        gene: float(actual_delta[gene_index[gene]])
+                        for gene in ("COL5A1", "COL5A2")
+                    },
                     "collagen_v_interpretation": {
                         method: reconstructed["collagen_v"]
                         for method, reconstructed in reconstructions.items()
