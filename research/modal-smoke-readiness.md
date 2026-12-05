@@ -64,13 +64,13 @@ Commands and results:
 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py
-# 32 tests passed
+# 33 tests passed
 
 uv run --with numpy==2.5.5 python3 -m unittest \
   tests/test_modal_smoke_launcher.py \
   tests/test_modal_cellgemma_runner.py \
   tests/test_modal_cellgemma_evaluation.py
-# 33 tests passed
+# 34 tests passed
 
 python3 -m py_compile \
   scripts/modal_smoke_common.py \
@@ -120,7 +120,7 @@ The launcher pins the `lurifaxel` profile and `main` environment. It records bef
 
 - The command was `python3 scripts/launch_modal_cellgemma_smoke.py --stage cpu --confirm-cpu-smoke`.
 - Account preflight passed for profile/workspace `lurifaxel`, environment `main`, and builder `2026.10`.
-- The local client timed out at its 300-second limit. The result manifest is `research/modal-smoke-runs/cpu-20261205T161402Z-49f20a13/manifest.json`.
+- The local client timed out at its 300-second limit. The ignored local manifest was `research/modal-smoke-runs/cpu-20261205T161402Z-49f20a13/manifest.json`.
 - Modal logs show `ModuleNotFoundError: No module named 'scripts'` while importing `/root/modal_cpu_smoke.py`. The function entered a startup crash loop; no result returned.
 - App `ap-cqobi4BWt3noSU5ZA1KCts` had zero tasks and was explicitly stopped. `modal app list` confirmed state `stopped`.
 - The immediate post-stop summary remained `$0.00011506` metered and `$0` billed. Its breakdown contained only the previous volume amount. Billing data can be delayed, so this is not a final invoice.
