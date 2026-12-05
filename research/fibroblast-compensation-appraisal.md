@@ -34,4 +34,4 @@ Compare genotype-confirmed haploinsufficient donor strains with matched controls
 
 ## Review
 
-The configured AI reviewer previously verified the distinction between the primary abstract and same-author short report. The publisher full text was accessed after that review; this update has not yet received independent critical review. Qualified human review remains pending.
+Independent critical review checked the full-text-derived variant, dose, timing, outcome, and assay distinctions and found no material error or overclaim. The reviewer did not reproduce quantitative image analysis, which the paper does not report for the collagen V rescue. Qualified human review remains pending.
