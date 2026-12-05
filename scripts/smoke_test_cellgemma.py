@@ -263,6 +263,8 @@ def main():
         "generation_seconds": generation_seconds,
         "model_load_seconds": load_seconds,
         "total_seconds": time.perf_counter() - total_start,
+        "memory_sample_interval_seconds": 2.0,
+        "system_memory_samples": memory_samples,
         "signed_tokens": signed,
         "valid_tahoe_gene_tokens": len(up) + len(down),
         "invalid_signed_tokens": [

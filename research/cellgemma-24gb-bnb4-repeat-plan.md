@@ -1,6 +1,6 @@
 # CellGemma M5 4-bit repeat-run resource check
 
-**Status:** Prespecified; not run.
+**Status:** First repeat completed; one corrected repeat is needed to persist memory samples.
 
 **Date:** 2026-12-05
 
@@ -19,3 +19,7 @@ Can a second bounded local-cache invocation of the established M5 4-bit/BF16 Cel
 ## Expected value and limits
 
 This can add directly comparable resource and load-time observations to the practical M5 recommendation. It cannot provide a cold/warm causal comparison, because OS page-cache state is not controlled, and one run does not estimate variability. If the run stops at the memory threshold, preserve that as a resource observation and do not retry.
+
+## First repeat and record correction
+
+The first repeat completed in 14.254 s with 6.405 s load and 6.816 s generation, 50 generated tokens and 25 valid signed genes. Its response exactly matched the original seed-0 M5 run. Load-time MPS allocation was 9,797,828,608 bytes, post-generation allocation 13,624,590,336 bytes, and reported peak RSS 8,499,707,904 bytes. The sample sidecar was deleted on successful exit before its 2-second system-memory/swap samples were included in the output JSON. A one-line runner correction now embeds those samples and the interval in the result. One final repeat will recover the missing memory trace; it will remain a separate uncontrolled repeat, not a warm-start experiment.
