@@ -1,0 +1,1102 @@
+{
+  "status": "exploratory image-feasibility prototype",
+  "source_image_sha256": "9ccf2e2d79c69b288a27c4662e03d9ff3cc2ed0e931656e3e7445881a1c5140c",
+  "source_dimensions_px": [
+    765,
+    468
+  ],
+  "software": {
+    "python": "3.14.5",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0"
+  },
+  "method": "per-panel Otsu grayscale threshold, eight-connected components, manually placed ellipse reference",
+  "manual_reference_status": "provisional manual annotations, not expert-labeled ground truth",
+  "panels": {
+    "A": {
+      "region_xyxy": [
+        0,
+        0,
+        250,
+        325
+      ],
+      "otsu_threshold": 169,
+      "scale_bar_pixels": 34,
+      "scale_bar_nm": 100,
+      "nm_per_pixel": 2.9411764705882355,
+      "threshold_sensitivity": {
+        "-10": {
+          "threshold": 159,
+          "connected_component_count": 149,
+          "largest_component_areas_px": [
+            1952,
+            1287,
+            1174,
+            1154,
+            1068
+          ]
+        },
+        "0": {
+          "threshold": 169,
+          "connected_component_count": 159,
+          "largest_component_areas_px": [
+            2008,
+            1664,
+            1318,
+            1191,
+            1101
+          ]
+        },
+        "10": {
+          "threshold": 179,
+          "connected_component_count": 177,
+          "largest_component_areas_px": [
+            2058,
+            1713,
+            1361,
+            1238,
+            1212
+          ]
+        }
+      }
+    },
+    "B": {
+      "region_xyxy": [
+        255,
+        0,
+        500,
+        325
+      ],
+      "otsu_threshold": 167,
+      "scale_bar_pixels": 36,
+      "scale_bar_nm": 100,
+      "nm_per_pixel": 2.7777777777777777,
+      "threshold_sensitivity": {
+        "-10": {
+          "threshold": 157,
+          "connected_component_count": 101,
+          "largest_component_areas_px": [
+            2019,
+            1332,
+            1309,
+            931,
+            811
+          ]
+        },
+        "0": {
+          "threshold": 167,
+          "connected_component_count": 98,
+          "largest_component_areas_px": [
+            2057,
+            1956,
+            1333,
+            1264,
+            1178
+          ]
+        },
+        "10": {
+          "threshold": 177,
+          "connected_component_count": 104,
+          "largest_component_areas_px": [
+            2969,
+            2799,
+            2024,
+            1291,
+            1196
+          ]
+        }
+      }
+    },
+    "C": {
+      "region_xyxy": [
+        510,
+        0,
+        765,
+        325
+      ],
+      "otsu_threshold": 169,
+      "scale_bar_pixels": 28,
+      "scale_bar_nm": 100,
+      "nm_per_pixel": 3.5714285714285716,
+      "threshold_sensitivity": {
+        "-10": {
+          "threshold": 159,
+          "connected_component_count": 80,
+          "largest_component_areas_px": [
+            5033,
+            2921,
+            2652,
+            1280,
+            1172
+          ]
+        },
+        "0": {
+          "threshold": 169,
+          "connected_component_count": 75,
+          "largest_component_areas_px": [
+            5837,
+            5155,
+            1935,
+            1686,
+            1354
+          ]
+        },
+        "10": {
+          "threshold": 179,
+          "connected_component_count": 75,
+          "largest_component_areas_px": [
+            6109,
+            5297,
+            5269,
+            1639,
+            1415
+          ]
+        }
+      }
+    }
+  },
+  "threshold_sensitivity_and_profiles": {
+    "A": {
+      "base": 169,
+      "offsets": {
+        "-10": [
+          {
+            "profile_id": "A1",
+            "panel": "A",
+            "manual_center_xy": [
+              82,
+              44
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 159,
+            "component_found": true,
+            "component_area_px": 572,
+            "component_equivalent_diameter_px": 26.986904594423443,
+            "component_equivalent_diameter_nm": 79.37324880712778,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 3.402079534945881,
+            "dice": 0.940084388185654,
+            "component_bbox_global_xyxy": [
+              69,
+              29,
+              96,
+              58
+            ]
+          },
+          {
+            "profile_id": "A2",
+            "panel": "A",
+            "manual_center_xy": [
+              165,
+              52
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 159,
+            "component_found": true,
+            "component_area_px": 467,
+            "component_equivalent_diameter_px": 24.384480051691096,
+            "component_equivalent_diameter_nm": 71.71905897556204,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 12.717293812877962,
+            "dice": 0.8648148148148148,
+            "component_bbox_global_xyxy": [
+              154,
+              40,
+              178,
+              65
+            ]
+          },
+          {
+            "profile_id": "A3",
+            "panel": "A",
+            "manual_center_xy": [
+              88,
+              72
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 159,
+            "component_found": true,
+            "component_area_px": 490,
+            "component_equivalent_diameter_px": 24.977737626138797,
+            "component_equivalent_diameter_nm": 73.46393419452588,
+            "manual_equivalent_diameter_nm": 75.75215704941068,
+            "diameter_absolute_error_percent": 3.020670227769582,
+            "dice": 0.9594460929772503,
+            "component_bbox_global_xyxy": [
+              76,
+              59,
+              101,
+              85
+            ]
+          },
+          {
+            "profile_id": "A4",
+            "panel": "A",
+            "manual_center_xy": [
+              132,
+              104
+            ],
+            "manual_radii_px": [
+              12,
+              12
+            ],
+            "manual_area_px": 441,
+            "manual_equivalent_diameter_px": 23.695962509005764,
+            "threshold": 159,
+            "component_found": true,
+            "component_area_px": 963,
+            "component_equivalent_diameter_px": 35.01613458935697,
+            "component_equivalent_diameter_nm": 102.98863114516757,
+            "manual_equivalent_diameter_nm": 69.69400737942871,
+            "diameter_absolute_error_percent": 47.77257761126573,
+            "dice": 0.6210826210826211,
+            "component_bbox_global_xyxy": [
+              120,
+              92,
+              168,
+              136
+            ]
+          },
+          {
+            "profile_id": "A5",
+            "panel": "A",
+            "manual_center_xy": [
+              103,
+              147
+            ],
+            "manual_radii_px": [
+              13,
+              14
+            ],
+            "manual_area_px": 567,
+            "manual_equivalent_diameter_px": 26.86869594648831,
+            "threshold": 159,
+            "component_found": true,
+            "component_area_px": 1068,
+            "component_equivalent_diameter_px": 36.875735026940866,
+            "component_equivalent_diameter_nm": 108.4580441968849,
+            "manual_equivalent_diameter_nm": 79.02557631320092,
+            "diameter_absolute_error_percent": 37.24423061090339,
+            "dice": 0.654434250764526,
+            "component_bbox_global_xyxy": [
+              89,
+              124,
+              141,
+              162
+            ]
+          }
+        ],
+        "0": [
+          {
+            "profile_id": "A1",
+            "panel": "A",
+            "manual_center_xy": [
+              82,
+              44
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 169,
+            "component_found": true,
+            "component_area_px": 591,
+            "component_equivalent_diameter_px": 27.431452220735256,
+            "component_equivalent_diameter_nm": 80.68074182569192,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 1.8108493848133345,
+            "dice": 0.9568106312292359,
+            "component_bbox_global_xyxy": [
+              69,
+              29,
+              96,
+              58
+            ]
+          },
+          {
+            "profile_id": "A2",
+            "panel": "A",
+            "manual_center_xy": [
+              165,
+              52
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 169,
+            "component_found": true,
+            "component_area_px": 963,
+            "component_equivalent_diameter_px": 35.01613458935697,
+            "component_equivalent_diameter_nm": 102.98863114516757,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 25.33804209450869,
+            "dice": 0.6027918781725888,
+            "component_bbox_global_xyxy": [
+              137,
+              40,
+              178,
+              87
+            ]
+          },
+          {
+            "profile_id": "A3",
+            "panel": "A",
+            "manual_center_xy": [
+              88,
+              72
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 169,
+            "component_found": true,
+            "component_area_px": 505,
+            "component_equivalent_diameter_px": 25.357168021907675,
+            "component_equivalent_diameter_nm": 74.57990594678728,
+            "manual_equivalent_diameter_nm": 75.75215704941068,
+            "diameter_absolute_error_percent": 1.5474821421372549,
+            "dice": 0.9668615984405458,
+            "component_bbox_global_xyxy": [
+              76,
+              59,
+              101,
+              85
+            ]
+          },
+          {
+            "profile_id": "A4",
+            "panel": "A",
+            "manual_center_xy": [
+              132,
+              104
+            ],
+            "manual_radii_px": [
+              12,
+              12
+            ],
+            "manual_area_px": 441,
+            "manual_equivalent_diameter_px": 23.695962509005764,
+            "threshold": 169,
+            "component_found": true,
+            "component_area_px": 996,
+            "component_equivalent_diameter_px": 35.61104585035691,
+            "component_equivalent_diameter_nm": 104.73837014810856,
+            "manual_equivalent_diameter_nm": 69.69400737942871,
+            "diameter_absolute_error_percent": 50.28317941009048,
+            "dice": 0.6096033402922756,
+            "component_bbox_global_xyxy": [
+              119,
+              92,
+              168,
+              136
+            ]
+          },
+          {
+            "profile_id": "A5",
+            "panel": "A",
+            "manual_center_xy": [
+              103,
+              147
+            ],
+            "manual_radii_px": [
+              13,
+              14
+            ],
+            "manual_area_px": 567,
+            "manual_equivalent_diameter_px": 26.86869594648831,
+            "threshold": 169,
+            "component_found": true,
+            "component_area_px": 1101,
+            "component_equivalent_diameter_px": 37.441110276718746,
+            "component_equivalent_diameter_nm": 110.12091257858455,
+            "manual_equivalent_diameter_nm": 79.02557631320092,
+            "diameter_absolute_error_percent": 39.34844605516567,
+            "dice": 0.6534772182254197,
+            "component_bbox_global_xyxy": [
+              88,
+              124,
+              141,
+              162
+            ]
+          }
+        ],
+        "10": [
+          {
+            "profile_id": "A1",
+            "panel": "A",
+            "manual_center_xy": [
+              82,
+              44
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 179,
+            "component_found": true,
+            "component_area_px": 602,
+            "component_equivalent_diameter_px": 27.685559519911603,
+            "component_equivalent_diameter_nm": 81.42811623503412,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 0.9012883571844484,
+            "dice": 0.9613168724279836,
+            "component_bbox_global_xyxy": [
+              69,
+              29,
+              96,
+              58
+            ]
+          },
+          {
+            "profile_id": "A2",
+            "panel": "A",
+            "manual_center_xy": [
+              165,
+              52
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 179,
+            "component_found": true,
+            "component_area_px": 993,
+            "component_equivalent_diameter_px": 35.55737431141417,
+            "component_equivalent_diameter_nm": 104.58051268062992,
+            "manual_equivalent_diameter_nm": 82.16869309918772,
+            "diameter_absolute_error_percent": 27.275375494153675,
+            "dice": 0.6089663760896638,
+            "component_bbox_global_xyxy": [
+              137,
+              40,
+              178,
+              87
+            ]
+          },
+          {
+            "profile_id": "A3",
+            "panel": "A",
+            "manual_center_xy": [
+              88,
+              72
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 179,
+            "component_found": true,
+            "component_area_px": 518,
+            "component_equivalent_diameter_px": 25.68147355921802,
+            "component_equivalent_diameter_nm": 75.53374576240594,
+            "manual_equivalent_diameter_nm": 75.75215704941068,
+            "diameter_absolute_error_percent": 0.28832352174773723,
+            "dice": 0.9682386910490857,
+            "component_bbox_global_xyxy": [
+              76,
+              59,
+              101,
+              85
+            ]
+          },
+          {
+            "profile_id": "A4",
+            "panel": "A",
+            "manual_center_xy": [
+              132,
+              104
+            ],
+            "manual_radii_px": [
+              12,
+              12
+            ],
+            "manual_area_px": 441,
+            "manual_equivalent_diameter_px": 23.695962509005764,
+            "threshold": 179,
+            "component_found": true,
+            "component_area_px": 1025,
+            "component_equivalent_diameter_px": 36.12575996921783,
+            "component_equivalent_diameter_nm": 106.25223520358186,
+            "manual_equivalent_diameter_nm": 69.69400737942871,
+            "diameter_absolute_error_percent": 52.45533898649639,
+            "dice": 0.6002728512960437,
+            "component_bbox_global_xyxy": [
+              119,
+              92,
+              168,
+              136
+            ]
+          },
+          {
+            "profile_id": "A5",
+            "panel": "A",
+            "manual_center_xy": [
+              103,
+              147
+            ],
+            "manual_radii_px": [
+              13,
+              14
+            ],
+            "manual_area_px": 567,
+            "manual_equivalent_diameter_px": 26.86869594648831,
+            "threshold": 179,
+            "component_found": true,
+            "component_area_px": 1130,
+            "component_equivalent_diameter_px": 37.930999005440576,
+            "component_equivalent_diameter_nm": 111.56176178070757,
+            "manual_equivalent_diameter_nm": 79.02557631320092,
+            "diameter_absolute_error_percent": 41.1717155197407,
+            "dice": 0.6505598114319388,
+            "component_bbox_global_xyxy": [
+              88,
+              124,
+              141,
+              162
+            ]
+          }
+        ]
+      }
+    },
+    "B": {
+      "base": 167,
+      "offsets": {
+        "-10": [
+          {
+            "profile_id": "B1",
+            "panel": "B",
+            "manual_center_xy": [
+              343,
+              40
+            ],
+            "manual_radii_px": [
+              15,
+              15
+            ],
+            "manual_area_px": 709,
+            "manual_equivalent_diameter_px": 30.045412914740087,
+            "threshold": 157,
+            "component_found": true,
+            "component_area_px": 642,
+            "component_equivalent_diameter_px": 28.590554169515052,
+            "component_equivalent_diameter_nm": 79.41820602643071,
+            "manual_equivalent_diameter_nm": 83.45948031872246,
+            "diameter_absolute_error_percent": 4.842199204762105,
+            "dice": 0.9444855662472242,
+            "component_bbox_global_xyxy": [
+              329,
+              25,
+              358,
+              55
+            ]
+          },
+          {
+            "profile_id": "B2",
+            "panel": "B",
+            "manual_center_xy": [
+              310,
+              53
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 157,
+            "component_found": true,
+            "component_area_px": 682,
+            "component_equivalent_diameter_px": 29.467768315727287,
+            "component_equivalent_diameter_nm": 81.85491198813136,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 2.0402554899683523,
+            "dice": 0.9573672400897532,
+            "component_bbox_global_xyxy": [
+              296,
+              38,
+              325,
+              69
+            ]
+          },
+          {
+            "profile_id": "B3",
+            "panel": "B",
+            "manual_center_xy": [
+              383,
+              93
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 157,
+            "component_found": true,
+            "component_area_px": 630,
+            "component_equivalent_diameter_px": 28.32209231647889,
+            "component_equivalent_diameter_nm": 78.67247865688581,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 1.926962876196065,
+            "dice": 0.9494163424124513,
+            "component_bbox_global_xyxy": [
+              368,
+              78,
+              397,
+              109
+            ]
+          },
+          {
+            "profile_id": "B4",
+            "panel": "B",
+            "manual_center_xy": [
+              368,
+              120
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 157,
+            "component_found": false
+          },
+          {
+            "profile_id": "B5",
+            "panel": "B",
+            "manual_center_xy": [
+              375,
+              171
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 157,
+            "component_found": true,
+            "component_area_px": 539,
+            "component_equivalent_diameter_px": 26.196872229566885,
+            "component_equivalent_diameter_nm": 72.76908952657467,
+            "manual_equivalent_diameter_nm": 77.6037657047884,
+            "diameter_absolute_error_percent": 6.2299504853994625,
+            "dice": 0.9253472222222222,
+            "component_bbox_global_xyxy": [
+              362,
+              157,
+              388,
+              186
+            ]
+          }
+        ],
+        "0": [
+          {
+            "profile_id": "B1",
+            "panel": "B",
+            "manual_center_xy": [
+              343,
+              40
+            ],
+            "manual_radii_px": [
+              15,
+              15
+            ],
+            "manual_area_px": 709,
+            "manual_equivalent_diameter_px": 30.045412914740087,
+            "threshold": 167,
+            "component_found": true,
+            "component_area_px": 658,
+            "component_equivalent_diameter_px": 28.944630252185586,
+            "component_equivalent_diameter_nm": 80.4017507005155,
+            "manual_equivalent_diameter_nm": 83.45948031872246,
+            "diameter_absolute_error_percent": 3.6637295206366223,
+            "dice": 0.9524506217995611,
+            "component_bbox_global_xyxy": [
+              328,
+              25,
+              358,
+              55
+            ]
+          },
+          {
+            "profile_id": "B2",
+            "panel": "B",
+            "manual_center_xy": [
+              310,
+              53
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 167,
+            "component_found": true,
+            "component_area_px": 695,
+            "component_equivalent_diameter_px": 29.747293718772774,
+            "component_equivalent_diameter_nm": 82.63137144103548,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 3.008189106016054,
+            "dice": 0.9585185185185185,
+            "component_bbox_global_xyxy": [
+              295,
+              38,
+              325,
+              69
+            ]
+          },
+          {
+            "profile_id": "B3",
+            "panel": "B",
+            "manual_center_xy": [
+              383,
+              93
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 167,
+            "component_found": true,
+            "component_area_px": 643,
+            "component_equivalent_diameter_px": 28.61281229213077,
+            "component_equivalent_diameter_nm": 79.48003414480769,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 0.9202649724487209,
+            "dice": 0.9476117103235747,
+            "component_bbox_global_xyxy": [
+              368,
+              78,
+              397,
+              109
+            ]
+          },
+          {
+            "profile_id": "B4",
+            "panel": "B",
+            "manual_center_xy": [
+              368,
+              120
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 167,
+            "component_found": true,
+            "component_area_px": 500,
+            "component_equivalent_diameter_px": 25.2313252202016,
+            "component_equivalent_diameter_nm": 70.08701450056,
+            "manual_equivalent_diameter_nm": 71.54370387999899,
+            "diameter_absolute_error_percent": 2.036083261613478,
+            "dice": 0.9637610186092067,
+            "component_bbox_global_xyxy": [
+              355,
+              108,
+              381,
+              134
+            ]
+          },
+          {
+            "profile_id": "B5",
+            "panel": "B",
+            "manual_center_xy": [
+              375,
+              171
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 167,
+            "component_found": true,
+            "component_area_px": 550,
+            "component_equivalent_diameter_px": 26.462837142006137,
+            "component_equivalent_diameter_nm": 73.50788095001705,
+            "manual_equivalent_diameter_nm": 77.6037657047884,
+            "diameter_absolute_error_percent": 5.277945880039468,
+            "dice": 0.9337919174548581,
+            "component_bbox_global_xyxy": [
+              362,
+              157,
+              388,
+              186
+            ]
+          }
+        ],
+        "10": [
+          {
+            "profile_id": "B1",
+            "panel": "B",
+            "manual_center_xy": [
+              343,
+              40
+            ],
+            "manual_radii_px": [
+              15,
+              15
+            ],
+            "manual_area_px": 709,
+            "manual_equivalent_diameter_px": 30.045412914740087,
+            "threshold": 177,
+            "component_found": true,
+            "component_area_px": 674,
+            "component_equivalent_diameter_px": 29.294426998176625,
+            "component_equivalent_diameter_nm": 81.37340832826841,
+            "manual_equivalent_diameter_nm": 83.45948031872246,
+            "diameter_absolute_error_percent": 2.4995027317299168,
+            "dice": 0.9573391178597253,
+            "component_bbox_global_xyxy": [
+              328,
+              25,
+              358,
+              55
+            ]
+          },
+          {
+            "profile_id": "B2",
+            "panel": "B",
+            "manual_center_xy": [
+              310,
+              53
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 177,
+            "component_found": true,
+            "component_area_px": 2799,
+            "component_equivalent_diameter_px": 59.69755008133684,
+            "component_equivalent_diameter_nm": 165.82652800371343,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 106.71919220885351,
+            "dice": 0.37521713954834973,
+            "component_bbox_global_xyxy": [
+              255,
+              12,
+              326,
+              77
+            ]
+          },
+          {
+            "profile_id": "B3",
+            "panel": "B",
+            "manual_center_xy": [
+              383,
+              93
+            ],
+            "manual_radii_px": [
+              14,
+              15
+            ],
+            "manual_area_px": 655,
+            "manual_equivalent_diameter_px": 28.878571671769564,
+            "threshold": 177,
+            "component_found": true,
+            "component_area_px": 2024,
+            "component_equivalent_diameter_px": 50.76452342476948,
+            "component_equivalent_diameter_nm": 141.0125650688041,
+            "manual_equivalent_diameter_nm": 80.21825464380434,
+            "diameter_absolute_error_percent": 75.78612959724276,
+            "dice": 0.46360582306830905,
+            "component_bbox_global_xyxy": [
+              368,
+              22,
+              431,
+              109
+            ]
+          },
+          {
+            "profile_id": "B4",
+            "panel": "B",
+            "manual_center_xy": [
+              368,
+              120
+            ],
+            "manual_radii_px": [
+              13,
+              13
+            ],
+            "manual_area_px": 521,
+            "manual_equivalent_diameter_px": 25.75573339679963,
+            "threshold": 177,
+            "component_found": true,
+            "component_area_px": 516,
+            "component_equivalent_diameter_px": 25.631847476983474,
+            "component_equivalent_diameter_nm": 71.1995763249541,
+            "manual_equivalent_diameter_nm": 71.54370387999899,
+            "diameter_absolute_error_percent": 0.48100326986437486,
+            "dice": 0.9623915139826422,
+            "component_bbox_global_xyxy": [
+              355,
+              108,
+              381,
+              134
+            ]
+          },
+          {
+            "profile_id": "B5",
+            "panel": "B",
+            "manual_center_xy": [
+              375,
+              171
+            ],
+            "manual_radii_px": [
+              14,
+              14
+            ],
+            "manual_area_px": 613,
+            "manual_equivalent_diameter_px": 27.937355653723827,
+            "threshold": 177,
+            "component_found": true,
+            "component_area_px": 559,
+            "component_equivalent_diameter_px": 26.678472698169138,
+            "component_equivalent_diameter_nm": 74.10686860602539,
+            "manual_equivalent_diameter_nm": 77.6037657047884,
+            "diameter_absolute_error_percent": 4.506092026597694,
+            "dice": 0.9368600682593856,
+            "component_bbox_global_xyxy": [
+              362,
+              157,
+              388,
+              186
+            ]
+          }
+        ]
+      }
+    },
+    "C": {
+      "base": 169,
+      "offsets": {
+        "-10": [],
+        "0": [],
+        "10": []
+      }
+    }
+  },
+  "manual_reference_summary": {
+    "profile_count": 10,
+    "segmented_count": 10,
+    "median_dice": 0.9500311660615679,
+    "median_absolute_diameter_error_percent": 3.335959313326338,
+    "threshold_stable_count": 6,
+    "threshold_stability": [
+      {
+        "profile_id": "A1",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.0254691191653371,
+        "stable_within_15_percent": true
+      },
+      {
+        "profile_id": "A2",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.31907845885191,
+        "stable_within_15_percent": false
+      },
+      {
+        "profile_id": "A3",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.02775293883257074,
+        "stable_within_15_percent": true
+      },
+      {
+        "profile_id": "A4",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.031159584150481687,
+        "stable_within_15_percent": true
+      },
+      {
+        "profile_id": "A5",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.028184633700776816,
+        "stable_within_15_percent": true
+      },
+      {
+        "profile_id": "B1",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.024317907070463395,
+        "stable_within_15_percent": true
+      },
+      {
+        "profile_id": "B2",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 1.0162195610598448,
+        "stable_within_15_percent": false
+      },
+      {
+        "profile_id": "B3",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.7843490139717166,
+        "stable_within_15_percent": false
+      },
+      {
+        "profile_id": "B4",
+        "recovered_at_all_thresholds": false,
+        "relative_diameter_range": null,
+        "stable_within_15_percent": false
+      },
+      {
+        "profile_id": "B5",
+        "recovered_at_all_thresholds": true,
+        "relative_diameter_range": 0.018199124531427562,
+        "stable_within_15_percent": true
+      }
+    ],
+    "gates": {
+      "at_least_8_of_10_components_recovered_at_otsu": true,
+      "median_dice_at_least_0_75": true,
+      "median_diameter_error_at_most_15_percent": true,
+      "all_10_reference_profiles_stable_within_15_percent_at_threshold_offsets": false,
+      "overall_pass": false
+    }
+  },
+  "exclusions": [
+    "panel letters",
+    "arrowheads",
+    "insets",
+    "bar scale markers",
+    "partial edge profiles",
+    "merged or clearly out-of-focus profiles"
+  ]
+}
