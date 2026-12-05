@@ -46,7 +46,7 @@ These requirements are research design criteria, not an experimental protocol. N
 
 ## Provenance and review
 
-Primary articles and records were verified on 2026-12-02. Bouma et al. PMID 11278977 was reassessed from the publisher-hosted full text on 2026-12-05; values are transcribed from the article, not recalculated. PMID 15095409 remains abstract-level in this assessment. Numerical values are not recalculated.
+Primary articles and records were verified on 2026-12-02. Bouma et al. PMID 11278977 was reassessed on 2026-12-05 from publisher-indexed full-text passages; the article page returned an internal error and its direct PDF endpoint returned HTTP 403. Values are transcribed, not recalculated. PMID 15095409 remains abstract-level in this assessment.
 
 Registry entries S83–S87 and E49–E53 catalogue the mouse studies and findings. Existing source S27 was corrected: PMID 26713685 describes in-vitro fibroblast repair assays, not an in-vivo wound study. E22 was narrowed accordingly.
 
