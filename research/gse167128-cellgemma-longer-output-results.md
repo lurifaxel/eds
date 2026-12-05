@@ -29,18 +29,18 @@ Per-condition ridge delta RMSE (50 → 80 tokens) was 0.306049 → 0.306576 for 
 
 ### Token coverage and completeness
 
-| Condition | Valid signed genes, 50 → 80 | Unknown signed tokens, 50 → 80 | Direction agreement, 50 → 80 |
+| Condition | Unique valid signed genes, 50 → 80 | Unknown signed tokens, 50 → 80 | Direction agreement, 50 → 80 |
 |---|---:|---:|---:|
 | RNAtagTest4/d13 | 25 → 40 | 0 → 0 | 56.0% → 50.0% |
-| RNAtagTest5/d37 | 24 → 37 | 1 → 3 | 56.5% → 58.3% |
+| RNAtagTest5/d37 | 23 → 36 | 1 → 3 | 56.5% → 58.3% |
 | RNAtagTest6/pair_10 | 23 → 33 | 2 → 7 | 65.2% → 66.7% |
-| **Total** | **72 → 110** | **3 → 10** | **59.2% → 57.8% weighted** |
+| **Total** | **71 → 109** | **3 → 10** | **59.2% → 57.8% weighted** |
 
-Both caps produced zero malformed signed tokens and one duplicate token overall. The longer cap returned 38 more valid signed genes (53% increase), alongside seven more unknown signed tokens. Direction agreement over genes with nonzero observed deltas was similar and slightly lower when weighted across generated genes. Every output was truncated at its cap; therefore COL5A1 and COL5A2 remain `unknown_due_to_truncation` in every condition for both caps. Their decoder fallback values are not interpreted as observed zero change.
+Both caps produced zero malformed signed tokens and one duplicate token overall. The longer cap returned 38 more unique valid signed genes (53.5% increase), alongside seven more unknown signed tokens. The raw valid-token occurrence counts were 72 and 110; each arm included one duplicate token, which is counted once in unique-gene coverage. Direction agreement over genes with nonzero observed deltas was similar and slightly lower when weighted across generated genes. Every output was truncated at its cap; therefore COL5A1 and COL5A2 remain `unknown_due_to_truncation` in every condition for both caps. Their decoder fallback values are not interpreted as observed zero change.
 
 ## Verdict
 
-**Coverage improved without better accuracy.** The 80-token cap increased the number of valid signed genes by about 53%, but prediction error and correlation did not improve. This is a descriptive result from three reused test conditions, without statistical inference. All generations were truncated, collagen V response remains unknown, chemical pretraining overlap is unknown, and an RNA prediction is not evidence of functional collagen V, matrix repair, therapeutic efficacy or patient benefit.
+**Coverage improved without better accuracy.** The 80-token cap increased the number of unique valid signed genes by about 53.5%, but prediction error and correlation did not improve. This is a descriptive result from three reused test conditions, without statistical inference. All generations were truncated, collagen V response remains unknown, chemical pretraining overlap is unknown, and an RNA prediction is not evidence of functional collagen V, matrix repair, therapeutic efficacy or patient benefit.
 
 ## Artifacts
 

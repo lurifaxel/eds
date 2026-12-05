@@ -23,7 +23,6 @@
       "generation_seconds": 7.386886041029356,
       "mps_driver_allocated_bytes": 13678657536,
       "peak_process_rss_bytes": 8736735232,
-      "valid_signed_tokens": 25,
       "unknown_signed_tokens": [],
       "malformed_signed_tokens": [],
       "duplicate_tokens": [],
@@ -86,7 +85,9 @@
           "COL5A1": -0.08270120620727539,
           "COL5A2": -0.05500650405883789
         }
-      }
+      },
+      "valid_signed_token_occurrences": 25,
+      "unique_valid_signed_genes": 25
     },
     {
       "run": "RNAtagTest5",
@@ -96,7 +97,6 @@
       "generation_seconds": 7.329214249970391,
       "mps_driver_allocated_bytes": 13640433664,
       "peak_process_rss_bytes": 7639678976,
-      "valid_signed_tokens": 24,
       "unknown_signed_tokens": [
         "+MTSS2"
       ],
@@ -163,7 +163,9 @@
           "COL5A1": -0.08270120620727539,
           "COL5A2": -0.05500650405883789
         }
-      }
+      },
+      "valid_signed_token_occurrences": 24,
+      "unique_valid_signed_genes": 23
     },
     {
       "run": "RNAtagTest6",
@@ -173,7 +175,6 @@
       "generation_seconds": 7.181869207997806,
       "mps_driver_allocated_bytes": 13694648320,
       "peak_process_rss_bytes": 7879294976,
-      "valid_signed_tokens": 23,
       "unknown_signed_tokens": [
         "+MRTFA",
         "-NIBAN1"
@@ -239,7 +240,9 @@
           "COL5A1": -0.08270120620727539,
           "COL5A2": -0.05500650405883789
         }
-      }
+      },
+      "valid_signed_token_occurrences": 23,
+      "unique_valid_signed_genes": 23
     }
   ],
   "summary": {
