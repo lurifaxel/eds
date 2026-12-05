@@ -1,0 +1,40 @@
+{
+  "status": "runner_api_error_before_decoder_step",
+  "attempt": 2,
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "software": {
+    "python": "3.13.15",
+    "mlx": "0.32.5",
+    "mlx_lm": "0.32.3.dev26+g3c5fda5c2",
+    "mlx_lm_source_commit": "3c5fda5c25b7a0822fbd5db7d4b9223a6f9a18ca",
+    "transformers": "5.26.0"
+  },
+  "model_load_completed": true,
+  "load_seconds": 3.6633119999896735,
+  "decoder_step_completed": false,
+  "failure": "TypeError(\"generate_step() got an unexpected keyword argument 'verbose'\")",
+  "failure_stage": "runner call; unsupported verbose kwarg rejected before generate_step",
+  "resource_samples": [
+    {
+      "utc": "2026-12-05T00:32:12Z",
+      "free_percent": 86,
+      "swap": "vm.swapusage: total = 4096.00M  used = 3263.00M  free = 833.00M  (encrypted)",
+      "max_rss_raw": 97828864
+    },
+    {
+      "utc": "2026-12-05T00:32:14Z",
+      "free_percent": 60,
+      "swap": "vm.swapusage: total = 4096.00M  used = 3255.00M  free = 841.00M  (encrypted)",
+      "max_rss_raw": 9261400064
+    },
+    {
+      "utc": "2026-12-05T00:32:16Z",
+      "free_percent": 34,
+      "swap": "vm.swapusage: total = 5120.00M  used = 3893.75M  free = 1226.25M  (encrypted)",
+      "max_rss_raw": 9261400064
+    }
+  ],
+  "resource_interpretation": "System-free memory stayed above 25% (minimum sampled 34%); no threshold stop. Peak max RSS from ru_maxrss was 9261400064 bytes (~8.62 GiB).",
+  "retry_plan": "Minimal corrected call with only max_tokens=1 and sampler=greedy_sampler; 25% free-memory and 180-second caps."
+}
