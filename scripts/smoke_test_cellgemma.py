@@ -3,8 +3,13 @@
 
 import argparse
 import json
+import os
 import platform
+import re
 import resource
+import signal
+import subprocess
+import threading
 import time
 from pathlib import Path
 
@@ -13,7 +18,7 @@ import safetensors.torch
 import torch
 from huggingface_hub import hf_hub_download, snapshot_download
 from torch import nn
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, MetalConfig
 
 
 MODEL_ID = "google/cellgemma-e4b"
@@ -74,27 +79,70 @@ def parse_response(text, gene_to_index):
     return signed, up, down
 
 
+def system_memory_snapshot():
+    pressure = subprocess.run(["memory_pressure"], capture_output=True, text=True, timeout=5)
+    match = re.search(r"System-wide memory free percentage: (\d+)%", pressure.stdout)
+    swap = subprocess.run(["sysctl", "vm.swapusage"], capture_output=True, text=True, timeout=5)
+    return {
+        "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "system_memory_free_percent": int(match.group(1)) if match else None,
+        "swap_usage": swap.stdout.strip(),
+    }
+
+
 def main():
     total_start = time.perf_counter()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache/huggingface/hub")
     parser.add_argument("--output", type=Path, default=Path("research/cellgemma-smoke-result.json"))
     parser.add_argument("--max-new-tokens", type=int, default=50)
+    parser.add_argument("--quantization", choices=("bnb4", "metal2"), default="bnb4")
+    parser.add_argument("--max-wall-seconds", type=float, default=900.0)
     args = parser.parse_args()
     if not 1 <= args.max_new_tokens <= MAX_NEW_TOKENS:
         parser.error(f"The smoke run is capped at {MAX_NEW_TOKENS} generated tokens.")
     if not torch.backends.mps.is_available():
         raise RuntimeError("Apple MPS is unavailable; this run requires MPS.")
 
+    initial_memory = system_memory_snapshot()
+    if initial_memory["system_memory_free_percent"] is not None and initial_memory["system_memory_free_percent"] < 20:
+        raise MemoryError("Initial system-wide free memory was below the 20% stop threshold")
+    memory_samples = [initial_memory]
+    monitor_stop = threading.Event()
+    progress_path = args.output.with_suffix(args.output.suffix + ".progress.json")
+    progress_path.parent.mkdir(parents=True, exist_ok=True)
+    progress_path.write_text(json.dumps({"memory_samples": memory_samples}, indent=2) + "\n", encoding="utf-8")
+
+    def monitor_memory():
+        while not monitor_stop.wait(2.0):
+            try:
+                sample = system_memory_snapshot()
+            except Exception as error:
+                sample = {"utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sampling_error": repr(error)}
+            memory_samples.append(sample)
+            progress_path.parent.mkdir(parents=True, exist_ok=True)
+            progress_path.write_text(json.dumps({"memory_samples": memory_samples}, indent=2) + "\n", encoding="utf-8")
+            free_percent = sample.get("system_memory_free_percent")
+            if free_percent is not None and free_percent < 20:
+                os.kill(os.getpid(), signal.SIGINT)
+                return
+
+    monitor_thread = threading.Thread(target=monitor_memory, name="system-memory-monitor", daemon=True)
+    monitor_thread.start()
     cache_dir = str(args.cache_dir.expanduser())
     model_dir = snapshot_download(
         MODEL_ID, revision=MODEL_REVISION, cache_dir=cache_dir,
         local_files_only=True,
     )
     tokenizer = AutoTokenizer.from_pretrained(model_dir, local_files_only=True)
-    quantization = BitsAndBytesConfig(
-        load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
-    )
+    if args.quantization == "bnb4":
+        quantization = BitsAndBytesConfig(
+            load_in_4bit=True, bnb_4bit_compute_dtype=torch.bfloat16,
+        )
+        quantization_name = "bitsandbytes 4-bit, bfloat16 compute"
+    else:
+        quantization = MetalConfig(bits=2, group_size=64)
+        quantization_name = "Transformers Metal affine 2-bit, group size 64, bfloat16 compute"
     load_start = time.perf_counter()
     model = AutoModelForCausalLM.from_pretrained(
         model_dir, device_map={"": "mps"}, dtype=torch.bfloat16,
@@ -104,6 +152,8 @@ def main():
     mps_after_load = int(torch.mps.driver_allocated_memory())
     if mps_after_load > MAX_MPS_BYTES:
         raise MemoryError(f"Model load exceeded 14 GiB MPS allocation ({mps_after_load} bytes)")
+    if time.perf_counter() - total_start > args.max_wall_seconds:
+        raise TimeoutError(f"Model load exceeded {args.max_wall_seconds:.0f}-second wall limit")
 
     controls = load_json(MODEL_ID, MODEL_REVISION, "controls_sample.json", cache_dir)
     mean_deltas = load_json(
@@ -148,12 +198,25 @@ def main():
             eos_token_id=[tokenizer.eos_token_id, eos_turn_id],
         )
     generation_seconds = time.perf_counter() - generation_start
+    generation_mps_bytes = int(torch.mps.driver_allocated_memory())
+    if generation_mps_bytes > MAX_MPS_BYTES:
+        raise MemoryError(f"Generation exceeded 14 GiB MPS allocation ({generation_mps_bytes} bytes)")
+    if time.perf_counter() - total_start > args.max_wall_seconds:
+        raise TimeoutError(f"Run exceeded {args.max_wall_seconds:.0f}-second wall limit")
     generated_ids = outputs[0, inputs["input_ids"].shape[1]:]
     response = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
     truncated = (
         len(generated_ids) >= args.max_new_tokens
         and int(generated_ids[-1]) not in {tokenizer.eos_token_id, eos_turn_id}
     )
+    monitor_stop.set()
+    monitor_thread.join(timeout=3)
+    final_memory = system_memory_snapshot()
+    memory_samples.append(final_memory)
+    if final_memory["system_memory_free_percent"] is not None and final_memory["system_memory_free_percent"] < 20:
+        raise MemoryError("Final system-wide free memory was below the 20% stop threshold")
+    if any(item.get("system_memory_free_percent") is not None and item["system_memory_free_percent"] < 20 for item in memory_samples):
+        raise MemoryError("System-wide free memory crossed the 20% stop threshold during inference")
 
     gene_to_index = {gene: index for index, gene in enumerate(genes)}
     signed, up, down = parse_response(response, gene_to_index)
@@ -191,10 +254,15 @@ def main():
         "python": platform.python_version(),
         "torch": torch.__version__,
         "transformers": __import__("transformers").__version__,
-        "bitsandbytes": __import__("bitsandbytes").__version__,
+        "bitsandbytes": __import__("bitsandbytes").__version__ if args.quantization == "bnb4" else None,
+        "kernels": __import__("kernels").__version__ if args.quantization == "metal2" else None,
         "device": str(model.device),
         "device_map": "explicit MPS placement",
-        "quantization": "bitsandbytes 4-bit, bfloat16 compute",
+        "quantization": quantization_name,
+        "metal_config": {"bits": 2, "group_size": 64} if args.quantization == "metal2" else None,
+        "max_wall_seconds": args.max_wall_seconds,
+        "model_load_mps_driver_allocated_bytes": mps_after_load,
+        "mps_driver_allocated_after_generation_bytes": generation_mps_bytes,
         "example": "Tahoe Panobinostat, 0.5 uM, official quickstart",
         "max_new_tokens": args.max_new_tokens,
         "prompt_tokens": int(inputs["input_ids"].shape[1]),
@@ -206,6 +274,8 @@ def main():
         "generation_seconds": generation_seconds,
         "model_load_seconds": load_seconds,
         "total_seconds": time.perf_counter() - total_start,
+        "memory_sample_interval_seconds": 2.0,
+        "system_memory_samples": memory_samples,
         "signed_tokens": signed,
         "valid_tahoe_gene_tokens": len(up) + len(down),
         "invalid_signed_tokens": [
@@ -233,9 +303,8 @@ def main():
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    progress_path.unlink(missing_ok=True)
     print(json.dumps(result, indent=2))
-    if mps_after_generation > MAX_MPS_BYTES:
-        raise MemoryError(f"Generation exceeded 14 GiB MPS allocation ({mps_after_generation} bytes)")
 
 
 if __name__ == "__main__":

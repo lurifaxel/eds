@@ -455,3 +455,41 @@
 - **Limitations:** No effect direction or null result was estimated. This no-go is not evidence that II559 has no COL5A1 or COL5A2 response.
 - **Review and priority:** Independent critical review confirmed the sample mapping and RSEM limitation; it found no material error. No track score or intervention priority changed. No human-access request was made.
 - **Next action:** Close issue #103 as a documented data-feasibility result. Reassess only if compatible transcript-level quantification becomes available or the resource becomes decision-critical.
+
+
+## D048: Measure a bounded Metal 2-bit CellGemma path, 2026-12-05
+
+- **Decision:** Continue the open P1 hardware task #84 with one prespecified 2-bit Metal MPS feasibility run on the 24 GB M5. Do not attempt full BF16 or 8-bit on this machine under the current 14 GiB MPS budget.
+- **Evidence:** Existing M5 4-bit CellGemma generation reached 13.62 GB post-generation MPS allocation and system free memory fell to 22% during loading. Official Transformers documentation exposes a Metal affine 2-bit path on Apple Silicon; official CellGemma docs caution that 4-bit accuracy has not been formally benchmarked.
+- **Rationale:** A bounded low-bit check can resolve whether a documented path is practically compatible and may reduce pressure. It does not answer model accuracy. The test stops at 14 GiB MPS, 20% system-free memory, or 180 seconds. The first low-bit attempt loaded the model but failed on first forward because Transformers 5.25.1 requested Metal kernel v1, which has no Torch 2.15 build; kernel v2 did have one. Memory free reached 21% and swap reached 6374 MiB (about 6.23 GiB), then recovered after exit. No token output or quality result was obtained.
+- **Alternatives and dependencies:** Deferring #84 and pursuing #74 regulatory variation has higher direct biological relevance but does not use the newly verified RAM capacity. The 2-bit result must not alter candidate ranking or track scores. #74 remains in the queue.
+- **Review:** No scientific hypothesis or treatment conclusion is being advanced. Independent review will be proportional to any material result; no qualified human review is implied.
+- **Next review:** After a Transformers or Metal-kernel release provides a compatible Torch 2.15 path, or after an independently verified local runtime is prespecified.
+
+
+## D049: Pursue a bounded MLX-LM compatibility check for CellGemma, 2026-12-05
+
+- **Decision:** After the Transformers Metal kernel-version mismatch, pursue a bounded MLX-LM loader/tokenizer compatibility check before considering conversion or generation.
+- **Evidence:** Current upstream MLX-LM contains a `gemma4_text` implementation with per-layer input and shared-KV handling that aligns with the pinned CellGemma config and weight names. The local snapshot contains the standard `tokenizer.json`; the current quickstart uses explicit Gemma turn tokens.
+- **Rationale:** This is a credible local alternative that could help assess the 24 GB machine's bounded inference capacity. A source-level architecture match does not establish exact weight loading, tokenizer equivalence, output compatibility, memory fit, or useful runtime.
+- **Limitations at decision time:** MLX had not yet been installed or run. Subsequent execution is recorded in D050; the prior Metal attempt reached 21% system-free memory and about 6.23 GiB swap.
+- **Next action:** Completed the pinned tokenizer/load/one-step check. Exact prompt IDs matched, but a decoder step crossed the 25% free-memory stop with both default and 512-token prefill chunks. Do not retry under the same 24 GB resource conditions; reassess only if hardware, memory availability, or a separately justified lower-memory checkpoint path changes.
+
+
+## D050: Stop the MLX CellGemma one-step path at the memory floor, 2026-12-05
+
+- **Decision:** Preserve the MLX-LM check as a bounded resource no-go under the current 24 GB M5 conditions. Do not retry with smaller prefill chunks or lower the 25% free-memory threshold.
+- **Evidence:** MLX-LM loaded the local checkpoint; the MLX and frozen Hugging Face tokenizers matched all 4,128 prompt IDs and inspected special-token IDs. One-step prefill reached 19% free at the default 2,048-token chunk and 21% with a 512-token chunk. Processes exited; free memory recovered to 85%.
+- **Rationale:** The threshold stop occurred before a generated token. The check did not establish decoder-output compatibility or prediction utility; repeated lower-chunk attempts did not remain within the agreed memory margin.
+- **Limitations:** No token was produced; no throughput, validity, accuracy, or biological inference is available. Model load plus prompt prefill may be responsible; the samples do not isolate the precise allocation source.
+- **Next action:** Keep measured 4-bit MPS as the only completed M5 inference configuration. Reassess MLX only if a validated lower-memory load/quantized checkpoint path or materially more available unified memory can be evaluated without violating the same safety margin.
+
+
+## D051: Retain the M5 4-bit/BF16 50-token path as the bounded local recommendation, 2026-12-05
+
+- **Decision:** For local CellGemma execution on the 24 GB M5, retain the pinned explicit-MPS, 4-bit/BF16, 50-token configuration with active memory/swap and wall-time stops. Close #84 as a bounded hardware/runtime assessment; do not infer task accuracy.
+- **Evidence:** The original M5 quickstart completed in 22.22 s. Two repeats completed in 14.25 and 15.14 s with identical response text and 25 valid signed Tahoe genes. The corrected repeat captured a 25% minimum system-free-memory sample, 9.80 GB post-load MPS allocation, 13.62 GB post-generation MPS allocation, and 8.19 GB peak process RSS. The original run reached 22% free memory. Metal 2-bit failed on a kernel-version mismatch; MLX one-step prefill crossed the 25% stop even with 512-token chunking.
+- **Rationale:** The 4-bit path is the only completed full M5 inference configuration within issue #84's original 20%/14 GiB/180 s limits. Shorter repeated runtimes are observations from uncontrolled conditions, not evidence that cache warmth or a software change caused the difference.
+- **Limitations:** The example has no independent accuracy benchmark; the output did not include gene-specific COL5A1/COL5A2 residual tokens. Full BF16, released compatible Metal alternatives, controlled warm-start timing, and separate prefill throughput remain unmeasured. No treatment or cEDS conclusion follows.
+- **Review:** Runtime-only conclusion; no independent scientific review was required. The bounded result is not specialist-validated and supports no efficacy claim.
+- **Next action:** Close #84. Reassess local quantization only if Transformers ships a Torch-compatible Metal kernel or a demonstrably lower-memory MLX checkpoint path becomes available. Do not retry under current MLX memory conditions.
