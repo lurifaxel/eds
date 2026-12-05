@@ -472,7 +472,7 @@
 - **Decision:** After the Transformers Metal kernel-version mismatch, pursue a bounded MLX-LM loader/tokenizer compatibility check before considering conversion or generation.
 - **Evidence:** Current upstream MLX-LM contains a `gemma4_text` implementation with per-layer input and shared-KV handling that aligns with the pinned CellGemma config and weight names. The local snapshot contains the standard `tokenizer.json`; the current quickstart uses explicit Gemma turn tokens.
 - **Rationale:** This is a credible local alternative that could help assess the 24 GB machine's bounded inference capacity. A source-level architecture match does not establish exact weight loading, tokenizer equivalence, output compatibility, memory fit, or useful runtime.
-- **Limitations:** No MLX package was installed, no model was loaded or converted, and no generation or prediction evaluation was performed. The prior 2-bit Metal attempt reached 21% system-free memory and about 6.23 GiB swap; full-precision MLX loading/conversion must not be assumed safe.
+- **Limitations at decision time:** MLX had not yet been installed or run. Subsequent execution is recorded in D050; the prior Metal attempt reached 21% system-free memory and about 6.23 GiB swap.
 - **Next action:** Completed the pinned tokenizer/load/one-step check. Exact prompt IDs matched, but a decoder step crossed the 25% free-memory stop with both default and 512-token prefill chunks. Do not retry under the same 24 GB resource conditions; reassess only if hardware, memory availability, or a separately justified lower-memory checkpoint path changes.
 
 
@@ -483,3 +483,13 @@
 - **Rationale:** The threshold stop occurred before a generated token. The check did not establish decoder-output compatibility or prediction utility; repeated lower-chunk attempts did not remain within the agreed memory margin.
 - **Limitations:** No token was produced; no throughput, validity, accuracy, or biological inference is available. Model load plus prompt prefill may be responsible; the samples do not isolate the precise allocation source.
 - **Next action:** Keep measured 4-bit MPS as the only completed M5 inference configuration. Reassess MLX only if a validated lower-memory load/quantized checkpoint path or materially more available unified memory can be evaluated without violating the same safety margin.
+
+
+## D051: Retain the M5 4-bit/BF16 50-token path as the bounded local recommendation, 2026-12-05
+
+- **Decision:** For local CellGemma execution on the 24 GB M5, retain the pinned explicit-MPS, 4-bit/BF16, 50-token configuration with active memory/swap and wall-time stops. Close #84 as a bounded hardware/runtime assessment; do not infer task accuracy.
+- **Evidence:** The original M5 quickstart completed in 22.22 s. Two repeats completed in 14.25 and 15.14 s with identical response text and 25 valid signed Tahoe genes. The corrected repeat captured a 25% minimum system-free-memory sample, 9.80 GB post-load MPS allocation, 13.62 GB post-generation MPS allocation, and 8.19 GB peak process RSS. The original run reached 22% free memory. Metal 2-bit failed on a kernel-version mismatch; MLX one-step prefill crossed the 25% stop even with 512-token chunking.
+- **Rationale:** The 4-bit path is the only completed full M5 inference configuration within issue #84's original 20%/14 GiB/180 s limits. Shorter repeated runtimes are observations from uncontrolled conditions, not evidence that cache warmth or a software change caused the difference.
+- **Limitations:** The example has no independent accuracy benchmark; the output did not include gene-specific COL5A1/COL5A2 residual tokens. Full BF16, released compatible Metal alternatives, controlled warm-start timing, and separate prefill throughput remain unmeasured. No treatment or cEDS conclusion follows.
+- **Review:** Runtime-only conclusion; no independent scientific review was required. The bounded result is not specialist-validated and supports no efficacy claim.
+- **Next action:** Close #84. Reassess local quantization only if Transformers ships a Torch-compatible Metal kernel or a demonstrably lower-memory MLX checkpoint path becomes available. Do not retry under current MLX memory conditions.

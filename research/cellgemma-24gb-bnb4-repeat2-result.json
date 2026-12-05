@@ -1,0 +1,122 @@
+{
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "model_path": "/Users/hobby/.cache/eds-cellgemma-hf/hub/models--google--cellgemma-e4b/snapshots/6212145e0131d3744171739ea5232afc6aaa7c76",
+  "python": "3.14.5",
+  "torch": "2.15.0",
+  "transformers": "5.25.1",
+  "bitsandbytes": "0.50.2",
+  "kernels": null,
+  "device": "mps:0",
+  "device_map": "explicit MPS placement",
+  "quantization": "bitsandbytes 4-bit, bfloat16 compute",
+  "metal_config": null,
+  "max_wall_seconds": 180.0,
+  "model_load_mps_driver_allocated_bytes": 9797828608,
+  "mps_driver_allocated_after_generation_bytes": 13624590336,
+  "example": "Tahoe Panobinostat, 0.5 uM, official quickstart",
+  "max_new_tokens": 50,
+  "prompt_tokens": 4128,
+  "generated_tokens": 50,
+  "generation_seconds": 6.999015292036347,
+  "model_load_seconds": 7.066111833031755,
+  "total_seconds": 15.13627662503859,
+  "memory_sample_interval_seconds": 2.0,
+  "system_memory_samples": [
+    {
+      "utc": "2026-12-05T00:39:53Z",
+      "system_memory_free_percent": 84,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:39:55Z",
+      "system_memory_free_percent": 83,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:39:58Z",
+      "system_memory_free_percent": 54,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:00Z",
+      "system_memory_free_percent": 41,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:02Z",
+      "system_memory_free_percent": 40,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:04Z",
+      "system_memory_free_percent": 55,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3509.75M  free = 1610.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:06Z",
+      "system_memory_free_percent": 25,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3501.75M  free = 1618.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:08Z",
+      "system_memory_free_percent": 30,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3501.75M  free = 1618.25M  (encrypted)"
+    },
+    {
+      "utc": "2026-12-05T00:40:08Z",
+      "system_memory_free_percent": 30,
+      "swap_usage": "vm.swapusage: total = 5120.00M  used = 3501.75M  free = 1618.25M  (encrypted)"
+    }
+  ],
+  "signed_tokens": [
+    "+HSP90B1",
+    "-MDM2",
+    "+HSPA5",
+    "-SMAD3",
+    "+PDIA4",
+    "-CA12",
+    "+CALR",
+    "-PTPRJ",
+    "+H1-0",
+    "-FNDC3B",
+    "+ARL6IP1",
+    "-NDRG1",
+    "+H3-3B",
+    "-GRB10",
+    "+CALM1",
+    "-SOD2",
+    "+CALM2",
+    "-SPTBN1",
+    "+JPT1",
+    "-KANSL1",
+    "+NOLC1",
+    "-PDE4D",
+    "+DHRS2",
+    "-GBE1",
+    "+MKI67"
+  ],
+  "valid_tahoe_gene_tokens": 25,
+  "invalid_signed_tokens": [],
+  "collagen_v": {
+    "COL5A1": {
+      "mean_global_baseline_delta_log1p_normalized_expression": -0.013901060447096825,
+      "signed_residual_token_in_50_token_output": false,
+      "reconstructed_expression_delta_from_control": -0.013901062309741974,
+      "interpretation": "baseline only; no gene-specific residual token in this truncated output"
+    },
+    "COL5A2": {
+      "mean_global_baseline_delta_log1p_normalized_expression": -0.01084840577095747,
+      "signed_residual_token_in_50_token_output": false,
+      "reconstructed_expression_delta_from_control": -0.010848406702280045,
+      "interpretation": "baseline only; no gene-specific residual token in this truncated output"
+    }
+  },
+  "expression_delta_scale": "decoder output minus input on the model's normalized log1p expression scale; not conventional log2 fold change",
+  "predicted_expression_nonnegative": true,
+  "memory": {
+    "peak_process_rss_bytes": 8187461632,
+    "mps_driver_allocated_after_generation_bytes": 13624590336
+  },
+  "response": "+HSP90B1 -MDM2 +HSPA5 -SMAD3 +PDIA4 -CA12 +CALR -PTPRJ +H1-0 -FNDC3B +ARL6IP1 -NDRG1 +H3-3B -GRB10 +CALM1 -SOD2 +CALM2 -SPTBN1 +JPT1 -KANSL1 +NOLC1 -PDE4D +DHRS2 -GBE1 +MKI67"
+}

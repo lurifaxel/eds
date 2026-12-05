@@ -1,6 +1,6 @@
 # CellGemma M5 4-bit repeat-run resource check
 
-**Status:** First repeat completed; one corrected repeat is needed to persist memory samples.
+**Status:** Complete; the corrected repeat retained memory samples.
 
 **Date:** 2026-12-05
 
@@ -23,3 +23,8 @@ This can add directly comparable resource and load-time observations to the prac
 ## First repeat and record correction
 
 The first repeat completed in 14.254 s with 6.405 s load and 6.816 s generation, 50 generated tokens and 25 valid signed genes. Its response exactly matched the original seed-0 M5 run. Load-time MPS allocation was 9,797,828,608 bytes, post-generation allocation 13,624,590,336 bytes, and reported peak RSS 8,499,707,904 bytes. The sample sidecar was deleted on successful exit before its 2-second system-memory/swap samples were included in the output JSON. A one-line runner correction now embeds those samples and the interval in the result. One final repeat will recover the missing memory trace; it will remain a separate uncontrolled repeat, not a warm-start experiment.
+
+
+## Final repeat result
+
+The corrected repeat completed successfully: 50 generated tokens, 25 valid signed Tahoe genes, and no invalid signed tokens. Its complete decoded response and signed-token list matched the original seed-0 M5 50-token output. Load was 7.066 s, generation 6.999 s, and total 15.136 s. MPS driver allocation was 9,797,828,608 bytes after loading and 13,624,590,336 bytes after generation; peak process RSS was 8,187,461,632 bytes. Nine two-second samples were retained in the result JSON; free memory ranged from 84% to 25%, and sampled swap peaked at 3509.75 MiB. The process completed within 180 seconds and did not hit the 20% stop. This is a repeat observation only: the faster run relative to the original is not attributable to controlled page-cache warmth or hardware change. The 25-token run was not repeated, and no task-accuracy result follows.
