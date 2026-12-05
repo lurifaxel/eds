@@ -275,9 +275,17 @@ The [bounded analysis](research/gse167128-token-information-loss.md) separates D
 
 The pricing-only assessment is documented in [the dated report](research/modal-cost-assessment.md). Current Modal list prices and official runtime, budget, regional, and preemption documentation were checked on 2026-12-04. No cloud account, credentials, data upload, job, payment method, or deployment was used.
 
-The report separates CPU-only decoder fitting from large-model inference and gives low/base/high runtime and cost sensitivities. These are assumptions, not cloud measurements. The local decoder fit took 4.079 seconds wall time and 2.586 CPU seconds. The 16 GB M1 Pro CellGemma smoke took 101 seconds for 50 tokens and reached 13.08 GB MPS allocation. The second Mac's specifications and access remain unverified under #84.
+The report separates CPU-only decoder fitting from large-model inference and gives low/base/high runtime and cost sensitivities. These are assumptions, not cloud measurements. The local decoder fit took 4.079 seconds wall time and 2.586 CPU seconds. The 16 GB M1 Pro CellGemma smoke took 101 seconds for 50 tokens and reached 13.08 GB MPS allocation. Issue #84 subsequently verified a 24 GB M5 Mac and a faster bounded MPS run; see the linked benchmark branch below.
 
 No cloud pilot is scientifically justified now. A conditional 16-minute L4 smoke is estimated at $0.24 nominal compute, with proposed $1 workspace usage and spend limits. GSE167128 reuse terms, an independent held-out CellGemma benchmark, and model compatibility remain unresolved. Do not upload data or run cloud work without explicit approval. Recheck prices and budget controls before any future authorization. Issue #85 closed after the assessment merged. The conditional envelope is documentation only; it authorizes no compute.
+
+## 24 GB Mac CellGemma benchmark: issue #84
+
+The M5 completed the pinned 50-token Tahoe smoke in 22.22 seconds total (11.07 seconds generating), 9.13x faster generation than the M1 Pro reference, with 13.62 GB post-generation MPS allocation. A 25-token diagnostic ended mid-gene. The 80-token Tahoe preflight took 16.32 seconds total, produced 40 valid signed genes, and used 13.63 GB post-generation MPS allocation under the 14 GiB cap. The 24 GB M5 is now the recommended fallback for bounded longer local inference, using explicit MPS placement, 4-bit weights and BF16 compute with active memory/swap monitoring. Full BF16 and other runtimes remain untested. The full model snapshot and raw results remain external/untracked except for the recorded artifacts. See the [benchmark checkpoint](https://github.com/lurifaxel/eds/tree/research/issue-84-cellgemma-24gb), [report](https://github.com/lurifaxel/eds/blob/research/issue-84-cellgemma-24gb/research/cellgemma-24gb-benchmark.md), and [80-token preflight output](research/cellgemma-24gb-smoke-80token-result.json).
+
+## Longer-output pilot: issue #95
+
+The safe local configuration dependency is met. The [protocol](research/gse167128-cellgemma-longer-output-protocol.md) froze an 80-token arm and matched-device 50-token M5 control before inference. A first cumulative 50-token attempt exceeded the 14 GiB MPS limit; its outputs are preserved and were not scored. Under an amended per-condition fresh-process plan, all three cases passed at both caps (peak MPS 13.69 GB at 50 tokens, 13.70 GB at 80). The [exploratory comparison](research/gse167128-cellgemma-longer-output-results.md) found 71 versus 109 unique valid signed genes, with no improvement in RMSE or correlation at the longer cap. All six responses truncated, so COL5A1/COL5A2 remain unknown. No statistical or therapeutic claim is supported.
 
 ## Current operational queue
 

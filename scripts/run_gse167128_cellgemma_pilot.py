@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import hashlib
 import json
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL_ID = "google/cellgemma-e4b"
 MODEL_REVISION = "6212145e0131d3744171739ea5232afc6aaa7c76"
 MAX_NEW_TOKENS = 50
+MAX_ALLOWED_NEW_TOKENS = 128
 SEED = 0
 TEMPERATURE = 0.7
 MAX_WALL_SECONDS = 900
@@ -35,6 +37,7 @@ DECODER = ROOT / "research/gse167128-results/decoder/gse167128_statistical_decod
 DECODER_METADATA = DECODER.with_suffix(".json")
 COMPOUNDS = ROOT / "research/gse167128-cellgemma-pilot-compounds.json"
 OUTPUT_DIR = ROOT / "research/gse167128-results/cellgemma-pilot"
+PROTOCOL_PATH = ROOT / "research/gse167128-cellgemma-pilot-protocol.md"
 PREDECLARED = {
     ("RNAtagTest4", "d13"),
     ("RNAtagTest5", "d37"),
@@ -137,9 +140,9 @@ def _write_npz_atomic(path: Path, **arrays) -> None:
     os.replace(temporary, path)
 
 
-def _case_paths(run: str, condition: str) -> tuple[Path, Path]:
+def _case_paths(run: str, condition: str, output_dir: Path = OUTPUT_DIR) -> tuple[Path, Path]:
     safe = f"{run}_{condition}"
-    return OUTPUT_DIR / f"{safe}.json", OUTPUT_DIR / f"{safe}.npz"
+    return output_dir / f"{safe}.json", output_dir / f"{safe}.npz"
 
 
 def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
@@ -148,7 +151,21 @@ def _correlation(left: np.ndarray, right: np.ndarray) -> float | None:
     return float(np.corrcoef(left, right)[0, 1])
 
 
-def run() -> dict:
+def run(
+    max_new_tokens: int = MAX_NEW_TOKENS,
+    output_dir: Path = OUTPUT_DIR,
+    protocol_path: Path = PROTOCOL_PATH,
+    generate_only: bool = False,
+    max_wall_seconds: float = MAX_WALL_SECONDS,
+    case_filter: str | None = None,
+) -> dict:
+    if not 1 <= max_new_tokens <= MAX_ALLOWED_NEW_TOKENS:
+        raise ValueError(f"max_new_tokens must be between 1 and {MAX_ALLOWED_NEW_TOKENS}")
+    output_dir = Path(output_dir)
+    if not output_dir.is_absolute():
+        output_dir = ROOT / output_dir
+    protocol_path = Path(protocol_path)
+    output_dir.mkdir(parents=True, exist_ok=True)
     runtime_start = time.perf_counter()
     cpu_start = time.process_time()
     import torch
@@ -175,6 +192,10 @@ def run() -> dict:
         genes = data["genes"].tolist()
         runs, names, splits = data["condition_runs"].tolist(), data["condition_names"].tolist(), data["condition_splits"].tolist()
         selected = select_predeclared_conditions(runs, names, splits)
+        if case_filter is not None:
+            selected = [case for case in selected if f"{case[0]}/{case[1]}" == case_filter]
+            if len(selected) != 1:
+                raise ValueError(f"Case filter must select exactly one predeclared case: {case_filter}")
         model_gene_set = set(model_genes)
         common = [gene for gene in genes if gene in model_gene_set and gene in model_mean_delta]
         if len(common) != 17403:
@@ -206,7 +227,7 @@ def run() -> dict:
         "preprocessing_metadata_sha256": sha256_file(PREPROCESSING_METADATA),
         "preprocessing_code_sha256": sha256_file(ROOT / "scripts/prepare_gse167128_decoder.py"),
         "decoder_metadata_sha256": sha256_file(DECODER_METADATA),
-        "protocol_sha256": sha256_file(ROOT / "research/gse167128-cellgemma-pilot-protocol.md"),
+        "protocol_sha256": sha256_file(protocol_path),
     }
     instruction = (
         "Examine how the baseline expression profile in 'Source:' responds transcriptionally under the stated perturbation and experimental conditions. "
@@ -237,7 +258,7 @@ def run() -> dict:
     package_info = None
     cases = []
     for run_name, condition in selected:
-        case_json, case_npz = _case_paths(run_name, condition)
+        case_json, case_npz = _case_paths(run_name, condition, output_dir)
         prompt_data = prompt_rows[(run_name, condition)]
         expected_hashes = {
             "prompt_sha256": prompt_data["prompt_sha256"],
@@ -249,20 +270,25 @@ def run() -> dict:
         }
         if case_json.exists():
             cached = json.loads(case_json.read_text(encoding="utf-8"))
-            if cached.get("input_hashes") != expected_hashes or cached.get("model_revision") != MODEL_REVISION:
+            cached_hashes = cached.get("input_hashes", {})
+            cached_comparable = {key: value for key, value in cached_hashes.items() if key != "runner_code_sha256"}
+            expected_comparable = {key: value for key, value in expected_hashes.items() if key != "runner_code_sha256"}
+            expected_generation = {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": max_new_tokens}
+            if (cached_comparable != expected_comparable or cached.get("model_revision") != MODEL_REVISION
+                    or cached.get("generation") != expected_generation):
                 raise ValueError(f"Stale pilot checkpoint cannot be reused: {case_json}")
             if (case_npz.exists() and cached.get("arrays_sha256") == sha256_file(case_npz)
                     and cached.get("ridge_collagen_status") is not None):
                 print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] reusing {run_name}/{condition}", flush=True)
-                cases.append({"metadata": cached, "arrays_path": case_npz, "cached": True})
+                cases.append({"metadata": cached, "arrays_path": case_npz, "json_path": case_json, "cached": True})
                 continue
             response = cached["response"]
             truncated = bool(cached["truncated"])
             generation_seconds = cached["generation_seconds"]
         else:
             elapsed = time.perf_counter() - runtime_start
-            if elapsed > MAX_WALL_SECONDS:
-                raise TimeoutError("Pilot reached its 15-minute generation limit")
+            if elapsed > max_wall_seconds:
+                raise TimeoutError(f"Pilot reached its {max_wall_seconds:.0f}-second generation limit")
             if model is None:
                 if not torch.backends.mps.is_available():
                     raise RuntimeError("Apple MPS is unavailable; this frozen pilot requires local MPS")
@@ -299,7 +325,7 @@ def run() -> dict:
             with torch.no_grad():
                 outputs = model.generate(
                     **input_ids,
-                    max_new_tokens=MAX_NEW_TOKENS,
+                    max_new_tokens=max_new_tokens,
                     do_sample=True,
                     temperature=TEMPERATURE,
                     pad_token_id=tokenizer.pad_token_id,
@@ -309,7 +335,7 @@ def run() -> dict:
             generation_seconds = time.perf_counter() - generation_start
             response = tokenizer.decode(generated_ids, skip_special_tokens=True).strip()
             truncated = (
-                len(generated_ids) >= MAX_NEW_TOKENS
+                len(generated_ids) >= max_new_tokens
                 and (not len(generated_ids) or int(generated_ids[-1]) not in eos_ids)
             )
             generated_mps = int(torch.mps.driver_allocated_memory())
@@ -337,7 +363,8 @@ def run() -> dict:
                 "model_id": MODEL_ID,
                 "model_revision": MODEL_REVISION,
                 "packages": package_info,
-                "generation": {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": MAX_NEW_TOKENS},
+                "generation": {"seed": SEED, "do_sample": True, "temperature": TEMPERATURE, "max_new_tokens": max_new_tokens},
+                "wall_time_limit_seconds": max_wall_seconds,
                 "created_utc": datetime.now(timezone.utc).isoformat(),
             }
             _write_json_atomic(case_json, metadata)
@@ -369,14 +396,51 @@ def run() -> dict:
             "tokenizer_sha256": sha256_file(Path(model_dir) / "tokenizer.json"),
         })
         _write_json_atomic(case_json, metadata)
-        cases.append({"metadata": metadata, "arrays_path": case_npz, "cached": False})
+        cases.append({"metadata": metadata, "arrays_path": case_npz, "json_path": case_json, "cached": False})
         if actual_mps > MAX_MPS_BYTES:
             raise MemoryError(f"MPS allocation exceeded 14 GiB ({actual_mps} bytes); completed case checkpoint preserved")
-        if time.perf_counter() - runtime_start > MAX_WALL_SECONDS:
-            raise TimeoutError("Pilot reached its 15-minute generation limit; completed case checkpoints preserved")
+        if time.perf_counter() - runtime_start > max_wall_seconds:
+            raise TimeoutError(f"Pilot reached its {max_wall_seconds:.0f}-second generation limit; completed case checkpoints preserved")
 
-    if len(cases) != 3:
-        raise RuntimeError(f"Expected three completed generations, found {len(cases)}")
+    if len(cases) != len(selected):
+        raise RuntimeError(f"Expected {len(selected)} completed generations, found {len(cases)}")
+
+    if generate_only:
+        case_manifest_paths = [output_dir / f"generation_manifest_{case["json_path"].stem}.json" for case in cases]
+        if len(selected) > 1 and all(path.exists() for path in case_manifest_paths):
+            case_manifests = [json.loads(path.read_text(encoding="utf-8")) for path in case_manifest_paths]
+            total_generation_runtime = sum(float(item["total_pilot_runtime_seconds"]) for item in case_manifests)
+            peak_process_rss = max(int(item["peak_process_rss_bytes"]) for item in case_manifests)
+            peak_mps = max(int(item["mps_driver_allocated_bytes"]) for item in case_manifests)
+            runtime_provenance = [str(path.relative_to(ROOT)) for path in case_manifest_paths]
+        else:
+            total_generation_runtime = time.perf_counter() - runtime_start
+            peak_process_rss = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+            peak_mps = int(torch.mps.driver_allocated_memory()) if model is not None else 0
+            runtime_provenance = []
+        generation_record = {
+            "conditions": [case["metadata"] for case in cases],
+            "generation_config": {
+                "seed": SEED,
+                "do_sample": True,
+                "temperature": TEMPERATURE,
+                "max_new_tokens": max_new_tokens,
+            },
+            "wall_time_limit_seconds": max_wall_seconds,
+            "protocol_sha256": sha256_file(protocol_path),
+            "total_pilot_runtime_seconds": total_generation_runtime,
+            "peak_process_rss_bytes": peak_process_rss,
+            "mps_driver_allocated_bytes": peak_mps,
+            "case_runtime_manifests": runtime_provenance,
+            "prediction_metrics_evaluated": False,
+        }
+        if len(selected) == 1:
+            manifest_name = "generation_manifest_" + case_json.stem + ".json"
+        else:
+            manifest_name = "generation_manifest.json"
+        _write_json_atomic(output_dir / manifest_name, generation_record)
+        print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] generation outputs saved; held-out metrics not accessed", flush=True)
+        return generation_record
 
     # Only after all three generations are checkpointed do we access measured test responses.
     print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] all outputs saved; evaluating metrics", flush=True)
@@ -397,16 +461,26 @@ def run() -> dict:
             control = control_profiles[i]
             observed_delta = truth - control
             arrays = np.load(case["arrays_path"], allow_pickle=False)
-            case_json, _ = _case_paths(*key)
+            case_json = case["json_path"]
+            parsed = parse_signed_tokens(meta["response"], gene_list)
             entry = {
                 "run": key[0],
                 "condition": key[1],
                 "truncated": meta["truncated"],
                 "generated_tokens": meta["generated_tokens"],
+                "generation_seconds": meta["generation_seconds"],
+                "mps_driver_allocated_bytes": meta["mps_driver_allocated_bytes"],
+                "peak_process_rss_bytes": meta["peak_process_rss_bytes"],
+                "valid_signed_token_occurrences": len(parsed["up"]) + len(parsed["down"]),
+                "unique_valid_signed_genes": len({record["gene"] for record in parsed["up"] + parsed["down"]}),
+                "unknown_signed_tokens": parsed["unknown"],
+                "malformed_signed_tokens": parsed["malformed"],
+                "duplicate_tokens": parsed["duplicates"],
+                "ridge_collagen_status": meta["ridge_collagen_status"],
                 "raw_output_checkpoint": str(case_json.relative_to(ROOT)),
                 "raw_output_checkpoint_sha256": sha256_file(case_json),
+                "generation_runner_code_sha256": meta.get("runner_code_sha256"),
             }
-            parsed = parse_signed_tokens(meta["response"], gene_list)
             token_signs = {record["gene"]: 1 for record in parsed["up"]}
             token_signs.update({record["gene"]: -1 for record in parsed["down"]})
             observed_by_index = {gene: float(observed_delta[gene_index[gene]]) for gene in token_signs}
@@ -473,11 +547,39 @@ def run() -> dict:
             "RNA reconstruction does not measure functional collagen V or matrix repair.",
         ],
     }
-    _write_json_atomic(OUTPUT_DIR / "gse167128_cellgemma_pilot_metrics.json", report)
+    report["generation_config"] = {
+        "seed": SEED,
+        "do_sample": True,
+        "temperature": TEMPERATURE,
+        "max_new_tokens": max_new_tokens,
+    }
+    report["protocol_sha256"] = sha256_file(protocol_path)
+    _write_json_atomic(output_dir / "gse167128_cellgemma_pilot_metrics.json", report)
     print(f"[pilot {time.perf_counter() - runtime_start:.1f}s] metrics saved", flush=True)
     return report
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--max-new-tokens", type=int, default=MAX_NEW_TOKENS)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--protocol", type=Path, default=PROTOCOL_PATH)
+    parser.add_argument("--generate-only", action="store_true", help="save outputs without accessing held-out treatment responses")
+    parser.add_argument("--max-wall-seconds", type=float, default=MAX_WALL_SECONDS)
+    parser.add_argument("--case", help="generate one predeclared case in a fresh process, e.g. RNAtagTest4/d13")
+    args = parser.parse_args()
+    result = run(args.max_new_tokens, args.output_dir, args.protocol, args.generate_only, args.max_wall_seconds, args.case)
+    summary = {
+        "conditions": len(result["conditions"]),
+        "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"],
+        "peak_process_rss_bytes": result["peak_process_rss_bytes"],
+        "mps_driver_allocated_bytes": result["mps_driver_allocated_bytes"],
+        "prediction_metrics_evaluated": result.get("prediction_metrics_evaluated", True),
+    }
+    if "summary" in result:
+        summary["summary"] = result["summary"]
+    print(json.dumps(summary, indent=2))
+
+
 if __name__ == "__main__":
-    result = run()
-    print(json.dumps({"conditions": len(result["conditions"]), "summary": result["summary"], "total_pilot_runtime_seconds": result["total_pilot_runtime_seconds"], "peak_process_rss_bytes": result["peak_process_rss_bytes"], "mps_driver_allocated_bytes": result["mps_driver_allocated_bytes"]}, indent=2))
+    main()

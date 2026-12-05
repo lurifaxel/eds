@@ -1,0 +1,291 @@
+{
+  "status": "exploratory; no confirmatory inference",
+  "model_id": "google/cellgemma-e4b",
+  "model_revision": "6212145e0131d3744171739ea5232afc6aaa7c76",
+  "model_load_seconds": 0.0,
+  "total_pilot_runtime_seconds": 1.5761558749945834,
+  "process_cpu_time_seconds": 1.575077,
+  "average_process_cpu_utilization_percent": 99.93151608759474,
+  "model_load_mps_driver_allocated_bytes": 0,
+  "peak_process_rss_bytes": 912588800,
+  "mps_driver_allocated_bytes": 0,
+  "preprocessing_sha256": "4f009abadbcea6981a32db33bf9a48033c7d5093349a1e52be22d62432245ee6",
+  "decoder_sha256": "66330b6ee9a3a1caaa009a8d7b05446a4d423c51b2dcdafba00c649ddc02bb47",
+  "protocol_sha256": "a829713d247939a6a2ac8d621e574becef1b8adad88c1e783377c2991a586142",
+  "selection_rule": "Lexicographically first locked-test condition in each run, selected without treatment outcomes.",
+  "primary_decoder": "ridge, selected by validation delta RMSE; rank-to-effect frozen comparator.",
+  "conditions": [
+    {
+      "run": "RNAtagTest4",
+      "condition": "d13",
+      "truncated": true,
+      "generated_tokens": 80,
+      "generation_seconds": 8.558106250013225,
+      "mps_driver_allocated_bytes": 13687504896,
+      "peak_process_rss_bytes": 7837483008,
+      "unknown_signed_tokens": [],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [],
+      "ridge_collagen_status": {
+        "COL5A1": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.862618923187256,
+          "mean_shift_baseline": 7.7799177169799805,
+          "predicted_expression": 7.7799177169799805,
+          "predicted_change_from_control": -0.08270120620727539
+        },
+        "COL5A2": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.178358554840088,
+          "mean_shift_baseline": 7.12335205078125,
+          "predicted_expression": 7.12335205078125,
+          "predicted_change_from_control": -0.05500650405883789
+        }
+      },
+      "raw_output_checkpoint": "research/gse167128-results/cellgemma-pilot-80token-m5-isolated/RNAtagTest4_d13.json",
+      "raw_output_checkpoint_sha256": "1af358bc0d41863a5ef42049ec94bb225f3cafa6183fba8f5d611f67fe4a36fa",
+      "generation_runner_code_sha256": "b56de8f537a9f4b3a52272f53428fe212ec1be5defaa1fb276866f8877b1cfca",
+      "direct_signed_token_agreement": {
+        "genes_with_nonzero_observed_delta": 40,
+        "agreement_fraction": 0.5,
+        "interpretation": "Exploratory directional agreement for generated genes only; unadjusted RNA changes are not functional effects."
+      },
+      "no_change": {
+        "delta_rmse": 0.3106708526611328,
+        "delta_pearson": null,
+        "ecm_stress_delta_rmse": 0.27785614132881165,
+        "collagen_v_delta": {
+          "COL5A1": 0.0,
+          "COL5A2": 0.0
+        }
+      },
+      "mean_shift": {
+        "delta_rmse": 0.30517247319221497,
+        "delta_pearson": 0.20567255588391883,
+        "ecm_stress_delta_rmse": 0.21792899072170258,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_ridge": {
+        "delta_rmse": 0.306575745344162,
+        "delta_pearson": 0.195202358690201,
+        "ecm_stress_delta_rmse": 0.2464291751384735,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_rank_to_effect": {
+        "delta_rmse": 0.3109264671802521,
+        "delta_pearson": 0.1707321579029561,
+        "ecm_stress_delta_rmse": 0.5141024589538574,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "valid_signed_token_occurrences": 40,
+      "unique_valid_signed_genes": 40
+    },
+    {
+      "run": "RNAtagTest5",
+      "condition": "d37",
+      "truncated": true,
+      "generated_tokens": 80,
+      "generation_seconds": 8.870238000003155,
+      "mps_driver_allocated_bytes": 13649281024,
+      "peak_process_rss_bytes": 7627276288,
+      "unknown_signed_tokens": [
+        "+MTSS2",
+        "+TENT4A",
+        "+MIDEAS"
+      ],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [
+        "+SNRNP70"
+      ],
+      "ridge_collagen_status": {
+        "COL5A1": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.691095352172852,
+          "mean_shift_baseline": 7.608394145965576,
+          "predicted_expression": 7.608394145965576,
+          "predicted_change_from_control": -0.08270120620727539
+        },
+        "COL5A2": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.153016567230225,
+          "mean_shift_baseline": 7.098010063171387,
+          "predicted_expression": 7.098010063171387,
+          "predicted_change_from_control": -0.05500650405883789
+        }
+      },
+      "raw_output_checkpoint": "research/gse167128-results/cellgemma-pilot-80token-m5-isolated/RNAtagTest5_d37.json",
+      "raw_output_checkpoint_sha256": "fe801d83987a85484d3b58832df11616da5eb3699549ab2bbf67d8584b20e6b7",
+      "generation_runner_code_sha256": "b56de8f537a9f4b3a52272f53428fe212ec1be5defaa1fb276866f8877b1cfca",
+      "direct_signed_token_agreement": {
+        "genes_with_nonzero_observed_delta": 36,
+        "agreement_fraction": 0.5833333333333334,
+        "interpretation": "Exploratory directional agreement for generated genes only; unadjusted RNA changes are not functional effects."
+      },
+      "no_change": {
+        "delta_rmse": 0.28196191787719727,
+        "delta_pearson": null,
+        "ecm_stress_delta_rmse": 0.38111168146133423,
+        "collagen_v_delta": {
+          "COL5A1": 0.0,
+          "COL5A2": 0.0
+        }
+      },
+      "mean_shift": {
+        "delta_rmse": 0.2714419960975647,
+        "delta_pearson": 0.2562071445531219,
+        "ecm_stress_delta_rmse": 0.3810199499130249,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_ridge": {
+        "delta_rmse": 0.2727421820163727,
+        "delta_pearson": 0.2455592192778706,
+        "ecm_stress_delta_rmse": 0.3810199499130249,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_rank_to_effect": {
+        "delta_rmse": 0.2770916819572449,
+        "delta_pearson": 0.21785182676393663,
+        "ecm_stress_delta_rmse": 0.3810199499130249,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "valid_signed_token_occurrences": 37,
+      "unique_valid_signed_genes": 36
+    },
+    {
+      "run": "RNAtagTest6",
+      "condition": "pair_10",
+      "truncated": true,
+      "generated_tokens": 80,
+      "generation_seconds": 8.957987750007305,
+      "mps_driver_allocated_bytes": 13703495680,
+      "peak_process_rss_bytes": 7788806144,
+      "unknown_signed_tokens": [
+        "+MRTFA",
+        "-NIBAN1",
+        "-RFLNA",
+        "-H1-4",
+        "+TENT4A",
+        "-NKAPD1",
+        "+MIDEAS"
+      ],
+      "malformed_signed_tokens": [],
+      "duplicate_tokens": [],
+      "ridge_collagen_status": {
+        "COL5A1": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.836792945861816,
+          "mean_shift_baseline": 7.754091739654541,
+          "predicted_expression": 7.754091739654541,
+          "predicted_change_from_control": -0.08270120620727539
+        },
+        "COL5A2": {
+          "status": "unknown_due_to_truncation",
+          "control_expression": 7.2206645011901855,
+          "mean_shift_baseline": 7.165657997131348,
+          "predicted_expression": 7.165657997131348,
+          "predicted_change_from_control": -0.05500650405883789
+        }
+      },
+      "raw_output_checkpoint": "research/gse167128-results/cellgemma-pilot-80token-m5-isolated/RNAtagTest6_pair_10.json",
+      "raw_output_checkpoint_sha256": "4e0ac44cd5a49390cff6794978e963c588282f0355436799c5611776714644c4",
+      "generation_runner_code_sha256": "b56de8f537a9f4b3a52272f53428fe212ec1be5defaa1fb276866f8877b1cfca",
+      "direct_signed_token_agreement": {
+        "genes_with_nonzero_observed_delta": 33,
+        "agreement_fraction": 0.6666666666666666,
+        "interpretation": "Exploratory directional agreement for generated genes only; unadjusted RNA changes are not functional effects."
+      },
+      "no_change": {
+        "delta_rmse": 0.2245575189590454,
+        "delta_pearson": null,
+        "ecm_stress_delta_rmse": 0.26882389187812805,
+        "collagen_v_delta": {
+          "COL5A1": 0.0,
+          "COL5A2": 0.0
+        }
+      },
+      "mean_shift": {
+        "delta_rmse": 0.2455798238515854,
+        "delta_pearson": 0.011338429619671797,
+        "ecm_stress_delta_rmse": 0.2860085368156433,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_ridge": {
+        "delta_rmse": 0.24682734906673431,
+        "delta_pearson": 0.013041828431119033,
+        "ecm_stress_delta_rmse": 0.2860085368156433,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "cellgemma_rank_to_effect": {
+        "delta_rmse": 0.2513261139392853,
+        "delta_pearson": 0.013669252402932883,
+        "ecm_stress_delta_rmse": 0.2860085368156433,
+        "collagen_v_delta": {
+          "COL5A1": -0.08270120620727539,
+          "COL5A2": -0.05500650405883789
+        }
+      },
+      "valid_signed_token_occurrences": 33,
+      "unique_valid_signed_genes": 33
+    }
+  ],
+  "summary": {
+    "no_change": {
+      "mean_condition_delta_rmse": 0.2723967631657918,
+      "mean_condition_delta_pearson": null,
+      "mean_condition_ecm_stress_delta_rmse": 0.3092639048894246
+    },
+    "mean_shift": {
+      "mean_condition_delta_rmse": 0.274064764380455,
+      "mean_condition_delta_pearson": 0.15773937668557084,
+      "mean_condition_ecm_stress_delta_rmse": 0.2949858258167903
+    },
+    "cellgemma_ridge": {
+      "mean_condition_delta_rmse": 0.27538175880908966,
+      "mean_condition_delta_pearson": 0.15126780213306354,
+      "mean_condition_ecm_stress_delta_rmse": 0.30448588728904724
+    },
+    "cellgemma_rank_to_effect": {
+      "mean_condition_delta_rmse": 0.27978142102559406,
+      "mean_condition_delta_pearson": 0.13408441235660853,
+      "mean_condition_ecm_stress_delta_rmse": 0.39371031522750854
+    }
+  },
+  "limitations": [
+    "Three test conditions from one non-cEDS donor-derived cell line; all results are exploratory.",
+    "The test set was already used in the #81 oracle analysis.",
+    "CellGemma chemical pretraining exposure overlap is unknown.",
+    "The lapatinib salt hydration state in the experiment is unresolved.",
+    "The prompt omits the recorded 96-hour treatment duration.",
+    "RNA reconstruction does not measure functional collagen V or matrix repair."
+  ],
+  "generation_config": {
+    "seed": 0,
+    "do_sample": true,
+    "temperature": 0.7,
+    "max_new_tokens": 80
+  }
+}
