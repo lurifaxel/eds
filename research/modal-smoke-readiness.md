@@ -2,7 +2,7 @@
 
 **Issue:** [#113](https://github.com/lurifaxel/eds/issues/113)
 **Assessed:** 2026-12-05
-**Status:** Stage A passed. One conditionally approved Stage B1 attempt timed out during remote import. Its ephemeral app was stopped. The immediate billing summary showed no metered increase. No retry is authorized.
+**Status:** Stage A passed. The first Stage B1 attempt failed during remote import. One chat-authorized retry returned the synthetic result, but Modal billing did not expose CPU usage. Both apps are stopped. No further attempt is authorized.
 
 ## Scope and reading
 
@@ -88,7 +88,7 @@ No Modal app, image, volume, or remote function was started. No GPU, account res
 
 ## Bounded smoke plan for a later approval
 
-The owner conditionally approved one Stage B1 attempt after the cost plan was posted to #113. That single attempt has been used. Do not rerun without new explicit owner approval.
+The original Stage B1 approval and one later chat-authorized retry have both been used. Do not launch again without new owner approval and resolved usage visibility.
 
 ```sh
 python3 scripts/launch_modal_cellgemma_smoke.py \
@@ -126,8 +126,22 @@ The launcher pins the `lurifaxel` profile and `main` environment. It records bef
 - The immediate post-stop summary remained `$0.00011506` metered and `$0` billed. Its breakdown contained only the previous volume amount. Billing data can be delayed, so this is not a final invoice.
 - The same helper-import defect affected the unrun GPU smoke module. Both modules now define their small shared constants and run-ID validator locally.
 - An isolated-file test now simulates Modal's uploaded module without the repository package. Focused offline validation passes 33 tests, or 34 with NumPy 2.5.5.
-- `py_compile` and `git diff --check` pass. No second cloud attempt occurred.
-- A new explicit approval is required before any repeat Stage B1 attempt. Stage B2, cache creation, research prompts, and #112 remain unapproved.
+- `py_compile` and `git diff --check` pass. The later retry is recorded below.
+- The owner later authorized one retry in chat. Its outcome is recorded below. No further Stage B1 attempt is authorized.
+
+### Stage B1 retry: 2026-12-05
+
+- The owner asked in chat to check the issues and try again after PR #116 fixed the imported-module defect. This authorized exactly one more CPU attempt.
+- The command was `python3 scripts/launch_modal_cellgemma_smoke.py --stage cpu --confirm-cpu-smoke`.
+- Account preflight again passed for `lurifaxel` / `main`, CLI 1.7.0, and Image Builder 2026.10. The previous app was stopped.
+- The result manifest is `research/modal-smoke-runs/cpu-20261205T165358Z-3fa75eb0/manifest.json`. It records `result_returned_usage_unconfirmed`, because workspace metered cost did not increase.
+- The runner returned `Python 3.12.16`, and the synthetic input hash matched. No error occurred inside the function.
+- App `ap-aeIxL4cnIBECheSS71YRWu` stopped with zero tasks. No GPU, cache, research prompt, or persistent resource was used.
+- Both billing summaries reported `$0.00011506` metered and `$0` billed.
+- The detailed `modal billing report --for 'this month' --show-resources --json` returned `[]`.
+- It remained empty after a 30-second wait.
+- Modal CLI documentation says billing reports include full intervals only. The absence of a current-interval row does not establish zero metered compute.
+- Focused offline validation remains 33 tests, or 34 with NumPy 2.5.5. No further cloud attempt is authorized.
 
 ### Stage B2: synthetic GPU generation
 
@@ -149,6 +163,6 @@ These estimates cover known function startup, execution, idle time, CPU, GPU, an
 
 ## Decision and next actions
 
-Stage A passed. The one conditional Stage B1 attempt failed during remote import, and its app is stopped. The known compute ceiling was `$0.001`; the builder-specific separate-charge uncertainty remains documented above. Do not retry without new owner approval.
+Stage A passed. The first Stage B1 attempt failed during remote import. The authorized retry returned the synthetic result, but billing usage remained unconfirmed. Both apps are stopped. Do not launch again without new owner approval and resolved usage visibility.
 
 Issue #112 remains blocked. Start #112 only after a successful approved Stage B2 smoke, verified data-use rights, institutional review, and separate explicit approval for the frozen research run.
