@@ -306,11 +306,13 @@ The [optional Modal runner](research/gse167128-modal-runner.md) prepares a same-
 
 The [Stage A assessment](research/modal-smoke-readiness.md) verified the local CLI and active profile using read-only commands. Modal CLI 1.7.0 is installed. The active profile and workspace are `lurifaxel`; the active environment is `main`.
 
-The follow-up read-only check found workspace Image Builder `2026.10`. Active environment `main` inherits it, and Modal SDK 1.7.0 supports this version. No setting change was needed during the check. No remote smoke or image build ran.
+The follow-up read-only check found workspace Image Builder `2026.10`. Active environment `main` inherits it, and Modal SDK 1.7.0 supports this version. No setting change was needed during the check.
 
 The owner reported a $0 net-spend limit, $30 remaining compute credits, and a $30 usage limit on 2026-12-05. Read-only CLI output did not expose those limits or remaining credits. The public rate page and authenticated billing-rate API disagree on A100-80GB price; planning uses the higher public rate.
 
-Offline Modal tests passed: 32 standard-library tests and 33 tests with NumPy 2.5.5. They cover staged smoke gates, account targeting, billing-manifest failures, prompt integrity, deadlines, checkpoint recovery, and synthetic evaluation. No Modal app, image, volume, or GPU job was started. Stage B remains unapproved because image-build cost is unmeasured. Issue #112 remains blocked pending its other prerequisites and separate run approval.
+The owner conditionally approved one Stage B1 CPU smoke, capped at `$0.001` known compute. It timed out after 300 seconds because the remote module could not import the local `scripts` package. App `ap-cqobi4BWt3noSU5ZA1KCts` had zero tasks and was stopped. The immediate billing summary showed no increase and `$0` billed; billing may be delayed. The local run manifest is ignored, but its result is documented in the [readiness report](research/modal-smoke-readiness.md). No retry is authorized.
+
+The CPU and GPU runner modules now avoid that helper-package import. Focused offline validation passed 33 tests, or 34 with NumPy 2.5.5. Compilation and whitespace checks also pass. No GPU stage, cache, or research prompt was used. A new explicit approval is required before another B1 attempt. Issue #112 remains blocked pending a successful #113 smoke, rights review, institutional review, and its own explicit run approval.
 
 ## Current operational queue
 
