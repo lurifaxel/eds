@@ -91,7 +91,7 @@ if os.environ.get("EDS_MODAL_SMOKE_APPROVED") == "1" or os.environ.get("MODAL_IS
         return {
             "stage": "gpu",
             "python": platform.python_version(),
-            "torch": torch.__version__,
+            "torch": str(torch.__version__),
             "cuda": torch.version.cuda,
             "transformers": transformers.__version__,
             "gpu": props.name,
