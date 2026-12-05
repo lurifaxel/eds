@@ -239,7 +239,7 @@ Issues #70, #71, and #36–#38 await human access, source replies, cells, assays
 
 ## New cEDS-model bone study
 
-The 2026 Col5a1 haploinsufficient mouse study reports no detected differences in tested bone measures at 8 weeks or 6 months in either sex, and minimal tibial RNA-seq changes in 8-week-old males [E134]. Independent AI review confirmed this abstract-level interpretation but did not inspect the supplement or full text. It does not establish equivalence or human fracture risk. No RNA-seq accession was verified, so no reanalysis was performed. No research priority changed. Revisit only if the transcriptome becomes publicly accessible or genotype-confirmed human bone outcome data provide a decision-relevant lead.
+The 2026 Col5a1 haploinsufficient mouse study reports no detected differences in tested bone measures at 8 weeks or 6 months in either sex, and minimal tibial RNA-seq changes in 8-week-old males [E134]. A bounded follow-up for #107 inspected the publisher's one-page supplement: it contains a group-mean percent-change table for bone measures, not RNA-seq data. Exact `zjag110` queries found no GEO or SRA records, the ENA exact-title study query was empty, and Europe PMC has no accession cross-reference [E160]. The full-text data-availability statement was not accessible; no sample-level reads, counts, or metadata were located. No reanalysis is feasible from current public materials. This does not establish equivalence or human fracture risk. Issue #107 is closed as a bounded access no-go; resume only on a new accession or public data link. No priority changed. See [the assessment](research/issue-107-bone-rnaseq-access.md).
 
 ## Statistical decoder adapter: issue #86
 
