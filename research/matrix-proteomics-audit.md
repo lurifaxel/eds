@@ -20,7 +20,7 @@ Bounded audit for [issue #97](https://github.com/lurifaxel/eds/issues/97), origi
 - **Values:** COL5A1 means range from 2.27% to 2.61%. COL5A2 means range from 0.98% to 3.88%.
 - **Value:** This supports detectability in fibroblast-derived matrix and provides a matrix-specific reference across cell sources.
 - **Limits:** The study is not cEDS or dermis. Peptide sequences were not checked. Relative abundance is not absolute quantity.
-- **Access:** PRIDE lists a 2.22 GB search-output archive. It was not downloaded.
+- **Access at the original 2026-12-04 audit:** PRIDE listed a 2.22 GB search-output archive. That original assessment did not download it; the bounded 2026-12-05 follow-up is documented below.
 
 ## Interpretation for assay qualification
 
@@ -59,4 +59,6 @@ The public summaries answer the bounded detectability question. They cannot qual
 
 ## Independent review
 
-An independent AI critical review found no material error in the reported peptide counts or iBAQ values. It recommended grade C for both indirect cEDS datasets, flagged the Table 1 omission, and cautioned that independent experiments do not establish independent donors. It also clarified that public summaries are not physical assay standards. The review did not inspect spectra or peptide sequences. Qualified specialist review remains pending.
+**Earlier supplement-only review:** An independent AI critical review found no material error in the reported peptide counts or iBAQ values. It recommended grade C for both indirect cEDS datasets, flagged the Table 1 omission, and cautioned that independent experiments do not establish independent donors. It also clarified that public summaries are not physical assay standards. That review did not inspect spectra or peptide sequences.
+
+**Processed-archive follow-up review:** An independent AI critical review verified the checksum interpretation, selected counts and MaxQuant flags, and the 36/54 file-label reconciliation. It found no material scientific or provenance error after clarifying two stale report statements. Review scope did not include re-running MaxQuant, independently searching peptide sequences, or resolving the GueCla/HLF4 provenance. Qualified specialist review remains pending.
