@@ -2,6 +2,14 @@
 
 Each claim must identify its source, population, model, intervention, comparator, endpoint, and limitations where applicable. Use primary publications and authoritative databases. Verify links and identifiers directly.
 
+## Disease and genotype classification
+
+Use the 2026 dyadic nomenclature when both a compatible clinical diagnosis and causative molecular diagnosis are established. Retain the cEDS umbrella when gene-level resolution is unavailable, and state that uncertainty explicitly.
+
+Separate COL5A1-related cEDS from COL5A2-related cEDS and from specific COL1A1-related disorders with overlapping phenotypes. Within COL5A1-related cEDS, distinguish quantitative or functional haploinsufficiency from dominant-negative mechanisms.
+
+For historical cohorts, preserve the publication's original label. Report available genotype, clinical features, and mechanism separately. Do not infer a participant's current diagnosis or mechanism when the source lacks required information.
+
 ## Evidence grades
 
 - Use grades A–D below for mechanistic, preclinical, and computational evidence.

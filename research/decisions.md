@@ -624,3 +624,13 @@
 - **Priority effect:** No track scores or scientific claims changed. No speculative issue was added. Existing blocked issues retain their documented resumption triggers.
 - **Review and limitations:** This is a bounded queue and effort reassessment, not a systematic search for every possible research direction. Recent work showed diminishing returns in accessible public data. Continue when a named external dependency changes or genuinely new decision-relevant evidence appears.
 - **Next review:** Reassess upon a qualified dataset, lawful access, lab partnership, or new cEDS functional study; otherwise review by the existing portfolio date.
+
+
+## D063: Update research classification after the 2026 EDS consensus publications, 2026-12-05
+
+- **Decision:** Preserve cEDS as the mission umbrella and maintain the COL5A1 haploinsufficiency focus. Use gene-specific cEDS nomenclature when both phenotype and causal variant are established. Keep historic cohort labels and mechanism uncertainty explicit.
+- **Evidence:** The 2026 dyadic framework retains COL5A1- and COL5A2-related cEDS and pairs clinical diagnosis with molecular diagnosis [E174]. The COL5A1 review describes haploinsufficiency and dominant-negative variants separately [E175]. The COL5A2 review reports only 37 literature cases and cautions that gene-specific differences remain uncertain [E176].
+- **Alternatives:** Do not reclassify older study participants without sufficient phenotype and variant evidence. Do not exclude historic cEDS literature; record its gene, variant mechanism, phenotype detail, and limitations separately.
+- **Priority effect:** No treatment candidate, hypothesis, or track score changes. Issue #123 records the bounded appraisal. The updates improve future study stratification without creating new therapeutic evidence.
+- **Review:** Independent review pending. These publications are consensus classification and expert reviews, not intervention studies. Exact open-access reuse licenses were not verified.
+- **Next review:** Reassess when major classification resources update or new genotype-confirmed cEDS datasets become available.
