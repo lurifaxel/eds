@@ -2,6 +2,8 @@
 
 Updated 2026-12-06. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+- **Issue #143 (completed):** A bounded appraisal found that PBA evidence from two COL3A1 glycine-substitution vEDS fibroblast lines does not support extrapolation to COL5A1 haploinsufficiency. Direct COL5A1 signal-peptide cases suggest a distinct secretion defect, but do not establish PBA responsiveness. A COL4A1 mouse study warns that increased collagen deposition can coexist with worsened matrix mechanics. Independent critical review found no material error. Report: [chemical-chaperone assessment](research/issue-143-protein-folding-chaperone-assessment.md). No candidate or priority changed.
+
 ## Active execution
 
 - **Issue #135 (completed):** PR #136 merged as `e8f32d7`; issue #135 is closed. The GSE56741 analysis uses filename-derived apparent pairs: five healthy and six UCMD. C7 is unmatched; UCMD P4 is GEO-flagged as an outlier. Direct annotation maps COL5A1 (4 probes) and COL5A2 (6 probes). Robust limma paired contrasts use genome-wide BH correction, with P4-excluded sensitivity. One COL5A1 probe passes correction in both groups using all pairs; two pass in both groups after excluding P4. No COL5A1/2 treatment interaction passes correction. Pair IDs do not establish donor independence, so inferential results remain conditional and exploratory. This is UCMD RNA evidence, not cEDS or functional collagen evidence. All-sample, unflagged, and C7 summaries are included. Three focused tests pass. Independent review reproduced contrasts and verified the corrected sensitivity results. No raw archive or external resources used.

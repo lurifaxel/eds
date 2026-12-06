@@ -705,6 +705,15 @@
 - **Review and limits:** This is a bounded queue reassessment, not an exhaustive search. No new mechanistic conclusion requires independent scientific review.
 - **Next review:** Resume after a documented issue blocker changes, a relevant authorized dataset becomes available, or new controlled genotype-defined cEDS functional evidence emerges.
 
+## D071: Keep phenylbutyrate as a conditional, unranked mechanism lead, 2026-12-06
+
+- **Decision:** Do not advance PBA as a COL5A1/cEDS candidate or propose a cEDS experiment from the current evidence. Retain only a conditional question for variants with demonstrated retained mutant collagen V.
+- **Evidence:** PBA changed selected protein-quality proxies in two COL3A1 glycine-substitution vEDS fibroblast lines (E198). COL5A1 signal-peptide cases suggest a separate secretion mechanism, with key patient-cell data not shown (E199). An analogous Col4a1 model improved one endpoint while matrix mechanical resilience worsened (S128). No direct COL5A1 PBA study was located in the bounded search (E200).
+- **Alternatives considered:** Generalizing from collagen III folding stress was rejected because chain composition, mechanism, and functional endpoints differ. Broad transcriptional or HDAC effects and increased secretion of harmful mutant chains remain viable alternatives.
+- **Priority effect:** No track score, candidate ranking, or laboratory issue changed. Existing cell and assay prerequisites #36 and #38 remain as recorded.
+- **Review and limits:** An independent reviewer found no material error and prompted dose-specific wording for the control-cell viability effect. The literature search was bounded, not systematic. No experiment, data request, patient access, or drug recommendation occurred.
+- **Next review:** Reassess if genotype-resolved COL5A1 data demonstrate retained mutant protein, or if a directly relevant public functional dataset becomes available.
+
 ## D031 — Use GEO CEL filenames for GSE56741 pairing
 
 **Date:** 2026-12-06. **Decision:** Treat sample filenames embedded in GEO supplementary-file URLs as an explicit within-line crosswalk, after verifying the file treatment labels against title and sample characteristics. Analyze paired differences descriptively, not inferentially. **Evidence:** GSE56741 metadata provides `C1`–`C6`/`P1`–`P6` identifiers plus `AA`/`CTROL` labels in filenames. GEO flags healthy C7 as not analyzed and both UCMD P4 arrays as publication outliers. **Alternative considered:** Treat title suffixes as replicate numbers and avoid pairing. Rejected because filename crosswalk is explicit metadata independent of those suffixes. **Limitations:** Pair IDs are GEO supplementary filenames, not a separately described donor key; report this provenance. Cohort discrepancy with publication remains unresolved. No priority change; GSE56741 is UCMD evidence and cannot inform cEDS efficacy directly.
