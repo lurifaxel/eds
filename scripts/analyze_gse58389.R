@@ -48,7 +48,7 @@ info$group <- factor(paste(info$condition, info$time, sep = "_"),
 platform_con <- gzfile(platform_path)
 platform_lines <- readLines(platform_con, warn = FALSE)
 close(platform_con)
-platform_text <- platform_lines[!startsWith(platform_lines, "^") & !startsWith(platform_lines, "#")]
+platform_text <- platform_lines[!startsWith(platform_lines, "^") & !startsWith(platform_lines, "#") & !startsWith(platform_lines, "!")]
 platform <- read.delim(text = platform_text, header = TRUE, sep = "\t",
                        quote = "\"", check.names = FALSE, stringsAsFactors = FALSE, fill = TRUE)
 if (!all(c("ID", "ProbeName", "GeneName") %in% names(platform))) stop("Incomplete platform annotation")
@@ -71,6 +71,7 @@ expr <- limma::avereps(expr, ID = rownames(expr))
 info$donor <- factor(info$donor)
 design <- model.matrix(~ donor + group, data = info)
 colnames(design)[1L] <- "Intercept"
+if (qr(design)$rank != ncol(design)) stop("Donor and treatment-by-time design is not full rank")
 fit <- limma::lmFit(expr, design)
 cm <- limma::makeContrasts(
   stretch_vs_static_5h = groupstretch_5,
@@ -133,6 +134,7 @@ manifest <- list(dataset = "GSE58389", platform = "GPL13607",
   matrix_dimensions = c(features = nrow(raw), samples = length(sample_ids)),
   donors = length(unique(info$donor)), mapped_features = nrow(raw),
   unique_probes_after_replicate_spot_averaging = nrow(expr),
+  design_rank = qr(design)$rank, design_columns = ncol(design),
   residual_degrees_of_freedom = unique(fit$df.residual),
   R_version = as.character(getRversion()), limma_version = as.character(packageVersion("limma")),
   statmod_version = as.character(packageVersion("statmod")), jsonlite_version = as.character(packageVersion("jsonlite")),

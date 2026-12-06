@@ -9,6 +9,8 @@
   "donors": 10,
   "mapped_features": 62973,
   "unique_probes_after_replicate_spot_averaging": 42545,
+  "design_rank": 13,
+  "design_columns": 13,
   "residual_degrees_of_freedom": 27,
   "R_version": "4.2.2",
   "limma_version": "3.54.2",

@@ -15,6 +15,8 @@ class GSE58389OutputTests(unittest.TestCase):
         self.assertEqual(manifest["dataset"], "GSE58389")
         self.assertEqual(manifest["matrix_dimensions"], [62973, 40])
         self.assertEqual(manifest["donors"], 10)
+        self.assertEqual(manifest["design_rank"], manifest["design_columns"])
+        self.assertEqual(manifest["residual_degrees_of_freedom"], 27)
         self.assertEqual(manifest["unique_probes_after_replicate_spot_averaging"], 42545)
         self.assertEqual(manifest["limma_version"], "3.54.2")
         self.assertEqual(

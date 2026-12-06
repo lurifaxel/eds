@@ -1,7 +1,7 @@
 # GSE58389 donor-paired cyclic-stretch analysis
 
 **Issue:** [#130](https://github.com/lurifaxel/eds/issues/130)  
-**Status:** Provisional pending independent critical review  
+**Status:** Independently reviewed; ready for integration
 **Tracks:** T01, T03  
 **Scope:** Feasibility and targeted analysis of type V collagen RNA under acute cyclic stretch in non-cEDS primary dermal fibroblasts.
 
@@ -11,9 +11,7 @@ GSE58389 can support a reproducible donor-paired analysis of COL5A1 and COL5A2 R
 
 One COL5A2 probe met a 5% Benjamini–Hochberg threshold at 24 hours, with a decrease of 0.199 log2 units (95% moderated CI −0.325 to −0.072, adjusted P=.034). This is not a restoration signal. The probe is the only unique COL5A2 design, represented by two repeated array features. COL1A2 also decreased at 5 hours (−0.132 log2 units, 95% CI −0.225 to −0.038, adjusted P=.043), so the dataset does not show a collagen V-specific effect.
 
-No COL5A1 probe passed adjustment. Two of three probes had nominal 5-hour increases: +0.222 and +0.236 log2 units, with adjusted P=.080 and .066. These estimates weaken by 24 hours, when probe estimates disagree. Positive donor-level 24-hour differences occurred in 1/10, 6/10, and 8/10 donors across the three COL5A1 probes. The patterns are exploratory, not evidence of restoration or a validated biological response.
-
-The probes disagree for COL5A1 at 24 hours: their estimated log2 changes were −.146, +.047, and +.163. Positive donor-level 24-hour differences occurred in 1/10, 6/10, and 8/10 donors, respectively. The corrected COL1A2 result is a comparator signal at a different timepoint. The observed patterns do not establish a collagen V-specific response.
+No COL5A1 probe passed adjustment. Two of three probes had nominal 5-hour increases: +0.222 and +0.236 log2 units, with adjusted P=.080 and .066. At 24 hours, the three estimates were −.146, +.047, and +.163, with positive donor-level differences in 1/10, 6/10, and 8/10 donors, respectively. The corrected COL1A2 result is a comparator signal at a different timepoint. The observed patterns do not establish a collagen V-specific response or a validated biological response.
 
 ## Dataset and mapping
 
@@ -27,7 +25,7 @@ GEO describes normalized signal intensity, and the deposited matrix is already l
 
 ## Prespecified analysis
 
-The analysis used `limma` 3.54.2 with donor fixed effects and a four-level treatment-by-time factor. Robust empirical Bayes moderation was applied once to the three prespecified contrasts:
+The analysis used `limma` 3.54.2 with donor fixed effects and a four-level treatment-by-time factor. The design was full rank (13/13 columns; 27 residual degrees of freedom). No batch term was estimable from the deposited sample metadata. The paper reports no batch effects in its sample-distance heatmap, but raw array-level quality data are unavailable. Robust empirical Bayes moderation was applied once to the three prespecified contrasts:
 
 1. Stretch minus static at 5 hours.
 2. Stretch minus static at 24 hours.
@@ -37,13 +35,13 @@ Replicate array features sharing a ProbeName were averaged before fitting. Benja
 
 ## Reproduction
 
-Download the GEO series matrix and GPL13607 old annotation file, then run:
+Download the [GEO series matrix](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE58nnn/GSE58389/matrix/GSE58389_series_matrix.txt.gz) and [GPL13607 annotation table](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13607&targ=self&form=text&view=data), then run:
 
 ```sh
-Rscript scripts/analyze_gse58389.R MATRIX.gz PLATFORM.gz research/outputs/gse58389
+Rscript scripts/analyze_gse58389.R GSE58389_series_matrix.txt.gz GPL13607.txt research/outputs/gse58389
 ```
 
-The script requires R 4.2.2, Bioconductor 3.16 `limma` 3.54.2, `statmod` 1.5.0, and `jsonlite`. The manifest records input SHA-256 checksums, model, contrasts, and package versions. The current local input checksums are:
+The script requires R 4.2.2, Bioconductor 3.16 `limma` 3.54.2, `statmod` 1.5.0, and `jsonlite` 1.8.3. The manifest records input SHA-256 checksums, model, contrasts, and package versions. The script accepts compressed or uncompressed GEO text files. The current local input checksums are:
 
 - Series matrix: `5f8942eeef5531b68cc41797db9a706510a08edaed5c73be85d238f21bae7c2b`
 - GPL13607 annotation: `3791d59c64ce8b61e3a24def01608cd8561630e0f80121173e42a04ca4914e0b`
@@ -61,3 +59,7 @@ The small cohort limits precision. The corrected COL5A2 decrease is a transcript
 ## Next steps
 
 No priority change or new candidate is justified. The data support feasibility of direct transcript measurement and paired modeling, but they do not resolve cEDS restoration or compensation. The existing experimental-validation issues remain blocked by qualified cells and functional assay resources. Revisit this dataset only if the deposited quality flags or original filtered probe list become available.
+
+## Independent critical review
+
+A separate reviewer reran the analysis from the deposited inputs. All four outputs matched exactly. The reviewer confirmed the design, contrast signs, confidence intervals, BH family, feature mapping, repeated-spot averaging, and target estimates. No material analytical corrections were required. The reviewer emphasized retaining the uncertainty around the original feature-QC filtering; qualified specialist review remains appropriate before any biological or therapeutic claim.
