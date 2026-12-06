@@ -1,4 +1,8 @@
 import importlib.util
+import csv
+import gzip
+import hashlib
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -10,6 +14,27 @@ SPEC.loader.exec_module(analysis)
 
 
 class AnalysisTests(unittest.TestCase):
+    def test_pinned_source_manifest_verifies_size_and_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            manifest = root / "manifest.tsv"
+            rows = []
+            for gsm in analysis.SAMPLES:
+                for suffix in ("barcodes.tsv.gz", "features.tsv.gz", "matrix.mtx.gz"):
+                    name = f"{gsm}_fixture_{suffix}"
+                    payload = gzip.compress(name.encode())
+                    (root / name).write_bytes(payload)
+                    rows.append({"file": name, "gsm": gsm, "bytes": len(payload),
+                                 "sha256": hashlib.sha256(payload).hexdigest()})
+            with manifest.open("w", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["file", "gsm", "bytes", "sha256"], delimiter="\t")
+                writer.writeheader(); writer.writerows(rows)
+            analysis.verify_source_manifest(root, manifest)
+            target = root / rows[0]["file"]
+            target.write_bytes(target.read_bytes() + b"tampered")
+            with self.assertRaisesRegex(ValueError, "Pinned source mismatch"):
+                analysis.verify_source_manifest(root, manifest)
+
     def test_pool_sums_counts_cells_and_umis(self):
         a = {"cells": 2, "total_umis": 100, "counts": {g: 3 for g in analysis.PANEL},
              "detected_cells": {g: 1 for g in analysis.PANEL}}
@@ -34,8 +59,8 @@ class AnalysisTests(unittest.TestCase):
         contrasts = {r["contrast"] for r in rows}
         self.assertIn("donor1_strain_faki_vs_strain_vehicle", contrasts)
         self.assertIn("donor2_strain_faki_vs_pooled_strain_vehicle", contrasts)
-        self.assertIn("donor2_strain_faki_vs_vehicle_library1", contrasts)
-        self.assertIn("donor2_strain_faki_vs_vehicle_library2", contrasts)
+        self.assertIn("donor2_strain_faki_vs_vehicle_v1", contrasts)
+        self.assertIn("donor2_strain_faki_vs_vehicle_repeat", contrasts)
         self.assertIn("donor1_strain_vehicle_vs_control", contrasts)
         self.assertIn("donor2_strain_vehicle_vs_control", contrasts)
         row = next(r for r in rows if r["contrast"] == "donor1_strain_faki_vs_strain_vehicle")

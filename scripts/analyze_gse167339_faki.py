@@ -35,6 +35,34 @@ def sha256(path):
     return h.hexdigest()
 
 
+def verify_source_manifest(data_dir, manifest_path):
+    expected = {}
+    samples_by_suffix = defaultdict(set)
+    with manifest_path.open(newline="") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            name, gsm = row["file"], row["gsm"]
+            if name in expected or gsm not in SAMPLES or not name.startswith(gsm + "_"):
+                raise ValueError(f"Invalid or duplicate pinned manifest row: {name}")
+            expected[name] = (int(row["bytes"]), row["sha256"])
+            for suffix in ("barcodes.tsv.gz", "features.tsv.gz", "matrix.mtx.gz"):
+                if name.endswith("_" + suffix):
+                    samples_by_suffix[suffix].add(gsm)
+                    break
+            else:
+                raise ValueError(f"Unexpected source file type: {name}")
+    if len(expected) != 21 or any(samples_by_suffix[s] != set(SAMPLES) for s in samples_by_suffix) or len(samples_by_suffix) != 3:
+        raise ValueError("Pinned manifest must list three file types for all seven analyzed samples")
+    for name, (size, digest) in expected.items():
+        path = data_dir / name
+        if not path.is_file():
+            raise ValueError(f"Missing pinned source file: {name}")
+        actual_size = path.stat().st_size
+        actual_digest = sha256(path)
+        if actual_size != size or actual_digest != digest:
+            raise ValueError(f"Pinned source mismatch for {name}: {actual_size}/{actual_digest}")
+    return expected
+
+
 def get_file(root, gsm, suffix):
     matches = list(root.glob(f"{gsm}_*_{suffix}"))
     if len(matches) != 1:
@@ -107,8 +135,8 @@ def summarize(samples):
     contrasts = {
         "donor1_strain_faki_vs_strain_vehicle": (pool([samples["GSM5102533"]]), pool([samples["GSM5102532"]])),
         "donor2_strain_faki_vs_pooled_strain_vehicle": (pool([samples["GSM5102537"]]), pool([samples["GSM5102535"], samples["GSM5102536"]])),
-        "donor2_strain_faki_vs_vehicle_library1": (pool([samples["GSM5102537"]]), pool([samples["GSM5102535"]])),
-        "donor2_strain_faki_vs_vehicle_library2": (pool([samples["GSM5102537"]]), pool([samples["GSM5102536"]])),
+        "donor2_strain_faki_vs_vehicle_v1": (pool([samples["GSM5102537"]]), pool([samples["GSM5102535"]])),
+        "donor2_strain_faki_vs_vehicle_repeat": (pool([samples["GSM5102537"]]), pool([samples["GSM5102536"]])),
         "donor2_strain_vehicle_vs_control": (pool([samples["GSM5102535"], samples["GSM5102536"]]), pool([samples["GSM5102534"]])),
         "donor1_strain_vehicle_vs_control": (pool([samples["GSM5102532"]]), pool([samples["GSM5102531"]])),
     }
@@ -135,8 +163,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", type=Path, default=Path("data/geo/GSE167339"))
     ap.add_argument("--out-dir", type=Path, default=Path("research/outputs/issue-145"))
+    ap.add_argument("--source-manifest", type=Path, default=Path("research/outputs/issue-145/source_manifest.tsv"))
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    verify_source_manifest(args.data_dir, args.source_manifest)
     samples = {}
     file_manifest = []
     for gsm, (donor, condition) in SAMPLES.items():
@@ -149,13 +179,13 @@ def main():
         for path, digest in x["hashes"].items():
             file_manifest.append({"file": path, "sha256": digest, "bytes": (args.data_dir/path).stat().st_size})
     with (args.out_dir / "sample_qc.csv").open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["gsm", "donor", "condition", "cells", "total_umis", "feature_count", "nnz"])
+        w = csv.DictWriter(f, fieldnames=["gsm", "donor", "condition", "cells", "total_umis", "feature_count", "nnz"], lineterminator="\n")
         w.writeheader()
         for gsm, x in samples.items():
             w.writerow({k: x[k] for k in w.fieldnames})
     with (args.out_dir / "gene_summary.csv").open("w", newline="") as f:
         rows = summarize(samples)
-        w = csv.DictWriter(f, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
+        w = csv.DictWriter(f, fieldnames=rows[0].keys(), lineterminator="\n"); w.writeheader(); w.writerows(rows)
     payload = {"accession": "GSE167339", "scope": "processed per-sample 10x matrices GSM5102531-2537 only",
                "excluded": "GSM5102538 mixed hashtag conditions unresolved; raw archive and reads not downloaded",
                "panel_ensembl": PANEL, "files": file_manifest,
