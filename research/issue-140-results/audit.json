@@ -1,0 +1,106 @@
+{
+  "manifest": {
+    "retrieved_utc": "2026-12-06T15:54:06.070227+00:00",
+    "sources": [
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266914&targ=self&view=full&form=text",
+        "bytes": 2978,
+        "sha256": "1e53ff010c198ff4d18532d7b83f52bb55e578fb29a3b8aac53898c96024ec65"
+      },
+      {
+        "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266914&targ=gsm&view=full&form=text",
+        "bytes": 10906,
+        "sha256": "92632143ad312b14f04806edb421370aee752ececfad927027f31e8afa26d307"
+      },
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE266nnn/GSE266914/suppl/GSE266914_gene_expected_count.annot_WTKOonly.txt.gz",
+        "bytes": 1296604,
+        "sha256": "5bc75c19632a9d706b6dd8acca81c51a155aa788681d8dc5da62741db08321bb"
+      }
+    ],
+    "note": "The processed count file was inspected in memory. No count values were exported."
+  },
+  "audit": {
+    "series_overall_design": "To assess changes in transcription between control and MT1-MMP-null mouse dermal fibroblasts in 3D collagen, samples of 1X10^5 cells were embedded in 3D, type I collagen hydrogels and cultured for 40 hours prior to RNA isolation and sequencing. Two control and two wild-type samples were prepared for analysis.",
+    "samples": [
+      {
+        "gsm": "GSM8256429",
+        "title": "WT1",
+        "genotype": "Control (wildtype)",
+        "duration_in_gsm_record": "24h",
+        "cell_type": "Primary Dermal Fibroblasts",
+        "platform": "GPL24247"
+      },
+      {
+        "gsm": "GSM8256430",
+        "title": "WT2",
+        "genotype": "Control (wildtype)",
+        "duration_in_gsm_record": "24h",
+        "cell_type": "Primary Dermal Fibroblasts",
+        "platform": "GPL24247"
+      },
+      {
+        "gsm": "GSM8256431",
+        "title": "KO1",
+        "genotype": "MMP14-/- (KO)",
+        "duration_in_gsm_record": "24h",
+        "cell_type": "Primary Dermal Fibroblasts",
+        "platform": "GPL24247"
+      },
+      {
+        "gsm": "GSM8256432",
+        "title": "KO2",
+        "genotype": "MMP14-/- (KO)",
+        "duration_in_gsm_record": "24h",
+        "cell_type": "Primary Dermal Fibroblasts",
+        "platform": "GPL24247"
+      }
+    ],
+    "count_columns": [
+      "Sample_3856-XJ-1",
+      "Sample_3856-XJ-5",
+      "Sample_3856-XJ-3",
+      "Sample_3856-XJ-7"
+    ],
+    "count_column_to_gsm": null,
+    "count_column_mapping_verified": false,
+    "count_data_description": "RSEM expected gene counts; GRCm38/mm10; annotated gene symbols",
+    "gene_row_count": 55426,
+    "prespecified_gene_panel": [
+      "Itgb1",
+      "Mmp14",
+      "Col5a1",
+      "Col5a2",
+      "Col1a1",
+      "Col1a2",
+      "Tgfb1",
+      "Jun",
+      "Mapk8",
+      "Mapk9",
+      "Casp3",
+      "Bax",
+      "Bbc3",
+      "Ddit3"
+    ],
+    "target_coverage": {
+      "Itgb1": true,
+      "Mmp14": true,
+      "Col5a1": true,
+      "Col5a2": true,
+      "Col1a1": true,
+      "Col1a2": true,
+      "Tgfb1": true,
+      "Jun": true,
+      "Mapk8": true,
+      "Mapk9": true,
+      "Casp3": true,
+      "Bax": true,
+      "Bbc3": true,
+      "Ddit3": true
+    },
+    "duration_labels_in_sample_records": [
+      "24h"
+    ],
+    "decision": "STOP: count columns cannot be mapped to GSM genotype labels"
+  }
+}
