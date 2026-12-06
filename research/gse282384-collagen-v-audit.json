@@ -1,0 +1,255 @@
+{
+  "dataset": "GSE282384",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE282nnn/GSE282384/suppl/GSE282384_RAW.tar",
+  "retrieved_utc": "2026-12-06T11:40:29.338286+00:00",
+  "archive_bytes": 19015680,
+  "archive_sha256": "3555aba8d8922683aebd7036167717bdb1fe4e1bc73642f78dc2b2e0dc4e0970",
+  "method": "Descriptive Salmon expected counts and TPM; no inferential model or cross-condition test",
+  "gene_id_mapping": {
+    "ENSG00000130635": "COL5A1",
+    "ENSG00000204262": "COL5A2"
+  },
+  "results": [
+    {
+      "gene_symbol": "COL5A1",
+      "substrate": "2_kPa",
+      "doxorubicin_nM": 100,
+      "n": 3,
+      "expected_count_values": [
+        205.0,
+        373.0,
+        356.0
+      ],
+      "mean_expected_count": 311.3333333333333,
+      "TPM_values": [
+        4.66,
+        6.76,
+        8.28
+      ],
+      "mean_TPM": 6.566666666666666
+    },
+    {
+      "gene_symbol": "COL5A1",
+      "substrate": "2_kPa",
+      "doxorubicin_nM": 250,
+      "n": 3,
+      "expected_count_values": [
+        127.0,
+        139.0,
+        164.0
+      ],
+      "mean_expected_count": 143.33333333333334,
+      "TPM_values": [
+        4.92,
+        8.84,
+        11.71
+      ],
+      "mean_TPM": 8.49
+    },
+    {
+      "gene_symbol": "COL5A1",
+      "substrate": "plastic",
+      "doxorubicin_nM": 100,
+      "n": 3,
+      "expected_count_values": [
+        794.0,
+        496.0,
+        563.0
+      ],
+      "mean_expected_count": 617.6666666666666,
+      "TPM_values": [
+        14.54,
+        9.22,
+        11.02
+      ],
+      "mean_TPM": 11.593333333333334
+    },
+    {
+      "gene_symbol": "COL5A1",
+      "substrate": "plastic",
+      "doxorubicin_nM": 250,
+      "n": 3,
+      "expected_count_values": [
+        264.0,
+        232.0,
+        294.0
+      ],
+      "mean_expected_count": 263.3333333333333,
+      "TPM_values": [
+        17.95,
+        14.05,
+        12.3
+      ],
+      "mean_TPM": 14.766666666666667
+    },
+    {
+      "gene_symbol": "COL5A2",
+      "substrate": "2_kPa",
+      "doxorubicin_nM": 100,
+      "n": 3,
+      "expected_count_values": [
+        571.0,
+        540.0,
+        426.0
+      ],
+      "mean_expected_count": 512.3333333333334,
+      "TPM_values": [
+        15.04,
+        11.04,
+        9.85
+      ],
+      "mean_TPM": 11.976666666666667
+    },
+    {
+      "gene_symbol": "COL5A2",
+      "substrate": "2_kPa",
+      "doxorubicin_nM": 250,
+      "n": 3,
+      "expected_count_values": [
+        133.0,
+        94.0,
+        93.0
+      ],
+      "mean_expected_count": 106.66666666666667,
+      "TPM_values": [
+        6.81,
+        6.15,
+        5.51
+      ],
+      "mean_TPM": 6.156666666666666
+    },
+    {
+      "gene_symbol": "COL5A2",
+      "substrate": "plastic",
+      "doxorubicin_nM": 100,
+      "n": 3,
+      "expected_count_values": [
+        1068.0,
+        1181.0,
+        1676.0
+      ],
+      "mean_expected_count": 1308.3333333333333,
+      "TPM_values": [
+        25.32,
+        27.14,
+        41.58
+      ],
+      "mean_TPM": 31.346666666666668
+    },
+    {
+      "gene_symbol": "COL5A2",
+      "substrate": "plastic",
+      "doxorubicin_nM": 250,
+      "n": 3,
+      "expected_count_values": [
+        450.0,
+        219.0,
+        239.0
+      ],
+      "mean_expected_count": 302.6666666666667,
+      "TPM_values": [
+        30.45,
+        14.98,
+        13.14
+      ],
+      "mean_TPM": 19.523333333333333
+    }
+  ],
+  "proteomics": {
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11357-025-01507-x/MediaObjects/11357_2025_1507_MOESM8_ESM.csv",
+    "supplementary_bytes": 60386,
+    "supplementary_sha256": "a7bb351d445c20c0671534188b5e78d9334fedf73c0e822cee176f0fb10d3a24",
+    "run_table_sha256": {
+      "1": "f320a258ad01296e08a26366006236fbe730a27b5387272fff8eb6c9410dac6a",
+      "2": "eff0a2471b25f5c054bd96ae7ee3c1242238591097a0118a3cff31ebf3bf5463",
+      "3": "528725e053035abc93ebe84634711d2e9bc3a366922323a1d81765ddf934fdee",
+      "4": "367b6fb23b182d982b58d653688d2692bce615150419c1b48f76087a0cf39a5f"
+    },
+    "comparison": "Doxorubicin-induced senescent IMR-90 pulmonary fibroblasts on plastic versus 2 kPa; soluble secretome DIA-MS, four experiments combined",
+    "meta_method": "MetaFC is the mean of per-experiment log2 fold changes; Fisher-combined P values do not encode direction.",
+    "results": [
+      {
+        "gene_symbol": "COL5A1",
+        "meta_p_value": 4.11e-26,
+        "mean_metafc": 2.0175,
+        "adjusted_p_value": 3.08e-25
+      },
+      {
+        "gene_symbol": "COL5A2",
+        "meta_p_value": 6.67e-12,
+        "mean_metafc": 2.893333333,
+        "adjusted_p_value": 1.65e-11
+      }
+    ],
+    "run_specific": [
+      {
+        "experiment": 1,
+        "gene_symbol": "COL5A1",
+        "avg_log2_ratio_plastic_vs_2kPa": 2.65610834906006,
+        "adjusted_p_value": 0.0778739535518043,
+        "p_value": 0.0190157328440452,
+        "source_sheet": "Pl vs 2kp"
+      },
+      {
+        "experiment": 2,
+        "gene_symbol": "COL5A2",
+        "avg_log2_ratio_plastic_vs_2kPa": 6.95556995087944,
+        "adjusted_p_value": 2.06919465611549e-12,
+        "p_value": 2.8229727094147e-11,
+        "source_sheet": "All_Proteins"
+      },
+      {
+        "experiment": 2,
+        "gene_symbol": "COL5A1",
+        "avg_log2_ratio_plastic_vs_2kPa": 5.4599981656876,
+        "adjusted_p_value": 1.16362817353864e-16,
+        "p_value": 1.06388861580676e-15,
+        "source_sheet": "All_Proteins"
+      },
+      {
+        "experiment": 3,
+        "gene_symbol": "COL5A2",
+        "avg_log2_ratio_plastic_vs_2kPa": 0.781062922598472,
+        "adjusted_p_value": 0.16772932003655,
+        "p_value": 0.488099785421047,
+        "source_sheet": "All_Sen_Plastic_vs_2kPa"
+      },
+      {
+        "experiment": 3,
+        "gene_symbol": "COL5A1",
+        "avg_log2_ratio_plastic_vs_2kPa": -0.955216607888826,
+        "adjusted_p_value": 0.00471694377318657,
+        "p_value": 0.00391929148859176,
+        "source_sheet": "All_Sen_Plastic_vs_2kPa"
+      },
+      {
+        "experiment": 4,
+        "gene_symbol": "COL5A2",
+        "avg_log2_ratio_plastic_vs_2kPa": 0.938002888871383,
+        "adjusted_p_value": 0.0083642724469837,
+        "p_value": 0.000888389658697668,
+        "source_sheet": "All_Plastic_vs_2kPa_for_Sen"
+      },
+      {
+        "experiment": 4,
+        "gene_symbol": "COL5A1",
+        "avg_log2_ratio_plastic_vs_2kPa": 0.906856648270906,
+        "adjusted_p_value": 6.37241519722035e-10,
+        "p_value": 8.93925979569989e-12,
+        "source_sheet": "All_Plastic_vs_2kPa_for_Sen"
+      }
+    ],
+    "limitations": [
+      "Integrated across four heterogeneous experiments with differing instruments, software, sample sizes, normalization, and tests.",
+      "COL5A1 changes direction between experiments.",
+      "Supplementary files are read in memory and not redistributed."
+    ]
+  },
+  "limitations": [
+    "All GEO RNA-seq samples received doxorubicin; no untreated control is included.",
+    "Substrate comparisons must be stratified by doxorubicin dose.",
+    "Three libraries per condition do not establish three independent donors.",
+    "The experiment uses IMR-90 pulmonary fibroblasts, not genotype-defined cEDS cells.",
+    "RNA abundance does not measure secreted, assembled, or functional collagen V."
+  ]
+}
