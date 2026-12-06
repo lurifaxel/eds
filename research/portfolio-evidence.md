@@ -52,3 +52,8 @@ Checked 2026-12-02. This targeted review is not systematic and needs independent
 ## GSE149917 targeted IL-33 siRNA array analysis
 
 **Descriptive computational observation.** The GEO-processed human dermal fibroblast arrays directly measure COL5A1 and COL5A2. Their siRNA-minus-scrambled mean differences are near zero under IFN-γ alone and positive under IFN-γ plus TGF-β. The 3-array groups have substantial variability, pooled donors, and mixed marker directions. Values are on the GEO-reported quantile-normalized scale. This is not an independent replication of the primary paper's qPCR or intracellular protein assays. Neither assembled collagen V nor matrix function was measured. No treatment ranking follows. See the [reproducible assessment](gse149917-assessment.md) and [results](gse149917-results.json). The CXCL8 feature is labeled `IL8` on GPL10904; this synonym mapping is documented and verified against NCBI Gene 3576. Independent review reproduced all 11 differences and found no material error; replicate pairing remains unclear.
+
+
+## GSE167339 FAK inhibition in strained human fibroblasts
+
+**Descriptive computational observation.** Two donors show lower COL5A1/COL5A2 and collagen I/III normalized RNA after strain plus FAK inhibitor versus strain plus matched DMSO. EGR1, MFGE8 and MMP1/3/10 increase. Donor 2's library-specific checks preserve these directions. The study is non-cEDS and RNA-only; the article also reports reduced collagen-gel remodeling/contraction under FAK inhibition. These results do not establish matrix benefit or cEDS treatment potential. Donor 3 hash conditions remain unresolved. See the [provisional analysis](issue-145-gse167339-faki-matrix-turnover.md).

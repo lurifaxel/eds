@@ -1,0 +1,9 @@
+gsm	donor	condition	role	cell_count
+GSM5102531	1	control	secondary_control	4116
+GSM5102532	1	strain_vehicle	primary_vehicle;secondary_strain	3808
+GSM5102533	1	strain_faki	primary_treatment	2392
+GSM5102534	2	control	secondary_control	182
+GSM5102535	2	strain_vehicle_v1	descriptive_pooled_vehicle;secondary_strain;sensitivity	327
+GSM5102536	2	strain_vehicle_repeat	descriptive_pooled_vehicle;secondary_strain;sensitivity	952
+GSM5102537	2	strain_faki	primary_treatment	3311
+GSM5102538	3	mixed_hash_unresolved	excluded	unknown
