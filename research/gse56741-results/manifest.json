@@ -1,0 +1,28 @@
+{
+  "dataset": "GSE56741",
+  "platform": "GPL13667",
+  "matrix_sha256": "aeec6c28591f14f76143bdb5d8770b4d4a9ccb9d05c23d246b0797602af925b1",
+  "platform_annotation_sha256": "dcdc398a6fffcb5b427ee595237e9a3cfe771aad3107406c14cf6bf71614ff24",
+  "matrix_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE56nnn/GSE56741/matrix/GSE56741_series_matrix.txt.gz",
+  "platform_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13667&targ=self&form=text&view=data",
+  "sample_count": 23,
+  "matrix_probe_count": 49386,
+  "directly_annotated_probes": {
+    "COL5A1": 4,
+    "COL5A2": 6,
+    "COL1A1": 5,
+    "COL1A2": 6,
+    "COL3A1": 5,
+    "COL6A1": 6,
+    "COL6A2": 4,
+    "COL6A3": 3
+  },
+  "pair_counts": {
+    "healthy": 5,
+    "UCMD": 6
+  },
+  "analysis": "Descriptive paired AA-minus-control differences; no inferential testing",
+  "expression_scale": "GEO-deposited RMA values",
+  "python": "3.14.5",
+  "inputs_not_redistributed": true
+}
