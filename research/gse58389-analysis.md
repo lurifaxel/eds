@@ -1,7 +1,7 @@
 # GSE58389 donor-paired cyclic-stretch analysis
 
 **Issue:** [#130](https://github.com/lurifaxel/eds/issues/130)  
-**Status:** Independently reviewed; ready for integration
+**Status:** Independently reviewed and integrated via PR #133 at commit `51bdf0f`
 **Tracks:** T01, T03  
 **Scope:** Feasibility and targeted analysis of type V collagen RNA under acute cyclic stretch in non-cEDS primary dermal fibroblasts.
 
