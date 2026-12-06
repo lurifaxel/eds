@@ -674,3 +674,12 @@
 - **Alternatives considered:** The keloid direction may motivate follow-up only with cEDS-relevant donors and collagen V protein or fibril-function outcomes. No new issue is needed because #36 and #38 already cover blocked experimental validation.
 - **Review:** Independent critical review verified the mapping, model, estimates, and limitations. The report was fit to integrate after clarifying that comparator-panel composition followed count inspection. No priority score or candidate ranking changed.
 - **Next review:** Reassess after independent review or when genotype-defined cEDS cells and qualified functional assays become available.
+
+## D068: Keep pulmonary stiffness-secretome findings as adjacent evidence, 2026-12-06
+
+- **Decision:** Complete the bounded GSE282384 audit. Retain the study as adjacent T01/T03 mechanobiology evidence. Do not advance an intervention or change track priorities.
+- **Evidence:** GEO directly measures COL5A1/COL5A2 RNA in 12 IMR-90 samples. Publisher supplementary tables directly report both chains in soluble secretome DIA-MS. Combined MetaFC values are positive for plastic versus 2 kPa, but COL5A1 is significantly negative in MS experiment 3 [E187–E190].
+- **Rationale:** Doxorubicin-treated pulmonary fibroblasts do not model cEDS. Soluble abundance does not establish trimer assembly, matrix incorporation, fibril function, or patient benefit. The pooled result hides directional heterogeneity.
+- **Alternatives considered:** The RNA results were retained by dose stratum. The combined MS result was not interpreted alone; individual experiment tables were checked. No candidate issue was created because existing cEDS cell and assay work remains blocked.
+- **Review:** Independent critical review confirmed the direct protein rows, positive pooled contrast, experiment-specific reversal, and limits. No patient data, experiments, outreach, cloud resources, or paid services were involved.
+- **Next review:** Revisit when genotype-defined cEDS data with direct matrix-associated collagen V and assembly/function measurements become available.
