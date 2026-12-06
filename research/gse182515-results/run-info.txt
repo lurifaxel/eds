@@ -1,0 +1,9 @@
+R 4.2.2
+Bioconductor 3.16
+DESeq2 1.38.3
+signature 275328fb5668c823a465fcb1098b835414105e4260cb9b1cce77e93202a73b77
+retained_features 18523
+samples 9
+model ~ donor + condition
+contrasts FOXF2 vs Scrambled; MKX vs Scrambled
+input_hashes foxf2 11d96ce8a5805967b4ed7decd45940ecc751424b95c8212175f39120ebc3742f;mkx 112e272a7426d3b915bcccfbf516a71c18a922ebb073ef2c2eb38f0615fdbc86;panel 62067de21dc6c09573db66ae03ae998a170ad0532317df592527a7dacd6c186c

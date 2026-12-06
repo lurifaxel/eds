@@ -1,0 +1,36 @@
+"symbol","gene_id","category","retained","total_raw_count"
+"COL1A1","ENSG00000108821","other fibrillar collagen",TRUE,11279014
+"COL1A2","ENSG00000164692","other fibrillar collagen",TRUE,10490982
+"COL3A1","ENSG00000168542","other fibrillar collagen",TRUE,2062054
+"COL5A1","ENSG00000130635","primary type V collagen target",TRUE,1022745
+"COL5A2","ENSG00000204262","primary type V collagen target",TRUE,409634
+"COL6A1","ENSG00000142156","collagen VI",TRUE,1028795
+"COL6A2","ENSG00000142173","collagen VI",TRUE,927977
+"COL6A3","ENSG00000163359","collagen VI",TRUE,1403772
+"COL12A1","ENSG00000111799","FACIT collagen",TRUE,635555
+"FN1","ENSG00000115414","matrix assembly",TRUE,17312536
+"POSTN","ENSG00000133110","matricellular matrix",TRUE,1130926
+"LOX","ENSG00000113083","crosslinking",TRUE,423826
+"LOXL1","ENSG00000129038","crosslinking",TRUE,54032
+"PLOD1","ENSG00000083444","collagen modification",TRUE,130642
+"PLOD2","ENSG00000152952","collagen modification",TRUE,62843
+"PLOD3","ENSG00000106397","collagen modification",TRUE,69804
+"DCN","ENSG00000011465","small leucine-rich proteoglycan",TRUE,639096
+"LUM","ENSG00000139329","small leucine-rich proteoglycan",TRUE,238974
+"TNC","ENSG00000041982","matricellular matrix",TRUE,293612
+"THBS1","ENSG00000137801","matricellular matrix",TRUE,2388928
+"MMP1","ENSG00000196611","matrix turnover",TRUE,46061
+"MMP2","ENSG00000087245","matrix turnover",TRUE,886790
+"MMP3","ENSG00000149968","matrix turnover",TRUE,61133
+"MMP9","ENSG00000100985","matrix turnover",FALSE,6
+"TIMP1","ENSG00000102265","matrix turnover",TRUE,670522
+"TIMP2","ENSG00000035862","matrix turnover",TRUE,430795
+"ATF3","ENSG00000162772","stress response",TRUE,4174
+"DDIT3","ENSG00000175197","stress response",TRUE,8839
+"HSPA1A","ENSG00000204389","stress response",TRUE,63997
+"IL6","ENSG00000136244","inflammatory response",TRUE,39839
+"CXCL8","ENSG00000169429","inflammatory response",TRUE,15330
+"CCL2","ENSG00000108691","inflammatory response",TRUE,13898
+"TGFB1","ENSG00000105329","inflammatory response",TRUE,51882
+"FOXF2","ENSG00000137273","perturbation knockdown check",TRUE,1940
+"MKX","ENSG00000150051","perturbation knockdown and cross-target check",TRUE,5260
