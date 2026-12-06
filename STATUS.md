@@ -386,3 +386,17 @@ The initial fit took 6.90 seconds and peaked at 0.88 GiB RSS. A cache-resume run
 The [feasibility assessment](research/gse317322-ii559-feasibility.md) verified nine samples from one KS25 dermal fibroblast line. It includes three controls, three TGF-β samples, and three TGF-β-plus-II559 samples. COL5A1 and COL5A2 are direct features.
 
 The GEO matrix contains RSEM STAR gene estimates. It has 39,671 fractional values among 710,388 gene-sample estimates. The public deposit lacks transcript-level estimates and effective lengths needed for the planned DESeq2 import. No differential contrast or treatment effect was calculated. This is a documented feasibility no-go, not a null biological result. Independent critical review found no material error.
+
+## GSE246562 stiffness analysis: issue #127
+
+The bounded local analysis is complete in [the report](research/issue-127-gse246562-stiffness-analysis.md). GEO verifies 12 integer-count RNA-seq libraries: three paired normal donors and three paired keloid donors. COL5A1 and COL5A2 are directly mapped and retained.
+
+Separate DESeq2 donor-blocked fits found modestly negative collagen V RNA estimates in normal fibroblasts, with intervals spanning zero and adjusted P values of 0.9997. Keloid estimates were negative across all three donors, but neither target passed genome-wide adjustment. These are non-cEDS RNA observations, not functional collagen or treatment evidence.
+
+The input audit found 58 duplicated Ensembl IDs spanning 121 feature rows. Those rows were excluded instead of summed. The GEO count archive has no separately identified reuse license and remains uncommitted. The primary article's RNA-seq and functional assays used different cohort sizes and endpoints.
+
+The issue-prespecified target contrast remains primary. During detectability QC, raw counts for candidate panel genes were inspected before the full comparator panel was frozen. Comparator findings are exploratory, and target estimates are interpreted descriptively. Independent critical review confirmed the sample mapping, paired model, estimates, and caveats. It found the report fit to integrate after the panel-selection disclosure. No priority changed. No lab, patient, outreach, cloud, or paid work occurred.
+
+## Queue after #127
+
+Issue #127 is the only issue worked in this batch. Reassess the open queue after the final independent review and merge. Maintain blocked issues #3, #36–#38, #70, #71, #87, and #122 unless their external prerequisites change. Documents alone do not satisfy the cell, assay, or data-access dependencies.
