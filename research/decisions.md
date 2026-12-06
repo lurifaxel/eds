@@ -695,6 +695,16 @@
 - **Integration:** PR #133 merged into main at `51bdf0f`; issue #130 closed.
 - **Next review:** Reassess if original quality flags or the filtered-feature list become available, or if genotype-defined cEDS experiments provide paired functional endpoints.
 
+## D070: Keep the queue blocked after the #138–#140 audit cycle, 2026-12-06
+
+- **Decision:** Do not create a new scientific issue or change track priorities. All open issues remain blocked; retain their existing resumption triggers.
+- **Evidence:** PR #141 closed #138, and PR #142 integrated the #140 metadata stop. Issue #140 still requires a verified count-column-to-GSM crosswalk and reconciled exposure duration. Issue #139's authorized local audit is complete; its findings remain private under the task boundary.
+- **Alternative check:** NCBI SRA E-utilities searches for `miRNA-29 skin repair` and `miRNA-29` surfaced no matching 2025 skin CLIP record. The broader query returned three unrelated studies. This bounded index check does not establish absence from other repositories ([query](https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=sra&term=miRNA-29%5BAll%20Fields%5D)).
+- **Alternatives considered:** No new compound screen or broad dataset survey was started. Recent bounded searches found diminishing returns; existing P1 work still requires access, qualified models, assays, or laboratory support.
+- **Priority effect:** No track score, candidate ranking, or scientific conclusion changed. No separate follow-up issue was created without a credible authorized data path.
+- **Review and limits:** This is a bounded queue reassessment, not an exhaustive search. No new mechanistic conclusion requires independent scientific review.
+- **Next review:** Resume after a documented issue blocker changes, a relevant authorized dataset becomes available, or new controlled genotype-defined cEDS functional evidence emerges.
+
 ## D031 — Use GEO CEL filenames for GSE56741 pairing
 
 **Date:** 2026-12-06. **Decision:** Treat sample filenames embedded in GEO supplementary-file URLs as an explicit within-line crosswalk, after verifying the file treatment labels against title and sample characteristics. Analyze paired differences descriptively, not inferentially. **Evidence:** GSE56741 metadata provides `C1`–`C6`/`P1`–`P6` identifiers plus `AA`/`CTROL` labels in filenames. GEO flags healthy C7 as not analyzed and both UCMD P4 arrays as publication outliers. **Alternative considered:** Treat title suffixes as replicate numbers and avoid pairing. Rejected because filename crosswalk is explicit metadata independent of those suffixes. **Limitations:** Pair IDs are GEO supplementary filenames, not a separately described donor key; report this provenance. Cohort discrepancy with publication remains unresolved. No priority change; GSE56741 is UCMD evidence and cannot inform cEDS efficacy directly.
