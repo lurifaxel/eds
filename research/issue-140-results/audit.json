@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "retrieved_utc": "2026-12-06T15:54:06.070227+00:00",
+    "retrieved_utc": "2026-12-06T15:59:02.881597+00:00",
     "sources": [
       {
         "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266914&targ=self&view=full&form=text",
@@ -29,7 +29,9 @@
         "genotype": "Control (wildtype)",
         "duration_in_gsm_record": "24h",
         "cell_type": "Primary Dermal Fibroblasts",
-        "platform": "GPL24247"
+        "platform": "GPL24247",
+        "biosample": "SAMN41251951",
+        "sra_experiment": "SRX24483806"
       },
       {
         "gsm": "GSM8256430",
@@ -37,7 +39,9 @@
         "genotype": "Control (wildtype)",
         "duration_in_gsm_record": "24h",
         "cell_type": "Primary Dermal Fibroblasts",
-        "platform": "GPL24247"
+        "platform": "GPL24247",
+        "biosample": "SAMN41251950",
+        "sra_experiment": "SRX24483805"
       },
       {
         "gsm": "GSM8256431",
@@ -45,7 +49,9 @@
         "genotype": "MMP14-/- (KO)",
         "duration_in_gsm_record": "24h",
         "cell_type": "Primary Dermal Fibroblasts",
-        "platform": "GPL24247"
+        "platform": "GPL24247",
+        "biosample": "SAMN41251948",
+        "sra_experiment": "SRX24483804"
       },
       {
         "gsm": "GSM8256432",
@@ -53,7 +59,9 @@
         "genotype": "MMP14-/- (KO)",
         "duration_in_gsm_record": "24h",
         "cell_type": "Primary Dermal Fibroblasts",
-        "platform": "GPL24247"
+        "platform": "GPL24247",
+        "biosample": "SAMN41251947",
+        "sra_experiment": "SRX24483803"
       }
     ],
     "count_columns": [

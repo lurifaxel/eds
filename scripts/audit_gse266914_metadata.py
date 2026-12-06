@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import io
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -80,10 +81,16 @@ def audit(series_records, samples, count_bytes):
         protocol = " ".join(fields.get("Sample_treatment_protocol_ch1", []))
         duration = "24h" if "24 hours" in protocol else "unreported"
         durations.add(duration)
+        relations = fields.get("Sample_relation", [])
+        biosample = next((re.search(r"SAMN\d+", value).group(0) for value in relations
+                          if re.search(r"SAMN\d+", value)), "")
+        sra_experiment = next((re.search(r"SRX\d+", value).group(0) for value in relations
+                               if re.search(r"SRX\d+", value)), "")
         sample_map.append({"gsm": sample, "title": fields.get("Sample_title", [""])[0],
                            "genotype": genotype, "duration_in_gsm_record": duration,
                            "cell_type": fields.get("Sample_source_name_ch1", [""])[0],
-                           "platform": fields.get("Sample_platform_id", [""])[0]})
+                           "platform": fields.get("Sample_platform_id", [""])[0],
+                           "biosample": biosample, "sra_experiment": sra_experiment})
     count_columns = header[len(COUNT_COLUMNS):]
     gsm_set = set(EXPECTED_SAMPLES)
     column_mapping = {column: column.removeprefix("Sample_") for column in count_columns}

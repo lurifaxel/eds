@@ -28,6 +28,8 @@ The series-level design says “two control and two wild-type samples.” Sample
 
 Count columns are `Sample_3856-XJ-1`, `Sample_3856-XJ-5`, `Sample_3856-XJ-3`, and `Sample_3856-XJ-7`. They do not contain GEO sample accessions. SRA run metadata link each GEO sample to an SRA experiment, but do not bridge these four count aliases.
 
+Each GSM has a distinct BioSample and SRA experiment identifier. These identifiers do not establish that the samples came from distinct animals or independent culture preparations. Biological independence remains unverified.
+
 The count table directly annotates all prespecified genes: `Itgb1`, `Mmp14`, `Col5a1`, `Col5a2`, `Col1a1`, `Col1a2`, `Tgfb1`, `Jun`, `Mapk8`, `Mapk9`, `Casp3`, `Bax`, `Bbc3`, and `Ddit3`. Coverage does not resolve which genotype produced each count column.
 
 ## Primary-study context
@@ -56,6 +58,8 @@ python -m unittest tests/test_audit_gse266914_metadata.py
 The script fetches GEO series/sample records and the processed expected-count table. It records URLs, retrieval time, sizes, and SHA-256 checksums. The count table is inspected in memory. It does not save count values, download sequencing archives, or calculate contrasts when the column crosswalk is missing.
 
 The test suite verifies parsing, direct gene annotation, and the stop condition for unmatched count columns. Three focused tests pass. No laboratory work, cloud execution, or restricted data were used.
+
+An independent AI reviewer confirmed the genotype mapping, duration conflict, count-column mismatch, target coverage, and decision to stop. It found no material error. Qualified biological specialist review was not sought because no treatment or efficacy conclusion was made.
 
 ## Sources
 
