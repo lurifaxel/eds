@@ -692,4 +692,5 @@
 - **Alternatives considered:** The signals may reflect mechanical response, probe-specific behavior, cross-hybridization, or features that failed the paper's original QC. None can be resolved from the deposited matrix. Do not select probes by nominal significance.
 - **Priority effect:** No hypotheses, compound rankings, or track scores changed. Do not create a duplicate laboratory-validation issue; existing cEDS cell and assay prerequisites remain documented in #36 and #38.
 - **Review:** Independent review reproduced all four outputs exactly and found no material error. It confirmed the design, contrasts, intervals, adjustment, mapping, donor pairing, and limitations; the feature-QC uncertainty remains a material caveat.
+- **Integration:** PR #133 merged into main at `51bdf0f`; issue #130 closed.
 - **Next review:** Reassess if original quality flags or the filtered-feature list become available, or if genotype-defined cEDS experiments provide paired functional endpoints.
