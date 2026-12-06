@@ -1,5 +1,5 @@
-dataset	gene_symbol	gene_id	panel	control_n_libraries	perturbation_n_libraries	control_mean_normalized	perturbation_mean_normalized	perturbation_vs_control_log2_ratio	zero_handling	median_abs_fibrillar_log2ratio	rank_abs_within_collagen_panel	ecm_markers_down_ge_half_log2	ecm_markers_measured	ecm_broad_suppression_flag	proliferation_markers_down_ge_half_log2	proliferation_markers_measured	proliferation_suppression_flag
-GSE290035	COL5A1	ENSG00000130635	target	3	3	52353.071405002	36705.6010357342	-0.512273952695067	NA if either group mean is zero; no pseudocount	0.83969783174867	5	4	11	FALSE	4	4	TRUE
+dataset	gene_symbol	gene_id	panel	control_n_libraries	perturbation_n_libraries	control_mean_normalized	perturbation_mean_normalized	perturbation_vs_control_log2_ratio	zero_handling	median_abs_fibrillar_log2ratio	rank_abs_among_six_collagen_genes	ecm_markers_down_ge_half_log2	ecm_markers_measured	ecm_broad_suppression_flag	proliferation_markers_down_ge_half_log2	proliferation_markers_measured	proliferation_suppression_flag
+GSE290035	COL5A1	ENSG00000130635	target	3	3	52353.071405002	36705.6010357342	-0.512273952695067	NA if either group mean is zero; no pseudocount	0.83969783174867	6	4	11	FALSE	4	4	TRUE
 GSE290035	COL5A2	ENSG00000204262	target	3	3	36507.768474156	22848.6529129667	-0.676094376306055	NA if either group mean is zero; no pseudocount	0.83969783174867	4	4	11	FALSE	4	4	TRUE
 GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	3	3	882684.256268127	262187.055032158	-1.75130100865695	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
 GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	3	3	823566.789509235	451394.839256669	-0.867495729721572	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
@@ -20,7 +20,7 @@ GSE290035	MKI67	ENSG00000148773	proliferation	3	3	1409.537285353	628.74841023169
 GSE290035	PCNA	ENSG00000132646	proliferation	3	3	2651.6729401316	1730.23078124599	-0.615938363125617	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
 GSE290035	MCM2	ENSG00000073111	proliferation	3	3	1130.10776735191	562.246304116552	-1.0071861772505	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
 GSE290035	TOP2A	ENSG00000131747	proliferation	3	3	3326.64038225445	1724.5451257635	-0.947850035929347	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
-GSE266939	COL5A1	ENSG00000130635	target	3	3	83852.156903075	72838.6284222989	-0.20314413816342	NA if either group mean is zero; no pseudocount	0.539192426010332	5	1	11	FALSE	0	4	FALSE
+GSE266939	COL5A1	ENSG00000130635	target	3	3	83852.156903075	72838.6284222989	-0.20314413816342	NA if either group mean is zero; no pseudocount	0.539192426010332	6	1	11	FALSE	0	4	FALSE
 GSE266939	COL5A2	ENSG00000204262	target	3	3	31414.8158478091	26909.0056059377	-0.22335604441532	NA if either group mean is zero; no pseudocount	0.539192426010332	5	1	11	FALSE	0	4	FALSE
 GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	3	3	853682.233894445	495040.80263751	-0.786151714422878	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA
 GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	3	3	449674.058834231	309022.829901296	-0.54116623394976	NA if either group mean is zero; no pseudocount	NA	NA	NA	NA	NA	NA	NA	NA

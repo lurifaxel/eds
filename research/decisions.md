@@ -726,3 +726,11 @@
 ## D031 — Use GEO CEL filenames for GSE56741 pairing
 
 **Date:** 2026-12-06. **Decision:** Treat sample filenames embedded in GEO supplementary-file URLs as an explicit within-line crosswalk, after verifying the file treatment labels against title and sample characteristics. Analyze paired differences descriptively, not inferentially. **Evidence:** GSE56741 metadata provides `C1`–`C6`/`P1`–`P6` identifiers plus `AA`/`CTROL` labels in filenames. GEO flags healthy C7 as not analyzed and both UCMD P4 arrays as publication outliers. **Alternative considered:** Treat title suffixes as replicate numbers and avoid pairing. Rejected because filename crosswalk is explicit metadata independent of those suffixes. **Limitations:** Pair IDs are GEO supplementary filenames, not a separately described donor key; report this provenance. Cohort discrepancy with publication remains unresolved. No priority change; GSE56741 is UCMD evidence and cannot inform cEDS efficacy directly.
+
+## D073: Do not advance ZNF469 as a selective collagen V restoration lead, 2026-12-06
+
+- **Decision:** Complete the bounded #144 comparison. Do not rank ZNF469 activation as a cEDS restoration lead or change track priorities.
+- **Evidence:** In two public perturbation datasets, COL5A1 and COL5A2 decreased descriptively, but each response was smaller than the median absolute fibrillar-collagen comparator response. The skin comparison confounds doxycycline with knockdown and uses technical libraries. The hepatic data are one HSC001 source with unclear replicate units. Neither dataset measures functional collagen V.
+- **Review:** Independent review verified source hashes, sample crosswalks, mappings, normalized values, and the no-selectivity conclusion. It identified and corrected a rank calculation that had excluded the other collagen V target. The reviewer did not rerun DESeq2 or establish independent HSC biological replication.
+- **Priority effect:** No track score, candidate ranking, or priority changed. Keep #36/#38 blocked. No separate follow-up issue is justified without a matched control design or authorized functional data.
+- **Next review:** Reassess if donor-resolved hepatic metadata, doxycycline-matched skin controls, or genotype-defined functional evidence become available.

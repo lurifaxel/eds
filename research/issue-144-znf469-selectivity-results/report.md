@@ -1,7 +1,7 @@
 # ZNF469 perturbation and collagen V selectivity
 
 Generated 2026-12-06 19:10:12 UTC. R 4.2.2; DESeq2 1.38.3.
-Analysis script SHA-256: `d2bb9c4c4530896526ae557c5239228306cd6cf11e3349bf21d552167d335151`. Input hashes are in [source-manifest.tsv](source-manifest.tsv).
+Analysis script SHA-256: `1a703e455ebd0e8eddc46e91a7df63941ca9d047798c0b0051dc5fbb6eb028eb`. Input hashes are in [source-manifest.tsv](source-manifest.tsv).
 Analysis is descriptive. No differential-expression model or p-value was calculated.
 
 ## Sample design
@@ -12,12 +12,16 @@ GSE266939 has three hNTO and three ZNF469 CRISPR libraries, all labeled HSC001 a
 
 ## Selectivity results
 
-| Dataset | Gene | Control mean | ZNF469-loss mean | Log2 ratio | Median absolute fibrillar-comparator change | Rank by absolute change (1=largest) | ECM broad flag | Proliferation flag |
+| Dataset | Gene | Control mean | ZNF469-loss mean | Log2 ratio | Median absolute fibrillar-comparator change | Rank among six collagen genes (1=largest) | ECM broad flag | Proliferation flag |
 |---|---|---|---|---:|---:|---:|---|---|
-| GSE290035 | COL5A1 | 52353.071 | 36705.601 | -0.512 | 0.840 | 5 | FALSE | TRUE |
-| GSE266939 | COL5A1 | 83852.157 | 72838.628 | -0.203 | 0.539 | 5 | FALSE | FALSE |
+| GSE290035 | COL5A1 | 52353.071 | 36705.601 | -0.512 | 0.840 | 6 | FALSE | TRUE |
+| GSE266939 | COL5A1 | 83852.157 | 72838.628 | -0.203 | 0.539 | 6 | FALSE | FALSE |
 | GSE290035 | COL5A2 | 36507.768 | 22848.653 | -0.676 | 0.840 | 4 | FALSE | TRUE |
 | GSE266939 | COL5A2 | 31414.816 | 26909.006 | -0.223 | 0.539 | 5 | FALSE | FALSE |
+
+## Independent critical review
+
+Independent review verified all five source hashes, both GEO sample crosswalks, all 21 gene mappings, and the normalized panel values. The reviewer reproduced the selectivity summaries and confirmed that neither dataset supports a selective COL5A1/COL5A2 response. Review also identified a rank-label issue: the original ranks omitted the other collagen V target. The ranks now include all six collagen genes. The reviewer did not rerun DESeq2 or establish independent HSC biological replication.
 
 ## Interpretation gate
 

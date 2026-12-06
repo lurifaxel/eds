@@ -217,7 +217,7 @@ summary_table <- rbind(skin_out$summaries, hsc_out$summaries)
 
 # Prespecified effect summaries and non-inferential diagnostics.
 summary_table$median_abs_fibrillar_log2ratio <- NA_real_
-summary_table$rank_abs_within_collagen_panel <- NA_integer_
+summary_table$rank_abs_among_six_collagen_genes <- NA_integer_
 summary_table$ecm_markers_down_ge_half_log2 <- NA_integer_
 summary_table$ecm_markers_measured <- NA_integer_
 summary_table$ecm_broad_suppression_flag <- NA
@@ -227,6 +227,7 @@ summary_table$proliferation_suppression_flag <- NA
 for (dataset in unique(summary_table$dataset)) {
   sub <- summary_table[summary_table$dataset==dataset,]
   fibrillar <- sub[sub$panel=='fibrillar_comparator',]
+  collagen_panel <- sub[sub$panel %in% c('target', 'fibrillar_comparator'),]
   ecm <- sub[sub$panel=='ecm_context',]
   proliferation <- sub[sub$panel=='proliferation',]
   median_abs_fibrillar <- median(abs(fibrillar$perturbation_vs_control_log2_ratio), na.rm=TRUE)
@@ -237,7 +238,7 @@ for (dataset in unique(summary_table$dataset)) {
   for (gene in panel$target) {
     i <- which(summary_table$dataset==dataset & summary_table$gene_symbol==gene)
     summary_table$median_abs_fibrillar_log2ratio[i] <- median_abs_fibrillar
-    summary_table$rank_abs_within_collagen_panel[i] <- 1 + sum(abs(fibrillar$perturbation_vs_control_log2_ratio) > abs(summary_table$perturbation_vs_control_log2_ratio[i]), na.rm=TRUE)
+    summary_table$rank_abs_among_six_collagen_genes[i] <- 1 + sum(abs(collagen_panel$perturbation_vs_control_log2_ratio) > abs(summary_table$perturbation_vs_control_log2_ratio[i]), na.rm=TRUE)
     summary_table$ecm_markers_down_ge_half_log2[i] <- broad_ecm_n
     summary_table$ecm_markers_measured[i] <- broad_ecm_total
     summary_table$ecm_broad_suppression_flag[i] <- if (broad_ecm_total) broad_ecm_n >= ceiling(broad_ecm_total/2) else NA
@@ -291,7 +292,7 @@ md <- c('# ZNF469 perturbation and collagen V selectivity', '',
         'GSE290035 has three technical libraries per group in CCD-1064Sk dermal fibroblasts. Its RNA-seq comparison is sh1-ZNF469 after doxycycline induction versus corresponding cells without induction. The dataset does not identify a doxycycline-treated scramble RNA-seq control, so knockdown and doxycycline are confounded. These values are descriptive only.', '',
         'GSE266939 has three hNTO and three ZNF469 CRISPR libraries, all labeled HSC001 and collected 12 days after RNP electroporation. Donor and replicate-unit mapping are not provided. We report within-source normalized summaries, not donor-generalizable or inferential conclusions.', '',
         '## Selectivity results', '',
-        '| Dataset | Gene | Control mean | ZNF469-loss mean | Log2 ratio | Median absolute fibrillar-comparator change | Rank by absolute change (1=largest) | ECM broad flag | Proliferation flag |',
+        '| Dataset | Gene | Control mean | ZNF469-loss mean | Log2 ratio | Median absolute fibrillar-comparator change | Rank among six collagen genes (1=largest) | ECM broad flag | Proliferation flag |',
         '|---|---|---|---|---:|---:|---:|---|---|')
 grid <- expand.grid(dataset=unique(summary_table$dataset), gene=panel$target, stringsAsFactors=FALSE)
 for (j in seq_len(nrow(grid))) {
@@ -302,7 +303,7 @@ for (j in seq_len(nrow(grid))) {
   md <- c(md, sprintf('| %s | %s | %s | %s | %s | %s | %s | %s | %s |', d, g,
                       fmt(x$control_mean_normalized), fmt(x$perturbation_mean_normalized),
                       fmt(x$perturbation_vs_control_log2_ratio), fmt(x$median_abs_fibrillar_log2ratio),
-                      x$rank_abs_within_collagen_panel, x$ecm_broad_suppression_flag, x$proliferation_suppression_flag))
+                      x$rank_abs_among_six_collagen_genes, x$ecm_broad_suppression_flag, x$proliferation_suppression_flag))
 }
 md <- c(md, '',
         '## Interpretation gate', '',

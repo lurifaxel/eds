@@ -45,6 +45,8 @@ class ZNF469SelectivityResultsTests(unittest.TestCase):
         target_rows = [row for row in rows if row["panel"] == "target"]
         self.assertEqual(len(target_rows), 4)
         self.assertTrue(all(row["median_abs_fibrillar_log2ratio"] for row in target_rows))
+        self.assertEqual([(row["dataset"], row["gene_symbol"], row["rank_abs_among_six_collagen_genes"]) for row in target_rows], [("GSE290035", "COL5A1", "6"), ("GSE290035", "COL5A2", "4"), ("GSE266939", "COL5A1", "6"), ("GSE266939", "COL5A2", "5")])
+        self.assertTrue(all(row["rank_abs_among_six_collagen_genes"] == "NA" for row in rows if row["panel"] not in ("target", "fibrillar_comparator")))
         self.assertTrue(all(row["median_abs_fibrillar_log2ratio"] == "NA" for row in rows if row["panel"] != "target"))
         self.assertTrue(all("pvalue" not in key.lower() and "padj" not in key.lower() for key in rows[0]))
 
