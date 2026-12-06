@@ -694,3 +694,7 @@
 - **Review:** Independent review reproduced all four outputs exactly and found no material error. It confirmed the design, contrasts, intervals, adjustment, mapping, donor pairing, and limitations; the feature-QC uncertainty remains a material caveat.
 - **Integration:** PR #133 merged into main at `51bdf0f`; issue #130 closed.
 - **Next review:** Reassess if original quality flags or the filtered-feature list become available, or if genotype-defined cEDS experiments provide paired functional endpoints.
+
+## D031 — Use GEO CEL filenames for GSE56741 pairing
+
+**Date:** 2026-12-06. **Decision:** Treat sample filenames embedded in GEO supplementary-file URLs as an explicit within-line crosswalk, after verifying the file treatment labels against title and sample characteristics. Analyze paired differences descriptively, not inferentially. **Evidence:** GSE56741 metadata provides `C1`–`C6`/`P1`–`P6` identifiers plus `AA`/`CTROL` labels in filenames. GEO flags healthy C7 as not analyzed and both UCMD P4 arrays as publication outliers. **Alternative considered:** Treat title suffixes as replicate numbers and avoid pairing. Rejected because filename crosswalk is explicit metadata independent of those suffixes. **Limitations:** Pair IDs are GEO supplementary filenames, not a separately described donor key; report this provenance. Cohort discrepancy with publication remains unresolved. No priority change; GSE56741 is UCMD evidence and cannot inform cEDS efficacy directly.
