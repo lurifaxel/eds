@@ -1,0 +1,9 @@
+R_version	4.2.2
+limma_version	3.54.2
+model	~ 0 + pair_id + ascorbate + UCMD_by_ascorbate
+primary_pairs	5 healthy + 6 UCMD; complete pairs only
+sensitivity_pairs	5 healthy + 5 UCMD; excludes GEO-flagged P4
+unmatched_C7	excluded from paired model; retained in descriptive summaries
+moderation	limma robust empirical Bayes
+multiplicity	Benjamini-Hochberg across 49,386 matrix probes, separately per contrast
+confidence_intervals	95% moderated t intervals

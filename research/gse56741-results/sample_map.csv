@@ -1,0 +1,24 @@
+gsm,title,disease,treatment,pair_id,description,publication_flagged
+GSM1857691,Healthy Control with AA repl1,healthy,ascorbate,C1,,False
+GSM1857692,Healthy Control  repl1,healthy,control,C1,,False
+GSM1857693,Healthy Control with AA repl2,healthy,ascorbate,C2,,False
+GSM1857694,Healthy Control  repl2,healthy,control,C2,,False
+GSM1857695,Healthy Control with AA repl3,healthy,ascorbate,C3,,False
+GSM1857696,Healthy Control  repl3,healthy,control,C3,,False
+GSM1857697,Healthy Control with AA repl4,healthy,ascorbate,C4,,False
+GSM1857698,Healthy Control  repl4,healthy,control,C4,,False
+GSM1857699,Healthy Control with AA repl6,healthy,ascorbate,C6,,False
+GSM1857700,Healthy Control  repl6,healthy,control,C6,,False
+GSM1857701,Healthy Control  repl7,healthy,control,C7,This sample has not been analyzed in this publication.,True
+GSM1857702,UCMD patient with AA repl1,UCMD,ascorbate,P1,,False
+GSM1857703,UCMD patient  repl1,UCMD,control,P1,,False
+GSM1857704,UCMD patient with AA repl2,UCMD,ascorbate,P2,,False
+GSM1857705,UCMD patient  repl2,UCMD,control,P2,,False
+GSM1857706,UCMD patient with AA repl3,UCMD,ascorbate,P3,,False
+GSM1857707,UCMD patient  repl3,UCMD,control,P3,,False
+GSM1857708,UCMD patient with AA repl4,UCMD,ascorbate,P4,"This sample has not been included in this publication, detected as outlier",True
+GSM1857709,UCMD patient  repl4,UCMD,control,P4,"This sample has not been included in this publication, detected as outlier",True
+GSM1857710,UCMD patient with AA repl5,UCMD,ascorbate,P5,,False
+GSM1857711,UCMD patient  repl5,UCMD,control,P5,,False
+GSM1857712,UCMD patient with AA repl6,UCMD,ascorbate,P6,,False
+GSM1857713,UCMD patient  repl6,UCMD,control,P6,,False
