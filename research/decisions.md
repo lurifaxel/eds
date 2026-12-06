@@ -665,3 +665,12 @@
 - **Priority effect:** No hypotheses, compound rankings, or track scores changed. Do not create a duplicate issue; the relevant genotype-defined experiment is already blocked on laboratory resources.
 - **Review:** Independent critical review found no material analytical error. It emphasized the small non-cEDS dataset, cross-target suppression, and unresolved mapping between count aliases and published patient numbers.
 - **Next review:** Reassess only when genotype-defined cEDS fibroblasts and collagen V protein, fibril, or functional measurements become available.
+
+## D067: Treat GSE246562 as adjacent mechanobiology context, 2026-12-06
+
+- **Decision:** Complete the bounded paired analysis. Keep T01 and T03 priorities unchanged. Do not advance a collagen V restoration hypothesis or candidate.
+- **Evidence:** In three normal donors, both collagen V estimates were modestly negative on stiff substrates. Their approximate intervals were wide, and adjusted P values were 0.9997 [E183–E184]. In three keloid donors, both genes were negative in all donors. Neither result survived adjustment [E185].
+- **Rationale:** These are acute RNA responses in non-cEDS fibroblasts. The study does not measure functional collagen V, and separate assay cohorts limit cross-endpoint interpretation [E186].
+- **Alternatives considered:** The keloid direction may motivate follow-up only with cEDS-relevant donors and collagen V protein or fibril-function outcomes. No new issue is needed because #36 and #38 already cover blocked experimental validation.
+- **Review:** Independent critical review verified the mapping, model, estimates, and limitations. The report was fit to integrate after clarifying that comparator-panel composition followed count inspection. No priority score or candidate ranking changed.
+- **Next review:** Reassess after independent review or when genotype-defined cEDS cells and qualified functional assays become available.

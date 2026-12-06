@@ -1,0 +1,100 @@
+{
+  "accession": "GSE246562",
+  "source_urls": {
+    "metadata": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246562/soft/GSE246562_family.soft.gz",
+    "counts": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE246nnn/GSE246562/suppl/GSE246562_All_Probes_Raw_counts.csv.gz"
+  },
+  "inputs": [
+    {
+      "file": "GSE246562_family.soft.gz",
+      "bytes": 2787,
+      "sha256": "93d5eecde7d9013c5ac026d3130080fb64506886755bb4ec92a5eef9002aaa1f"
+    },
+    {
+      "file": "GSE246562_All_Probes_Raw_counts.csv.gz",
+      "bytes": 1304114,
+      "sha256": "d5d1cac90d5dd7e52a831502d7810b0665dcf2fbc878e028c5d159eaaceb525b"
+    }
+  ],
+  "sample_count": 12,
+  "feature_rows": 31017,
+  "unique_ensembl_ids": 30954,
+  "duplicated_ensembl_ids": 58,
+  "count_semantics": "GEO-supplied processed raw gene count table; integer validation passed",
+  "sample_columns": {
+    "N3 214kPa": {
+      "gsm": "GSM7871600",
+      "group": "normal",
+      "donor": "N3",
+      "stiffness": "stiff"
+    },
+    "N1 214kPa ": {
+      "gsm": "GSM7871596",
+      "group": "normal",
+      "donor": "N1",
+      "stiffness": "stiff"
+    },
+    "N3 8kPa": {
+      "gsm": "GSM7871599",
+      "group": "normal",
+      "donor": "N3",
+      "stiffness": "soft"
+    },
+    "N1 8kPa ": {
+      "gsm": "GSM7871595",
+      "group": "normal",
+      "donor": "N1",
+      "stiffness": "soft"
+    },
+    "N2 8kPa": {
+      "gsm": "GSM7871597",
+      "group": "normal",
+      "donor": "N2",
+      "stiffness": "soft"
+    },
+    "N2 214kPa": {
+      "gsm": "GSM7871598",
+      "group": "normal",
+      "donor": "N2",
+      "stiffness": "stiff"
+    },
+    "K2 8kPa": {
+      "gsm": "GSM7871603",
+      "group": "keloid",
+      "donor": "K2",
+      "stiffness": "soft"
+    },
+    "K2 214kPa": {
+      "gsm": "GSM7871604",
+      "group": "keloid",
+      "donor": "K2",
+      "stiffness": "stiff"
+    },
+    "K1 8kPa ": {
+      "gsm": "GSM7871601",
+      "group": "keloid",
+      "donor": "K1",
+      "stiffness": "soft"
+    },
+    "K1 214kPa ": {
+      "gsm": "GSM7871602",
+      "group": "keloid",
+      "donor": "K1",
+      "stiffness": "stiff"
+    },
+    "K3 8kPa ": {
+      "gsm": "GSM7871605",
+      "group": "keloid",
+      "donor": "K3",
+      "stiffness": "soft"
+    },
+    "K3 214kPa ": {
+      "gsm": "GSM7871606",
+      "group": "keloid",
+      "donor": "K3",
+      "stiffness": "stiff"
+    }
+  },
+  "reuse_license": "No separate reuse license for the GEO supplementary count table was identified; source data are not redistributed.",
+  "retrieved_utc": "2026-12-06T10:33:13.876322+00:00"
+}
