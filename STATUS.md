@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-05. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-06. Bootstrap research is exploratory and has not produced treatment recommendations.
 
 ## Active execution
 
@@ -9,12 +9,13 @@ Updated 2026-12-05. Bootstrap research is exploratory and has not produced treat
 - **Issue #123:** Reviewed three 2026 expert publications and their implications for cEDS research stratification. The proposed dyadic framework distinguishes COL5A1-related and COL5A2-related cEDS, while preserving historical cohort labels. Independent review found no material scientific errors and clarified that this proposal does not replace clinical diagnosis or variant interpretation. Integrated into `main`; no treatment ranking changed.
 - **Queue after #124:** All eight remaining open issues (#3, #36–#38, #70–#71, #87, and #122) are blocked on documented data, access, resource, or laboratory prerequisites. Reassess when a listed dependency changes or decision-relevant evidence emerges.
 - **Issue #124:** Completed the critical appraisal of the 2026 hEDS secretome pilot, filling E106's review gap. Independent review found no material errors. It remains contextual hEDS symptom evidence, with no cEDS inference or T05 advancement. Integrated into `main` after validation.
+- **Issue #125:** Reanalyzed GSE182515 with one donor-blocked DESeq2 model and two prespecified contrasts. Direct COL5A1/COL5A2 estimates were modestly negative, uncertain, and not collagen V-specific. FOXF2 knockdown also reduced MKX. Independent review found no material analytical error. See [the report](research/issue-125-gse182515-analysis.md); no treatment candidate or track priority changed.
 - **Next work:** A bounded mission and queue reassessment found no worthwhile unblocked investigation. Resume when a recorded issue dependency changes, or decision-relevant genotype-defined cEDS evidence or an independent dataset becomes available.
 
 ## Completed
 
 - Established research instructions, evidence standards, registries, templates, and a prioritized roadmap.
-- Completed five consecutive bounded investigations in this loop: #119 (TEM feasibility), #120 (cell-free collagen V models), #121 (skin outcome measurement), #123 (classification update), and #124 (hEDS secretome evidence). Each was integrated after proportionate independent review; #122 remains blocked.
+- Completed six consecutive bounded investigations in this loop: #119 (TEM feasibility), #120 (cell-free collagen V models), #121 (skin outcome measurement), #123 (classification update), #124 (hEDS secretome evidence), and #125 (FOXF2/MKX scar-fibroblast RNA). Each was integrated after proportionate independent review; #122 remains blocked.
 - Reviewed primary studies and public dataset records in [the initial assessment](research/initial-assessment.md).
 - Retrieved GEO series and sample records for GSE117680 and GSE264169. [The manifest](research/geo-acquisition-2026-12-02.json) records the executed run.
 - Verified that COL5A1 and COL5A2 are inferred in LINCS 2020, not directly measured landmark genes.
