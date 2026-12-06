@@ -1,0 +1,7 @@
+sample_id	geo_title	geo_accession	group	unit
+HSC001_hNTO_12day_R1	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified
+HSC001_hNTO_12day_R2	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified
+HSC001_hNTO_12day_R3	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified
+HSC001_ZNF469_12day_R1	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified
+HSC001_ZNF469_12day_R2	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified
+HSC001_ZNF469_12day_R3	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified

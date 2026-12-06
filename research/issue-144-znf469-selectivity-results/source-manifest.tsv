@@ -1,0 +1,6 @@
+source	url	access_date	path	bytes	sha256
+GSE290035 processed count/TPM table	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290035/suppl/GSE290035_HDF_ZNF469_count.txt.gz	2026-12-06	data/geo/GSE290035/GSE290035_HDF_ZNF469_count.txt.gz	864190	843c8dd6e99b36373722912901e2ef83213ba53df5108eab6b0444c4d5a92e4d
+GSE290035 GEO family SOFT	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE290nnn/GSE290035/soft/GSE290035_family.soft.gz	2026-12-06	data/geo/GSE290035/GSE290035_family.soft.gz	3353	6d82f526da924281d8e296591592d159e1b4b541575198b459b28a53481c33ad
+GSE266939 processed gene count table	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE266nnn/GSE266939/suppl/GSE266939_hsc_rnaseq_cnts.txt.gz	2026-12-06	data/geo/GSE266939/GSE266939_hsc_rnaseq_cnts.txt.gz	1261149	cb97f0bd09c4e4e6d3f21eb05c1f0311c85ebbced8a1a1fbbe5bbc62d600b2a7
+GSE266939 GEO family SOFT	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE266nnn/GSE266939/soft/GSE266939_family.soft.gz	2026-12-06	data/geo/GSE266939/GSE266939_family.soft.gz	3929	bf9851cf234ff71850d3c9589836a0d26a927f8d1e29f36286df689a1b094a41
+Ensembl GRCh38 release 98 GTF	https://ftp.ensembl.org/pub/release-98/gtf/homo_sapiens/Homo_sapiens.GRCh38.98.gtf.gz	2026-12-06	data/geo/GSE266939/Homo_sapiens.GRCh38.98.gtf.gz	46712404	7966e412a6c5864f232ebcb40d67f9ab873064af090dac28a8cab013aaea18b7

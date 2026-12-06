@@ -58,3 +58,14 @@ Download the processed count matrix and SDRF from the official [BioStudies recor
 ## Audit the GSE317322 II559 dataset
 
 Download the GEO SOFT family file and processed count matrix into `data/geo/GSE317322/`. Run `python3 scripts/audit_gse317322_feasibility.py`. The audit verifies the nine-sample map, direct collagen genes, source hashes, and fractional RSEM values. See the [feasibility report](research/gse317322-ii559-feasibility.md). No inferential contrast was run because transcript-level RSEM estimates and effective lengths are absent.
+
+## Reproduce the ZNF469 collagen selectivity assessment
+
+The [analysis script](scripts/analyze_znf469_selectivity.R) uses processed GEO counts and Ensembl release 98 annotation already stored under ignored `data/geo/`. It requires R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. It computes DESeq2 median-ratio size factors and descriptive group summaries; it fits no differential-expression model because sample independence or controls do not support inference.
+
+```sh
+R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_znf469_selectivity.R
+python3 -m unittest tests.test_znf469_selectivity -v
+```
+
+The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/). Source count matrices and the GTF remain uncommitted.

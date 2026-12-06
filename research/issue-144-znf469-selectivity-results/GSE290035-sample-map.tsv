@@ -1,0 +1,7 @@
+sample_id	geo_title	geo_accession	group	unit
+HDF_shControl_1	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified
+HDF_shControl_2	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified
+HDF_shControl_3	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified
+HDF_shZNF469_1	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified
+HDF_shZNF469_2	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified
+HDF_shZNF469_3	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified

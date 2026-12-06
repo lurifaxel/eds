@@ -1,0 +1,253 @@
+dataset	gene_symbol	gene_id	panel	sample_id	geo_accession	group	experimental_unit	normalized_count	size_factor
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	52121.4041360949	0.837256799261463
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	55100.8736594535	1.11003684584058
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	49836.9364194577	0.884444413456979
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	37954.9580515959	1.09954014290487
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	36483.3039243295	1.16587576849461
+GSE290035	COL5A1	ENSG00000130635	target	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	35678.541131277	0.955728539306997
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	36976.7077762864	0.837256799261463
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	38093.330107416	1.11003684584058
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	34453.2675387657	0.884444413456979
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	22780.4324941024	1.09954014290487
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	24518.9073934615	1.16587576849461
+GSE290035	COL5A2	ENSG00000204262	target	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	21246.6188513362	0.955728539306997
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	858847.608803286	0.837256799261463
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	925476.48652335	1.11003684584058
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	863728.673477746	0.884444413456979
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	276840.279060495	1.09954014290487
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	250982.143987628	1.16587576849461
+GSE290035	COL1A1	ENSG00000108821	fibrillar_comparator	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	258738.742048351	0.955728539306997
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	816211.944295708	0.837256799261463
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	850405.104602783	1.11003684584058
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	804083.319629213	0.884444413456979
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	470506.696220513	1.09954014290487
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	444925.620737266	1.16587576849461
+GSE290035	COL1A2	ENSG00000164692	fibrillar_comparator	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	438752.200812227	0.955728539306997
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	119822.257745166	0.837256799261463
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	126496.701912331	1.11003684584058
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	114519.350745977	0.884444413456979
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	71029.6940989059	1.09954014290487
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	70422.5975174127	1.16587576849461
+GSE290035	COL3A1	ENSG00000168542	fibrillar_comparator	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	64092.4671396925	0.955728539306997
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	16433.4288024137	0.837256799261463
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	16823.765868653	1.11003684584058
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	15350.8799348196	0.884444413456979
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	10876.3650669503	1.09954014290487
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	12108.4942165219	1.16587576849461
+GSE290035	COL11A1	ENSG00000060718	fibrillar_comparator	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	10294.7642508764	0.955728539306997
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	296613.894588925	0.837256799261463
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	302481.851172913	1.11003684584058
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	295149.130943883	0.884444413456979
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	332790.942069006	1.09954014290487
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	320948.432167137	1.16587576849461
+GSE290035	FN1	ENSG00000115414	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	323396.223182908	0.955728539306997
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	88251.2988430513	0.837256799261463
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	88727.685363829	1.11003684584058
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	93889.4505256991	0.884444413456979
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	97123.3298657652	1.09954014290487
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	100814.343325589	1.16587576849461
+GSE290035	DCN	ENSG00000011465	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	107849.662075321	0.955728539306997
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	78052.5163338711	0.837256799261463
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	73414.6801571161	1.11003684584058
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	78669.7263743692	0.884444413456979
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	77102.232735249	1.09954014290487
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	85243.2160317771	1.16587576849461
+GSE290035	LUM	ENSG00000139329	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	87637.8558923576	0.955728539306997
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	6784.05956811611	0.837256799261463
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	6283.57520395475	1.11003684584058
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	6659.54797201792	0.884444413456979
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	4329.08250846085	1.09954014290487
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	4844.42695579201	1.16587576849461
+GSE290035	POSTN	ENSG00000133110	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	4456.28630394173	0.955728539306997
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	181089.004154688	0.837256799261463
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	176980.611712248	1.11003684584058
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	187959.805580349	0.884444413456979
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	74054.5950281372	1.09954014290487
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	69881.3734718914	1.16587576849461
+GSE290035	SPARC	ENSG00000113140	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	77218.5792981684	0.955728539306997
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	75924.1370820432	0.837256799261463
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	73632.6909383859	1.11003684584058
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	71103.3944509831	0.884444413456979
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	66441.4123226065	1.09954014290487
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	66840.7407597308	1.16587576849461
+GSE290035	FBN2	ENSG00000138829	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	62329.4142112723	0.955728539306997
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	3833.94915733323	0.837256799261463
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	3539.52214714526	1.11003684584058
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	3595.47751290611	0.884444413456979
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	2482.85614455843	1.09954014290487
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	2917.1204101715	1.16587576849461
+GSE290035	PLOD2	ENSG00000152952	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	2435.83811119426	0.955728539306997
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	9988.57221270336	0.837256799261463
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	9872.64525593407	1.11003684584058
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	10467.5883064417	0.884444413456979
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	7668.66044355921	1.09954014290487
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	7076.22563478826	1.16587576849461
+GSE290035	P4HA2	ENSG00000072682	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	7603.62351978035	0.955728539306997
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	38154.3631872305	0.837256799261463
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	38730.2459022828	1.11003684584058
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	38281.6596326965	0.884444413456979
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	25961.762455152	1.09954014290487
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	23336.1055570526	1.16587576849461
+GSE290035	LOXL2	ENSG00000134013	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	25362.8504361464	0.955728539306997
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	1195.57106121201	0.837256799261463
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	1222.48194290561	1.11003684584058
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	1311.55783489657	0.884444413456979
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	1027.70236020184	1.09954014290487
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	930.630886514577	1.16587576849461
+GSE290035	COMP	ENSG00000105664	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	1057.83175705214	0.955728539306997
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	3032.52240201528	0.837256799261463
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	3394.48191663104	1.11003684584058
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	3013.19106034427	0.884444413456979
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	2203.64851218501	1.09954014290487
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	2067.97333399691	1.16587576849461
+GSE290035	COL15A1	ENSG00000204291	ecm_context	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	1985.91955972796	0.955728539306997
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	1439.22390485562	0.837256799261463
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	1378.33262538362	1.11003684584058
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	1411.05532581976	0.884444413456979
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	610.255118314544	1.09954014290487
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	620.99240722263	1.16587576849461
+GSE290035	MKI67	ENSG00000148773	proliferation	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	654.997705157906	0.955728539306997
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	2810.36833869317	0.837256799261463
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	2410.73078792587	1.11003684584058
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	2733.91969377578	0.884444413456979
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	1618.8585850967	1.09954014290487
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	1576.49729899889	1.16587576849461
+GSE290035	PCNA	ENSG00000132646	proliferation	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	1995.33645964237	0.955728539306997
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	1139.43535703922	0.837256799261463
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	1175.6366510625	1.11003684584058
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	1075.251293954	0.884444413456979
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	673.008625264921	1.09954014290487
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	514.634591620964	1.16587576849461
+GSE290035	MCM2	ENSG00000073111	proliferation	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	499.095695463772	0.955728539306997
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shControl_1	GSM8804203	control	technical replicate; biological unit not identified	3247.51020523023	0.837256799261463
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shControl_2	GSM8804204	control	technical replicate; biological unit not identified	3446.73243445604	1.11003684584058
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shControl_3	GSM8804205	control	technical replicate; biological unit not identified	3285.67850707709	0.884444413456979
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shZNF469_1	GSM8804206	perturbation	technical replicate; biological unit not identified	1649.78060301428	1.09954014290487
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shZNF469_2	GSM8804207	perturbation	technical replicate; biological unit not identified	1904.14798899757	1.16587576849461
+GSE290035	TOP2A	ENSG00000131747	proliferation	HDF_shZNF469_3	GSM8804208	perturbation	technical replicate; biological unit not identified	1619.70678527865	0.955728539306997
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	83546.0647668348	0.980201763285308
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	77623.013402002	0.843023185161635
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	90387.3925403884	0.874834396452656
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	69278.6111176012	1.10055612793064
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	71521.8686883108	1.00885227586053
+GSE266939	COL5A1	ENSG00000130635	target	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	77715.4054609847	1.26680160022358
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	30961.9928638776	0.980201763285308
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	30544.8301461162	0.843023185161635
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	32737.6245334335	0.874834396452656
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	27102.6613209497	1.10055612793064
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	27181.382900296	1.00885227586053
+GSE266939	COL5A2	ENSG00000204262	target	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	26442.9725965675	1.26680160022358
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	853784.426172684	0.980201763285308
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	835578.442442174	0.843023185161635
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	871683.833068478	0.874834396452656
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	503099.284032966	1.10055612793064
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	477308.731438667	1.00885227586053
+GSE266939	COL1A1	ENSG00000108821	fibrillar_comparator	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	504714.392440896	1.26680160022358
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	454504.385410217	0.980201763285308
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	452542.71378889	0.843023185161635
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	441975.077303587	0.874834396452656
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	311928.661599015	1.10055612793064
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	312724.67490931	1.00885227586053
+GSE266939	COL1A2	ENSG00000164692	fibrillar_comparator	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	302415.153195564	1.26680160022358
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	275329.029296437	0.980201763285308
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	262940.573760732	0.843023185161635
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	235925.794455396	0.874834396452656
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	176747.914134788	1.10055612793064
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	186458.418641667	1.00885227586053
+GSE266939	COL3A1	ENSG00000168542	fibrillar_comparator	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	170290.280626363	1.26680160022358
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	107.120803015162	0.980201763285308
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	122.179320584465	0.843023185161635
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	116.593495195888	0.874834396452656
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	114.487572966329	1.10055612793064
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	168.508317885286	1.00885227586053
+GSE266939	COL11A1	ENSG00000060718	fibrillar_comparator	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	132.617451675423	1.26680160022358
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	768326.51012156	0.980201763285308
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	742181.248407821	0.843023185161635
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	919097.378041323	0.874834396452656
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	879629.83025706	1.10055612793064
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	880990.231440857	1.00885227586053
+GSE266939	FN1	ENSG00000115414	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	914921.483992	1.26680160022358
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	7495.39561668948	0.980201763285308
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	7225.18681242694	0.843023185161635
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	7308.81184590691	0.874834396452656
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6974.65563563127	1.10055612793064
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6664.99958506274	1.00885227586053
+GSE266939	DCN	ENSG00000011465	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6540.88217013427	1.26680160022358
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	6742.48940121149	0.980201763285308
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	6856.27643668161	0.843023185161635
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	6680.12143063497	0.874834396452656
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	5781.62243479961	1.10055612793064
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6069.27312006828	1.00885227586053
+GSE266939	LUM	ENSG00000139329	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	5950.41875434132	1.26680160022358
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	9168.52053997392	0.980201763285308
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	5703.28323660297	0.843023185161635
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	6200.03056806367	0.874834396452656
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	11255.2187804279	1.10055612793064
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	12118.7217321501	1.00885227586053
+GSE266939	POSTN	ENSG00000133110	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	10307.0599197976	1.26680160022358
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	249437.421108611	0.980201763285308
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	253766.448853933	0.843023185161635
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	255191.154926293	0.874834396452656
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	213573.841474092	1.10055612793064
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	210413.362867159	1.00885227586053
+GSE266939	SPARC	ENSG00000113140	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	213689.341687146	1.26680160022358
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	643.745016214926	0.980201763285308
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	861.186279071081	0.843023185161635
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	664.125693223634	0.874834396452656
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	545.17891888728	1.10055612793064
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	430.191823307143	1.00885227586053
+GSE266939	FBN2	ENSG00000138829	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	601.514870099242	1.26680160022358
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	7855.52555444522	0.980201763285308
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	8713.87659236386	0.843023185161635
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	7603.72480434357	0.874834396452656
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	7898.73390314521	1.10055612793064
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	7711.73360675016	1.00885227586053
+GSE266939	PLOD2	ENSG00000152952	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	7930.207854353	1.26680160022358
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	3850.22771980211	0.980201763285308
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	3748.41410725154	0.843023185161635
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	3617.82757151945	0.874834396452656
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	3510.04360610261	1.10055612793064
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	3239.3246049948	1.00885227586053
+GSE266939	P4HA2	ENSG00000072682	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	3485.9444440397	1.26680160022358
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	25501.8925044762	0.980201763285308
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	25218.7607342303	0.843023185161635
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	27701.2427703641	0.874834396452656
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	24800.1890201824	1.10055612793064
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	25351.5808131417	1.00885227586053
+GSE266939	LOXL2	ENSG00000134013	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	25439.6584234754	1.26680160022358
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	77.5350574204982	0.980201763285308
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	92.5241456853228	0.843023185161635
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	131.453450465952	0.874834396452656
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	76.3250486442193	1.10055612793064
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	84.2541589426432	1.00885227586053
+GSE266939	COMP	ENSG00000105664	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	90.7798032302005	1.26680160022358
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	74.4744630486365	0.980201763285308
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	103.200008649014	0.843023185161635
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	104.019686890449	0.874834396452656
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	44.5229450424612	1.10055612793064
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	52.5349461642363	1.00885227586053
+GSE266939	COL15A1	ENSG00000204291	ecm_context	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	82.8859072971396	1.26680160022358
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	3293.19954412327	0.980201763285308
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	2377.15881991522	0.843023185161635
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	2601.63524574353	0.874834396452656
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	4830.2852213413	1.10055612793064
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	5431.91518830217	1.00885227586053
+GSE266939	MKI67	ENSG00000148773	proliferation	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	5048.14644919246	1.26680160022358
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	1813.91226439008	0.980201763285308
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	1632.22082644877	0.843023185161635
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	1410.55267717378	0.874834396452656
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1878.14137556668	1.10055612793064
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1991.37182724435	1.00885227586053
+GSE266939	PCNA	ENSG00000132646	proliferation	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1682.97861292859	1.26680160022358
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	1055.90505829231	0.980201763285308
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	941.848354796747	0.843023185161635
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	935.034108531726	0.874834396452656
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1172.13467560765	1.10055612793064
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1101.25141865031	1.00885227586053
+GSE266939	MCM2	ENSG00000073111	proliferation	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	1131.98467680094	1.26680160022358
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_hNTO_12day_R1	GSM8257189	control	submitted HSC001 sample; donor/independent preparation not identified	6242.59232047406	0.980201763285308
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_hNTO_12day_R2	GSM8257190	control	submitted HSC001 sample; donor/independent preparation not identified	6244.19362676332	0.843023185161635
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_hNTO_12day_R3	GSM8257191	control	submitted HSC001 sample; donor/independent preparation not identified	5006.66185252929	0.874834396452656
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_ZNF469_12day_R1	GSM8257201	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6584.85270862687	1.10055612793064
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_ZNF469_12day_R2	GSM8257202	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6930.64799208189	1.00885227586053
+GSE266939	TOP2A	ENSG00000131747	proliferation	HSC001_ZNF469_12day_R3	GSM8257203	perturbation	submitted HSC001 sample; donor/independent preparation not identified	6610.34845434521	1.26680160022358
