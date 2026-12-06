@@ -423,4 +423,4 @@ The bounded GSE290035 and GSE266939 comparison is complete and independently rev
 
 ## Queue reassessment, 2026-12-06
 
-Issue #144 was the only newly unblocked task and is complete. The open queue remains externally blocked; no additional task has a credible authorized path to decision-changing evidence. Resume when a documented blocker changes or relevant genotype-defined functional data become accessible. Preserve the unrelated untracked `.agents/skills/modal/` directory.
+Issue #144 was the only newly unblocked task and is complete. The live GitHub queue has nine open issues: #3, #36–#38, #70, #71, #87, #122, and #140. All carry the Blocked label; #36, #70, and #71 also need human access. No additional task has a credible authorized path to decision-changing evidence. Resume when a documented blocker changes or relevant genotype-defined functional data become accessible. Preserve the unrelated untracked `.agents/skills/modal/` directory.
