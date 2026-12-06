@@ -4,6 +4,8 @@ Updated 2026-12-06. Bootstrap research is exploratory and has not produced treat
 
 ## Active execution
 
+- **Issue #135:** Processed GSE56741 ascorbate analysis implemented in `scripts/analyze_gse56741_ascorbate.py`. GEO filenames provide explicit five healthy and six UCMD treatment pairs; C7 is unmatched and both UCMD P4 arrays are flagged as publication outliers. Direct annotation maps COL5A1 (4 probes) and COL5A2 (6 probes). All COL5A1 probes and most COL5A2 probes have positive descriptive paired RNA differences. One UCMD COL5A2 probe changes mean direction when flagged P4 is excluded. No inferential tests or cEDS claims. Report and plan are provisional pending independent review. Focused tests pass. No raw archive or external resources used.
+
 - **Issue #121:** Completed a bounded assessment of skin measures for tracking change in cEDS. The report finds no currently supported whole-skin extensibility endpoint for longitudinal efficacy studies. POSAS remains a conditional exploratory scar-specific option, without cEDS validation.
 - **Review and validation:** Independent critical review corrected the POSAS responsiveness summary and found no remaining material issues. New source/evidence references and CSV formatting were checked. No patient data, experiments, or clinical recommendations were involved.
 - **Issue #123:** Reviewed three 2026 expert publications and their implications for cEDS research stratification. The proposed dyadic framework distinguishes COL5A1-related and COL5A2-related cEDS, while preserving historical cohort labels. Independent review found no material scientific errors and clarified that this proposal does not replace clinical diagnosis or variant interpretation. Integrated into `main`; no treatment ranking changed.
@@ -406,3 +408,7 @@ PR #128 merged, and issue #127 is closed. Eight other issues remain open and blo
 ## Latest queue and execution handover
 
 Checked 2026-12-06. PR #133 merged to main as `51bdf0f`, and issue #130 closed. The analysis used the GEO processed matrix and GPL13607 annotation. Exact feature IDs map for all 62,973 rows; 42,545 unique ProbeName rows remain after repeated array spots are averaged. The full-rank donor fixed-effect limma model and three prespecified contrasts completed. Focused output tests passed. Independent review found no material error and reproduced all outputs exactly. The live queue has eight open issues, all explicitly blocked (#3, #36–#38, #70–#71, #87, #122). Resume when a documented blocker changes or decision-relevant evidence emerges. No analysis process is running. Preserve the unrelated untracked `.agents/skills/modal/` directory.
+
+## Latest queue and execution handover
+
+Checked 2026-12-06. Issue #135 is the only newly unblocked task. Its processed-data analysis and reproducibility artifacts are on branch `research/issue-135-gse56741-ascorbate`; independent review is pending. Preserve the unrelated untracked `.agents/skills/modal/` directory.
