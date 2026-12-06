@@ -1,0 +1,23 @@
+{
+  "dataset": "GSE58389",
+  "platform": "GPL13607",
+  "input_sha256": {
+    "matrix": "5f8942eeef5531b68cc41797db9a706510a08edaed5c73be85d238f21bae7c2b",
+    "platform": "3791d59c64ce8b61e3a24def01608cd8561630e0f80121173e42a04ca4914e0b"
+  },
+  "matrix_dimensions": [62973, 40],
+  "donors": 10,
+  "mapped_features": 62973,
+  "unique_probes_after_replicate_spot_averaging": 42545,
+  "design_rank": 13,
+  "design_columns": 13,
+  "residual_degrees_of_freedom": 27,
+  "R_version": "4.2.2",
+  "limma_version": "3.54.2",
+  "statmod_version": "1.5.0",
+  "jsonlite_version": "1.8.3",
+  "model": "~ donor + group (static_5 reference); limma fixed donor effects; robust eBayes",
+  "contrasts": ["stretch_vs_static_5h", "stretch_vs_static_24h", "interaction_24h_minus_5h"],
+  "expression_scale": "GEO processed log2 quantile-normalized signals; no re-normalization",
+  "caveat": "Normal primary dermal fibroblasts; not a cEDS genotype or intervention model"
+}

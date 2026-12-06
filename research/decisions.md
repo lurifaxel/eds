@@ -683,3 +683,13 @@
 - **Alternatives considered:** The RNA results were retained by dose stratum. The combined MS result was not interpreted alone; individual experiment tables were checked. No candidate issue was created because existing cEDS cell and assay work remains blocked.
 - **Review:** Independent critical review confirmed the direct protein rows, positive pooled contrast, experiment-specific reversal, and limits. No patient data, experiments, outreach, cloud resources, or paid services were involved.
 - **Next review:** Revisit when genotype-defined cEDS data with direct matrix-associated collagen V and assembly/function measurements become available.
+
+## D069: Treat cyclic-stretch results as exploratory adjacent evidence, 2026-12-06
+
+- **Decision:** Complete the bounded GSE58389 analysis. Keep T01 and T03 priorities unchanged. Do not advance collagen V restoration, compensation, or a candidate.
+- **Evidence:** One COL5A2 probe showed a 24-hour decrease (log2FC −.199, 95% CI −.325 to −.072, q=.034). COL1A2 decreased at 5 hours (log2FC −.132, q=.043). No COL5A1 probe passed adjustment; its three probe estimates disagreed at 24 hours [E191–E192].
+- **Rationale:** These are RNA measurements in non-cEDS fibroblasts under acute mechanical stretch. The COL5A2 estimate relies on one unique probe design and is not a restoration effect. The matrix nearly reproduces the full platform feature set even though the paper reports filtering about 42% of probes. Original feature quality flags and filtered-feature list are unavailable. Protein, fibril assembly, matrix function, and cEDS benefit were not measured.
+- **Alternatives considered:** The signals may reflect mechanical response, probe-specific behavior, cross-hybridization, or features that failed the paper's original QC. None can be resolved from the deposited matrix. Do not select probes by nominal significance.
+- **Priority effect:** No hypotheses, compound rankings, or track scores changed. Do not create a duplicate laboratory-validation issue; existing cEDS cell and assay prerequisites remain documented in #36 and #38.
+- **Review:** Independent review reproduced all four outputs exactly and found no material error. It confirmed the design, contrasts, intervals, adjustment, mapping, donor pairing, and limitations; the feature-QC uncertainty remains a material caveat.
+- **Next review:** Reassess if original quality flags or the filtered-feature list become available, or if genotype-defined cEDS experiments provide paired functional endpoints.
