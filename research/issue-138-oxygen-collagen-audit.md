@@ -19,6 +19,8 @@ All available probes for each prespecified symbol were retained. Platform annota
 
 GEO describes six Agilent GPL21185 profiles from fibroblasts, with three control and three hypoxia samples. The series states 1% oxygen for hypoxia. GEO records give hypoxia durations of 24, 25, and 26 hours. Processed `VALUE` is described as quantile-normalized signal intensity; GEO does not label it log2.
 
+GEO selected probes detected in 100% of values under at least one condition. The estimates therefore reflect this deposited detection filter.
+
 Control and treated samples share sex and age one-to-one: C1/T1 male age 46, C2/T2 female age 41, and C3/T3 female age 57. This supports a possible donor crosswalk, but GEO does not provide donor identifiers or explicitly state pairing. Exposure duration also differs across the three treated specimens. Therefore the output reports sample-level values and unpaired descriptive mean differences only. It does not count these as verified independent donors or fit a paired model.
 
 The associated 2022 systemic sclerosis paper identifies GSE194296 as its fibroblast hypoxia dataset. The paper also reports collagen I, collagen III, TGF-beta, and HIF1-alpha validation, but it does not establish type V collagen function. Its validation captions describe four separate control fibroblast preparations, which do not directly resolve the GEO six-array sample structure.
@@ -28,6 +30,8 @@ The associated 2022 systemic sclerosis paper identifies GSE194296 as its fibrobl
 GEO describes adult human dermal fibroblasts, ATCC CRL-2352, exposed for one week to 2% or 19% oxygen, with or without 4 ng/mL FGF2. The series explicitly identifies one biological replicate and three technical replicates per condition. We averaged the three arrays within each condition. Each oxygen contrast therefore has one biological observation per condition, not three independent replicates.
 
 The GEO `VALUE` field is log2 normalized intensity. The sample processing includes background correction, median normalization, filtering, and log2 transformation. We use 2% minus 19% within each FGF2 condition. The 2% versus 19% difference is oxygen-context evidence, not a population estimate.
+
+GEO excluded probes with maximum intensity below 100, replaced intensities below 5, log2 transformed values, and retained probes with above-median standard deviation. These results are conditional on that filter. GPL13693 maps two COL1A2 probes, but only one appears in the processed sample tables. All mapped COL5A1 and COL5A2 probes appear in the processed tables.
 
 GEO links PMID 26851891, a PRMT8 study. Kashpur et al. 2013 instead reports GSE48967, a fibroblast FGF2 and culture-surface dataset. Neither publication supports treating GSE60580's technical arrays as independent biological replication. Both are context for interpreting the GEO records, not evidence of cEDS rescue.
 
@@ -44,6 +48,8 @@ GSE194296 provides no coherent selective COL5A1/COL5A2 response. Its hypoxia con
 GSE60580 shows positive processed-array differences for all reported type V probes in both FGF2 strata. This is a single biological experiment, with technical triplicates averaged. Several array values approach 16, including COL5A1 probes, suggesting possible high-end compression. The source does not document a specific upper-bound clipping step, so this remains a caution, not a correction.
 
 GSE60580 comparator collagen I and III probes also increase in the same descriptive contrasts. The type V pattern is therefore not selective against other fibrillar collagens. GSE194296 likewise shows mixed collagen I/III results and discordant COL5A1 probes.
+
+An independent AI reviewer checked platform mappings, sample and technical-replicate handling, scales, calculations, and interpretation. It reproduced the main conclusions and identified the filtering and missing COL1A2 probe details above. No material calculation error remained. Qualified human specialist review remains pending.
 
 ## Conclusion and decision
 
