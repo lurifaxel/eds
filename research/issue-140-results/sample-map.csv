@@ -1,5 +1,5 @@
-gsm,title,genotype,duration_in_gsm_record,cell_type,platform
-GSM8256429,WT1,Control (wildtype),24h,Primary Dermal Fibroblasts,GPL24247
-GSM8256430,WT2,Control (wildtype),24h,Primary Dermal Fibroblasts,GPL24247
-GSM8256431,KO1,MMP14-/- (KO),24h,Primary Dermal Fibroblasts,GPL24247
-GSM8256432,KO2,MMP14-/- (KO),24h,Primary Dermal Fibroblasts,GPL24247
+gsm,title,genotype,duration_in_gsm_record,cell_type,platform,biosample,sra_experiment
+GSM8256429,WT1,Control (wildtype),24h,Primary Dermal Fibroblasts,GPL24247,SAMN41251951,SRX24483806
+GSM8256430,WT2,Control (wildtype),24h,Primary Dermal Fibroblasts,GPL24247,SAMN41251950,SRX24483805
+GSM8256431,KO1,MMP14-/- (KO),24h,Primary Dermal Fibroblasts,GPL24247,SAMN41251948,SRX24483804
+GSM8256432,KO2,MMP14-/- (KO),24h,Primary Dermal Fibroblasts,GPL24247,SAMN41251947,SRX24483803
