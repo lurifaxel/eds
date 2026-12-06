@@ -21,7 +21,7 @@
     "healthy": 5,
     "UCMD": 6
   },
-  "analysis": "Descriptive paired AA-minus-control differences; no inferential testing",
+  "analysis": "Descriptive probe summaries plus paired limma contrasts and disease-by-treatment interaction; genome-wide BH correction",
   "expression_scale": "GEO-deposited RMA values",
   "python": "3.14.5",
   "inputs_not_redistributed": true
