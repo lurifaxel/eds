@@ -1,0 +1,36 @@
+symbol,ensembl_gene_id,category
+COL1A1,ENSG00000108821,other fibrillar collagen
+COL1A2,ENSG00000164692,other fibrillar collagen
+COL3A1,ENSG00000168542,other fibrillar collagen
+COL5A1,ENSG00000130635,primary type V collagen target
+COL5A2,ENSG00000204262,primary type V collagen target
+COL6A1,ENSG00000142156,collagen VI
+COL6A2,ENSG00000142173,collagen VI
+COL6A3,ENSG00000163359,collagen VI
+COL12A1,ENSG00000111799,FACIT collagen
+FN1,ENSG00000115414,matrix assembly
+POSTN,ENSG00000133110,matricellular matrix
+LOX,ENSG00000113083,crosslinking
+LOXL1,ENSG00000129038,crosslinking
+PLOD1,ENSG00000083444,collagen modification
+PLOD2,ENSG00000152952,collagen modification
+PLOD3,ENSG00000106397,collagen modification
+DCN,ENSG00000011465,small leucine-rich proteoglycan
+LUM,ENSG00000139329,small leucine-rich proteoglycan
+TNC,ENSG00000041982,matricellular matrix
+THBS1,ENSG00000137801,matricellular matrix
+MMP1,ENSG00000196611,matrix turnover
+MMP2,ENSG00000087245,matrix turnover
+MMP3,ENSG00000149968,matrix turnover
+MMP9,ENSG00000100985,matrix turnover
+TIMP1,ENSG00000102265,matrix turnover
+TIMP2,ENSG00000035862,matrix turnover
+ATF3,ENSG00000162772,stress response
+DDIT3,ENSG00000175197,stress response
+HSPA1A,ENSG00000204389,stress response
+IL6,ENSG00000136244,inflammatory response
+CXCL8,ENSG00000169429,inflammatory response
+CCL2,ENSG00000108691,inflammatory response
+TGFB1,ENSG00000105329,inflammatory response
+FOXF2,ENSG00000137273,perturbation knockdown check
+MKX,ENSG00000150051,perturbation knockdown and cross-target check

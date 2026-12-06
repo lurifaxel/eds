@@ -654,3 +654,14 @@
 - **Priority effect:** No hypotheses, compound rankings, track scores, or scientific conclusions changed. Close completed issues #123 and #124; retain blocked issues with their existing resumption triggers.
 - **Limits and review:** This is a bounded queue reassessment, not an exhaustive search of all literature or datasets. No new mechanistic conclusion requires separate review.
 - **Next review:** Resume after a documented dependency changes, a qualified independent dataset appears, or new controlled genotype-defined cEDS functional evidence becomes available.
+
+
+## D066: Do not advance FOXF2/MKX as collagen V restoration leads, 2026-12-06
+
+- **Decision:** Keep FOXF2 and MKX as low-priority scar-biology context. Do not rank either as a cEDS treatment candidate or change track priorities.
+- **Evidence:** In GSE182515, COL5A1 and COL5A2 RNA estimates were modestly negative across FOXF2 and MKX knockdown. All four adjusted P values exceeded 0.55, and their approximate 95% intervals spanned zero [E179–E182].
+- **Rationale:** These are knockdown experiments in three cultured non-cEDS scar-fibroblast aliases. They do not measure type V collagen protein or function. FOXF2 knockdown also reduced MKX, complicating attribution of its broad expression changes.
+- **Alternatives considered:** FOXF2 knockdown produced fixed-panel changes in matrix-modifying and inflammatory genes. This may inform scar maintenance, but it does not identify a collagen V-specific effect or justify inferring benefit from FOXF2 activation.
+- **Priority effect:** No hypotheses, compound rankings, or track scores changed. Do not create a duplicate issue; the relevant genotype-defined experiment is already blocked on laboratory resources.
+- **Review:** Independent critical review found no material analytical error. It emphasized the small non-cEDS dataset, cross-target suppression, and unresolved mapping between count aliases and published patient numbers.
+- **Next review:** Reassess only when genotype-defined cEDS fibroblasts and collagen V protein, fibril, or functional measurements become available.
