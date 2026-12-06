@@ -432,10 +432,10 @@ Both donors show lower COL5A1/COL5A2 and collagen I/III transcripts, with higher
 
 The seven local processed matrices matched the pinned file-size and hash manifest, and passed feature, barcode, dimension and nonzero-count checks. Four offline unit tests pass. Summary CSVs and input hashes are under `research/outputs/issue-145/`; raw matrices remain in ignored local storage. Independent critical review reproduced all primary and donor 2 sensitivity summaries for 14 genes and found no material issue after corrections. The reviewer did not recalculate secondary contrasts or inspect the donor 3 workbook. GEO provides no authoritative SHA-256 values.
 
-Issue #145 is ready to close after integration. The dataset-specific resumption trigger is a verified donor 3 hashtag-to-condition crosswalk. No experiment, outreach, patient data, cloud job, or paid resource was used.
+Issue #145 is integrated into main and closed. The dataset-specific resumption trigger is a verified donor 3 hashtag-to-condition crosswalk. No experiment, outreach, patient data, cloud job, or paid resource was used.
 
 ## Queue reassessment after issue #145, 2026-12-07
 
-Issue #145 is the only newly unblocked task and is complete pending integration. The live queue has nine other open issues: #3, #36–#38, #70, #71, #87, #122 and #140. All nine are explicitly blocked by data identifiability, access, qualified models, assays, resources or external review. Issue #37's body described those blockers but lacked the Blocked label; that label is now present.
+Issue #145 was the only newly unblocked task. It is complete, integrated and closed. The live queue has nine other open issues: #3, #36–#38, #70, #71, #87, #122 and #140. All nine are explicitly blocked by data identifiability, access, qualified models, assays, resources or external review. Issue #37's body described those blockers but lacked the Blocked label; that label is now present.
 
 No remaining issue offers an authorized, decision-changing path that can proceed now. Resume when a documented blocker changes, a verified donor 3 crosswalk appears, genotype-defined functional data become accessible, or another primary source provides a credible unblocked analysis.
