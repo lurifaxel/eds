@@ -734,3 +734,12 @@
 - **Review:** Independent review verified source hashes, sample crosswalks, mappings, normalized values, and the no-selectivity conclusion. It identified and corrected a rank calculation that had excluded the other collagen V target. The reviewer did not rerun DESeq2 or establish independent HSC biological replication.
 - **Priority effect:** No track score, candidate ranking, or priority changed. Keep #36/#38 blocked. No separate follow-up issue is justified without a matched control design or authorized functional data.
 - **Next review:** Reassess if donor-resolved hepatic metadata, doxycycline-matched skin controls, or genotype-defined functional evidence become available.
+
+## D074: Keep FAK inhibition as non-cEDS mechanistic context, 2026-12-06
+
+- **Decision:** Complete the descriptive two-donor GSE167339 analysis without ranking FAK inhibition as a cEDS intervention.
+- **Evidence:** In both donor-level Strain + FAKI versus Strain + DMSO contrasts, normalized COL5A1/COL5A2 and collagen I/III transcripts decreased, while EGR1, MFGE8 and MMP1/3/10 increased. Donor 2's library-specific sensitivity checks preserved these directions. The matched response gate was descriptive and met in both donors.
+- **Limitations:** The dataset uses non-cEDS fibroblasts and has two biological donors. RNA abundance does not establish matrix function. The article reports reduced collagen-gel remodeling/contraction under FAKI. Donor 3 condition labels remain unresolved.
+- **Alternative:** A coherent mechanotransduction transcriptional response may still be useful context for matrix-remodeling hypotheses, but it does not demonstrate therapeutic benefit or cEDS relevance.
+- **Priority effect:** No track score, candidate ranking or priority changes. No separate issue is warranted. A verified donor 3 hashtag crosswalk is the dataset-specific resumption trigger.
+- **Review:** Independent critical review is pending. The report remains provisional until review is complete. No experiment, outreach, patient data, cloud job or purchase was involved.

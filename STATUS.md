@@ -424,3 +424,12 @@ The bounded GSE290035 and GSE266939 comparison is complete and independently rev
 ## Queue reassessment, 2026-12-06
 
 Issue #144 was the only newly unblocked task and is complete. The live GitHub queue has nine open issues: #3, #36–#38, #70, #71, #87, #122, and #140. All carry the Blocked label; #36, #70, and #71 also need human access. No additional task has a credible authorized path to decision-changing evidence. Resume when a documented blocker changes or relevant genotype-defined functional data become accessible. Preserve the unrelated untracked `.agents/skills/modal/` directory.
+## GSE167339 FAK inhibition summary: issue #145
+
+The [provisional report](research/issue-145-gse167339-faki-matrix-turnover.md) and [analysis script](scripts/analyze_gse167339_faki.py) cover seven processed samples from two donors. Donor 3 was excluded because mixed hashtag conditions could not be mapped. The primary comparison is Strain + 10 μM FAKI versus Strain + matched DMSO, as verified in the GEO record and article methods.
+
+Both donors show lower COL5A1/COL5A2 and collagen I/III transcripts, with higher EGR1, MFGE8 and MMP1/3/10 normalized RNA. Donor 2's library-specific sensitivity checks preserve those directions. The matched-response gate is descriptive only. No cell-level inference, cEDS claim, matrix-function claim, or treatment ranking is supported. The dataset also reports reduced gel remodeling/contraction under FAKI.
+
+The seven local processed matrices passed checksum, feature, barcode, dimension and nonzero-count checks. Three offline unit tests pass. Summary CSVs and input hashes are under `research/outputs/issue-145/`; raw matrices remain in ignored local storage. Independent critical review is pending. Do not close #145 or integrate the provisional result until review is complete.
+
+Next: obtain independent scientific review, correct any material issues, then reassess whether this result completes #145. The only dataset-specific resumption trigger is a verified donor 3 hashtag-to-condition crosswalk. No experiment, outreach, patient data, cloud job, or paid resource was used.
