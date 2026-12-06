@@ -105,7 +105,20 @@ def run(matrix_path,gpl_path,out):
     summaries,pairs=analyze(matrix,genes,samples)
     probe_rows=[dict(gene=g,probe=p) for g,ps in genes.items() for p in ps]
     write_csv(out/'sample_map.csv',samples);write_csv(out/'probe_map.csv',probe_rows);write_csv(out/'paired_differences.csv',pairs);write_csv(out/'probe_summaries.csv',summaries)
-    manifest={'dataset':'GSE56741','platform':'GPL13667','matrix_sha256':sha256(matrix_path),'platform_annotation_sha256':sha256(gpl_path),'matrix_url':MATRIX_URL,'platform_url':GPL_URL,'sample_count':len(samples),'matrix_probe_count':len(matrix),'directly_annotated_probes':{g:len(ps) for g,ps in genes.items()},'pair_counts':{d:len({s['pair_id'] for s in samples if s['disease']==d and s['treatment']=='ascorbate'}) for d in ('healthy','UCMD')},'analysis':'Descriptive paired AA-minus-control differences; no inferential testing','expression_scale':'GEO-deposited RMA values','python':__import__('platform').python_version(),'inputs_not_redistributed':True}
+    group_rows=[]; unmatched_rows=[]
+    for gene,probes in genes.items():
+        for probe in probes:
+            vals=matrix[probe]
+            for disease in ('healthy','UCMD'):
+                for treatment in ('control','ascorbate'):
+                    for subset,subset_samples in [('all',samples),('unflagged',[s for s in samples if not s['publication_flagged']])]:
+                        selected=[(i,s) for i,s in enumerate(samples) if s in subset_samples and s['disease']==disease and s['treatment']==treatment]
+                        x=[vals[i] for i,s in selected]
+                        group_rows.append(dict(gene=gene,probe=probe,disease=disease,treatment=treatment,subset=subset,n=len(x),mean=statistics.mean(x) if x else '',median=statistics.median(x) if x else '',sd=statistics.stdev(x) if len(x)>1 else '',min=min(x) if x else '',max=max(x) if x else ''))
+            for i,s in enumerate(samples):
+                if s['pair_id']=='C7': unmatched_rows.append(dict(gene=gene,probe=probe,gsm=s['gsm'],disease=s['disease'],treatment=s['treatment'],expression=vals[i]))
+    write_csv(out/'group_summaries.csv',group_rows);write_csv(out/'unmatched_C7_expression.csv',unmatched_rows)
+    manifest={'dataset':'GSE56741','platform':'GPL13667','matrix_sha256':sha256(matrix_path),'platform_annotation_sha256':sha256(gpl_path),'matrix_url':MATRIX_URL,'platform_url':GPL_URL,'sample_count':len(samples),'matrix_probe_count':len(matrix),'directly_annotated_probes':{g:len(ps) for g,ps in genes.items()},'pair_counts':{d:len({s['pair_id'] for s in samples if s['disease']==d and s['treatment']=='ascorbate'}) for d in ('healthy','UCMD')},'analysis':'Descriptive probe summaries plus paired limma contrasts and disease-by-treatment interaction; genome-wide BH correction','expression_scale':'GEO-deposited RMA values','python':__import__('platform').python_version(),'inputs_not_redistributed':True}
     (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     return manifest
 if __name__=='__main__':
