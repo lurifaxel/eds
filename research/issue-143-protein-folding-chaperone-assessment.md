@@ -52,4 +52,3 @@ No additional compound-screening issue is warranted. Reopen this question only i
 ## Independent critical review
 
 An independent reviewer checked the 2025 PBA study, the COL5A1 signal-peptide report, and the COL4A1 counterexample against primary sources. No material factual or interpretive error was found. The review prompted clarification that the control-cell viability concern occurred at 10 mM PBA. The assessment remains bounded, and specialist review is required before any experiment.
-
