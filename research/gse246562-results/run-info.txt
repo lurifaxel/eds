@@ -1,0 +1,13 @@
+GSE246562 paired donor analysis
+R 4.2.2
+Bioconductor 3.16
+DESeq2 1.38.3
+Separate models: normal and keloid; design ~ donor + stiffness
+Contrasts: stiff 214 kPa vs soft 8 kPa, 24 h
+Primary: normal donors; secondary: keloid donors
+Unique Ensembl gene IDs only; rows with duplicated IDs excluded, not summed
+Filter: at least 10 counts in at least two libraries per group
+DESeq2 default Wald test, independent filtering, BH adjustment
+Input SHA256 counts: d5d1cac90d5dd7e52a831502d7810b0665dcf2fbc878e028c5d159eaaceb525b
+Input SHA256 metadata: 93d5eecde7d9013c5ac026d3130080fb64506886755bb4ec92a5eef9002aaa1f
+Input SHA256 panel: aef4f9824a5c003c21dc1c5a64fb4f50d5d9890748b24c066be30bb3f3cb8e09

@@ -1,0 +1,30 @@
+symbol,ensembl_gene_id,category,role
+COL5A1,ENSG00000130635,collagen V,primary target
+COL5A2,ENSG00000204262,collagen V,primary target
+COL1A1,ENSG00000108821,fibrillar collagen,selectivity comparator
+COL1A2,ENSG00000164692,fibrillar collagen,selectivity comparator
+COL3A1,ENSG00000168542,fibrillar collagen,selectivity comparator
+COL6A1,ENSG00000142156,other collagen,selectivity comparator
+COL6A2,ENSG00000142173,other collagen,selectivity comparator
+COL6A3,ENSG00000163359,other collagen,selectivity comparator
+FN1,ENSG00000115414,ECM assembly,selectivity comparator
+LOX,ENSG00000113083,collagen crosslinking,selectivity comparator
+POSTN,ENSG00000133110,matricellular ECM,selectivity comparator
+ACTA2,ENSG00000107796,actomyosin,mechanical response
+MYH9,ENSG00000100345,actomyosin,mechanical response
+MYL9,ENSG00000101335,actomyosin,mechanical response
+ITGB1,ENSG00000150093,adhesion,mechanical response
+PXN,ENSG00000089159,adhesion,mechanical response
+VCL,ENSG00000035403,adhesion,mechanical response
+YAP1,ENSG00000137693,mechanotransduction,mechanical response
+WWTR1,ENSG00000018408,mechanotransduction,mechanical response
+CTGF,ENSG00000118523,mechanotransduction,mechanical response
+CYR61,ENSG00000142871,mechanotransduction,mechanical response
+LAMP1,ENSG00000185896,lysosome,lysosomal remodeling
+LAMP2,ENSG00000005893,lysosome,lysosomal remodeling
+SQSTM1,ENSG00000161011,autophagy,lysosomal remodeling
+MAP1LC3B,ENSG00000140941,autophagy,lysosomal remodeling
+CTSB,ENSG00000164733,lysosomal protease,lysosomal remodeling
+CTSD,ENSG00000117984,lysosomal protease,lysosomal remodeling
+RAB27A,ENSG00000069974,vesicle trafficking,lysosomal exocytosis
+TFEB,ENSG00000112561,lysosomal regulation,lysosomal remodeling
