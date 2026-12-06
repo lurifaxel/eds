@@ -28,6 +28,19 @@ The series-level design says “two control and two wild-type samples.” Sample
 
 Count columns are `Sample_3856-XJ-1`, `Sample_3856-XJ-5`, `Sample_3856-XJ-3`, and `Sample_3856-XJ-7`. They do not contain GEO sample accessions. SRA run metadata link each GEO sample to an SRA experiment, but do not bridge these four count aliases.
 
+### Additional SRA run-metadata check
+
+On 2026-12-06, I queried the official SRA RunInfo endpoint for each GEO-linked experiment. The records expose the SRA run and repeat the GSM accession in `LibraryName` and `SampleName`. None contains a `Sample_3856-XJ-*` count-column alias. This confirms that the public run metadata do not resolve the count-column crosswalk. No FASTQ or SRA read archive was downloaded.
+
+| GSM | SRA experiment | SRA run | RunInfo library/sample name | Count-table alias present? | RunInfo SHA-256 |
+|---|---|---|---|---|---|
+| GSM8256429 | SRX24483806 | SRR28927783 | GSM8256429 | No | `8b53f5a6b107a48554ca97e1f27b7a784036617449be22a254b61b63e598521f` |
+| GSM8256430 | SRX24483805 | SRR28927784 | GSM8256430 | No | `69140b9a208dd1779409f3ffab4290e4b4c1cf75f9ec0511c025687a2a8d8aea` |
+| GSM8256431 | SRX24483804 | SRR28927785 | GSM8256431 | No | `821b1c0fe859dc85408b2c1c5db2397e79261a5e24613573a674d4b342bf5634` |
+| GSM8256432 | SRX24483803 | SRR28927786 | GSM8256432 | No | `d8a20da305433ce97970cd5553e7ad5ae4a1110bb09e8b1f31a9f1f38ac82270` |
+
+Reproduce each metadata response at `https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=SRX...`, substituting the experiment accession from the table. The result strengthens the stop decision but does not establish biological independence or resolve exposure duration.
+
 Each GSM has a distinct BioSample and SRA experiment identifier. These identifiers do not establish that the samples came from distinct animals or independent culture preparations. Biological independence remains unverified.
 
 The count table directly annotates all prespecified genes: `Itgb1`, `Mmp14`, `Col5a1`, `Col5a2`, `Col1a1`, `Col1a2`, `Tgfb1`, `Jun`, `Mapk8`, `Mapk9`, `Casp3`, `Bax`, `Bbc3`, and `Ddit3`. Coverage does not resolve which genotype produced each count column.
