@@ -711,7 +711,7 @@
 - **Evidence:** PBA changed selected protein-quality proxies in two COL3A1 glycine-substitution vEDS fibroblast lines (E198). COL5A1 signal-peptide cases suggest a separate secretion mechanism, with key patient-cell data not shown (E199). An analogous Col4a1 model improved one endpoint while matrix mechanical resilience worsened (S128). No direct COL5A1 PBA study was located in the bounded search (E200).
 - **Alternatives considered:** Generalizing from collagen III folding stress was rejected because chain composition, mechanism, and functional endpoints differ. Broad transcriptional or HDAC effects and increased secretion of harmful mutant chains remain viable alternatives.
 - **Priority effect:** No track score, candidate ranking, or laboratory issue changed. Existing cell and assay prerequisites #36 and #38 remain as recorded.
-- **Review and limits:** Assessment is provisional until independent scientific review. The literature search was bounded, not systematic. No experiment, data request, patient access, or drug recommendation occurred.
+- **Review and limits:** An independent reviewer found no material error and prompted dose-specific wording for the control-cell viability effect. The literature search was bounded, not systematic. No experiment, data request, patient access, or drug recommendation occurred.
 - **Next review:** Reassess if genotype-resolved COL5A1 data demonstrate retained mutant protein, or if a directly relevant public functional dataset becomes available.
 
 ## D031 — Use GEO CEL filenames for GSE56741 pairing

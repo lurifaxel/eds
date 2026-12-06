@@ -2,7 +2,7 @@
 
 Updated 2026-12-06. Bootstrap research is exploratory and has not produced treatment recommendations.
 
-- **Issue #143 (provisional):** A bounded appraisal found that PBA evidence from two COL3A1 glycine-substitution vEDS fibroblast lines does not support extrapolation to COL5A1 haploinsufficiency. Direct COL5A1 signal-peptide cases suggest a distinct secretion defect, but do not establish PBA responsiveness. A COL4A1 mouse study warns that increased collagen deposition can coexist with worsened matrix mechanics. Report: [chemical-chaperone assessment](research/issue-143-protein-folding-chaperone-assessment.md). Independent critical review is pending. No candidate or priority changed.
+- **Issue #143 (completed):** A bounded appraisal found that PBA evidence from two COL3A1 glycine-substitution vEDS fibroblast lines does not support extrapolation to COL5A1 haploinsufficiency. Direct COL5A1 signal-peptide cases suggest a distinct secretion defect, but do not establish PBA responsiveness. A COL4A1 mouse study warns that increased collagen deposition can coexist with worsened matrix mechanics. Independent critical review found no material error. Report: [chemical-chaperone assessment](research/issue-143-protein-folding-chaperone-assessment.md). No candidate or priority changed.
 
 ## Active execution
 

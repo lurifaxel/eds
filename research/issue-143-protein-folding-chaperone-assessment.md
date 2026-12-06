@@ -12,7 +12,7 @@ Omar et al. studied primary dermal fibroblasts from two people with heterozygous
 
 Responses depended on allele, dose, and duration. At 5 mM for 24 hours, the G189S line showed improvements in several stress, intracellular-retention, collagen-stability, matrix-staining, and apoptosis measures. G906R responded less at 5 mM. At 0.5 mM, 24 hours changed selected stress markers but not collagen retention; 72 hours improved retention, ER-area, trypsin-resistance, and matrix-staining measures. G906R apoptosis reduction was not significant.
 
-PBA did not significantly increase total secreted collagen III over the reported 24-hour measurement. Improved trypsin resistance and matrix staining are protein-quality and deposition proxies, not proof of normal fibril function or patient benefit. The paper has two variant backgrounds; multiple assay replicates do not provide broad donor replication. High-dose PBA reduced control-cell viability. PBA also has histone-deacetylase activity, and COL3A1 RNA changed by genotype and time, so a purely folding-based mechanism is not established. Carbamazepine and its combination with PBA did not rescue the reported outcomes.
+PBA did not significantly increase total secreted collagen III over the reported 24-hour measurement. Improved trypsin resistance and matrix staining are protein-quality and deposition proxies, not proof of normal fibril function or patient benefit. The paper has two variant backgrounds; multiple assay replicates do not provide broad donor replication. Control-cell viability decreased at the highest tested PBA concentration, 10 mM. PBA also has histone-deacetylase activity, and COL3A1 RNA changed by genotype and time, so a purely folding-based mechanism is not established. Carbamazepine and its combination with PBA did not rescue the reported outcomes.
 
 The study reports data availability from the corresponding author on reasonable request. No unpublished data were requested or accessed. The article is open access under CC BY 4.0; this report paraphrases it and does not redistribute article figures or data.
 
@@ -51,5 +51,5 @@ No additional compound-screening issue is warranted. Reopen this question only i
 
 ## Independent critical review
 
-Pending. This is a provisional assessment until reviewed against the cited primary sources.
+An independent reviewer checked the 2025 PBA study, the COL5A1 signal-peptide report, and the COL4A1 counterexample against primary sources. No material factual or interpretive error was found. The review prompted clarification that the control-cell viability concern occurred at 10 mM PBA. The assessment remains bounded, and specialist review is required before any experiment.
 
