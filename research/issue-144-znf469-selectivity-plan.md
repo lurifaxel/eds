@@ -46,3 +46,13 @@ If either chain is missing, directions disagree, effects are no larger than the 
 
 Record software versions, exact commands, hashes, sample-to-condition mapping, transformations, and result files. Do not commit raw count matrices unless their redistribution rights are clear; report only derived summaries and public provenance. Preserve failed access attempts and negative results. No cloud, spending, outreach, experiments, patient access, or treatment recommendations are included.
 
+
+## Source audit addendum, before inspecting target effects
+
+Checked the official GEO family records and both primary articles before analyzing any target or comparator effects. For GSE290035, GSM8804203–8804205 are the three `HDF_shControl` count columns, and GSM8804206–8804208 are the three `HDF_shZNF469` columns. GEO explicitly calls these technical replicates. The article's RNA-seq comparison is sh1-ZNF469 cells after doxycycline induction versus corresponding cells without induction. The available RNA-seq pair therefore does not separate knockdown from doxycycline; the paper's separate scramble controls were not identified as sequenced RNA-seq libraries.
+
+For GSE266939, the count columns are labeled `HSC001_hNTO_12day_R1–R3` and `HSC001_ZNF469_12day_R1–R3`. GEO maps them to GSM8257189–7191 and GSM8257201–7203, respectively. All six samples are one HSC001 source, harvested 12 days after RNP electroporation. GEO reports N=3 per CRISPR group, but the record does not identify donors or explicitly define R1–R3 as independent donor preparations. We will treat these as three submitted sample libraries within one cell source and report descriptively. No donor-level inference will be made.
+
+The official NCBI GEO disclaimer says NCBI places no restrictions on GEO data use, while submitters may assert rights. The input files remain ignored and will not be committed.
+
+To make the pre-existing broad-suppression gate reproducible, flag broad ECM suppression descriptively if at least half of directly measured ECM/collagen-processing context genes have log2 ratios ≤ −0.5. Flag proliferation/cell-cycle suppression if at least half of the four prespecified markers meet the same threshold. These are exploratory diagnostics, not significance thresholds. No substitutions to either frozen panel are permitted.
