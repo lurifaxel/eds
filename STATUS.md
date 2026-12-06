@@ -399,4 +399,4 @@ The issue-prespecified target contrast remains primary. During detectability QC,
 
 ## Queue after #127
 
-Issue #127 is the only issue worked in this batch. Reassess the open queue after the final independent review and merge. Maintain blocked issues #3, #36–#38, #70, #71, #87, and #122 unless their external prerequisites change. Documents alone do not satisfy the cell, assay, or data-access dependencies.
+PR #128 merged, and issue #127 is closed. Eight other issues remain open and blocked: #3, #36–#38, #70, #71, #87, and #122. #36, #70, and #71 also retain human-access blockers. No new issue became unblocked. Resume task selection when an external prerequisite changes. Documents alone do not satisfy cell, assay, or data-access dependencies.
