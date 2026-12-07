@@ -6,8 +6,11 @@ Open, reproducible preclinical research into classical Ehlers-Danlos syndrome, s
 
 The repository combines source and sample audits, reproducible data-acquisition scripts,
 prespecified analysis plans, and research reports. Acquisition scripts record provenance and
-hashes; downloaded source files are kept in ignored data directories. Analyses are deliberately
-bounded by the available cell types, sample metadata, and study designs.
+hashes; downloaded source files stay in ignored data directories. Source datasets are not
+included in Git. Analyses are bounded by the available cell types, sample metadata, and study designs.
+
+Reproduction commands either download inputs locally or require you to place them under ignored
+`data/` paths first. Check each workflow below for its required inputs.
 
 Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
@@ -24,7 +27,7 @@ The script downloads GEO series and sample records into ignored `data/geo/` and 
 
 No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. No repository-wide license has been selected.
 
-Before a public release, review redistribution terms for each included dataset and derived file.
+Before public release or redistribution of derived results, review terms for each source dataset.
 This includes GEO, BioStudies/ArrayExpress, Ensembl, GTEx, GenCord, Every Cure, and PRIDE sources.
 NCBI GEO says it places no restrictions on GEO data use, while submitters may assert rights.
 The CC0 notice for the PXD022179 processed workbooks does not establish terms for other PRIDE
@@ -77,14 +80,16 @@ Download the GEO SOFT family file and processed count matrix into `data/geo/GSE3
 
 ## Reproduce the ZNF469 collagen selectivity assessment
 
-The [analysis script](scripts/analyze_znf469_selectivity.R) uses processed GEO counts and Ensembl release 98 annotation already stored under ignored `data/geo/`. It requires R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. It computes DESeq2 median-ratio size factors and descriptive group summaries; it fits no differential-expression model because sample independence or controls do not support inference.
+The [analysis script](scripts/analyze_znf469_selectivity.R) requires five source files under ignored `data/geo/`: processed count tables and GEO SOFT files for GSE290035 and GSE266939, plus the Ensembl release 98 GTF. These inputs are not included in Git. Exact filenames, source URLs, and expected SHA-256 hashes are listed in the script.
+
+Use R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. The script computes size factors and descriptive summaries. It fits no differential-expression model because sample independence or controls do not support inference.
 
 ```sh
 R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_znf469_selectivity.R
 python3 -m unittest tests.test_znf469_selectivity -v
 ```
 
-The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/). Source count matrices and the GTF remain uncommitted.
+The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/).
 
 ## Copyright and use
 
