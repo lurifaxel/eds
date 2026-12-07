@@ -22,7 +22,7 @@ The 2022 proteome paper reports adjusted age betas for 9,341 proteins. Its suppl
 
 ## Frozen analysis and provenance
 
-Before target effects were inspected, the pushed plan fixed age as continuous, donor as the unit, and the comparator panel: COL1A1, COL1A2, COL3A1, COL11A1, and COL11A2. The provisional material threshold is an abundance ratio of at least 1.20 or at most 0.80 over 20 years. It is a decision threshold, not an established biological boundary. [Analysis plan](issue-146-analysis-plan.md).
+Before target inspection, the pushed plan fixed age as continuous and donor as the unit. It also fixed the comparator panel: COL1A1, COL1A2, COL3A1, COL11A1, and COL11A2. The provisional material threshold is an abundance ratio of at least 1.20 or at most 0.80 over 20 years. It is a decision threshold, not an established biological boundary. [Analysis plan](issue-146-analysis-plan.md).
 
 The RNA report gives published coefficients, standard errors, nominal P values, and Benjamini–Hochberg adjusted P values. Per-decade and 20-year ratios use `2^(years × beta)`. RNA 95% intervals use the DESeq2 Wald approximation `beta ± 1.96 × SE`.
 
