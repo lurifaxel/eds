@@ -117,6 +117,14 @@ python3 -m unittest tests.test_issue_149_gse297406 -v
 The fitted model and normalization/sample summary are saved to the output directory so later report or review failures do not require refitting.
 The first local run exposed an index shift after low-count filtering. The script now remaps target rows after filtering, and the test covers this case.
 
+## Independent critical review
+
+A separate AI reviewer independently refit the model and recalculated BH adjustment with a family size of 12.
+It reproduced all estimates and displayed adjusted p-values.
+It confirmed target mappings, sample limitations, duplicate handling, and the filtering-index test.
+No material corrections remain.
+This review does not provide qualified clinical or laboratory oversight.
+
 ## Most useful next evidence
 
 The key missing evidence is donor-identified, matched p5/p15 transcriptomes from independent primary fibroblast donors.

@@ -4,7 +4,13 @@ Updated 2026-12-07. Bootstrap research is exploratory and has not produced treat
 
 ## Issue #149: passage-associated collagen V RNA in GSE297406
 
-Analysis is complete and awaits final independent critical review. The official raw-count matrix directly measures COL5A1 and COL5A2 in four GEO-described biological replicates per passage. Unpaired TMM/log2-CPM/limma estimates are lower at p15 for both targets, alongside other fibrillar collagens. COL5A1's interval crosses the provisional 20% threshold; COL5A2's interval remains beyond it. The pattern does not establish preferential collagen V regulation; no gene-by-passage selectivity test was run. GEO and the paper do not disclose donors, lots, or matched batch structure. The report, frozen plan, script, and fixed-panel test are in `research/issue-149-passage-collagen-v.md`, `research/issue-149-analysis-plan.md`, `scripts/analyze_gse297406_passage.R`, and `tests/test_issue_149_gse297406.py`. The source matrix, fitted model, normalization factors, and sample-level values remain local and ignored. Keep #36 and #38 blocked. After review, integrate the report and reassess the live issue queue.
+Analysis and separate AI review are complete. The reviewer independently refit the model and verified estimates and multiplicity adjustments. No material corrections remain.
+The official raw-count matrix directly measures COL5A1 and COL5A2 in four GEO-described biological replicates per passage. Unpaired TMM/log2-CPM/limma estimates are lower at p15 for both targets, alongside other fibrillar collagens.
+COL5A1's interval crosses the provisional 20% threshold; COL5A2's interval remains beyond it. The pattern does not establish preferential collagen V regulation. No gene-by-passage selectivity test was run.
+GEO and the paper do not disclose donors, lots, or matched batch structure. Review was by a separate AI agent, not a qualified clinical or laboratory reviewer.
+The report, frozen plan, script, and fixed-panel test are in `research/issue-149-passage-collagen-v.md`, `research/issue-149-analysis-plan.md`, `scripts/analyze_gse297406_passage.R`, and `tests/test_issue_149_gse297406.py`.
+The source matrix, fitted model, normalization factors, and sample-level values remain local and ignored. Keep #36 and #38 blocked.
+Integrate the report and reassess the live issue queue.
 
 ## Queue after issue #149, 2026-12-07
 
