@@ -65,7 +65,7 @@ result <- do.call(rbind, lapply(panel, function(gene) {
              ci95_low = 2^(estimate - half), ci95_high = 2^(estimate + half),
              p_value = fit$p.value[row, coef_name], p_bh_fixed_panel = NA_real_, stringsAsFactors = FALSE)
 }))
-result$p_bh_fixed_panel <- p.adjust(result$p_value, method = "BH")
+result$p_bh_fixed_panel <- p.adjust(result$p_value, method = "BH", n = length(panel))
 write.csv(result, file.path(out_dir, "fixed_panel_summary.csv"), row.names = FALSE, na = "")
 
 sample_summary <- data.frame(

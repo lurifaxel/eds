@@ -8,7 +8,10 @@
 
 Does passage 15 versus passage 5 change COL5A1 or COL5A2 RNA in the study's cultured human dermal fibroblasts, and is the change selective?
 
-Both targets are directly measured and lower at passage 15. COL5A1's estimated ratio is 0.79, with a 95% interval spanning 0.68–0.92. COL5A2's ratio is 0.58, with a 95% interval of 0.50–0.67. Both directions agree, but collagen I and III comparators also decline. The result supports a passage-associated transcript shift in this dataset, not a selective collagen V effect.
+Both targets are directly measured, and both estimates are lower at passage 15.
+COL5A1's ratio is 0.79 (95% interval 0.68–0.92). COL5A2's ratio is 0.58 (0.50–0.67).
+The directions agree, but collagen I and III comparators also decline.
+This supports a passage-associated RNA shift, but does not establish preferential collagen V regulation.
 
 The count-level model treats the four GEO-described biological replicates per group as independent units. GEO sample titles use matching batch numbers across passages, but neither GEO nor the paper states that these are matched cultures or donors. No batch pairing was imposed. Donor identity, number, sex, age, catalog, and genotype are not reported. Therefore estimates describe this study's commercial cell source and cannot establish a general donor effect.
 
@@ -29,16 +32,23 @@ The matrix repeats COL11A2 across seven transcript-labeled rows. Those rows were
 
 ## Prespecified analysis
 
-The [frozen plan](issue-149-analysis-plan.md) fixed the targets, comparators, markers, contrast, and 20% reference before target inspection.
+The [frozen plan](issue-149-analysis-plan.md) fixed targets, comparators, markers, contrast, and a 20% reference before target inspection.
 The analysis used GEO's raw-count CSV and columns `p5_1`–`p5_4` and `p15_1`–`p15_4`.
-It removed rows with total counts below six and calculated TMM factors.
+The paper states it removed zero-count entries and genes with total counts below six.
+We applied the reproducible total-count threshold, which removes all-zero rows but keeps partial zeros.
+The paper does not clarify whether its zero-count rule also excluded rows with any sample-level zero.
+It then calculated TMM factors.
 It transformed counts to log2-CPM with edgeR's default prior count.
 It fitted an unpaired `~ passage` model with limma and default empirical Bayes moderation.
 The contrast is passage 15 minus passage 5 on log2-CPM. Positive values indicate higher abundance at p15.
 Intervals use moderated standard errors and total degrees of freedom.
-BH adjustment covers the fixed 12-gene panel. COL11A2 is untestable because of duplicate direct rows.
+BH adjustment uses the planned family size of 12. Eleven genes are testable.
+COL11A2 is untestable because of duplicate direct rows, but remains in the adjustment size.
 
-The paper does not publish its design matrix, exact filter cutoffs, log-CPM prior count, or limma options. This implementation follows its described method but is not an exact reproduction of unpublished settings. The unpaired design avoids treating batch numbers as paired without provenance. Inference is conditional on GEO's biological-replicate descriptions; it does not estimate between-donor variation.
+The paper publishes the total-count cutoff, but not its design matrix, log-CPM prior count, or limma options.
+This analysis follows the described method, but cannot reproduce unpublished settings exactly.
+The unpaired design avoids unsupported batch pairing.
+Inference is conditional on GEO's biological-replicate descriptions and does not estimate donor variation.
 
 ## Fixed-panel results
 
@@ -46,20 +56,24 @@ Values are passage 15 versus passage 5. Ratios and intervals are exponentiated l
 
 | Gene | Role | Ratio | 95% interval | BH-adjusted p |
 | --- | --- | ---: | ---: | ---: |
-| COL5A1 | target | 0.790 | 0.681–0.917 | 0.0080 |
-| COL5A2 | target | 0.582 | 0.503–0.675 | 0.000089 |
-| COL1A1 | matrix comparator | 0.580 | 0.484–0.695 | 0.00024 |
-| COL1A2 | matrix comparator | 0.746 | 0.650–0.856 | 0.0017 |
-| COL3A1 | matrix comparator | 0.437 | 0.377–0.506 | 0.0000053 |
-| COL11A1 | matrix comparator | 0.086 | 0.041–0.180 | 0.00015 |
+| COL5A1 | target | 0.790 | 0.681–0.917 | 0.0088 |
+| COL5A2 | target | 0.582 | 0.503–0.675 | 0.000097 |
+| COL1A1 | matrix comparator | 0.580 | 0.484–0.695 | 0.00026 |
+| COL1A2 | matrix comparator | 0.746 | 0.650–0.856 | 0.0019 |
+| COL3A1 | matrix comparator | 0.437 | 0.377–0.506 | 0.0000058 |
+| COL11A1 | matrix comparator | 0.086 | 0.041–0.180 | 0.00016 |
 | COL11A2 | matrix comparator | Not estimated | Duplicate rows | Not estimated |
-| CDKN1A | cell-state marker | 0.887 | 0.779–1.009 | 0.070 |
-| CDKN2A | cell-state marker | 1.105 | 0.916–1.333 | 0.256 |
-| MKI67 | proliferation marker | 0.357 | 0.299–0.427 | 0.0000053 |
-| PCNA | proliferation marker | 0.701 | 0.594–0.826 | 0.0017 |
-| TOP2A | proliferation marker | 0.241 | 0.207–0.281 | 0.00000030 |
+| CDKN1A | cell-state marker | 0.887 | 0.779–1.009 | 0.076 |
+| CDKN2A | cell-state marker | 1.105 | 0.916–1.333 | 0.279 |
+| MKI67 | proliferation marker | 0.357 | 0.299–0.427 | 0.0000058 |
+| PCNA | proliferation marker | 0.701 | 0.594–0.826 | 0.0019 |
+| TOP2A | proliferation marker | 0.241 | 0.207–0.281 | 0.00000033 |
 
-COL5A1's point estimate is just beyond a 20% decrease, but its interval includes smaller changes. COL5A2's interval remains below the 0.80 boundary. Larger reductions in COL1A1 and COL3A1, plus reduced proliferation markers, argue against collagen-V-selective regulation. CDKN1A and CDKN2A do not show a concordant increase in this fixed panel. These data do not establish senescence causation.
+COL5A1's point estimate is just beyond a 20% decrease, but its interval includes smaller changes. COL5A2's interval remains below 0.80.
+COL1A1, COL3A1, and proliferation markers also decline substantially.
+This pattern does not establish preferential collagen V regulation.
+We did not formally test differences between gene-level passage effects.
+CDKN1A and CDKN2A do not show a concordant increase. These data do not establish senescence causation.
 
 ## Evidence grade and limitations
 
@@ -72,7 +86,12 @@ COL5A1's point estimate is just beyond a 20% decrease, but its interval includes
 GEO sample labels and its biological-replicate statement support a within-study contrast. They do not disclose the biological unit or prove independent donors.
 Identical batch labels across passages do not establish pairing. GEO and the paper do not resolve whether the source used one donor or multiple lots.
 
-The paper is licensed CC BY-NC-ND 4.0, which applies to the paper material, not necessarily the GEO count file. NCBI GEO states that it places no restrictions on GEO data use, while warning that submitters may claim rights. The count file was not redistributed. The source and derived sample-level outputs remain in the ignored local data directory. Any commercial use or redistribution requires checking submitter-specific rights.
+The paper's CC BY-NC-ND 4.0 license covers article material, not necessarily the GEO count file.
+NCBI GEO says it places no restrictions on data use, while warning that submitters may claim rights.
+We found no dataset-specific license or claim in the GSE297406 record.
+This noncommercial analysis relies on NCBI's stated policy, cites the source, and does not redistribute its count file.
+Raw data and derived sample-level values remain local and ignored.
+Commercial use or source redistribution requires further rights verification.
 
 ## Reproducibility
 
@@ -81,7 +100,7 @@ The source files were downloaded from official NCBI GEO URLs on 2026-12-07. File
 | File | Compressed size | SHA-256 |
 | --- | ---: | --- |
 | `GSE297406_family.soft.gz` | 3.2 KB | `80ece8af0aebf2da9668a71acb57e73cad4575e086a13e2066c7d47349eb7964` |
-| `GSE297406_series_matrix.txt.gz` | 3.0 KB | `15b21239021cf450fec28ba8824c98a68c9c35bb61e6516f85e9f8ff7f56b40` |
+| `GSE297406_series_matrix.txt.gz` | 3.0 KB | `15b21239021cf450fec28ba8824c98a68c9c35bbf61e6516f85e9f8ff7f56b40` |
 | `GSE297406_hDF_raw_counts_p5_to_p15.csv.gz` | 1.5 MB | `807d7a66c9385535352d6231076db56cc5514c914c33a28fc807f1decbe2add4` |
 
 The frozen plan, analysis script, fixed-panel test, source hashes, and aggregate results are tracked. The raw matrix, normalized sample values, and fitted model remain local under ignored `data/issue-149-passage/`.

@@ -56,6 +56,18 @@ class GSE297406AnalysisTests(unittest.TestCase):
             self.assertEqual(rows["COL5A1"]["mapping"], "direct_unique_symbol")
             self.assertEqual(rows["COL11A2"]["mapping"], "duplicate_direct_rows")
             self.assertTrue(float(rows["COL5A1"]["ratio_p15_vs_p5"]) < 1)
+            testable = sorted(
+                (float(row["p_value"]), gene)
+                for gene, row in rows.items()
+                if row["p_value"]
+            )
+            expected_bh = {}
+            running = 1.0
+            for rank in range(len(testable), 0, -1):
+                p_value, gene = testable[rank - 1]
+                running = min(running, p_value * 12 / rank, 1.0)
+                expected_bh[gene] = running
+            self.assertAlmostEqual(float(rows["COL5A1"]["p_bh_fixed_panel"]), expected_bh["COL5A1"])
             self.assertTrue((output / "fitted_model.rds").is_file())
             self.assertTrue((output / "normalization_summary.csv").is_file())
 
