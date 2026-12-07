@@ -2,6 +2,13 @@
 
 Open, reproducible preclinical research into classical Ehlers-Danlos syndrome, starting with COL5A1 haploinsufficiency. This project does not provide medical advice.
 
+## How the research is organized
+
+The repository combines source and sample audits, reproducible data-acquisition scripts,
+prespecified analysis plans, and research reports. Acquisition scripts record provenance and
+hashes; downloaded source files are kept in ignored data directories. Analyses are deliberately
+bounded by the available cell types, sample metadata, and study designs.
+
 Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
 ## Reproduce the initial acquisition
@@ -15,7 +22,16 @@ python3 -m unittest discover -s tests -v
 
 The script downloads GEO series and sample records into ignored `data/geo/` and records URLs, retrieval times, sizes, and SHA-256 hashes. Files use content hashes in their names. A failed refresh preserves the previous manifest and referenced files. Sample records can contain expression tables. Downloads may change upstream. Compare their hashes with [the recorded run](research/geo-acquisition-2026-12-02.json).
 
-No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. Check source terms before redistribution. No repository-wide license has been selected.
+No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. No repository-wide license has been selected.
+
+Before a public release, review redistribution terms for each included dataset and derived file.
+This includes GEO, BioStudies/ArrayExpress, Ensembl, GTEx, GenCord, Every Cure, and PRIDE sources.
+NCBI GEO says it places no restrictions on GEO data use, while submitters may assert rights.
+The CC0 notice for the PXD022179 processed workbooks does not establish terms for other PRIDE
+records or source materials. Article licenses may not cover associated datasets. Check current
+source records and attribution requirements. GTEx requires attribution and a current-data notice
+when its data are redistributed. EMBL-EBI terms can vary by resource or record. Confirm whether
+committed metadata and derived summaries can be redistributed under each applicable source term.
 
 ## Reproduce the PXD022179 processing audit
 
@@ -69,3 +85,7 @@ python3 -m unittest tests.test_znf469_selectivity -v
 ```
 
 The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/). Source count matrices and the GTF remain uncommitted.
+
+## Copyright and use
+
+Copyright © 2026 Axel Norell. All rights reserved. This repository is shared publicly for viewing and evaluation. No permission is granted to use, copy, modify, distribute, or create derivative works from its contents.
