@@ -17,6 +17,8 @@ Read [the evidence assessment](research/portfolio-evidence.md), [prioritization 
 
 - **Age calibration:** Issue [#146](https://github.com/lurifaxel/eds/issues/146) found no material COL5A1/COL5A2 age effect in healthy GESTALT fibroblasts. The provisional threshold was 20% per 20 years. This does not change cEDS priorities or unblock #36/#38.
 
+- **Sampling baseline:** Issue [#148](https://github.com/lurifaxel/eds/issues/148) found mixed donor-level papillary/reticular patterns in GSE109822, without selective collagen V support. The processed scale is not fully documented. GSE104318 was not contrasted because its three-patient design conflicts with repeated six-donor protocol text. See [the assessment](research/issue-148-dermal-subtype-assessment.md). No priority or assay status changed.
+
 - **Next tasks:** The initial [COL5A1 regulation survey](https://github.com/lurifaxel/eds/issues/10) and follow-ups [#32](https://github.com/lurifaxel/eds/issues/32), [#33](https://github.com/lurifaxel/eds/issues/33), and [#34](https://github.com/lurifaxel/eds/issues/34) are complete. Issue [#42](https://github.com/lurifaxel/eds/issues/42) found no transferable restoration threshold. Laboratory feasibility [#5](https://github.com/lurifaxel/eds/issues/5) is complete; [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38) remain blocked. Assess maturation and preservation in [#44](https://github.com/lurifaxel/eds/issues/44).
 - **Decisions:** Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.
 

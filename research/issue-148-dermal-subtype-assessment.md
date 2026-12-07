@@ -1,6 +1,6 @@
 # Issue #148: Dermal compartment and fibroblast subtype effects on collagen V baseline
 
-**State:** Provisional analysis complete; independent critical review pending.
+**State:** Analysis complete and independently reviewed; conclusions remain descriptive.
 
 ## Question and conclusion
 
@@ -77,4 +77,8 @@ All five focused tests pass. The existing registry test suite still fails on mal
 
 Complete issue #148 as a bounded descriptive baseline audit after independent review. Keep T01 and T03 priorities, candidate rankings, and issue #36 status unchanged. Reopen this dataset question only if GEO metadata or authorized source documentation resolves the GSE104318 donor and replicate conflict, or a separately validated normalized GSE109822 matrix becomes available.
 
-**Independent critical review:** Pending. No cEDS treatment or clinical inference is made.
+**Independent critical review:** A separate AI reviewer reproduced the seven spatial aggregate summaries, verified the seven input hashes, sample mappings, metadata stop, and privacy correction, and found the revised assessment fit to integrate. No cEDS treatment or clinical inference is made.
+
+## Privacy-boundary correction
+
+An initial pushed analysis commit briefly included the donor-level spatial values, contrary to the frozen plan. After independent review identified this issue, the branch history was rewritten with a lease. The tracked donor-level file and donor-specific report ratios were removed. The script now writes donor-level output only beneath the ignored `data/issue-148-dermal-subtype/derived/` path. Five focused tests verify this boundary. Remote retention of unreachable Git objects, server caches, or previous clones cannot be verified here.
