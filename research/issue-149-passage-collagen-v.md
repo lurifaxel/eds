@@ -1,7 +1,8 @@
 # Passage-associated collagen V RNA in GSE297406
 
 **Issue:** [#149](https://github.com/lurifaxel/eds/issues/149)  
-**Status:** Provisional pending independent critical review  
+**Status:** Complete; independently reviewed exploratory assessment
+
 **Accessed:** 2026-12-07
 
 ## Question and conclusion
@@ -79,7 +80,7 @@ CDKN1A and CDKN2A do not show a concordant increase. These data do not establish
 
 - **Experimental observation:** GEO and the paper describe p5 and p15 hDF RNA-seq samples from a Lonza source. The series metadata label four biological replicates per passage.
 - **Computational observation:** A fixed-panel limma analysis estimates lower COL5A1 and COL5A2 abundance at p15, alongside other fibrillar collagens and proliferation markers.
-- **Assessment:** Passage is associated with a broad expression shift in this dataset. Selective collagen V regulation is not supported.
+- **Assessment:** Passage is associated with lower expression across this fixed collagen panel. Preferential collagen V regulation remains untested.
 - **Not established:** Donor replication, donor variability, senescence causality, or transcript isoform resolution.
 - **Also not established:** Protein abundance, secretion, chain stoichiometry, fibril assembly, deposition, mechanics, wound healing, cEDS relevance, or therapeutic effect.
 
