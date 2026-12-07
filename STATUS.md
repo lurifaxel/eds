@@ -1,6 +1,9 @@
 # Status
 
-Updated 2026-12-06. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-07. Bootstrap research is exploratory and has not produced treatment recommendations.
+
+- **Issue #146 (completed):** The independent reviewer found no material analytical or scientific error. The analysis used published, sex and batch-adjusted RNA estimates plus a reproducible protein refit in 82 paired healthy donors. All COL5A1/2 RNA intervals and factor-coded protein refit intervals fell within the provisional 0.80–1.20 change region over 20 years. Protein-model estimates differ slightly by race-code treatment; the published estimates were reproduced with numeric codes. No cEDS inference or treatment ranking changed. See [the report](research/issue-146-gestalt-collagen-age.md), [frozen plan](research/issue-146-analysis-plan.md), and E202–E204. Local donor-level data remain ignored and uncommitted. Three Python tests, extraction checks, R refits, and `git diff --check` passed.
+- **Queue after #146:** Issue #146 was the only unblocked task. The other nine open issues remain blocked by external access, qualified cells and assays, or unresolved dataset metadata. No new issue or priority change is justified by this healthy-aging null result. Do not alter #36 or #38.
 
 - **Issue #143 (completed):** A bounded appraisal found that PBA evidence from two COL3A1 glycine-substitution vEDS fibroblast lines does not support extrapolation to COL5A1 haploinsufficiency. Direct COL5A1 signal-peptide cases suggest a distinct secretion defect, but do not establish PBA responsiveness. A COL4A1 mouse study warns that increased collagen deposition can coexist with worsened matrix mechanics. Independent critical review found no material error. Report: [chemical-chaperone assessment](research/issue-143-protein-folding-chaperone-assessment.md). No candidate or priority changed.
 

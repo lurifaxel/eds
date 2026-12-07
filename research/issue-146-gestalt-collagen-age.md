@@ -54,20 +54,20 @@ COL11A1 is a comparator, not a collagen V target. Its nominal RNA association do
 
 ### Protein age models
 
-The refit uses categorical sex and race codes, plus BMI. Published q values cover the full protein screen. COL11A2 was not quantified as a protein group.
+The primary estimand is the published age coefficient. The refit uses categorical sex and race codes, plus BMI. Its intervals are sensitivity estimates. Published q values cover the full protein screen. COL11A2 was not quantified as a protein group.
 
-| Gene | Protein group | Donors / missing | Age beta, log2/year | Ratio per 10 years | Ratio per 20 years (95% CI) | Refit P | Published global BH q |
+| Gene | Protein group | Donors / missing | Published beta, log2/year | Factor-coded refit beta | Refit 20-year ratio (95% CI) | Refit P | Published global BH q |
 |---|---|---:|---:|---:|---:|---:|---:|
-| COL5A1 | P20908 | 82 / 0 | 0.000781 | 1.005 | 1.011 (0.988–1.035) | 0.358 | 0.617 |
-| COL5A2 | P05997 | 82 / 0 | −0.000237 | 0.998 | 0.997 (0.980–1.014) | 0.697 | 0.921 |
-| COL1A1 | P02452 | 82 / 0 | −0.000391 | 0.997 | 0.995 (0.973–1.016) | 0.617 | 0.847 |
-| COL1A2 | P08123 | 82 / 0 | −0.000422 | 0.997 | 0.994 (0.979–1.009) | 0.440 | 0.733 |
-| COL3A1 | P02461 | 82 / 0 | 0.001310 | 1.009 | 1.018 (0.984–1.054) | 0.293 | 0.407 |
-| COL11A1 | P12107 | 63 / 19 | 0.002712 | 1.019 | 1.038 (0.915–1.179) | 0.555 | 0.634 |
+| COL5A1 | P20908 | 82 / 0 | 0.000773 | 0.000781 | 1.011 (0.988–1.035) | 0.358 | 0.617 |
+| COL5A2 | P05997 | 82 / 0 | −0.000144 | −0.000237 | 0.997 (0.980–1.014) | 0.697 | 0.921 |
+| COL1A1 | P02452 | 82 / 0 | −0.000318 | −0.000391 | 0.995 (0.973–1.016) | 0.617 | 0.847 |
+| COL1A2 | P08123 | 82 / 0 | −0.000362 | −0.000422 | 0.994 (0.979–1.009) | 0.440 | 0.733 |
+| COL3A1 | P02461 | 82 / 0 | 0.001784 | 0.001310 | 1.018 (0.984–1.054) | 0.293 | 0.407 |
+| COL11A1 | P12107 | 63 / 19 | 0.004060 | 0.002712 | 1.038 (0.915–1.179) | 0.555 | 0.634 |
 
 Both collagen V chains have one directly annotated UniProt protein group. They have complete values across all 82 donors. The missingness policy did not replace absent protein values with zero.
 
-The published protein age betas are reproduced when the numeric race codes are modeled numerically. Treating race codes as categories changes COL5A1 slightly, from 0.000773 to 0.000781, and COL5A2 from −0.000144 to −0.000237. Both remain far below the provisional material threshold. The publication does not describe this coding choice.
+The numeric-code refit reproduces the published protein age betas. The factor-coded refit changes COL5A1 from 0.000773 to 0.000781, and COL5A2 from −0.000144 to −0.000237. Both estimates remain far below the provisional material threshold. The publication does not describe its coding choice.
 
 ### Diagnostics
 
@@ -101,4 +101,4 @@ The extractor verifies 82 unique GEO donors, exact RNA/protein donor matching, a
 
 ## Independent review
 
-Pending. The report remains provisional until an independent reviewer checks the methods, estimates, interpretation, and data boundary.
+A separate AI reviewer reran extraction and protein models from the local ignored data. It verified 82 paired donors, mappings, ratios, intervals, missingness, diagnostics, and privacy handling. The reviewer found no material analytical or scientific error. The report now distinguishes published coefficients from factor-coded refit intervals. Qualified human specialist review remains separate and pending.

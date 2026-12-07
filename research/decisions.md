@@ -743,3 +743,19 @@
 - **Alternative:** A coherent mechanotransduction RNA-abundance response may still be useful context for matrix-remodeling hypotheses, but it does not demonstrate therapeutic benefit or cEDS relevance.
 - **Priority effect:** No track score, candidate ranking or priority changes. No separate issue is warranted. A verified donor 3 hashtag crosswalk is the dataset-specific resumption trigger.
 - **Review:** Independent review reproduced all primary and donor 2 sensitivity summaries for 14 genes and found no remaining material issue after corrections. The reviewer did not recalculate secondary contrasts or inspect the donor 3 workbook. GEO publishes no authoritative hashes. No experiment, outreach, patient data, cloud job or purchase was involved.
+
+## D075: Treat GESTALT age effects as non-material calibration, 2026-12-07
+
+- **Decision:** Complete issue #146 without changing treatment rankings, T01 priorities, or blockers #36/#38.
+- **Evidence:** Published sex and batch-adjusted RNA estimates show COL5A1/COL5A2 20-year intervals inside the provisional 0.80–1.20 region. The protein refit shows the same pattern (E202–E204).
+- **Interpretation:** Healthy GESTALT fibroblasts support low age-related variation in measured RNA and intracellular protein abundance. These data do not establish cEDS effects, causality, or functional collagen V.
+- **Alternatives and limitations:** Smaller effects remain possible. RNA batch cannot be independently refit without the published crosswalk. Protein confidence intervals use a factor-coded sensitivity model because the paper does not explain covariate coding. Both layers are the same cohort.
+- **Review:** Independent AI review reran extraction and protein models and found no material error. It requested clearer separation of published protein coefficients from factor-coded refit intervals; the report now distinguishes them. Qualified specialist review remains pending.
+- **Next review:** Reassess when genotype-defined cEDS cohorts or functional collagen V age measurements become available.
+
+## D076: Stop the loop after the unblocked queue is exhausted, 2026-12-07
+
+- **Decision:** Make no speculative issue or priority change. Stop after integrating #146 because the remaining nine open issues are blocked.
+- **Evidence:** Live issue review found prerequisites involving human access, qualified cells and assays, an unresolved GSE266914 sample crosswalk, or a specific computational diagnosis. #146 was the only unblocked task.
+- **Alternatives considered:** Repeating existing dataset surveys or expanding unrelated analyses would lack a credible path to changing a treatment or experiment decision. The age-calibration result does not resolve any documented blocker.
+- **Next review:** Resume when an issue's documented blocker changes or new primary, authorized evidence opens a decision-relevant analysis.
