@@ -777,3 +777,12 @@
 - **Priority effect:** No track score, candidate ranking, or priority changed. No additional issue was created. No open PR remains.
 - **Review and limits:** This is a bounded queue reassessment. No patient access, external outreach, experiment, cloud job, or purchase occurred.
 - **Next review:** Resume when a listed blocker changes or relevant authorized genotype-defined functional evidence becomes available.
+
+## D079: Stop after completing the passage-baseline audit, 2026-12-07
+
+- **Decision:** Complete #149 without changing treatment rankings or track priorities. Stop until a blocker changes or new evidence opens a worthwhile task.
+- **Evidence:** GSE297406 shows lower COL5A1 and COL5A2 RNA at p15, alongside other fibrillar collagens (E214–E216). The analysis does not establish preferential regulation or function.
+- **Alternatives:** The nine remaining open issues are labeled Blocked. Repeating dataset surveys or expanding this analysis lacks a specific path to a treatment or experiment decision.
+- **Review and limits:** A separate AI reviewer reproduced the model and multiplicity results. Donor identity, batch pairing, qualified clinical review, and functional endpoints remain unresolved.
+- **Priority effect:** No score, candidate ranking, or priority changed. No follow-up issue or open PR remains.
+- **Next review:** Resume when a recorded blocker changes or donor-identified passage data become available.
