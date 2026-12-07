@@ -2,6 +2,16 @@
 
 Open, reproducible preclinical research into classical Ehlers-Danlos syndrome, starting with COL5A1 haploinsufficiency. This project does not provide medical advice.
 
+## How the research is organized
+
+The repository combines source and sample audits, reproducible data-acquisition scripts,
+prespecified analysis plans, and research reports. Acquisition scripts record provenance and
+hashes; downloaded source files stay in ignored data directories. Source datasets are not
+included in Git. Analyses are bounded by the available cell types, sample metadata, and study designs.
+
+Reproduction commands either download inputs locally or require you to place them under ignored
+`data/` paths first. Check each workflow below for its required inputs.
+
 Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
 ## Reproduce the initial acquisition
@@ -15,7 +25,16 @@ python3 -m unittest discover -s tests -v
 
 The script downloads GEO series and sample records into ignored `data/geo/` and records URLs, retrieval times, sizes, and SHA-256 hashes. Files use content hashes in their names. A failed refresh preserves the previous manifest and referenced files. Sample records can contain expression tables. Downloads may change upstream. Compare their hashes with [the recorded run](research/geo-acquisition-2026-12-02.json).
 
-No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. Check source terms before redistribution. No repository-wide license has been selected.
+No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. No repository-wide license has been selected.
+
+Before public release or redistribution of derived results, review terms for each source dataset.
+This includes GEO, BioStudies/ArrayExpress, Ensembl, GTEx, GenCord, Every Cure, and PRIDE sources.
+NCBI GEO says it places no restrictions on GEO data use, while submitters may assert rights.
+The CC0 notice for the PXD022179 processed workbooks does not establish terms for other PRIDE
+records or source materials. Article licenses may not cover associated datasets. Check current
+source records and attribution requirements. GTEx requires attribution and a current-data notice
+when its data are redistributed. EMBL-EBI terms can vary by resource or record. Confirm whether
+committed metadata and derived summaries can be redistributed under each applicable source term.
 
 ## Reproduce the PXD022179 processing audit
 
@@ -61,11 +80,17 @@ Download the GEO SOFT family file and processed count matrix into `data/geo/GSE3
 
 ## Reproduce the ZNF469 collagen selectivity assessment
 
-The [analysis script](scripts/analyze_znf469_selectivity.R) uses processed GEO counts and Ensembl release 98 annotation already stored under ignored `data/geo/`. It requires R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. It computes DESeq2 median-ratio size factors and descriptive group summaries; it fits no differential-expression model because sample independence or controls do not support inference.
+The [analysis script](scripts/analyze_znf469_selectivity.R) requires five source files under ignored `data/geo/`: processed count tables and GEO SOFT files for GSE290035 and GSE266939, plus the Ensembl release 98 GTF. These inputs are not included in Git. Exact filenames, source URLs, and expected SHA-256 hashes are listed in the script.
+
+Use R 4.2.2, Bioconductor 3.16, and DESeq2 1.38.3. The script computes size factors and descriptive summaries. It fits no differential-expression model because sample independence or controls do not support inference.
 
 ```sh
 R_LIBS_USER=/path/to/r-library Rscript scripts/analyze_znf469_selectivity.R
 python3 -m unittest tests.test_znf469_selectivity -v
 ```
 
-The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/). Source count matrices and the GTF remain uncommitted.
+The report, sample crosswalks, panel mapping, normalized per-sample values, summary table, and source manifest are in [research/issue-144-znf469-selectivity-results/](research/issue-144-znf469-selectivity-results/).
+
+## Copyright and use
+
+Copyright © 2026 Axel Norell. All rights reserved. This repository is shared publicly for viewing and evaluation. No permission is granted to use, copy, modify, distribute, or create derivative works from its contents.

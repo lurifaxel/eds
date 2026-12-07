@@ -1,5 +1,6 @@
 __pycache__/
 *.py[cod]
+/data/
 data/geo/
 data/issue-146-gestalt/
 data/arrayexpress/
