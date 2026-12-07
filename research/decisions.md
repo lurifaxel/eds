@@ -768,3 +768,12 @@
 - **Review and correction:** Independent AI review reproduced aggregates and confirmed the restrained interpretation. It identified a temporary violation of the donor-level data boundary and an incorrect missing-accession description. Donor-level output was moved to ignored local storage, the pushed branch history was rewritten, and a dated plan correction was recorded. Remote retention of unreachable Git objects or caches cannot be verified.
 - **Priority effect:** No track score, candidate ranking, or treatment hypothesis changed. No outreach, experiments, patient access, cloud job, or purchase occurred.
 - **Next review:** Resume only if authoritative metadata resolve GSE104318 donor and replicate units, or a normalized GSE109822 spatial matrix becomes available.
+
+## D078: Pause the research loop after closing issue #148, 2026-12-07
+
+- **Decision:** Pause new task selection. All nine remaining open issues are labeled Blocked; no unblocked issue remains.
+- **Evidence:** Live GitHub queue lists #3, #36–#38, #70–#71, #87, #122, and #140. Issue #148 is integrated at `29db774` and closed. The GSE109822 result does not establish selective collagen V regulation or resolve experimental prerequisites [E210–E213].
+- **Alternatives considered:** Repeating dataset discovery, screening candidates, or opening another crosswalk issue would lack a credible path beyond existing blockers. No new source or decision-changing lead emerged.
+- **Priority effect:** No track score, candidate ranking, or priority changed. No additional issue was created. No open PR remains.
+- **Review and limits:** This is a bounded queue reassessment. No patient access, external outreach, experiment, cloud job, or purchase occurred.
+- **Next review:** Resume when a listed blocker changes or relevant authorized genotype-defined functional evidence becomes available.
