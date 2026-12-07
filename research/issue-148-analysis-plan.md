@@ -30,6 +30,10 @@ Verify GEO records, primary publications, sample maps, replicate units, feature 
 
 If donor mapping, target mapping, or rights are unresolved, stop that dataset and document the limitation. Do not impute absent samples or substitute datasets.
 
+### Metadata correction, 2026-12-07
+
+The original issue text and frozen plan incorrectly said GSM2795172 was missing. Official GEO records show GSM2795172 is Patient 3 cluster replicate 1. The absent label is Patient 3 single-cells replicate 1. This correction does not resolve the conflicting three-patient and six-donor metadata, so GSE104318 target contrasts remain stopped.
+
 ## Interpretation and advancement
 
 Treat concordant donor-level collagen V shifts across separately analyzed datasets as evidence of baseline sensitivity to compartment or preparation, not disease biology. Broadly similar shifts across comparator collagens weaken a selective collagen V interpretation. Inconsistent effects or uncertain intervals do not establish absence. No disease or treatment inference is in scope. Do not change the blocked status of #36.
