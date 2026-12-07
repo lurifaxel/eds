@@ -759,3 +759,12 @@
 - **Evidence:** Live issue review found prerequisites involving human access, qualified cells and assays, an unresolved GSE266914 sample crosswalk, or a specific computational diagnosis. #146 was the only unblocked task.
 - **Alternatives considered:** Repeating existing dataset surveys or expanding unrelated analyses would lack a credible path to changing a treatment or experiment decision. The age-calibration result does not resolve any documented blocker.
 - **Next review:** Resume when an issue's documented blocker changes or new primary, authorized evidence opens a decision-relevant analysis.
+
+## D077: Close the bounded dermal baseline audit without priority change, 2026-12-07
+
+- **Decision:** Complete issue #148 as a descriptive dataset assessment. Keep T01 and T03 priorities unchanged; keep #36 blocked.
+- **Evidence:** GSE109822 shows mixed papillary-reticular deposited-value ratios for COL5A1 and COL5A2 across three donors. Several collagen comparators also vary. GSE104318 directly maps both genes, but its three-patient design conflicts with repeated six-donor protocol text. See E210–E213.
+- **Alternatives considered:** The 184 single cells come from one donor and cannot supply independent replication. GSE104318 target values were not analyzed because donor and replicate units remain unresolved. No additional issue duplicates this metadata dependency.
+- **Review and correction:** Independent AI review reproduced aggregates and confirmed the restrained interpretation. It identified a temporary violation of the donor-level data boundary and an incorrect missing-accession description. Donor-level output was moved to ignored local storage, the pushed branch history was rewritten, and a dated plan correction was recorded. Remote retention of unreachable Git objects or caches cannot be verified.
+- **Priority effect:** No track score, candidate ranking, or treatment hypothesis changed. No outreach, experiments, patient access, cloud job, or purchase occurred.
+- **Next review:** Resume only if authoritative metadata resolve GSE104318 donor and replicate units, or a normalized GSE109822 spatial matrix becomes available.
