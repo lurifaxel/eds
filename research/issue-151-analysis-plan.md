@@ -9,10 +9,12 @@ This analysis tests context dependence in normal fibroblasts, not cEDS biology, 
 
 - GEO series: [GSE320602](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602).
 - Deposited matrix: `GSE320602_fb_raw_counts_all_samples.txt.gz`; gene-level integer counts, GRCh38, Ensembl 85.
+- Verified compressed matrix SHA-256: `68506284088fa89fc23bb9bfd78dddfedd918455689f41514d409d2d95fa903b`.
 - Primary study: Budden et al., 2026, PMID 42045479, DOI [10.1038/s42255-026-01514-y](https://doi.org/10.1038/s42255-026-01514-y).
 - GEO SOFT metadata map matrix columns to tissue, cell-line number, GSM, BioSample, and SRA records.
 - Downloaded source files and sample-level data stay in ignored local storage.
 - Public availability is verified. This analysis redistributes no raw or sample-level data.
+- NCBI GEO permits public access but notes submitter rights may apply; no separate data license was identified.
 
 ## Sample units and exclusions
 
@@ -40,6 +42,8 @@ Use edgeR TMM normalization, followed by log2 CPM with prior count 2.
 Average normalized log2 CPM across the two libraries within each cell line.
 For each fixed gene and contrast, report group means, the mean log2 difference, and a Welch 95% confidence interval.
 Report all nine cell-line values locally; commit only aggregate summaries and omit sample-level values.
+For each target and contrast, count the nine possible unpaired cell-line comparisons aligned with the group-mean direction.
+Call line-level directions fully separated only when all nine comparisons agree; otherwise report the count without inference.
 Do not use p-values or claim equivalence with three cell lines per group.
 The prespecified 20% descriptive relevance threshold is absolute log2 fold change 0.263.
 A collagen V shift is directionally consistent only when the target's point estimate crosses that threshold in the same direction for both contrasts.
