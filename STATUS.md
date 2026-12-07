@@ -10,11 +10,14 @@ COL5A1's interval crosses the provisional 20% threshold; COL5A2's interval remai
 GEO and the paper do not disclose donors, lots, or matched batch structure. Review was by a separate AI agent, not a qualified clinical or laboratory reviewer.
 The report, frozen plan, script, and fixed-panel test are in `research/issue-149-passage-collagen-v.md`, `research/issue-149-analysis-plan.md`, `scripts/analyze_gse297406_passage.R`, and `tests/test_issue_149_gse297406.py`.
 The source matrix, fitted model, normalization factors, and sample-level values remain local and ignored. Keep #36 and #38 blocked.
-Integrate the report and reassess the live issue queue.
+Issue #149 is integrated into main at `20f1fa9` and closed. The separate AI review is complete; qualified clinical and laboratory review remains pending.
 
 ## Queue after issue #149, 2026-12-07
 
-Issue #149 is the only newly unblocked task. Its analysis awaits independent review. Other open issues remain blocked. If review passes, close #149 and resume only if a worthwhile unblocked task appears. The most useful future evidence is donor-identified, matched passage transcriptomes across independent primary fibroblast donors; no follow-up issue is justified without a credible data path.
+The live queue has nine open issues, all labeled Blocked: #3, #36–#38, #70–#71, #87, #122, and #140. Their recorded dependencies remain unresolved.
+They require human access, qualified cells and assays, independent validation data, or clarification of dataset provenance. No open pull request remains.
+The #149 result does not change treatment priorities or resolve those dependencies. A bounded portfolio reassessment found no concrete, authorized investigation likely to change a treatment or experiment decision.
+No speculative follow-up issue was created. Resume when a recorded blocker changes or donor-identified passage data become available.
 
 ## Issue #148: dermal compartment and fibroblast subtype baseline
 
@@ -26,7 +29,7 @@ The analysis script and five focused tests are in the repository. Public source 
 
 ## Queue after issue #148, 2026-12-07
 
-Issue #148 is integrated in main at `29db774` and closed. The live queue has nine open issues, all labeled Blocked: #3, #36–#38, #70–#71, #87, #122, and #140. The recent assessment did not resolve any blocker or reveal a new authorized path to decision-changing evidence. A bounded review found no justified duplicate issue or new candidate screen. No open pull request remains. Pause task selection until a documented blocker changes or new authorized genotype-defined functional evidence appears.
+Issue #148 is integrated in main at `29db774` and closed. At that queue check, nine open issues were labeled Blocked: #3, #36–#38, #70–#71, #87, #122, and #140. The recent assessment did not resolve any blocker or reveal a new authorized path to decision-changing evidence. A bounded review found no justified duplicate issue or new candidate screen. No open pull request remained. Pause task selection until a documented blocker changes or new authorized genotype-defined functional evidence appears.
 
 - **Issue #147 (completed):** The GSE185129 audit maps 14 libraries to three healthy papillary-fibroblast donors. Each siRNA has its own matched siScramble control; two extra siNrf2_3 libraries were excluded. Deposited values are not raw counts. A log2-like scale is plausible but undocumented, so the fixed 12-gene panel is reported descriptively without P values. Small collagen V RNA differences do not show selective regulation. Stable-shRNA protein and fibril findings are reported separately and do not establish collagen-V-specific function. Independent review reproduced all 24 paired contrasts. See [the report](research/issue-147-nrf2-collagen-v-regulation.md), [frozen plan](research/issue-147-analysis-plan.md), and E205–E209. The local archive and per-library summary remain ignored. No priority change; #36 and #38 remain blocked.
 - **Queue after #147:** Issue [#148](https://github.com/lurifaxel/eds/issues/148) is the next P2 unblocked task. It assesses dermal compartment and fibroblast subtype effects on collagen V baseline. All higher-priority open work is blocked. No duplicate issue or priority change is justified.
