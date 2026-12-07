@@ -474,3 +474,9 @@ Issue #145 is integrated into main and closed. The dataset-specific resumption t
 Issue #145 was the only newly unblocked task. It is complete, integrated and closed. The live queue has nine other open issues: #3, #36–#38, #70, #71, #87, #122 and #140. All nine are explicitly blocked by data identifiability, access, qualified models, assays, resources or external review. Issue #37's body described those blockers but lacked the Blocked label; that label is now present.
 
 No remaining issue offers an authorized, decision-changing path that can proceed now. Resume when a documented blocker changes, a verified donor 3 crosswalk appears, genotype-defined functional data become accessible, or another primary source provides a credible unblocked analysis.
+
+## Issue #150 route preflight, 2026-12-07
+
+The existing EDS Research Atlas is version 9 and owner-only under custom access. No public audience or attached Page is authorized. No content or access settings were changed.
+Issue #150 remains blocked pending owner approval of its intended audience and destination, or designation of an already-authorized public destination. The route check is documented in its GitHub comments.
+The nine scientific issues remain blocked. No open pull request remains. Resume synchronization only after the owner resolves the audience and destination prerequisite. No scientific priority changed.

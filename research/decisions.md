@@ -786,3 +786,10 @@
 - **Review and limits:** A separate AI reviewer reproduced the model and multiplicity results. Donor identity, batch pairing, qualified clinical review, and functional endpoints remain unresolved.
 - **Priority effect:** No score, candidate ranking, or priority changed. No follow-up issue or open PR remains.
 - **Next review:** Resume when a recorded blocker changes or donor-identified passage data become available.
+
+## D080: Keep EDS Atlas synchronization blocked pending audience authorization, 2026-12-07
+
+- **Decision:** Do not publish or change access for the existing Atlas. Keep operational issue #150 open and Blocked.
+- **Evidence:** Sites inspection found version 9 with custom owner-only access, no external viewers or groups, and no attached Page. No public destination is authorized.
+- **Owner action:** Approve the intended audience and destination, or designate an existing authorized public route. Reassess #150 after that change.
+- **Priority effect:** No scientific track score, candidate ranking, or priority changed. No public content was published.
