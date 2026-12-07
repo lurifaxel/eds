@@ -480,3 +480,18 @@ No remaining issue offers an authorized, decision-changing path that can proceed
 The existing EDS Research Atlas is version 9 and owner-only under custom access. No public audience or attached Page is authorized. No content or access settings were changed.
 Issue #150 remains blocked pending owner approval of its intended audience and destination, or designation of an already-authorized public destination. The route check is documented in its GitHub comments.
 The nine scientific issues remain blocked. No open pull request remains. Resume synchronization only after the owner resolves the audience and destination prerequisite. No scientific priority changed.
+
+## Issue #151 analysis and review complete, 2026-12-07
+
+The GSE320602 matrix and GEO sample metadata were independently downloaded and checked against the prior matrix checksum.
+The publication describes three independent cell lines per tissue and 72-hour serum-free RNA-seq culture.
+GEO lists two libraries per line but does not state their replicate type or donor matching.
+The frozen analysis averages libraries within each named line and compares dermal, oral, and lung groups separately.
+Results show positive COL5A1 and COL5A2 point estimates above the 20% threshold for both dermal contrasts.
+All target intervals include zero; COL5A2 effects do not exceed the fibrillar-collagen comparator median.
+This is a descriptive tissue-associated pattern without evidence of selective collagen V regulation or a causal tissue effect.
+Raw counts, local line values, and library summaries remain outside GitHub; only aggregate contrasts are tracked.
+The analysis script, frozen plan, tests, report, evidence, and decision are on `research/issue-151-tissue-origin`.
+A separate AI reviewer reproduced estimates and intervals, verified output boundaries, and found no material error after fixes.
+Qualified human review remains pending; no treatment priority changed.
+Next: integrate the reviewed branch, close #151, and reassess the live issue queue.
