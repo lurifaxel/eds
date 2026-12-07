@@ -29,7 +29,9 @@ Report target and comparator effects, uncertainty when supported, sample-level v
 
 Use the official GEO processed count table and sample records. Do not download raw reads. Record file sizes, SHA-256 hashes, access date, mapping source, software versions, and transformations. Keep source counts and sample-level derived values under ignored `data/issue-149-passage/`. Track only aggregate outputs.
 
-Stop if target mapping or count scale is unsupported, if replicate provenance prevents the planned estimand, if the paper already reports the target results adequately, or if rights cannot be established within the scope. Resource limits are 90 minutes of local CPU, 4 GB RAM, and 50 MB of processed downloads. No cloud, costs, outreach, patient access, laboratory work, or restricted sharing. Keep issue #36 blocked.
+Stop if target mapping or count scale is unsupported. Stop if replicate provenance prevents the planned estimand.
+Stop if the paper already reports target results adequately or reuse rights cannot be established within scope.
+Limits are 90 minutes of local CPU, 4 GB RAM, and 50 MB of processed downloads. No cloud, costs, outreach, patient access, lab work, or restricted sharing. Keep #36 blocked.
 
 ## Interpretation and follow-up
 
