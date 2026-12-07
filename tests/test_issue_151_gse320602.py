@@ -52,15 +52,15 @@ class GSE320602TissueOriginTests(unittest.TestCase):
                 for sample in samples:
                     tissue, line, replicate = sample.split("_")[:1][0], int(sample.split("_")[1][2:]), int(sample.rsplit("_", 1)[1])
                     if gene == "ENSG00000130635_COL5A1" and tissue == "Dermal":
-                        value = base * 2
+                        value = base * (2 + line * 0.5)
                     else:
                         value = base
                     values.append(round(value * (1 + line * 0.01 + replicate * 0.005)))
                 writer.writerow([gene, *values])
 
-    def run_script(self, matrix, output_dir):
+    def run_script(self, matrix, output_dir, expected_sha256="-"):
         return subprocess.run(
-            [R_SCRIPT, str(SCRIPT), str(matrix), str(output_dir)],
+            [R_SCRIPT, str(SCRIPT), str(matrix), str(output_dir), expected_sha256],
             capture_output=True,
             text=True,
             check=False,
@@ -94,6 +94,29 @@ class GSE320602TissueOriginTests(unittest.TestCase):
             self.assertIn("Input SHA-256:", provenance)
             self.assertIn("edgeR:", provenance)
 
+            ci_check = r'''
+args <- commandArgs(trailingOnly=TRUE)
+line_values <- read.csv(args[[1]], stringsAsFactors=FALSE)
+summary <- read.csv(args[[2]], stringsAsFactors=FALSE)
+for (i in seq_len(nrow(summary))) {
+  groups <- strsplit(summary$contrast[[i]], " minus ", fixed=TRUE)[[1]]
+  gene <- summary$gene[[i]]
+  left <- line_values$mean_log2_cpm[line_values$gene == gene & line_values$tissue == groups[[1]]]
+  right <- line_values$mean_log2_cpm[line_values$gene == gene & line_values$tissue == groups[[2]]]
+  interval <- t.test(left, right, var.equal=FALSE)$conf.int
+  expected <- c(mean(left) - mean(right), interval[[1]], interval[[2]])
+  observed <- c(summary$log2_difference[[i]], summary$welch_ci_lower[[i]], summary$welch_ci_upper[[i]])
+  if (max(abs(expected - observed)) > 1e-10) stop("Incorrect contrast or Welch interval")
+}
+'''
+            check = subprocess.run(
+                [R_SCRIPT, "-e", ci_check, str(output / "line_values_local.csv"), str(output / "contrast_summary.csv")],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(check.returncode, 0, check.stderr)
+
     def test_stops_when_required_gene_mapping_is_missing(self):
         with tempfile.TemporaryDirectory() as temporary:
             temp = Path(temporary)
@@ -112,6 +135,15 @@ class GSE320602TissueOriginTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("outside the repository", result.stderr)
             self.assertFalse(output.exists())
+
+    def test_rejects_an_unexpected_source_checksum(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp = Path(temporary)
+            matrix = temp / "counts.txt.gz"
+            self.write_fixture(matrix)
+            result = self.run_script(matrix, temp / "output", "0" * 64)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("does not match", result.stderr)
 
 
 if __name__ == "__main__":

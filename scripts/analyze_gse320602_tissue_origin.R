@@ -3,8 +3,8 @@
 suppressPackageStartupMessages(library(edgeR))
 
 args <- commandArgs(trailingOnly = TRUE)
-if (length(args) != 2L) {
-  stop("Usage: analyze_gse320602_tissue_origin.R COUNTS.txt.gz OUTPUT_DIR", call. = FALSE)
+if (length(args) < 2L || length(args) > 3L) {
+  stop("Usage: analyze_gse320602_tissue_origin.R COUNTS.txt.gz OUTPUT_DIR [EXPECTED_SHA256|-]", call. = FALSE)
 }
 
 input_path <- normalizePath(args[[1]], mustWork = TRUE)
@@ -30,6 +30,7 @@ required <- c(
 )
 fibrillar <- c("COL1A1", "COL1A2", "COL3A1")
 threshold <- log2(1.2)
+frozen_sha256 <- "68506284088fa89fc23bb9bfd78dddfedd918455689f41514d409d2d95fa903b"
 
 sha256_file <- function(path) {
   shasum <- Sys.which("shasum")
@@ -46,6 +47,12 @@ sha256_file <- function(path) {
     stop("Could not calculate input SHA-256.", call. = FALSE)
   }
   strsplit(trimws(output[[1]]), "[[:space:]]+")[[1]][[1]]
+}
+
+observed_sha256 <- sha256_file(input_path)
+expected_sha256 <- if (length(args) == 3L) args[[3]] else frozen_sha256
+if (expected_sha256 != "-" && !identical(observed_sha256, expected_sha256)) {
+  stop("Input SHA-256 does not match the expected source checksum.", call. = FALSE)
 }
 
 counts_table <- read.delim(gzfile(input_path), check.names = FALSE, stringsAsFactors = FALSE)
@@ -153,7 +160,8 @@ write.csv(data.frame(
 ), file.path(output_dir, "library_metadata_local.csv"), row.names = FALSE)
 writeLines(c(
   paste("Input file:", basename(input_path)),
-  paste("Input SHA-256:", sha256_file(input_path)),
+  paste("Input SHA-256:", observed_sha256),
+  paste("Expected SHA-256:", if (expected_sha256 == "-") "explicitly skipped for synthetic input" else expected_sha256),
   paste("Matrix rows:", nrow(counts)),
   paste("Matrix libraries:", ncol(counts)),
   paste("edgeR:", as.character(packageVersion("edgeR"))),

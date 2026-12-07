@@ -55,7 +55,8 @@ Threshold failure does not establish equivalence or exclude smaller differences.
 ## Validation and stop rules
 
 Validate source checksum, dimensions, non-negative integer counts, unique gene rows, sample labels, and required target mappings.
-Test aggregation, normalization inputs, contrast direction, uncertainty calculations, and local-only sample-level output.
+The production run must match the pinned count-matrix SHA-256; synthetic tests explicitly bypass that source pin.
+Test aggregation, contrast direction, Welch interval calculations, source-checksum rejection, and local-only sample output.
 Stop if line mapping, target mapping, or independent cell-line units cannot be verified.
 Do not extend the gene panel after viewing effects.
 Record null, discordant, and technically unresolved results.
