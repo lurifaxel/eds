@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 data/geo/
+data/issue-146-gestalt/
 data/arrayexpress/
 data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz
 data/raw/eQTL-Catalogue-QTD000100-all.tsv.gz.tbi
