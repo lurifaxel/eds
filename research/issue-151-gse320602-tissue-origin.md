@@ -1,8 +1,8 @@
 # GSE320602 tissue-origin assessment
 
-**Issue:** [#151](https://github.com/lurifaxel/eds/issues/151)  
-**Status:** Provisional pending independent critical review  
-**Scope:** Normal fibroblast baseline RNA only; no cEDS or treatment inference.
+- **Issue:** [#151](https://github.com/lurifaxel/eds/issues/151)
+- **Status:** Completed with independent AI review
+- **Scope:** Normal fibroblast baseline RNA only; no cEDS or treatment inference.
 
 ## Finding
 
@@ -85,6 +85,13 @@ The single most informative missing item is donor- and replicate-resolved proven
 It should identify independent cultures, donor relationships across tissue groups, and whether replicate labels represent biological or technical repeats.
 If that provenance cannot be obtained, a larger standardized, donor-resolved multi-tissue baseline panel would be needed to estimate tissue effects reliably.
 No external contact was made.
+
+## Independent critical review
+
+A separate AI reviewer independently refit the official ignored matrix and reproduced all four target estimates and intervals.
+The reviewer also verified the line-direction counts, comparator interpretation, and tracked-data boundary.
+The reviewer found no remaining material scientific or reproducibility error after checksum and interval tests were added.
+This AI review is not qualified clinical, laboratory, or statistical expert review.
 
 ## Reproducibility
 

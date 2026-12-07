@@ -793,3 +793,13 @@
 - **Evidence:** Sites inspection found version 9 with custom owner-only access, no external viewers or groups, and no attached Page. No public destination is authorized.
 - **Owner action:** Approve the intended audience and destination, or designate an existing authorized public route. Reassess #150 after that change.
 - **Priority effect:** No scientific track score, candidate ranking, or priority changed. No public content was published.
+
+## D081: Use tissue-matched baselines for cEDS fibroblast assays, 2026-12-07
+
+- **Decision:** Complete the bounded GSE320602 tissue-origin assessment. Use dermal fibroblasts as primary controls for dermal cEDS assay comparisons.
+- **Evidence:** Dermal COL5A1 and COL5A2 point estimates exceeded the 20% threshold versus oral and lung fibroblasts, but all nominal intervals included zero (E217–E218).
+- **Interpretation:** COL5A2 effects did not exceed the median fibrillar-collagen comparator effect. The dataset does not establish selective collagen V regulation or a causal tissue effect.
+- **Alternatives:** The observed pattern may reflect tissue biology, donor composition, culture history, or their combination. GEO and the paper do not resolve donor matching or replicate type.
+- **Review:** An independent AI reviewer reproduced the estimates and found no material error. Qualified human review remains pending.
+- **Priority effect:** No track score, candidate ranking, or treatment priority changed. Do not create a follow-up issue without donor- and replicate-resolved provenance or a stronger standardized dataset.
+- **Next review:** Reassess if authoritative sample provenance clarifies donor and replicate units, or a larger donor-resolved multi-tissue baseline panel becomes available.
