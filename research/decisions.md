@@ -803,3 +803,11 @@
 - **Review:** An independent AI reviewer reproduced the estimates and found no material error. Qualified human review remains pending.
 - **Priority effect:** No track score, candidate ranking, or treatment priority changed. Do not create a follow-up issue without donor- and replicate-resolved provenance or a stronger standardized dataset.
 - **Next review:** Reassess if authoritative sample provenance clarifies donor and replicate units, or a larger donor-resolved multi-tissue baseline panel becomes available.
+
+## D082: Stop task selection after issue #151, 2026-12-07
+
+- **Decision:** Pause new research task selection because the live open queue contains ten blocked issues and no open pull requests.
+- **Evidence:** Issue #151 is integrated and closed. The remaining issues are #3, #36–#38, #70–#71, #87, #122, #140, and #150.
+- **Alternatives:** Repeating dataset discovery or extending the fixed panel lacks a credible path to changing a treatment or experiment decision.
+- **Priority effect:** No track score, candidate ranking, or scientific priority changed.
+- **Resume when:** A listed access, cell, assay, validation, metadata, or publication-authorization blocker changes, or new authorized genotype-defined functional evidence appears.

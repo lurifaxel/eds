@@ -494,4 +494,7 @@ Raw counts, local line values, and library summaries remain outside GitHub; only
 The analysis script, frozen plan, tests, report, evidence, and decision are on `research/issue-151-tissue-origin`.
 A separate AI reviewer reproduced estimates and intervals, verified output boundaries, and found no material error after fixes.
 Qualified human review remains pending; no treatment priority changed.
-Next: integrate the reviewed branch, close #151, and reassess the live issue queue.
+The reviewed branch was integrated into main at `8ce3af8`, and issue #151 is closed.
+The live queue now has ten open issues, all labeled Blocked: #3, #36–#38, #70–#71, #87, #122, #140, and #150.
+No open pull request or worthwhile unblocked authorized task remains.
+Resume when a listed scientific prerequisite changes or the owner authorizes #150's publication audience and destination.
