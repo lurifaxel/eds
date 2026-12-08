@@ -13,8 +13,22 @@ script_arg <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- normalizePath(sub("^--file=", "", script_arg[[1]]), mustWork = TRUE)
 repo_root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
 output_abs <- normalizePath(output_dir, mustWork = FALSE)
-if (identical(output_abs, repo_root) || startsWith(output_abs, paste0(repo_root, .Platform$file.sep))) {
-  stop("Use an output directory outside the repository; sample-level values stay local.", call. = FALSE)
+data_root <- normalizePath(file.path(repo_root, "data"), mustWork = TRUE)
+inside_repo <- identical(output_abs, repo_root) || startsWith(output_abs, paste0(repo_root, .Platform$file.sep))
+inside_data <- identical(output_abs, data_root) || startsWith(output_abs, paste0(data_root, .Platform$file.sep))
+if (inside_repo && !inside_data) {
+  stop("Use an output directory outside the repository or under ignored data/.", call. = FALSE)
+}
+if (inside_data) {
+  ignored <- system2(
+    "git",
+    c("-C", shQuote(repo_root), "check-ignore", "-q", "--no-index", "--", shQuote(output_abs)),
+    stdout = FALSE,
+    stderr = FALSE
+  )
+  if (!is.null(ignored) && ignored != 0L) {
+    stop("The output directory under data/ is not ignored by Git.", call. = FALSE)
+  }
 }
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 

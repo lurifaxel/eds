@@ -21,6 +21,18 @@
 - Validate scripts with meaningful tests and inspect biological metadata before interpretation. Preserve failed analyses and null findings.
 - Never recommend experimental compounds for personal use. Seek appropriate clinical, ethics, and laboratory oversight for human or animal work.
 
+## Local data handling
+
+- Store new source files, private workbooks, and sample-level outputs under the root `data/` directory.
+- Use `data/geo/<accession>/` or `data/arrayexpress/<accession>/` for public repository downloads.
+- Use `data/issue-<number>-<name>/` for other issue inputs and outputs; use `data/private/` for private or unpublished material.
+- Copy user-provided files into local storage. Preserve the originals and their permissions.
+- The root `.gitignore` excludes `data/`. Verify with `git check-ignore -v <path>` before using local files.
+- Keep raw files and sample-level values out of Git, GitHub comments, pull requests, CI, and cloud jobs.
+- Before committing, inspect `git diff --cached --name-only`; stage only code, documentation, and permitted aggregate outputs.
+- Record source links, dates, licenses, and checksums without exposing personal paths or sample-level values.
+- Read the README's “Local-only data” section for the storage layout and reproduction steps.
+
 ## Collaboration and handover
 
 - The mission defines the objective. GitHub issues are the operational queue, not the boundary of permitted research.

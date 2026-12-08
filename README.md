@@ -12,6 +12,33 @@ included in Git. Analyses are bounded by the available cell types, sample metada
 Reproduction commands either download inputs locally or require you to place them under ignored
 `data/` paths first. Check each workflow below for its required inputs.
 
+## Local-only data
+
+The root `data/` directory is ignored by Git. It holds local inputs and outputs and is not included in repository commits.
+
+- Put GEO downloads in `data/geo/<accession>/` and ArrayExpress or BioStudies files in `data/arrayexpress/<accession>/`.
+- Put other issue inputs and local outputs in `data/issue-<number>-<name>/`.
+- Put private or unpublished files in `data/private/issue-<number>-<name>/`; keep that directory owner-readable only.
+- Copy user-provided files into these directories. Preserve the original and its permissions.
+- Keep raw files, workbooks, fitted models, and sample-level values in local storage.
+- Keep source links, access dates, checksums, and license notes in the tracked research report or manifest.
+- Check a path with `git check-ignore -v data/<path>` before working with it.
+- Before committing, review `git diff --cached --name-only`; do not force-add local data.
+- Do not upload private or sample-level files to GitHub, CI, cloud jobs, or other services.
+
+For issue #151, store the GSE320602 count matrix and GEO SOFT metadata in
+`data/issue-151-tissue-origin/`. Download them from [GEO GSE320602](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE320602).
+Then run:
+
+```sh
+Rscript scripts/analyze_gse320602_tissue_origin.R \
+  data/issue-151-tissue-origin/GSE320602_fb_raw_counts_all_samples.txt.gz \
+  data/issue-151-tissue-origin/derived
+```
+
+The script writes line-level and library-level outputs only under ignored `data/` paths or outside the checkout.
+See the [analysis report](research/issue-151-gse320602-tissue-origin.md) for the frozen checksum and scientific limitations.
+
 Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
 ## Reproduce the initial acquisition

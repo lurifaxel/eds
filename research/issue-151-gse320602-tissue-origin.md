@@ -101,7 +101,7 @@ The GEO SOFT metadata SHA-256 is `e87dfa615dea400203ad7aa4e170ac84cf957b95d43942
 The analysis used R 4.2.2 and edgeR 3.40.2, not the article's R 4.3.0 and DESeq2 1.28.1 pipeline.
 Download the public matrix and SOFT metadata from the linked GEO record into local storage.
 Run `Rscript scripts/analyze_gse320602_tissue_origin.R COUNTS.txt.gz OUTPUT_DIR`.
-Choose an output directory outside the repository because the script writes local-only line values.
+Choose an output directory under ignored `data/` or outside the repository because the script writes local-only line values.
 Three offline tests pass with R and edgeR installed.
 The test fixtures verify aggregation, contrast direction, missing-gene rejection, and the output boundary.
 
