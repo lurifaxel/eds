@@ -498,3 +498,9 @@ The reviewed branch was integrated into main at `8ce3af8`, and issue #151 is clo
 The live queue now has ten open issues, all labeled Blocked: #3, #36–#38, #70–#71, #87, #122, #140, and #150.
 No open pull request or worthwhile unblocked authorized task remains.
 Resume when a listed scientific prerequisite changes or the owner authorizes #150's publication audience and destination.
+
+## Issue #71 full-text reassessment, 2026-12-08 (provisional)
+
+Three local PDFs were matched to PubMed records, copied to ignored `data/local-papers/issue-71/`, and hashed. None was staged or uploaded. Full-text review confirms the existing Viglio appraisal and directly assesses Zhang and Bouma. The Zhang article defines independent repeat experiments and technical triplicates, but these are not donor replication. Its mouse-cell results do not establish human cEDS rescue, COL5A2 effects, secreted or assembled collagen, or function. Bouma's full text confirms one familial splice-null example, with allele-specific RNA and relative secretion measured in one proband context. Viglio's qualitative exogenous collagen result remains limited to three pediatric cell strains and scratch closure.
+
+No treatment ranking or experimental priority changed. The new report and registry updates are on `research/issue-71-three-paper-reassessment`. Independent AI critical review found no material error or overstatement. Issue #71 remains open and blocked because the Zoppi full text is still restricted; no access request or outreach was made. Keep #36, #38, and #70 blocked. Reassess the live queue before stopping.

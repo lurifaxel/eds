@@ -8,7 +8,7 @@ Compare identifiable interventions with primary evidence in relevant fibroblasts
 
 ## Initial verified candidates
 
-The [vascular EDS fibroblast study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11727028/) used a miR-29b-3p LNA inhibitor identified as YI04101843-DDA. It increased COL5A1 RNA and intracellular α1(V) signal relative to a negative-control inhibitor. Patient material was pooled, and the disease mechanism differs from COL5A1 haploinsufficiency. The assay did not establish assembled or secreted collagen V. Its broader effects and delivery remain unresolved.
+The [vascular EDS fibroblast study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11727028/) used a miR-29b-3p LNA inhibitor identified as YI04101843-DDA. It increased COL5A1 RNA and intracellular α1(V) signal relative to a negative-control inhibitor. Patient material was pooled, and the disease mechanism differs from COL5A1 haploinsufficiency. The assay did not establish assembled or secreted collagen V. Its broader effects and delivery remain unresolved. Zhang et al.'s full text adds mouse-cell reporter and endogenous `Col5a1` responses, but does not show human cEDS rescue, COL5A2, secreted collagen, or function ([full-text reassessment](issue-71-three-paper-reassessment.md)). This does not advance the inhibitor as a candidate.
 
 [Remlarsen/MRG-201](https://pubmed.ncbi.nlm.nih.gov/30472058/) is a miR-29 mimic. It is not the inhibitor above. The published healthy-volunteer wound study reported reduced collagen expression and fibroplasia. It does not show benefit in cEDS.
 

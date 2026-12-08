@@ -1,6 +1,6 @@
 # Human fibroblast matrix supplementation: critical appraisal
 
-Issue [#6](https://github.com/lurifaxel/eds/issues/6). Updated 2026-12-05 after Viglio's publisher-hosted PDF, publisher-indexed full-text excerpts for Bouma, and a source-provenance check for Zoppi under issue #71. Zoppi's PubMed abstract is usable, but its detailed full-text claims remain unverified pending authorized access.
+Issue [#6](https://github.com/lurifaxel/eds/issues/6). Updated 2026-12-08 after direct local full-text review of Viglio and Bouma under issue #71. Zoppi's PubMed abstract is usable, but its detailed full-text claims remain unverified pending authorized access.
 
 ## Decision
 
@@ -32,4 +32,4 @@ Compare genotype-confirmed haploinsufficient donor strains with matched controls
 
 ## Review
 
-Independent critical review checked the full-text-derived variant, dose, timing, outcome, and assay distinctions and found no material error or overclaim. The reviewer did not reproduce quantitative image analysis, which the paper does not report for the collagen V rescue. Qualified human review remains pending.
+Independent critical review checked the full-text-derived variant, dose, timing, outcome, and assay distinctions and found no material error or overclaim. A second local copy was matched by title, authors, and DOI on 2026-12-08; an independent reviewer confirmed the interpretation and limitations. No conclusion changed. The reviewer did not reproduce quantitative image analysis, which the paper does not report for the collagen V rescue. Qualified human review remains pending.

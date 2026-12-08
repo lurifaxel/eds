@@ -16,7 +16,7 @@ The Figshare record lists three files: a Word figure-legend file, a PDF figure-l
 
 Table S1 lists primers for mouse Col5a1 and Gapdh, plus primers for a pre-miR-29b2 construct. Figure legends describe luciferase reporters in NIH/3T3 and MC3T3-E1 cells. They report means, standard deviations, and n=3. They do not define whether n represents independent cultures or technical replicates.
 
-ATCC identifies NIH/3T3 as mouse embryonic fibroblasts and MC3T3-E1 as mouse calvarial preosteoblasts. These are not human cEDS cells. The files provide no raw replicate-level measurements, donor information, collagen V assembly, or matrix-function endpoint.
+The full article, reviewed later from a locally supplied PDF under #71, states that figures report means and standard deviations from at least three independent experiments, with individual samples run in triplicate. Figure 4 reports n=3–4. This defines repeat experiments and technical triplicates, but not independent donor replication or the between-run culture structure. ATCC identifies NIH/3T3 as mouse embryonic fibroblasts and MC3T3-E1 as mouse calvarial preosteoblasts. These are not human cEDS cells. The supplement provides no raw replicate-level measurements, donor information, collagen V assembly, or matrix-function endpoint.
 
 This supplement improves experimental-context traceability. It does not validate human miR-29b regulation or a cEDS treatment hypothesis. It does not justify advancing a target-site blocker.
 
