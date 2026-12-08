@@ -126,15 +126,32 @@ for (i in seq_len(nrow(summary))) {
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("Missing directly mapped panel genes", result.stderr)
 
-    def test_refuses_to_write_local_values_inside_repository(self):
+    def test_refuses_to_write_local_values_in_tracked_repository_paths(self):
         with tempfile.TemporaryDirectory() as temporary:
             matrix = Path(temporary) / "counts.txt.gz"
             self.write_fixture(matrix)
             output = ROOT / "tests" / "issue151-private-output-must-not-be-created"
             result = self.run_script(matrix, output)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("outside the repository", result.stderr)
+            self.assertIn("under ignored data/", result.stderr)
             self.assertFalse(output.exists())
+
+    def test_allows_outputs_only_under_gitignored_data(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            matrix = Path(temporary) / "counts.txt.gz"
+            self.write_fixture(matrix)
+            output = ROOT / "data" / "issue-151-test-local-output"
+            try:
+                result = self.run_script(matrix, output)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                check = subprocess.run(
+                    ["git", "-C", str(ROOT), "check-ignore", "-q", "--no-index", "--", str(output / "line_values_local.csv")],
+                    check=False,
+                )
+                self.assertEqual(check.returncode, 0)
+                self.assertTrue((output / "line_values_local.csv").is_file())
+            finally:
+                shutil.rmtree(output, ignore_errors=True)
 
     def test_rejects_an_unexpected_source_checksum(self):
         with tempfile.TemporaryDirectory() as temporary:
