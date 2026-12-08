@@ -16,4 +16,10 @@ The Crossref record strengthens the evidence that the version of record carries 
 
 The existing appraisal continues to rely on text passages indexed from the publisher and does not claim direct inspection of the full PDF. No PDF was downloaded or retained, no article text or figures were redistributed, and no library entitlement was used. This access check does not change any biological interpretation. If project-owner library access is available, retrieve and review the published version there; no purchase or external request was made.
 
+## Later full-text update, 2026-12-08
+
+A local PDF supplied for this project was identified against the PubMed title, authors, journal, and DOI, then reviewed directly. The prior assessment's direct-retrieval limitation no longer applies to the present appraisal. Its full-text details and SHA-256 are in the [three-paper reassessment](issue-71-three-paper-reassessment.md).
+
+Crossref's CC BY 4.0 metadata remains distinct from direct publisher retrieval and Europe PMC indexing. The article PDF remains local and was not committed. The new review verified the earlier RNA, protein, and fibril findings without claiming restoration or functional rescue.
+
 Sources S312–S315 record the metadata and API documentation. The full-text content assessment and its limitations remain in [the Bouma appraisal](bouma-fulltext-appraisal.md).

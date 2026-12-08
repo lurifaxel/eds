@@ -25,3 +25,9 @@ The article therefore remains unresolved under #71. Do not treat the repository-
 Access outcomes were checked 2026-12-05. The OpenAlex API record is catalogued as S307; the PubMed article record is S19, and the Figshare item is S266. Search coverage was limited to the exact DOI/title, the publisher DOI page, the Oita University repository domain, and OpenAlex metadata. No authenticated library account or private institutional repository access was used.
 
 No expression analysis or model work was performed. This access-only update does not alter any biological conclusion or priority. Qualified specialist review is not applicable to the access finding; the underlying mechanistic evidence remains limited by abstract/supplement-only access.
+
+## Later full-text update, 2026-12-08
+
+A local PDF supplied for this project was identified against the PubMed title, authors, journal, and DOI, then reviewed directly. It resolves the full-text gap for this targeted appraisal. The earlier bounded search remains an accurate record of what was publicly discoverable on 2026-12-05; it did not establish that no lawful copy existed.
+
+The article details, model limitations, replication unit, and therapeutic interpretation are in the [three-paper reassessment](issue-71-three-paper-reassessment.md). The PDF remains in ignored local storage. Its SHA-256 is recorded there. No raw replicate values are supplied for reanalysis, and the article does not test human cEDS cells or functional collagen V.

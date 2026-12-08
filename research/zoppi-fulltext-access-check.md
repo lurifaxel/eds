@@ -17,3 +17,9 @@ The PDF was not opened, downloaded, redistributed, or retained. No request was s
 The IRIS item is catalogued as source [S311](../registries/sources.csv). Its page identifies the PDF as “Full Text,” labels the license/access as private/restricted, reports a size of 1.47 MB, and states that displayed repository data are not validated by the university. This check required no article download and used no private account.
 
 The access question remains open under #71. If the project owner chooses to obtain the paper, the repository's copy-request route is available at the linked record. Until an authorized full text is provided, do not treat the restricted file or the third-party copy as reviewed evidence.
+
+## Follow-up check, 2026-12-08
+
+The PubMed record was rechecked and confirms the article title, authors, DOI, abstract, and Elsevier full-text link. Opening that publisher link did not return article content in this access route. The institutional record remains the only verified repository record, and it still marks the PDF private/restricted.
+
+No full text was accessed. The abstract remains the only reviewed article content. No request, purchase, or contact was made. This confirms that the remaining #71 full-text task cannot advance without an authorized copy or a change in access.

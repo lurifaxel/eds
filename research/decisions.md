@@ -811,3 +811,13 @@
 - **Alternatives:** Repeating dataset discovery or extending the fixed panel lacks a credible path to changing a treatment or experiment decision.
 - **Priority effect:** No track score, candidate ranking, or scientific priority changed.
 - **Resume when:** A listed access, cell, assay, validation, metadata, or publication-authorization blocker changes, or new authorized genotype-defined functional evidence appears.
+
+## D083: Retain miR-29b inhibition as an untested hypothesis after full-text review, 2026-12-08
+
+- **Decision:** Do not advance miR-29b inhibition as a treatment candidate or change track priorities. Retain the mechanism as a falsifiable T01 restoration hypothesis.
+- **Evidence:** Zhang et al.'s full text supports sequence-dependent mouse `Col5a1` reporter regulation and RNA plus whole-cell protein responses in two mouse cell lines. It does not test COL5A2, human cEDS cells, secreted or assembled collagen, matrix function, or selectivity. Bouma et al. directly document one familial COL5A1 splice-null mechanism and its RNA, secretion, and fibril observations. Viglio et al. confirm a qualitative response to exogenous collagen V in three pediatric cEDS fibroblast strains, without migration-specific or tissue-function evidence.
+- **Rationale:** These full texts strengthen mechanistic context and clarify experimental replication. They do not remove the need for genotype-confirmed donor cells, allele-specific RNA, both collagen chains, assembly, matrix, and functional endpoints. No new candidate-screening or experiment issue is warranted.
+- **Alternative:** A local Zoppi PDF was not available. The institutional repository copy remains restricted, and a third-party copy has unverified distribution rights. The PubMed abstract remains the verified evidence until authorized access is supplied.
+- **Priority effect:** No track score, therapeutic ranking, or experimental gate changed. Keep #36 and #38 blocked. Keep #71 open and blocked on the remaining Zoppi access question.
+- **Review:** An independent AI reviewer checked the local PDFs, PubMed records, genotype and model details, replication, endpoints, microscopy discrepancy, and hashes. No material scientific error or overstatement was found. The reviewer did not verify Crossref licensing; Crossref was checked separately. Qualified human specialist review remains necessary.
+- **Next action:** Update #71 with the partial completion and remaining Zoppi dependency, then reassess the live issue queue.
