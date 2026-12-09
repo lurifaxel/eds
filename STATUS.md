@@ -2,6 +2,10 @@
 
 Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Portfolio check: 10:45 CET, 2026-12-09
+
+A bounded check of the new platelet study found mixed-subtype human evidence and a matching Col5a1-haploinsufficient mouse phenotype. A publisher correction affects figure group colors and blot alignment. The study does not test treatment or resolve genotype-specific human cEDS effects. It adds biological context to individualized bleeding assessment but does not change research priorities. No issue was opened. See the [lead assessment](research/lead-exploration.md#2026-12-09-1045-cet-platelet-dysfunction-and-ceds-bleeding-context). The nine open issues remain blocked; no open pull request was present at the end of this pass.
+
 ## T04 lead check: additional COL5A1 splice variant, 10:15 CET
 
 A 2025 case study tested a de novo COL5A1 splice variant using a Flp-In-293 minigene. Sequencing confirmed an 8-nt exon 22 extension with a predicted frameshift [E224].
