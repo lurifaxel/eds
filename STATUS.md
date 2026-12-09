@@ -1,6 +1,14 @@
 # Status
 
-Updated 2026-12-07. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
+
+## Issue #157: BESHG preliminary integrin findings
+
+The bounded comparison is complete in [the assessment](research/issue-157-beshg-integrin-reassessment.md). BESHG 2025 poster P27 reports preliminary nonconfirmation of α2β1, α5β1, and αvβ3 changes in patient-derived cEDS fibroblasts. It gives no donor counts, genotype mapping, integrin readout definitions, or uncertainty. Its average surface-fluorescence statement applies only to SDC1 and DDR2. Searches found no accessible full report, dataset, or later P27 publication.
+
+Classify this as an unresolved mismatch, not direct replication or evidence of equivalence. The 2004 human-cell report and the 2008 anoikis report have distinct and incompletely characterized variant contexts. Retain αvβ3 as a mechanistic and survival comparator, not a therapeutic priority. Independent AI critical review found no material correction; qualified laboratory review remains pending. No treatment ranking or T03 priority changed. Resume if donor-level genotype-mapped P27 results or an independent COL5A1-haploinsufficiency replication becomes available.
+
+At the queue check, #157 was the only unblocked open issue. The other eight open issues were blocked. No open pull request remained.
 
 ## Issue #149: passage-associated collagen V RNA in GSE297406
 
