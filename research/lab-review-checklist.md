@@ -24,6 +24,12 @@ The existing datasets mostly provide group summaries or relative signals. They d
 | **Matrix organization and cell behavior** | Small fibroblast studies report altered fibronectin organization and qualitative migration improvement after exogenous collagen V. The Zoppi abstract reports collagen/fibronectin matrix modulation; a detailed cEDS collagen-III versus EDA-positive-fibronectin result remains provisional pending authorized full text. | These are limited cell studies. Added matrix protein is not endogenous restoration. Scratch closure can reflect proliferation. Matrix staining or migration is not tissue mechanics or durable clinical function. | [Human fibroblast appraisal](fibroblast-compensation-appraisal.md), [matrix compensation assessment](matrix-compensation-assessment.md), [Viglio et al.](https://pubmed.ncbi.nlm.nih.gov/18305566/), and [Zoppi et al.](https://pubmed.ncbi.nlm.nih.gov/22705941/). Ask which function endpoint the lab has qualified and how it separates migration, proliferation, viability, and matrix composition. |
 | **Tissue function** | Existing reviews identify candidate endpoints such as matrix mechanics, fibril organization, migration, and wound function. | The inspected public proteomics datasets do not measure those outcomes. No reviewed intervention has established functional collagen V rescue in genotype-confirmed cEDS cells. | [Assay feasibility](assay-feasibility.md), [#67 cross-track synthesis](cross-track-evidence-synthesis.md), and [#97 audit](matrix-proteomics-audit.md). Ask which tissue-relevant functional readout is reproducible in the lab and what evidence links it to the proposed decision. |
 
+## Candidate functional-mechanics model
+
+Wu et al. report a 3D ring model using juvenile normal human dermal fibroblasts. The rings contain collagen I, collagen III, and fibronectin. Tensile strength and stiffness respond to matrix-directed perturbations, including a LOXL2 inhibitor that changes mechanics without changing measured collagen content. The study did not use cEDS cells or measure collagen V. It does not qualify this assay for #36.
+
+Ask whether the lab can adapt the ring model to genotype-verified cEDS fibroblasts, verify collagen V assembly and deposition, and measure tensile behavior with viability and donor-level controls. See the [focused assessment](issue-160-ring-assay-assessment.md) and [primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11950444/).
+
 ## Documents and answers needed before #36 advances
 
 | Gate | Ask the laboratory for | Decision this resolves |
