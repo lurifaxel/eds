@@ -71,7 +71,7 @@ A 2026 open-label pilot studied auricular vagus stimulation in 14 women with hED
 
 Socialstyrelsen describes skin fragility, poor wound healing, and extra care during wound closure in cEDS. The guidance also identifies physiotherapy, occupational therapy, and orthoses [S163].
 
-These are not instructions for self-treatment. Significant wounds, unusual bleeding, surgery, or suspected bleeding disorders need clinical assessment.
+These are not instructions for self-treatment. Significant wounds, unusual bleeding, surgery, or suspected bleeding disorders need clinical assessment. A mixed-subtype human study and Col5a1-haploinsufficient mouse study report platelet signaling abnormalities and a mouse bleeding phenotype. Human cEDS-specific estimates and therapeutic interventions remain unresolved; the article also has a figure correction [S404; E225].
 
 GeneReviews mentions vitamin C and desmopressin for selected bleeding manifestations. Evidence does not establish supplements as general EDS treatment. Do not start them based on this report alone [S155].
 

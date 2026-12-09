@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-09 10:45 CET: Platelet dysfunction and cEDS bleeding context
+
+- **Question:** Does new platelet evidence change cEDS bleeding assessment or suggest an actionable intervention?
+- **Sources:** Checked the [Blood primary article](https://pubmed.ncbi.nlm.nih.gov/41284637/), the [publisher record](https://www.sciencedirect.com/science/article/pii/S0006497125111804), and the [official erratum](https://ashpublications.org/blood/article/147/23/2846/568789).
+- **Assessment:** Human platelet results combine hEDS, cEDS, clEDS, and vEDS. A Col5a1+/- mouse showed platelet dysfunction and prolonged tail bleeding. Accessible records do not resolve human cEDS genotype-specific effects. The erratum corrects group colors and blot alignment in figures 2 and 5. No intervention was tested.
+- **Outcome:** This supports individualized bleeding assessment in cEDS care information, but does not support a platelet-directed treatment or change disease-modifying priorities. No issue opened because no actionable intervention or accessible decision-changing dataset was identified.
+- **Resume when:** Genotype-resolved cEDS human platelet results or an intervention study with relevant safety and bleeding outcomes becomes available.
+
 GitHub issues remain the work queue. Record research decisions in [the decision log](decisions.md).
 
 ## 2026-12-09 10:15 CET: Additional COL5A1 minigene variant (T04)
