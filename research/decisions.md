@@ -821,3 +821,11 @@
 - **Priority effect:** No track score, therapeutic ranking, or experimental gate changed. Keep #36 and #38 blocked. Keep #71 open and blocked on the remaining Zoppi access question.
 - **Review:** An independent AI reviewer checked the local PDFs, PubMed records, genotype and model details, replication, endpoints, microscopy discrepancy, and hashes. No material scientific error or overstatement was found. The reviewer did not verify Crossref licensing; Crossref was checked separately. Qualified human specialist review remains necessary.
 - **Next action:** Update #71 with the partial completion and remaining Zoppi dependency, then reassess the live issue queue.
+
+## D084: Keep the EDS research queue paused after the 2026-12-09 reassessment
+
+- **Decision:** Do not start another research task in this bounded check. Keep all ten open issues Blocked and make no priority changes.
+- **Evidence checked:** The live queue contains #3, #36–#38, #70–#71, #87, #122, #140 and #150; each has the Blocked label. No open PR exists. The newly noticed hCOLVp paper is already assessed in #108 and D071; its normal-skin models and small healthy-adult study do not establish cEDS benefit or remove assay and donor prerequisites. A newly indexed COL5A1-related cEDS review (PMID 43122513) is management and natural-history guidance, not a new intervention study or public-data lead; only its PubMed record and abstract were checked.
+- **Alternatives considered:** Reopen the hCOLVp assessment or repeat broad dataset discovery. Both duplicate completed work without a new access route or decision-changing evidence.
+- **Priority effect:** No track score, candidate ranking, or experimental gate changed.
+- **Resume when:** A listed issue's documented access, model, assay, data-identifiability, validation, or destination blocker changes; or a new primary study supplies accessible, decision-relevant cEDS evidence.
