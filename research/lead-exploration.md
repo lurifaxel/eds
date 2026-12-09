@@ -10,6 +10,14 @@ Use this format:
 
 GitHub issues remain the work queue. Record research decisions in [the decision log](decisions.md).
 
+## 2026-12-09 10:15 CET: Additional COL5A1 minigene variant (T04)
+
+- **Question:** Does a new COL5A1 splice-variant minigene study change the rationale or blockers for [#37](https://github.com/lurifaxel/eds/issues/37)?
+- **Source:** Reviewed the full [primary article](https://pmc.ncbi.nlm.nih.gov/articles/PMC12630569/) and methods for its c.2089-7_2089dupGTACACAG construct [S403].
+- **Assessment:** One child described as cEDS had a de novo variant. A Flp-In-293 minigene produced an 8-nt exon 22 extension with a predicted frameshift [E224]. Patient RNA, collagen protein, matrix function, and correction were not tested. This differs from c.1774-95C>T.
+- **Outcome:** The article supports variant-specific diagnostic splice analysis but adds no tested therapy or patient-cell rescue. Independent review found no material error. The evidence is added to the [allele-aware assessment](allele-aware-strategies.md). No new issue or priority change is justified. Keep #37 blocked pending its model and assay prerequisites.
+- **Resume when:** Donor-authorized endogenous RNA or collagen-function data become available for the #37 variant, or the documented model-access blocker changes.
+
 ## 2026-12-09: Optical imaging as a measure of matrix change (T03)
 
 - **Decision:** Could published imaging establish a useful change measure for the cEDS matrix pilot (#36) or skin outcomes (#121)?
