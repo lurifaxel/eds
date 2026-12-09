@@ -523,3 +523,8 @@ All ten open issues remain blocked. No priority changed. Revisit imaging when do
 ## Non-imaging lead check, 2026-12-09
 
 The ER-proteostasis/autophagy hypothesis from the original GSE117680 paper was checked as a possible T04/T02 alternative. The public cohort remains four genotype-mixed cEDS samples, all scanned separately from controls; two-case within-subtype groups cannot separate mutation mechanism from gene or donor effects. The paper's transcript findings do not measure ER stress, autophagic flux, mutant collagen retention, or intervention response. Issue #143 already evaluates chemical-chaperone transfer limits. No new analysis or issue is justified; #3 remains blocked. See [the lead check](research/lead-exploration.md#2026-12-09-er-proteostasis-and-autophagy-in-ceds-fibroblasts-t04t02) and D085. Resume on independent genotype-resolved samples or direct patient-cell protein/flux evidence. The latest queue still has ten blocked issues and no open PR.
+
+## cEDS integrin evidence follow-up, 2026-12-09
+
+Opened [P2 #157](https://github.com/lurifaxel/eds/issues/157) after finding a preliminary conference report that did not confirm three integrin changes in cEDS dermal fibroblasts.
+The report leaves donor counts and estimates unresolved. Next, compare study methods and look for a fuller report. Laboratory blockers and candidate priorities remain unchanged.
