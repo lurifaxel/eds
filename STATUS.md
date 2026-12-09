@@ -16,6 +16,10 @@ A bounded search compared new literature across all five tracks. No new cEDS dat
 
 The live queue contains ten open issues, all blocked. No new issue, priority change, or pull request is warranted. Resume when a recorded external prerequisite changes or new genotype-resolved functional cEDS evidence becomes available.
 
+## Portfolio reassessment: 08:15 CET, 2026-12-09
+
+The SID 2024 booklet's mTORC1 signal comes from a topical-melatonin study in aged healthy skin. It is separate from the adjacent cEDS wound abstract. It does not test cEDS, collagen V, or wound rescue. Completed issue #157 already covers the cEDS abstract. No new issue or priority change is justified. Ten open issues remain, all blocked. See the [lead log](research/lead-exploration.md).
+
 ## Issue #149: passage-associated collagen V RNA in GSE297406
 
 Analysis and separate AI review are complete. The reviewer independently refit the model and verified estimates and multiplicity adjustments. No material corrections remain.
