@@ -16,6 +16,10 @@ A bounded search compared new literature across all five tracks. No new cEDS dat
 
 The live queue contains ten open issues, all blocked. No new issue, priority change, or pull request is warranted. Resume when a recorded external prerequisite changes or new genotype-resolved functional cEDS evidence becomes available.
 
+## Issue #158: endothelial-vesicle fibroblast RNA audit
+
+The public GSE293186 matrix directly measures COL5A1 and COL5A2 in primary dermal fibroblasts. Descriptive 72-hour ECEV/control normalized mean ratios are 0.56 and 0.77, respectively. Several other matrix transcripts are also lower. The primary study reports increased collagen I and total collagen deposition in separate, longer matrix assays. These outcomes cannot be directly linked to the 72-hour RNA-seq. Donor and independent-culture identities are unavailable, so no p-values or inferential treatment estimates were produced. This is adjacent evidence, not a cEDS model. No candidate advanced. Independent AI review reproduced the estimates and found no other material errors. See [the report](research/issue-158-ecev-collagen-v.md).
+
 ## Portfolio reassessment: 08:15 CET, 2026-12-09
 
 The SID 2024 booklet's mTORC1 signal comes from a topical-melatonin study in aged healthy skin. It is separate from the adjacent cEDS wound abstract. It does not test cEDS, collagen V, or wound rescue. Completed issue #157 already covers the cEDS abstract. No new issue or priority change is justified. Ten open issues remain, all blocked. See the [lead log](research/lead-exploration.md).
