@@ -829,3 +829,11 @@
 - **Alternatives considered:** Reopen the hCOLVp assessment or repeat broad dataset discovery. Both duplicate completed work without a new access route or decision-changing evidence.
 - **Priority effect:** No track score, candidate ranking, or experimental gate changed.
 - **Resume when:** A listed issue's documented access, model, assay, data-identifiability, validation, or destination blocker changes; or a new primary study supplies accessible, decision-relevant cEDS evidence.
+
+## D085: Do not advance ER-proteostasis transcript screening from GSE117680, 2026-12-09
+
+- **Decision:** Do not create a new analysis or candidate issue from the ER-homeostasis/autophagy hypothesis. Keep disease-signature issue #3 blocked and the chemical-chaperone assessment #143 closed.
+- **Evidence:** The original GSE117680 article frames ER homeostasis and autophagy as possible contributors. Its four cEDS fibroblast samples are case/scan-date-confounded against controls. Within cases, two samples are reported COL5A1 haploinsufficient, while two structural-variant cases mix COL5A1 and COL5A2. These groups cannot identify a mechanism-specific effect. D143 further establishes that selected proteostasis transcripts are not direct evidence of ER stress, mutant collagen retention, or PBA response.
+- **Alternatives considered:** A case-only two-versus-two expression comparison could describe these four samples but cannot separate variant mechanism, gene, donor, or other sample effects. It would not change the required protein and functional assay gate.
+- **Priority effect:** No track score, candidate ranking, or experimental gate changed.
+- **Resume when:** Independent, genotype-resolved samples or direct patient-cell measurements of collagen V retention, assembly, or autophagic flux become available.
