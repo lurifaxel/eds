@@ -48,3 +48,11 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Search:** Checked current open issues, prior lead entries, PubMed, and repository assessments. Relevant recent sources included the [COL5A1-related cEDS review](https://pubmed.ncbi.nlm.nih.gov/43122513/), the [c.1774-95C>T minigene study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13181039/), and the [miR-145 cardiac-fibroblast study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13593628/).
 - **Assessment:** The cEDS review summarizes supportive management, not disease modification. The minigene paper is already assessed in `allele-aware-strategies.md`. It lacks endogenous patient RNA, splice correction, or functional collagen V data, so #37 remains blocked. The miR-145 study is already summarized in `col5a1-regulation.md`. Its cardiac-fibroblast effects are not cEDS evidence and include broader activation, proliferation, and migration changes.
 - **Outcome:** The scan found no new public cEDS dataset or source that changes a treatment or experiment decision. After closing #157, all ten open issues are blocked. No duplicate issue or priority change is justified. Resume when a recorded external prerequisite changes or new genotype-resolved functional cEDS evidence appears.
+
+
+## 2026-12-09 08:15 CET: mTORC1 and topical melatonin lead check
+
+- **Question:** Does the mTORC1 finding adjacent to the cEDS wound abstract support an actionable cEDS intervention task?
+- **Sources:** Checked abstracts 686 and 687 in the [SID 2024 booklet](https://2024sidannualmeeting.org/wp-content/uploads/2024/05/SID_2024_Abstracts-Book_r8.pdf#page=177), the linked [JID abstract record](https://www.jidonline.org/article/S0022202X24011515/pdf), existing issue #157, and the live queue.
+- **Assessment:** Abstract 687 is the Col5a1 conditional mouse wound study already assessed in #157. Abstract 686 concerns topical melatonin in aged, healthy human eyelid skin ex vivo. It included three male donors. Its mTORC1/S6 and collagen I endpoints do not measure cEDS, collagen V, or wound function. No cEDS treatment effect can be inferred.
+- **Outcome:** No new issue or priority change. The queue remains ten open issues, all blocked. Revisit only if a cEDS model directly tests mTOR modulation with collagen V and relevant matrix or wound-function endpoints.
