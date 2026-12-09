@@ -49,6 +49,12 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 
 - **Follow-up:** Completed the bounded comparison in [the #157 assessment](issue-157-beshg-integrin-reassessment.md). Exact-title and author searches found no accessible full report, dataset, or subsequent P27 publication. The abstract remains preliminary and lacks donor-level genotype mapping, quantitative integrin readouts, and uncertainty. Classify this as an unresolved mismatch, not direct replication or equivalence. Retain αvβ3 as a safety and mechanistic comparator; no priority change. The most useful resumption trigger is completed genotype-mapped donor-level results from P27 or an independent COL5A1-haploinsufficiency replication.
 
+## 2026-12-09 09:15 CET: Secretome fractions and collagen V RNA (T03)
+
+- **Decision:** Is the lower collagen V RNA in #158 specific to the endothelial vesicle preparation?
+- **Sources:** [GSE251807](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251807) deposits normalized fibroblast RNA values for stromal-cell fractions. [The primary article](https://pubmed.ncbi.nlm.nih.gov/40461530/) reports separate migration and proliferation outcomes.
+- **Outcome:** Opened [#159](https://github.com/lurifaxel/eds/issues/159) to compare fraction and batch-matched controls. Donor and culture units require verification. The dataset does not establish a cEDS or collagen V protein effect.
+
 ## 2026-12-09 07:45 CET: Cross-track lead reassessment
 
 - **Question:** Did new cEDS literature or public data create an unblocked, decision-changing task across restoration, repurposing, compensation, RNA medicine, or regeneration?
