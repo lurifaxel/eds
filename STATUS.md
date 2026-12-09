@@ -8,7 +8,13 @@ The bounded comparison is complete in [the assessment](research/issue-157-beshg-
 
 Classify this as an unresolved mismatch, not direct replication or evidence of equivalence. The 2004 human-cell report and the 2008 anoikis report have distinct and incompletely characterized variant contexts. Retain αvβ3 as a mechanistic and survival comparator, not a therapeutic priority. Independent AI critical review found no material correction; qualified laboratory review remains pending. No treatment ranking or T03 priority changed. Resume if donor-level genotype-mapped P27 results or an independent COL5A1-haploinsufficiency replication becomes available.
 
-At the queue check, #157 was the only unblocked open issue. The other ten open issues were blocked. No open pull request remained.
+Before #157 closed, it was the only unblocked issue. After closure, all ten remaining open issues were blocked. No open pull request remained.
+
+## Portfolio reassessment: 07:45 CET, 2026-12-09
+
+A bounded search compared new literature across all five tracks. No new cEDS dataset or source changes a treatment or experiment decision. The recent COL5A1 cEDS clinical review summarizes supportive management. The exact-variant minigene and miR-145 cardiac-fibroblast studies are already assessed in existing reports; neither resolves patient-cell functional blockers. See the [lead log](research/lead-exploration.md).
+
+The live queue contains ten open issues, all blocked. No new issue, priority change, or pull request is warranted. Resume when a recorded external prerequisite changes or new genotype-resolved functional cEDS evidence becomes available.
 
 ## Issue #149: passage-associated collagen V RNA in GSE297406
 
