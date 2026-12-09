@@ -19,6 +19,13 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - [Tumanova et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC13052490/) compared biopsies from five cEDS cases, eleven hEDS cases, and three controls. Their data availability statement says the underlying data are unavailable publicly.
 - **Outcome:** These studies lack repeat or intervention observations in genotype-resolved COL5A1-haploinsufficient donors. Open no new issue. Revisit with accessible donor-resolved repeated imaging and an independent matrix or mechanical endpoint.
 
+## 2026-12-09: Retrospective skin injury evidence from NEEDS (T03)
+
+- **Decision:** Can published data qualify a within-person skin outcome for [#121](https://github.com/lurifaxel/eds/issues/121)?
+- **Sources:** The [BJD abstract](https://academic.oup.com/bjd/article/193/Supplement_1/ljaf085.517/8162231) and [symposium abstract](https://ehlers-danlos.com/wp-content/uploads/2025/09/2025-Symposium-Book-v4.pdf#page=29) each report 179 molecularly confirmed participants from 146 families. Treat them as overlapping reports.
+- **Outcome:** The retrospective reports describe fewer skin injuries in adulthood for some participants. They provide no prospective injury rate, exposure denominator, or repeatability estimate. The [75-person Brescia study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) is cross-sectional.
+- **Next step:** Keep #121 closed. Reassess when repeated, standardized cEDS measurements link injury rates or scar change to exposure and a meaningful functional outcome.
+
 ## 2026-12-09: ER proteostasis and autophagy in cEDS fibroblasts (T04/T02)
 
 - **Date and question:** Does the published ER-homeostasis/autophagy hypothesis provide a new, decision-changing public-data analysis for cEDS?
