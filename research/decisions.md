@@ -837,3 +837,11 @@
 - **Alternatives considered:** A case-only two-versus-two expression comparison could describe these four samples but cannot separate variant mechanism, gene, donor, or other sample effects. It would not change the required protein and functional assay gate.
 - **Priority effect:** No track score, candidate ranking, or experimental gate changed.
 - **Resume when:** Independent, genotype-resolved samples or direct patient-cell measurements of collagen V retention, assembly, or autophagic flux become available.
+
+## D086: Keep collagen cross-link modulation unadvanced, 2026-12-09
+
+- **Decision:** Do not create or reopen an issue for LOX or THBS1 modulation. Keep the cross-link route exploratory under completed assessment #43.
+- **Evidence:** Col5a1-haploinsufficient mouse skin shows increased `Lox` transcript and altered type I collagen cross-link profiles. Thbs1-null mouse skin shows reduced cross-linking and altered proLOX abundance and processing, but its cross-link pattern differs from the Col5a1 model. These observations do not test an intervention or demonstrate improved tissue function. See S15, S97, E62–E63, and [the matrix assessment](matrix-compensation-assessment.md).
+- **Alternatives considered:** Increasing cross-linking might compensate for matrix weakness, but could also increase stiffness or alter fibril organization. The evidence does not establish a beneficial direction or a qualified cEDS assay.
+- **Priority effect:** No track score, candidate ranking, or experimental gate changed.
+- **Resume when:** A primary cEDS intervention study measures type-specific cross-links and a prespecified mechanical or wound-function endpoint.
