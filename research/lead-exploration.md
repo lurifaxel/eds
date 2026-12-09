@@ -32,3 +32,10 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Search and sources:** Checked the primary [Col5a1-haploinsufficiency study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232/) and the [THBS1–LOX mechanism study](https://pubmed.ncbi.nlm.nih.gov/29844053/), existing [matrix assessment](matrix-compensation-assessment.md), and completed [issue #43](https://github.com/lurifaxel/eds/issues/43). Queried GitHub for LOX and cross-linking issues.
 - **Outcome:** The mouse study reports increased `Lox` transcript and altered type I collagen cross-link profiles in Col5a1-haploinsufficient skin. The comparison with Thbs1-null skin shows that shared THBS1 loss does not produce the same cross-link profile. These are associations in different mouse models, not evidence that changing LOX or THBS1 improves cEDS tissue function. Issue #43 already concludes that no direction of cross-link modulation is supported without protein, composition, and function measurements. No new data, intervention result, or actionable issue was found. Do not reopen #43 or create a duplicate.
 - **Resume when:** A primary cEDS study measures a cross-link intervention with type-specific matrix composition and a prespecified mechanical or wound-function endpoint.
+
+## 2026-12-09: Preliminary cEDS integrin replication report (T03)
+
+- **Decision:** Would a failed confirmation of integrin changes weaken the human-cell rationale for the comparator in #40?
+- **Source check:** [BESHG 2025 poster P27](https://beshg.be/storage/app/media/Meeting%202025/Abstracts_final_ordered.pdf#page=55) reports altered type I collagen organization in patient-derived dermal fibroblasts. Preliminary immunocytochemistry did not confirm three integrin changes.
+- **Limits:** The abstract omits group sizes and effect precision. It describes RNA and protein work as ongoing. The preliminary result does not establish equivalence.
+- **Outcome:** Opened [#157](https://github.com/lurifaxel/eds/issues/157) to compare methods and find a fuller report. No candidate or experimental priority changed at intake.

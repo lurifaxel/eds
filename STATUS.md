@@ -527,3 +527,8 @@ The ER-proteostasis/autophagy hypothesis from the original GSE117680 paper was c
 ## Cross-linking lead check, 2026-12-09
 
 The THBS1–LOX route was reassessed as a non-imaging, non-proteostasis alternative. Col5a1-haploinsufficient mouse skin has increased `Lox` transcript and altered type I collagen cross-links, but the pattern differs from Thbs1-null skin. Neither study tests LOX/THBS1 modulation as a cEDS rescue. Completed matrix assessment #43 already records the direction and functional-evidence gap. No new data or actionable issue was found; do not reopen #43. See [the lead check](research/lead-exploration.md#2026-12-09-collagen-cross-link-modulation-after-col5a1-haploinsufficiency-t03) and D086. Resume only if an intervention study includes type-specific cross-links and functional endpoints.
+
+## cEDS integrin evidence follow-up, 2026-12-09
+
+Opened [P2 #157](https://github.com/lurifaxel/eds/issues/157) after finding a preliminary conference report that did not confirm three integrin changes in cEDS dermal fibroblasts.
+The report leaves donor counts and estimates unresolved. Next, compare study methods and look for a fuller report. Laboratory blockers and candidate priorities remain unchanged.
