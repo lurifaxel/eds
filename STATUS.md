@@ -514,3 +514,8 @@ The live GitHub queue has ten open issues: #3, #36–#38, #70–#71, #87, #122, 
 ## Queue and lead reassessment, 2026-12-09
 
 Synced `main` with `origin/main` at `696f88d` and read the research-loop instructions, mission, status, roadmap, tracks, prioritization, and decision log. The live queue remains ten open issues (#3, #36–#38, #70–#71, #87, #122, #140, #150); every one is Blocked. No open PR exists. The recent hCOLVp paper already has a completed assessment in #108 and D071; it does not supply cEDS efficacy evidence or clear laboratory prerequisites. PubMed record PMID 43122513 is a management and natural-history review, not a new intervention study; only its record and abstract were checked. No duplicate issue or new candidate is warranted. No track score or treatment ranking changed. Resume when a recorded blocker changes or new primary, decision-relevant cEDS evidence becomes accessible. The requested 30-minute schedule could not be created because the scheduling service limits runs to once per hour; no duplicate or altered schedule was created. Preserve the unrelated untracked `.agents/skills/modal/` directory.
+
+## Optical collagen imaging lead check, 2026-12-09
+
+Checked three primary imaging reports for a measure of matrix change relevant to #36 and #121. The [exploration log](research/lead-exploration.md#2026-12-09-optical-imaging-as-a-measure-of-matrix-change-t03) records the subtype and repeat-measurement limitations.
+All ten open issues remain blocked. No priority changed. Revisit imaging when donor-resolved repeated measurements and an independent matrix or mechanical endpoint are accessible.
