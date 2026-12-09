@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-09 11:34 CET: Queue reassessment and aged-fibroblast mechanobiology
+
+- **Question:** Did new dermal fibroblast mechanobiology evidence create an unblocked cEDS task for T03 or T05?
+- **Sources:** Checked Quan et al.'s [2026 human-skin study](https://pubmed.ncbi.nlm.nih.gov/42586406/), its linked [GSE305928 assessment](gse305928-recovery-assessment.md), the live GitHub issue queue, and recent #38 and #108 assessments.
+- **Assessment:** Quan et al. report age-associated fibroblast collapse and recovery of type I collagen homeostasis after restoring cell spreading in non-cEDS models. The dataset already has a descriptive audit of COL5A1/COL5A2; recovery remains below DMSO values, with unresolved donor pairing. Neither source tests cEDS functional rescue. The collagen V interface preprint and peptide study are also already assessed in #38 and #108.
+- **Outcome:** No unblocked, non-duplicate task or priority change is justified. All ten open issues remain blocked, and no open pull request exists. The bounded queue reassessment found no worthwhile autonomous task with a credible path to changing a treatment or experimental decision.
+- **Resume when:** A recorded issue prerequisite changes, or new genotype-resolved cEDS evidence measures collagen V function or a relevant tissue endpoint.
+
 ## 2026-12-09 10:45 CET: Platelet dysfunction and cEDS bleeding context
 
 - **Question:** Does new platelet evidence change cEDS bleeding assessment or suggest an actionable intervention?

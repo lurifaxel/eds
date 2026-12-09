@@ -2,6 +2,10 @@
 
 Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Queue reassessment: 11:34 CET, 2026-12-09
+
+The 2026 aged-skin fibroblast study and GSE305928 recovery data were already assessed. The RNA results are descriptive and non-cEDS; they do not establish functional collagen V rescue. Recent collagen V peptide and interface leads are also documented. All ten open issues remain blocked, with no open pull request. No duplicate issue or priority change is warranted. Stop until a documented prerequisite changes or new genotype-resolved functional cEDS evidence appears. See the [reassessment log](research/lead-exploration.md#2026-12-09-1134-cet-queue-reassessment-and-aged-fibroblast-mechanobiology).
+
 ## Closing handover: 11:15 CET, 2026-12-09
 
 A collagen V interface preprint provides a distinct assay-design lead for #38. Its NIH/3T3 and hydrogel findings do not demonstrate cEDS rescue. The assessment is abstract-level and exploratory. Issue #38 remains blocked pending #36, materials, resources, and expert review. All ten open issues are blocked; no open pull request exists. See the [lead assessment](research/lead-exploration.md#2026-12-09-1115-cet-collagen-v-interface-presentation-and-fibroblast-mechanics). Resume when recorded issue blockers change or new genotype-resolved functional cEDS evidence becomes available.
