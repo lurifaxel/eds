@@ -54,6 +54,9 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Decision:** Is the lower collagen V RNA in #158 specific to the endothelial vesicle preparation?
 - **Sources:** [GSE251807](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251807) deposits normalized fibroblast RNA values for stromal-cell fractions. [The primary article](https://pubmed.ncbi.nlm.nih.gov/40461530/) reports separate migration and proliferation outcomes.
 - **Outcome:** Opened [#159](https://github.com/lurifaxel/eds/issues/159) to compare fraction and batch-matched controls. Donor and culture units require verification. The dataset does not establish a cEDS or collagen V protein effect.
+- **Follow-up:** The [#159 audit](issue-159-gse251807-secretome-fractions.md) found near-zero small-EV collagen V estimates. Non-small-EV estimates were modestly negative in both batches.
+  One adult-donor cell lot and missing culture-unit crosswalk limit replication claims. No collagen V selectivity or candidate is supported.
+  Close #159 after independent review. Resume only with donor-resolved cEDS fraction comparisons and collagen protein or matrix-function endpoints.
 
 ## 2026-12-09 07:45 CET: Cross-track lead reassessment
 
