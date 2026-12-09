@@ -566,6 +566,15 @@ Opened [P2 #159](https://github.com/lurifaxel/eds/issues/159) to test whether co
 
 The THBS1–LOX route was reassessed as a non-imaging, non-proteostasis alternative. Col5a1-haploinsufficient mouse skin has increased `Lox` transcript and altered type I collagen cross-links, but the pattern differs from Thbs1-null skin. Neither study tests LOX/THBS1 modulation as a cEDS rescue. Completed matrix assessment #43 already records the direction and functional-evidence gap. No new data or actionable issue was found; do not reopen #43. See [the lead check](research/lead-exploration.md#2026-12-09-collagen-cross-link-modulation-after-col5a1-haploinsufficiency-t03) and D086. Resume only if an intervention study includes type-specific cross-links and functional endpoints.
 
+## GSE251807 secretome-fraction analysis, 2026-12-09
+
+Issue [#159](https://github.com/lurifaxel/eds/issues/159) is complete and independently reviewed.
+COL5A1/COL5A2 small-EV estimates are near zero in both batches. NsEV estimates are modestly negative.
+This does not reproduce lower collagen V RNA estimates from the unrelated GSE293186 endothelial-EV study.
+Donor and culture units remain unresolved. The normalized matrix supports descriptive ratios, not author DESeq2 statistics.
+This is not a cEDS model and has no protein endpoint. No candidate is prioritized.
+See the [report](research/issue-159-gse251807-secretome-fractions.md). Inputs remain ignored locally.
+
 ## cEDS integrin evidence follow-up, 2026-12-09
 
 Opened [P2 #157](https://github.com/lurifaxel/eds/issues/157) after finding a preliminary conference report that did not confirm three integrin changes in cEDS dermal fibroblasts.

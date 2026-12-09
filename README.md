@@ -83,6 +83,14 @@ Run `python3 scripts/analyze_mir29_datasets.py` to summarize prespecified probes
 
 Run `python3 scripts/analyze_gse149917.py` to summarize prespecified fibroblast probes by cytokine context. It records input hashes and outputs per-sample values and descriptive group summaries. See the [analysis plan](research/gse149917-analysis-plan.md) and [assessment](research/gse149917-assessment.md). Results are preliminary RNA evidence from pooled non-cEDS fibroblasts, not functional collagen rescue.
 
+## Reproduce the GSE251807 secretome-fraction summary
+
+Download the GEO SOFT file and normalized-count table into ignored `data/issue-159-secretome-fractions/`.
+Use the official [GSE251807 record](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251807) for both files.
+Run `python3 scripts/analyze_gse251807_secretome.py data/issue-159-secretome-fractions/soft.gz data/issue-159-secretome-fractions/counts.csv.gz data/issue-159-secretome-fractions/summary.json`.
+The script validates GEO labels, treatment aliases, batch assignments, and the fixed Ensembl panel. It reports batch-matched descriptive ratios without inferential models.
+See the [assessment](research/issue-159-gse251807-secretome-fractions.md) for checksums, sample-unit limitations, and results.
+
 ## Reproduce the GSE167128 collagen V perturbation screen
 
 Run `python3 scripts/fetch_gse167128.py` to acquire and validate the GEO count matrix and sample metadata. It records source URLs and SHA-256 hashes in [the acquisition manifest](research/gse167128-acquisition.json), repairs one split physical row in a derived ignored input, and leaves the original bytes intact.

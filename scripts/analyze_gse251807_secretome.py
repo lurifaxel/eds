@@ -12,7 +12,6 @@ import gzip
 import json
 import math
 import re
-from collections import Counter
 from pathlib import Path
 
 
@@ -32,6 +31,13 @@ GENES = {
 TREATMENT_ALIASES = {
     "CM": "CM", "DM": "DM", "DMEM": "DMEM",
     "EV": "sEV", "sEV": "sEV", "NEXO": "NsEV", "NsEV": "NsEV",
+}
+TREATMENT_DESCRIPTIONS = {
+    "CM": "NHDFs exposed to conditioned medium",
+    "DM": "NHDFs exposed to depleted medium",
+    "DMEM": "NHDFs incubated with DMEM (controls)",
+    "sEV": "NHDFs exposed to small extracellular vesicles",
+    "NsEV": "NHDFs exposed to non small extracellular vesicles",
 }
 
 
@@ -92,6 +98,7 @@ def summarize(soft_path: Path, matrix_path: Path) -> dict:
     if len(by_title) != len(samples):
         raise ValueError("GEO sample titles are not unique")
     columns_by_batch: dict[int, dict[str, list[int]]] = {}
+    matched_titles: set[str] = set()
     for i, title in enumerate(columns):
         treatment, replicate = parse_title(title)
         geo_label = {"sEV": "EV", "NsEV": "NEXO"}.get(treatment, treatment)
@@ -99,8 +106,13 @@ def summarize(soft_path: Path, matrix_path: Path) -> dict:
         sample = by_title.get(title_alias)
         if sample is None:
             raise ValueError(f"Matrix column {title!r} has no GEO SOFT sample")
+        if title_alias in matched_titles:
+            raise ValueError(f"Multiple matrix columns map to GEO sample {title_alias!r}")
+        matched_titles.add(title_alias)
         if sample.get("cell type") != "normal human dermal fibroblasts":
             raise ValueError(f"Unexpected cell type for {title}: {sample.get('cell type')}")
+        if sample.get("treatment") != TREATMENT_DESCRIPTIONS[treatment]:
+            raise ValueError(f"Treatment label disagrees with matrix title {title!r}")
         batch = int(sample["batch"])
         # Numeric suffixes index samples, not paired donor identities.
         columns_by_batch.setdefault(batch, {}).setdefault(treatment, []).append(i)
@@ -108,6 +120,8 @@ def summarize(soft_path: Path, matrix_path: Path) -> dict:
         sample["replicate_suffix"] = str(replicate)
     if len(columns) != len(samples):
         raise ValueError("SOFT samples and processed matrix columns differ in number")
+    if matched_titles != set(by_title):
+        raise ValueError("Processed matrix does not map one-to-one to all GEO samples")
     missing = [symbol for symbol, gene_id in GENES.items() if gene_id not in matrix]
     if missing:
         raise ValueError(f"Frozen panel IDs absent from matrix: {missing}")
@@ -115,7 +129,7 @@ def summarize(soft_path: Path, matrix_path: Path) -> dict:
     result = {
         "sample_count": len(samples),
         "batch_treatment_n": {
-            str(batch): dict(sorted(Counter({k: len(v) for k, v in groups.items()}).items()))
+            str(batch): dict(sorted({k: len(v) for k, v in groups.items()}.items()))
             for batch, groups in sorted(columns_by_batch.items())
         },
         "genes": {},
