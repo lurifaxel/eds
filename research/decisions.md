@@ -119,6 +119,15 @@
 - **Review:** A separate AI reviewer confirmed the interpretation and corrected wording that could imply fibroblast depletion. No other material issues were identified. Qualified specialist review remains necessary before experimental protocol adoption or efficacy claims.
 - **Next review:** After independent review or new direct target-specific evidence in cEDS-relevant models.
 
+## D061: Keep αvβ3 as a comparator, not a therapeutic priority, 2026-12-09
+
+- **Decision:** Treat BESHG 2025 P27 as an unresolved mismatch with preliminary nonconfirmation. Retain αvβ3 as a mechanistic and survival comparator; do not advance it as a therapeutic target or change T03 priority.
+- **Evidence:** The [assessment](issue-157-beshg-integrin-reassessment.md) compares P27 with the 2004 receptor-organization study and 2008 anoikis study (E219–E220). P27 lacks donor counts, variant mapping, integrin readout definitions and uncertainty. The earlier cohorts and assays are not shown to be matched. The 2008 abstract does not identify survival-study genotypes.
+- **Alternatives:** The poster may reveal genuine genotype or context heterogeneity; it may also reflect different assays or imprecision. Without donor-level methods and results, these cannot be distinguished.
+- **Priority effect:** None. No candidate ranking or track score changed. The single most decision-relevant missing evidence is completed genotype-mapped, donor-level integrin quantification with uncertainty from the poster study.
+- **Review:** Separate AI critical review found no material correction. Qualified laboratory review remains pending before assay adoption or efficacy claims.
+- **Next review:** Reassess if the completed P27 donor-level results or an independent genotype-resolved COL5A1-haploinsufficiency replication becomes available.
+
 ## D012: Prioritize functional improvement across mechanisms, 2026-12-02
 
 - **Decision:** User-approved clarification of the mission. Functional connective tissue improvement is the common objective; functional collagen V restoration is one important route, not a mandatory mechanism. Retain the five-track portfolio and existing safety and review requirements.
