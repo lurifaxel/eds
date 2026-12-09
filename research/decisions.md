@@ -854,3 +854,13 @@
 - **Alternatives considered:** Increasing cross-linking might compensate for matrix weakness, but could also increase stiffness or alter fibril organization. The evidence does not establish a beneficial direction or a qualified cEDS assay.
 - **Priority effect:** No track score, candidate ranking, or experimental gate changed.
 - **Resume when:** A primary cEDS intervention study measures type-specific cross-links and a prespecified mechanical or wound-function endpoint.
+
+## D087: Treat the new COL5A1 minigene report as diagnostic evidence, 2026-12-09
+
+- **Decision:** Add the c.2089-7_2089dupGTACACAG minigene result as adjacent evidence for issue #37. Do not treat it as patient-cell validation or splice correction.
+- **Evidence:** A single de novo variant in a child described as cEDS produced an 8-nt exon 22 extension in a Flp-In-293 minigene. Transcript sequence was verified, and a frameshift was predicted [E224].
+- **Limitations:** Patient RNA, collagen V protein, matrix function, and corrective intervention were not tested. This differs from c.1774-95C>T.
+- **Alternatives considered:** Create a new issue or advance a treatment hypothesis. Both would duplicate the blocked splice-validation work without a usable model or functional endpoint.
+- **Review:** Independent review confirmed the variant, construct, splice product, and endpoint limitations. No material error was found.
+- **Priority effect:** No track score, candidate ranking, or experimental gate changed. Issue #37 remains blocked.
+- **Next action:** Link the source in #37. Reassess after donor-authorized endogenous RNA or collagen-function data become available.

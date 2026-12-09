@@ -2,6 +2,14 @@
 
 Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## T04 lead check: additional COL5A1 splice variant, 10:15 CET
+
+A 2025 case study tested a de novo COL5A1 splice variant using a Flp-In-293 minigene. Sequencing confirmed an 8-nt exon 22 extension with a predicted frameshift [E224].
+The article provides no endogenous patient RNA, collagen protein, matrix function, or splice-correction results. It concerns a different variant from #37.
+Independent review found no material error. The finding adds diagnostic precedent but does not change T04 priority or clear #37's model and assay blockers.
+No new issue was opened.
+See the [lead check](research/lead-exploration.md#2026-12-09-1015-cet-additional-col5a1-minigene-variant-t04) and [updated assessment](research/allele-aware-strategies.md).
+
 ## Issue #157: BESHG preliminary integrin findings
 
 The bounded comparison is complete in [the assessment](research/issue-157-beshg-integrin-reassessment.md). BESHG 2025 poster P27 reports preliminary nonconfirmation of α2β1, α5β1, and αvβ3 changes in patient-derived cEDS fibroblasts. It gives no donor counts, genotype mapping, integrin readout definitions, or uncertainty. Its average surface-fluorescence statement applies only to SDC1 and DDR2. Searches found no accessible full report, dataset, or later P27 publication.
