@@ -24,6 +24,10 @@ The public GSE293186 matrix directly measures COL5A1 and COL5A2 in primary derma
 
 Wu et al. provide a normal human dermal-fibroblast ring model with direct tensile endpoints. The matrix contains collagen I/III and fibronectin; collagen V was not measured. The model has no cEDS cells and does not qualify an assay for #36. The paper supports discussing tensile function alongside collagen quantity, but tested drugs are not cEDS candidates. The candidate assay is added to the [lab-review checklist](research/lab-review-checklist.md). Independent AI review found no material error. Keep #36 and #38 blocked. See the [assessment](research/issue-160-ring-assay-assessment.md).
 
+## Queue check: 09:15 CET, 2026-12-09
+
+Issue #160 is integrated and closed. Issue [#159](https://github.com/lurifaxel/eds/issues/159) is now the sole unblocked open task. It compares COL5A1/COL5A2 RNA across GSE251807 secretome fractions and requires sample-unit and batch verification. The other ten open issues remain blocked. No pull requests are open. #36 and #38 remain blocked.
+
 ## Portfolio reassessment: 08:15 CET, 2026-12-09
 
 The SID 2024 booklet's mTORC1 signal comes from a topical-melatonin study in aged healthy skin. It is separate from the adjacent cEDS wound abstract. It does not test cEDS, collagen V, or wound rescue. Completed issue #157 already covers the cEDS abstract. No new issue or priority change is justified. Ten open issues remain, all blocked. See the [lead log](research/lead-exploration.md).
