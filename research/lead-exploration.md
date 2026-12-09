@@ -18,6 +18,15 @@ Use this format:
 
 GitHub issues remain the work queue. Record research decisions in [the decision log](decisions.md).
 
+## 2026-12-09 11:15 CET: Collagen V interface presentation and fibroblast mechanics
+
+- **Question:** Does collagen V presentation provide a distinct comparator for future extracellular-matrix supplementation assays in [#38](https://github.com/lurifaxel/eds/issues/38)?
+- **Source:** Reviewed the abstract for the [Royer et al. bioRxiv preprint](https://pubmed.ncbi.nlm.nih.gov/42996016/) [S405].
+- **Assessment:** NIH/3T3 murine fibroblasts on covalently presented collagen V showed higher traction and faster monolayer gap closure. Individual cells migrated more slowly but more persistently. Separate gels with collagen V co-assembly showed thinner, straighter fibrils; 20% collagen V increased indentation modulus [E226].
+- **Limits:** This is a preprint and not a cEDS model. It does not show patient-cell rescue or tissue repair. Surface-bound presentation and bulk hydrogel co-assembly are distinct interventions with different endpoints.
+- **Outcome:** The lead may refine future assay design but does not advance a treatment candidate or clear #38 blockers. No new issue is needed. A comment records the distinction and resumption trigger in #38.
+- **Resume when:** #36 qualifies cells and assays, and a reviewed protocol can test surface presentation separately from bulk matrix co-assembly with matched stiffness and attachment controls.
+
 ## 2026-12-09 10:15 CET: Additional COL5A1 minigene variant (T04)
 
 - **Question:** Does a new COL5A1 splice-variant minigene study change the rationale or blockers for [#37](https://github.com/lurifaxel/eds/issues/37)?

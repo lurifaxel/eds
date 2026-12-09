@@ -2,6 +2,10 @@
 
 Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Closing handover: 11:15 CET, 2026-12-09
+
+A collagen V interface preprint provides a distinct assay-design lead for #38. Its NIH/3T3 and hydrogel findings do not demonstrate cEDS rescue. The assessment is abstract-level and exploratory. Issue #38 remains blocked pending #36, materials, resources, and expert review. All ten open issues are blocked; no open pull request exists. See the [lead assessment](research/lead-exploration.md#2026-12-09-1115-cet-collagen-v-interface-presentation-and-fibroblast-mechanics). Resume when recorded issue blockers change or new genotype-resolved functional cEDS evidence becomes available.
+
 ## Portfolio check: 10:45 CET, 2026-12-09
 
 A bounded check of the new platelet study found mixed-subtype human evidence and a matching Col5a1-haploinsufficient mouse phenotype. A publisher correction affects figure group colors and blot alignment. The study does not test treatment or resolve genotype-specific human cEDS effects. It adds biological context to individualized bleeding assessment but does not change research priorities. No issue was opened. See the [lead assessment](research/lead-exploration.md#2026-12-09-1045-cet-platelet-dysfunction-and-ceds-bleeding-context). The ten open issues remain blocked; no open pull request was present at the end of this pass.
