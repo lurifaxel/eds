@@ -2,6 +2,12 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Portfolio check after the GSE266914 access assessment, 2026-12-11
+
+Ten issues are open and blocked. No pull request was open.
+A mixed bleeding-disorder cohort provides no validated serum measure of dermal collagen V restoration in cEDS. See the [lead check](research/lead-exploration.md#2026-12-11-circulating-collagen-v-turnover-after-the-gse266914-access-check).
+No autonomous follow-up was justified. Reassess upon documented access, an identifiable disease contrast, or genotype-characterized evidence linking a candidate measure to tissue function.
+
 ## GSE266914 crosswalk blocker, 2026-12-11
 
 Focused public-source checks found no authoritative mapping between the four processed count columns and GEO genotypes.
