@@ -35,6 +35,8 @@ For each model and donor, use the unnormalized transcript count as deposited. A 
 
 These are operational reporting thresholds, not statistical significance or proof of a complete transcript end. Report eligible donor count and class-specific donor counts. Do not calculate inferential p-values or claim absence from zero counts. Where counts are unavailable for a matched GENCODE transcript, mark cross-annotation comparison unresolved rather than imputing correspondence.
 
+For class-level donor support, use the maximum single transcript count across a donor's eligible libraries and class members. Do not sum or average library counts. This conservative rule prevents repeat sequencing or protocol libraries from inflating donor support.
+
 ## Analysis sequence
 
 1. Verify the GTEx portal terms, file identity, checksum, annotation build, count scale, columns, and public sample metadata before reading target counts.
