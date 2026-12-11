@@ -890,3 +890,14 @@
 - **Alternatives:** Corneal measures may reflect stable development, device or loading effects, and local tissue biology. Shared matrix biology does not establish response transfer to skin, tendon, or wounds.
 - **Priority effect:** No treatment candidate or track priority changed. The single most decision-changing evidence would be a repeated, genotype-resolved human cEDS dataset with standardized ocular measurements, patient-relevant visual outcomes, and person-level analysis.
 - **Review:** Independent AI critical review found no material error; reviewer clarifications are incorporated. Qualified ophthalmology or clinical-methods review remains pending. See [the #165 assessment](issue-165-corneal-outcome-assessment.md).
+
+## D091: Park cEDS transfer of the muscle CALCR mechanism, 2026-12-11
+
+- **Decision:** Retain the conditional mouse result as a tissue-specific mechanistic precedent. Park CALCR-directed treatment as a cEDS hypothesis; no candidate advances.
+- **Evidence:** Satellite-cell-specific Col5a1 deletion and elcatonin rescue affect mouse stem-cell quiescence/self-renewal measures [E234]. Independently labeled human atlas counts detect CALCR and type V collagen transcripts in some donors, but support descriptive compatibility only.
+- **Limitations:** The mouse deletion is not systemic heterozygous cEDS. Human cEDS biopsy data are resting measures with incomplete genotype ascertainment, and the atlas has no cEDS participants or regeneration challenge. The human aging atlas uses CALCR in its state definition.
+- **Alternatives:** Human atlas signals may reflect donor, muscle site, cell composition, dissociation, or dropout. The mouse phenotype may depend on cell-autonomous deletion or injury context.
+- **Most decision-changing evidence:** A genotype-resolved human cEDS muscle regeneration study measuring satellite-cell state and functional repair after a defined challenge.
+- **Review:** Independent AI critical review found no material error in the sources, script, normalization, or interpretation. The reviewer did not independently recalculate local output values. Qualified muscle-specialist review remains appropriate before experimental or clinical interpretation.
+- **Priority effect:** No treatment ranking changed. Keep #36 and #38 blocked.
+- **Next action:** Close #166 after independent review; reassess the queue and preserve the human-data and laboratory prerequisites.
