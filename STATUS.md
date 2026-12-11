@@ -2,6 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Local and bulk matrix mechanics appraisal queued, 2026-12-11
+
+[P2 #167](https://github.com/lurifaxel/eds/issues/167) is the sole runnable task. It assesses whether cell-adjacent matrix mechanics add information beyond tissue measurements in cEDS assay design.
+Direct GitHub verification found ten other open issues, all blocked, and no open pull requests. See the [lead check](research/lead-exploration.md#2026-12-11-local-and-bulk-mechanics-after-the-muscle-appraisal).
+
 ## Issue #166 completed, 2026-12-11
 
 The provisional assessment retains the conditional mouse satellite-cell result as a tissue-specific precedent, but parks CALCR-directed treatment as a cEDS hypothesis. Targeted raw counts from GSE143704 directly detect CALCR, COL5A1, and COL5A2 in some source-labeled human muscle stem-cell/progenitor cells. Donor imbalance, dropout, lack of cEDS samples, and no functional challenge restrict this to descriptive transcript evidence. Nygaard et al. report resting biopsy outcomes, not regeneration; Dutch cEDS cases are not genotyped in the accessible report. No candidate advances. See [the assessment](research/issue-166-muscle-regeneration-assessment.md), [E234](registries/evidence.csv), and D091.
