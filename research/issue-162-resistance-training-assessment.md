@@ -24,7 +24,7 @@ The training program lasted four months, with a target of 48 supervised sessions
 
 Patellar tendon stiffness was estimated from synchronized strain-gauge force and ultrasound elongation during a ramped, ten-second isometric knee extension. Pre- and post-training curves were truncated at each participant's highest common force. This reduces bias from comparing different force regions. The article reports using the same procedure before and after intervention and averaging two tests. It does not report cEDS-specific test-retest reliability, blinded analysis, or a control condition.
 
-Hansen et al. reported typical measurement errors of 9.9% within-day and 8.7% between-day for this measurement family in healthy participants. These figures suggest that the pilot's changes are larger than expected repeatability error. They are not cEDS-specific thresholds, and they do not control for training, familiarization, effort, or assessor effects.
+Hansen et al. reported typical measurement errors of 9.9% within-day and 8.7% between-day for this measurement family in healthy participants. Their protocol used four repeated ten-second ramps; Møller et al. report averaging two tendon tests. These figures are adjacent benchmarks, not directly matched thresholds. They suggest the pilot's changes exceed expected repeatability error, but do not control for training, familiarization, effort, or assessor effects.
 
 ## Reported changes and competing explanations
 
@@ -38,7 +38,7 @@ The paper reports a 38.4% mean of individual percentage changes. The ratio of re
 
 Measured strength increased less consistently. Mean isometric leg-extension force rose 8%; power rose 11%, while one participant's power fell. Leg-press 5RM increased in all three. Improved force capacity could affect measured tendon properties, despite the common-force comparison. Repeat-test learning, effort, day-to-day biological variation, body-composition change, and unblinded analysis remain competing explanations.
 
-Chair stands increased in all three. Balance sway improved in two and worsened slightly in one, although the second participant used a different stance configuration at baseline and follow-up. Subjective fatigue improved in two and was unchanged in one. Pain reports varied: one completer described transient muscle pain during training, resolving after stopping; two reported no joint-pain change during training, and one reported less. No major adverse event was reported among completers. There was no post-program follow-up, validated cEDS-specific patient-important endpoint, or controlled comparison. These observations cannot establish quality-of-life benefit or durability.
+Chair stands increased in all three. Balance sway area decreased in two and rose slightly in one. The second participant used a two-leg stance because single-leg balance was not possible; the other two used one-leg stance. Consistency across visits is not reported, limiting comparison. Subjective fatigue improved in two and was unchanged in one. Pain reports varied: one completer described transient muscle pain during training, resolving after stopping; two reported no joint-pain change during training, and one reported less. No major adverse event was reported among completers. There was no post-program follow-up, validated cEDS-specific patient-important endpoint, or controlled comparison. These observations cannot establish quality-of-life benefit or durability.
 
 ## Interpretation
 
@@ -53,13 +53,18 @@ The most useful next evidence is a controlled, genotype-characterized cEDS repli
 
 A participant crosswalk between the two 2014 studies would clarify cohort overlap, but would not convert the uncontrolled pilot into a causal treatment study. No public crosswalk was found. No outreach was performed.
 
+## Search for controlled cEDS replication
+
+On 2026-12-11, a focused PubMed and open-web search used combinations of “classical Ehlers-Danlos,” “cEDS,” resistance training, exercise, tendon stiffness, and intervention. Møller et al. was the only clearly identified genetically verified cEDS tendon-training study. No controlled cEDS replication surfaced. The search was bounded, not systematic, and cannot establish that no other study exists. A 2026 oral abstract titled as a hypermobile EDS resistance-exercise study was excluded as a different subtype, not a cEDS replication ([publisher DOI](https://doi.org/10.1016/j.jbmt.2025.11.144)).
+
 ## Sources and access
 
 - Møller et al. 2014, *Muscles, Ligaments and Tendons Journal* 4(3):315–323. [PubMed](https://pubmed.ncbi.nlm.nih.gov/25489549/) and [PMC full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC4241422/). Public full text was checked. The paper's reuse license was not established; no full text or participant-level data are reproduced here.
 - Nielsen et al. 2014, *FASEB Journal* 28(11):4668–4676. [PubMed](https://pubmed.ncbi.nlm.nih.gov/25122555/), DOI [10.1096/fj.14-249656](https://doi.org/10.1096/fj.14-249656). The PubMed record and primary article text were checked. No reuse license or participant crosswalk was established.
 - Hansen et al. 2006, *Clinical Biomechanics* 21(1):54–58. [PubMed](https://pubmed.ncbi.nlm.nih.gov/16183183/). The abstract reports within-day and between-day stiffness typical errors of 9.9% and 8.7%. Its reliability sample was not cEDS.
+- Wang and Onishi 2026, “Resistance Exercises are Associated with Increased Tendon Stiffness in Hypermobile Ehlers-Danlos Syndrome.” [Publisher DOI](https://doi.org/10.1016/j.jbmt.2025.11.144). The title identifies hEDS; the abstract is not a cEDS replication.
 
 ## Review and disposition
 
-Evidence grade: clinical C for the feasibility and uncontrolled paired observations; not evidence of efficacy. Independent critical review is pending. This assessment does not change #36 or #38 blockers and does not create an exercise recommendation.
+Evidence grade: clinical C for the feasibility and uncontrolled paired observations; not evidence of efficacy. Independent AI critical review is complete. It corrected an unsupported claim about balance-test setup consistency; no other material error was found. Qualified specialist review remains appropriate before clinical recommendations. This assessment does not change #36 or #38 blockers and does not create an exercise recommendation.
 
