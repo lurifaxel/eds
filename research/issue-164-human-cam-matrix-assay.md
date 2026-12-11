@@ -1,8 +1,11 @@
 # Human fibroblast-sheet collagen V and mechanics assessment
 
-**Issue:** [#164](https://github.com/lurifaxel/eds/issues/164)  
-**Track:** T01, functional collagen V restoration  
-**Assessment date:** 2026-12-11  
+**Issue:** [#164](https://github.com/lurifaxel/eds/issues/164)
+
+**Track:** T01, functional collagen V restoration
+
+**Assessment date:** 2026-12-11
+
 **Primary source:** Kawecki et al., *Biomaterials Science* (2022), [PMID 35700514](https://pubmed.ncbi.nlm.nih.gov/35700514/), [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC9275472/), [DOI 10.1039/D1BM01933C](https://doi.org/10.1039/D1BM01933C).
 
 ## Decision
