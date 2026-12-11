@@ -20,15 +20,15 @@ This is the most directly genotype-resolved human evidence found. It combines se
 
 Villani et al. compared 50 clinically labeled classic EDS patients with 50 age- and sex-matched controls. Scheimpflug topography and in-vivo confocal microscopy found thinner, steeper corneas, thinner stroma, lower keratocyte densities, increased stromal folds, and endothelial hyperreflective dots. Ocular surface symptoms and tear-film measures also differed [S420].
 
-The accessible abstract does not report molecular ascertainment, causal gene, variant mechanism, eye-level analysis, or exact corneal thickness estimates. Preserve the authors’ clinical cEDS label; do not assume the cohort was genetically confirmed. The full article link was attempted but inaccessible through the available browser. Cohort independence from Segev is plausible but unverified.
+The accessible abstract does not report molecular ascertainment, causal gene, variant mechanism, eye-level analysis, or exact corneal thickness estimates. Preserve the authors’ clinical cEDS label; do not assume the cohort was genetically confirmed. PubMed labels the article “Free article,” but its full-text link was inaccessible through the available browser. The institutional repository PDF was also inaccessible. Cohort independence from Segev is plausible but unverified.
 
 Both human reports are cross-sectional. Neither demonstrates within-person change, measurement repeatability in cEDS, response to treatment, or association between corneal change and vision, symptoms, or connective-tissue repair elsewhere.
 
 ## Mouse structural and biomechanical evidence
 
-Kling et al. studied 14 male Col5a1+/− mice and 14 wild-type littermates, around 60 days old. Ex-vivo eyes first underwent optical coherence elastography (OCE), then destructive extensometry. OCE corneas were thinner in mutants, 125 ± 11 versus 148 ± 10 μm, p<0.001. The OCE-derived modulus was higher, 506 ± 88 versus 430 ± 103 kPa, p=0.023, while axial strain did not differ [S421].
+Kling et al. used 14 male Col5a1+/− mice and 14 wild-type littermates, around 60 days old. OCE figures report n=14 eyes per genotype. The article does not map each eye to an animal or identify the selected eye. Ex-vivo eyes first underwent optical coherence elastography (OCE), then destructive extensometry. OCE corneas were thinner in mutants, 125 ± 11 versus 148 ± 10 μm, p<0.001. The OCE-derived modulus was higher, 506 ± 88 versus 430 ± 103 kPa, p=0.023, while axial strain did not differ [S421].
 
-In extensometry, stress relaxation at 100 seconds was 55% versus 50%, p=0.010. The stress–strain modulus was 30.7 ± 12.1 versus 21.5 ± 5.7 kPa, p=0.057. The authors report greater premature rupture susceptibility. This is a separate outcome, not a missing-at-random measurement process.
+In extensometry, stress relaxation at 100 seconds was 55% versus 50%, p=0.010. The stress–strain modulus was 30.7 ± 12.1 versus 21.5 ± 5.7 kPa, p=0.057. The authors report greater premature rupture susceptibility. Rupture is a separate outcome and may create genotype-dependent selection among specimens contributing to mechanical summaries. It should not be assumed random.
 
 The article has a material sample-count discrepancy. Results state that relaxation was interpretable in 12/14 wild-type and 9/14 mutant corneas. Figure 3 reports n=14 wild-type and n=12 mutant. Stress–strain counts agree across text and figure at 11 wild-type and 8 mutant. The discrepancy prevents confident reconstruction of the relaxation analysis population and attrition direction.
 
@@ -38,9 +38,9 @@ The study is male-only, ex vivo, and uses one mouse model. It does not test a tr
 
 ## Repeatability, responsiveness, and tissue specificity
 
-A bounded PubMed search on 2026-12-11 used combinations of “classical Ehlers-Danlos,” “cornea,” “pachymetry,” “repeatability,” “longitudinal,” and “treatment.” It identified no genotype-defined cEDS test–retest or intervention-response study. This is not a systematic review.
+A bounded PubMed search on 2026-12-11 combined “classical Ehlers-Danlos,” “cornea,” “pachymetry,” “repeatability,” “longitudinal,” and “treatment.” It identified no genotype-defined cEDS test–retest or intervention-response study. This is not a systematic review.
 
-In 20 normal subjects, Marsich and Bullimore found device-dependent day-to-day agreement for central corneal thickness. The reported 95% limits of agreement ranged from −61 to +32 μm for optical pachymetry, −22 to +24 μm for ultrasound, and −10 to +17 μm for Orbscan [S422]. This older healthy-volunteer study shows that instrument choice matters. Its estimates cannot be transferred to cEDS or newer devices.
+In 20 normal subjects, Marsich and Bullimore found device-dependent day-to-day agreement for central corneal thickness. Reported 95% limits of agreement were −61 to +32 μm for optical pachymetry and −22 to +24 μm for ultrasound. Orbscan limits were −10 to +17 μm [S422]. This older healthy-volunteer study shows that instrument choice matters. Its estimates cannot be transferred to cEDS or newer devices.
 
 The cornea is a target tissue with a direct COL5A1/COL5A2 phenotype. That supports ocular outcomes in ocular research. No evidence validates corneal thickness or mechanics as a surrogate for skin, tendon, or wound repair. Similar extracellular-matrix biology does not establish interchangeable tissue response.
 
@@ -60,6 +60,6 @@ To claim repair in another tissue, the same study would also need a separately m
 
 This assessment used bibliographic abstracts and the open Kling article, accessed 2026-12-11. No individual-level data were available, downloaded, or digitized. No new statistics were calculated. Source records identify the accessible content and licensing checks [S419–S422].
 
-Segev and Villani full-text links were attempted but were inaccessible through the available browser. Their licensing terms were not independently verified. Kling et al. state a CC BY 4.0 license. Marsich and Bullimore were assessed from the PubMed abstract; reuse terms were not checked. This report paraphrases findings and reproduces no figures or tables.
+PubMed labels both Segev and Villani as “Free article,” but their full-text links were inaccessible through the available browser. Their reuse terms were not independently verified. Kling et al. state a CC BY 4.0 license. Marsich and Bullimore were assessed from the PubMed abstract; reuse terms were not checked. This report paraphrases findings and reproduces no figures or tables.
 
-Independent critical review is pending. Until review is complete, this assessment is provisional. No experiment, outreach, purchase, or treatment recommendation was made.
+An independent AI critical review found no material error. It recommended clarifications about eye-to-animal mapping, rupture-related selection, and PubMed’s “Free article” labels. These clarifications are incorporated. Qualified ophthalmology or clinical-methods review remains pending. No experiment, outreach, purchase, or treatment recommendation was made.

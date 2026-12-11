@@ -4,7 +4,7 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 
 ## Issue #165 assessment drafted, 2026-12-11
 
-The primary evidence supports a cEDS corneal phenotype and exploratory ocular outcomes. It does not validate longitudinal monitoring or cross-tissue repair surrogacy. The assessment flags unknown human eye-level units, uncertain molecular ascertainment in Villani et al., and a relaxation sample-count discrepancy in the mouse study. Independent critical review is pending. See [the report](research/issue-165-corneal-outcome-assessment.md), [E233](../registries/evidence.csv), and D090. No candidate or priority changed.
+The primary evidence supports a cEDS corneal phenotype and exploratory ocular outcomes. It does not validate longitudinal monitoring or cross-tissue repair surrogacy. The assessment flags unknown human eye-level units, uncertain molecular ascertainment in Villani et al., and a relaxation sample-count discrepancy in the mouse study. Independent AI review found no material error; reviewer clarifications are incorporated. Qualified specialist review remains pending. See [the report](research/issue-165-corneal-outcome-assessment.md), [E233](registries/evidence.csv), and D090. No candidate or priority changed.
 
 ## Corneal endpoint appraisal queued, 2026-12-11
 
