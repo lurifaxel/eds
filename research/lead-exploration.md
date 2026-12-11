@@ -8,6 +8,13 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 GSE266914 count-column crosswalk resumption check
+
+- Could the previously blocked #140 mouse fibroblast audit resume after #138 closed?
+- Checked [GEO series and samples](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266914), [BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1108711), linked SRA RunInfo, the [primary article](https://rupress.org/jcb/article/223/9/e202312091/276851/Mmp14-dependent-remodeling-of-the-pericellular), and a focused web search for the four processed count aliases.
+- No authoritative count-column-to-GSM mapping was found. Harvest times still conflict across sample records, GEO series metadata, and the paper. Do not infer contrasts or download raw archives.
+- Updated [#140](https://github.com/lurifaxel/eds/issues/140) with a human-access requirement and draft request. No message was sent. Reassess after an authoritative mapping and harvest time are available.
+
 ## 2026-12-11 Skin hydration and epidermal collagen V after the tendon appraisal
 
 - Could a public skin study qualify a human barrier endpoint or calibrate dermal collagen V restoration without laboratory access?
