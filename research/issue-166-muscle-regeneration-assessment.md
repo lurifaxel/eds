@@ -15,6 +15,8 @@ Baghdadi et al. studied adult mouse muscle satellite cells. These cells expresse
 
 This is not a lifelong, heterozygous, whole-organism Col5a1 haploinsufficiency model of cEDS. It does not show restoration of functional collagen V, normal fibril assembly, improved muscle strength, or systemic cEDS benefit. Reported outcomes include satellite-cell counts and state markers, cell-cycle entry, and ex-vivo reserve-cell measures. These are biologically relevant but are not equivalent to muscle force or patient function.
 
+The article reports that COLV acts as a local surrogate ligand through CALCR. Conditional Calcr depletion and cell-based signaling assays support receptor involvement in the mouse mechanism. Elcatonin substituted for depleted COLV in an ex-vivo reserve-cell assay and rescued reported quiescence/self-renewal defects after systemic administration. This does not establish that elcatonin benefits cEDS or that transcript detection predicts receptor function in human muscle.
+
 A 2025 author correction replaced an incorrectly displayed condition in one Extended Data Fig. 5a(H) panel. The correction states that the compared groups did not differ from the same DMSO-COLV control, so the change did not alter the article's interpretation. This correction was checked and does not change this assessment.
 
 ## Human cEDS muscle evidence
