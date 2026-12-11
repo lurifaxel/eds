@@ -1,0 +1,98 @@
+{
+  "accession": "GSE241132",
+  "files": [
+    {
+      "file": "counts/GSM7717079_PWH26D0.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717079/suppl/GSM7717079_PWH26D0.zip",
+      "bytes": 51157062,
+      "sha256": "8d96f8a7f2f14d48acf7693ed8105e87035a19c0f9cb86f81bafa725d30909ae"
+    },
+    {
+      "file": "counts/GSM7717080_PWH26D1.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717080/suppl/GSM7717080_PWH26D1.zip",
+      "bytes": 64868661,
+      "sha256": "4306d0e32a9c522d27ea42a9cbff3685d31b875d5d9ad6018da0e21e32390353"
+    },
+    {
+      "file": "counts/GSM7717081_PWH26D7.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717081/suppl/GSM7717081_PWH26D7.zip",
+      "bytes": 66276766,
+      "sha256": "ca1cda90497cb24dcf5392cced591ae8ae5c6ef0c1ffc2281d341ed6b69ab354"
+    },
+    {
+      "file": "counts/GSM7717082_PWH26D30.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717082/suppl/GSM7717082_PWH26D30.zip",
+      "bytes": 41861347,
+      "sha256": "5bb952ca8583437e6908fa7cf59be96ed98f136c0f92763d7246de454816a518"
+    },
+    {
+      "file": "counts/GSM7717083_PWH27D0.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717083/suppl/GSM7717083_PWH27D0.zip",
+      "bytes": 42377414,
+      "sha256": "cdd52cf31fe0f170d3306178dbbd131f35d2d807a81e1c7b26d98dfe5ed671f4"
+    },
+    {
+      "file": "counts/GSM7717084_PWH27D1.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717084/suppl/GSM7717084_PWH27D1.zip",
+      "bytes": 83361013,
+      "sha256": "64e949d80e128b578b1127ae084604db0d9d1b32e1f6334a4f1320dfc6d94f77"
+    },
+    {
+      "file": "counts/GSM7717085_PWH27D7.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717085/suppl/GSM7717085_PWH27D7.zip",
+      "bytes": 92028725,
+      "sha256": "a38908a9f9d70e9c09d56e33dd81c064e8c132fece2f0f1d1ac97297968f09c8"
+    },
+    {
+      "file": "counts/GSM7717086_PWH27D30.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717086/suppl/GSM7717086_PWH27D30.zip",
+      "bytes": 75711938,
+      "sha256": "3b8bbf00b74d9ea1605523cdff7183ac15bd6885798f5ca972e8d497cfa47768"
+    },
+    {
+      "file": "counts/GSM7717087_PWH28D0.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717087/suppl/GSM7717087_PWH28D0.zip",
+      "bytes": 49292125,
+      "sha256": "232d5510afe7f2dc419e236aa06963dd2892fe41e0501f2f989eaf06c3ee6c50"
+    },
+    {
+      "file": "counts/GSM7717088_PWH28D1.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717088/suppl/GSM7717088_PWH28D1.zip",
+      "bytes": 68331389,
+      "sha256": "33a3b6e4a6f69e35178dbcbd5f0296d1cf03fc39d8bcde7415fb0d1492bfa9ef"
+    },
+    {
+      "file": "counts/GSM7717089_PWH28D7.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717089/suppl/GSM7717089_PWH28D7.zip",
+      "bytes": 75283055,
+      "sha256": "aef48e8a3dbcd8253314efd6cff147cc6a7e4def748f96dcab637adab54a6739"
+    },
+    {
+      "file": "counts/GSM7717090_PWH28D30.zip",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM7717nnn/GSM7717090/suppl/GSM7717090_PWH28D30.zip",
+      "bytes": 65341983,
+      "sha256": "de3c42d6e8cebdaee51792b7a02dc48fe337a74a0b8cfc654d7e1d1bae1c5261"
+    },
+    {
+      "file": "GSE241132_family.soft.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241132/soft/GSE241132_family.soft.gz",
+      "bytes": 4253,
+      "sha256": "9df5431c22b0c5f43a07581b57ed60ad0fdad52f2259b78043b328eeb5d7ef3f"
+    },
+    {
+      "file": "GSE241132_cell_metadata.txt.gz",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241132/suppl/GSE241132_cell_metadata.txt.gz",
+      "bytes": 4849155,
+      "sha256": "59f216e582d1e06c049eb9fe676aa1a693298c0160769ff324ffcc4ab72b3d22"
+    },
+    {
+      "file": "filelist.txt",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241132/suppl/filelist.txt",
+      "bytes": 829,
+      "sha256": "810231f0de817ac1a9ccba333a86ee071de504880f1c94c308d043a6edc6ff8b"
+    }
+  ],
+  "retrieved": "2026-12-11",
+  "provenance": "NCBI GEO public processed count matrices and cell annotations; full archive and controlled EGA reads excluded",
+  "license_note": "No file-specific license appears on the GEO records. NCBI GEO states no use restrictions but notes submitters may assert rights. Source files are not redistributed; only aggregate summaries are committed."
+}

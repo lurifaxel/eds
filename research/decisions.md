@@ -912,3 +912,12 @@
 - **Review:** Independent AI critical review found no material error. Qualified biomechanics or laboratory review remains pending before any instrument or assay is selected.
 - **Priority effect:** No track score, treatment ranking, or experiment gate changed. Keep #36 and #38 blocked.
 - **Next action:** Close #167 after independent review and update the lab-review checklist with this conditional comparator.
+
+## D093: retain proliferative and remodeling stages as reference points, 2026-12-11
+
+- **Decision:** Preserve both wound day 7 and day 30 as normal reference stages for later genotype-defined studies when feasible. Do not select either as a treatment or efficacy endpoint from RNA alone.
+- **Evidence:** In three healthy donors, donor-paired fibroblast pseudobulk CPM ratios for COL5A1 and COL5A2 were lower at day 1 and higher at days 7 and 30. Other matrix genes changed broadly alongside them [E236].
+- **Limitations and alternatives:** No cEDS sample or intervention was included. The broad fibroblast labels may change subtype composition. The 59-barcode difference between GEO matrices and the published pre-filter total remains unexplained; all annotated cells nevertheless map to the matrices.
+- **Priority effect:** No candidate, track score, or experiment gate changed. Day 7 represents proliferation and day 30 remodeling; future functional measurements must establish the useful stage.
+- **Review:** Independent AI critical review re-read all twelve matrices and recalculated all 27 fixed-panel ratios and directions. It found no material error. Qualified wound-healing and laboratory review remains appropriate before experimental stage selection.
+- **Next review:** Reassess after genotype-defined cEDS wound data or qualified matrix-function assays become available. Keep #36 and #38 blocked under their recorded prerequisites.
