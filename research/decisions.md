@@ -931,3 +931,13 @@
 - **Review:** Independent AI review identified and corrected a checksum-algorithm misinterpretation. It independently verified the SHA-1 match, sample counts, accession mappings, stage mismatch, and no-ratio decision; no material error remains.
 - **Priority effect:** No track score, candidate ranking, or experimental gate changed. The assessment completes #169 as a feasibility audit. Keep #36 and #38 blocked.
 - **Resume when:** Supplementary Table S3a/b or a source-authored channel/stage key and processing record becomes available. No outreach or experiment is authorized by this decision.
+
+## D095: retain both COL5A1 transcript-reference categories pending verified sample and end evidence, 2026-12-11
+
+- **Decision:** Keep site-retaining and no-mapped-site COL5A1 transcript references available for future assay design. Do not select one as the dominant cultured-fibroblast end or claim cEDS isoform use.
+- **Evidence:** GTEx metadata verifies cultured skin fibroblast tissue for six IDs, but not preparation or perturbation condition. Exploratory counts from those columns were excluded from primary evidence. Neither GENCODE counts nor FLAIR exon models establish sample-matched complete transcript ends [E238].
+- **Alternatives:** Treat GENCODE counts as proof of full-length long transcripts, or treat short FLAIR models as true proximal cleavage products. Neither is supported because transcript assignment and completeness remain unresolved.
+- **Limitations:** No verified eligible baseline columns; six non-cEDS donor-derived lines; repeated/protocol libraries; 3′ bias; no position-resolved end validation, binding, protein, matrix function, or variant stratification.
+- **Priority effect:** No track score, candidate ranking, or experiment gate changed. Keep #36, #38, and #70 blocked.
+- **Review:** Provisional. Independent review identified the unverified sample-condition field and missing count-header order check. The report now records a protocol deviation, excludes these columns from primary evidence, and the script validates exact column order. A further independent review remains pending.
+- **Resume when:** An authoritative sample-to-condition and replicate crosswalk identifies eligible baselines; position-resolved evidence is still required to distinguish complete transcript ends from truncated molecules.

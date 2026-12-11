@@ -1,6 +1,6 @@
 # Issue #170 analysis plan
 
-Status: frozen before inspecting GTEx transcript count matrices. Updated 2026-12-11.
+Status: frozen before inspecting GTEx transcript count matrices. Protocol deviation documented 2026-12-11.
 
 ## Question
 
@@ -53,6 +53,10 @@ Change future assay-reference guidance only if multiple eligible donor lines sho
 ## Provenance and rights
 
 Use the GTEx v9 public processed FLAIR annotation and transcript counts, plus the separate GENCODE v26 quantification, from the [official GTEx downloads page](https://gtexportal.org/home/downloads/adult-gtex/). The source paper identifies GRCh38 and these public processed resources. Review the current [GTEx terms](https://gtexportal.org/home/license) before retrieval and record local checksums, retrieval date, sizes, and relevant terms. The paper's PMC record permits text mining under a fair-use notice; do not redistribute its supplementary workbook or contents. Do not retrieve controlled raw reads, WGS, or identifiable genotype information.
+
+## Protocol deviation
+
+After the count files were opened, the official GTEx sample API confirmed tissue identity but did not establish the preparation or perturbation condition for the six `0008` sample IDs. Their count summaries are exploratory and excluded from the prespecified primary evidence. Do not describe them as baseline, untreated, or eligible controls without an authoritative sample-to-condition crosswalk. This deviation does not change thresholds or justify a treatment comparison.
 
 ## Completion and review
 
