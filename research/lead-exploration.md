@@ -8,6 +8,13 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Human wound protein timing after the fibroblast RNA analysis
+
+- Can direct protein measurements inform the normal day 7 wound reference after #168? Repeating another RNA comparison would leave the protein timing question open.
+- [Torres et al.](https://doi.org/10.1016/j.jid.2024.09.024) measured proteomes from lower-leg skin of aged healthy volunteers at baseline and days 1 and 7. The [PRIDE record](https://www.ebi.ac.uk/pride/archive/projects/PXD052154) lists a processed workbook and annotation.
+- Opened [P2 #169](https://github.com/lurifaxel/eds/issues/169) to check chain coverage, peptide specificity and sample mapping before deriving any estimates. Different cohorts and bulk tissue limit direct comparison with #168.
+- The [healthy wound bulk RNA study](https://doi.org/10.7554/eLife.80322) cannot address the protein question. T02 lacks a cEDS disease contrast. T04 and T05 still need genotype-defined experimental evidence. No track ranking changed.
+
 ## 2026-12-11 Fibroblast collagen V across human wound healing stages
 
 - Can normal wound timing help interpret collagen V RNA in future cEDS studies? Cell-resolved counts could distinguish within-fibroblast signal from shifts in the sampled cell mix.

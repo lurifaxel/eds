@@ -2,6 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Healthy wound proteomics audit queued, 2026-12-11
+
+[P2 #169](https://github.com/lurifaxel/eds/issues/169) is the sole runnable task. It will assess whether public human wound proteomics supplies an interpretable collagen V chain timing reference.
+Ten other open issues remain blocked. No pull request was open. See the [lead check](research/lead-exploration.md#2026-12-11-human-wound-protein-timing-after-the-fibroblast-rna-analysis).
+
 ## Issue #168 completed, 2026-12-11
 
 [P2 #168](https://github.com/lurifaxel/eds/issues/168) is integrated into main at `0777df3` and closed after independent review.
