@@ -8,6 +8,13 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Public cultured fibroblast long-read transcript reference
+
+- Can observed transcript ends narrow the COL5A1 assay references proposed in #75? The earlier tissue atlas did not resolve fibroblast usage.
+- [Glinos et al.](https://doi.org/10.1038/s41586-022-05035-y) produced long-read data from cultured human fibroblasts. The [GTEx portal](https://gtexportal.org/home/downloads/adult-gtex/) lists public FLAIR annotations and transcript counts. Three relevant processed files passed a metadata-only availability check.
+- Opened [P2 #170](https://github.com/lurifaxel/eds/issues/170) to verify donor mapping, transcript-end coverage and assay relevance. The normal cultured cells offer baseline context while wound fibroblast data and binding evidence remain unresolved.
+- The #169 protein audit lacks an authoritative timepoint mapping. T02 still lacks an identifiable disease contrast. T03 and T05 advancement requires relevant functional evidence. No track ranking changed.
+
 ## 2026-12-11 Fibroblast transcript ends as a sequence-targeting check
 
 - Could an annotated COL5A1 transcript end misrepresent wound fibroblasts and change which RNA assays are informative?

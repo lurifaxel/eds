@@ -2,6 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Cultured fibroblast transcript-end audit queued, 2026-12-11
+
+[P2 #170](https://github.com/lurifaxel/eds/issues/170) is the sole runnable task. It will assess whether public long-read data support COL5A1 transcript ends in cultured skin fibroblasts.
+Ten other open issues remain blocked. No pull request was open. See the [lead check](research/lead-exploration.md#2026-12-11-public-cultured-fibroblast-long-read-transcript-reference).
+
 ## Issue #169 feasibility audit complete, 2026-12-11
 
 The processed PXD052154 matrix contains accession rows for both collagen V chains, but its Day1/Day2 labels cannot be reconciled with the article's D0/D1/D7 design. Its SHA-1 matches the archived digest. No ratios were calculated. See the [provisional assessment](research/issue-169-human-wound-proteomics.md), [E237](registries/evidence.csv), and [lead check](research/lead-exploration.md#2026-12-11-human-wound-protein-timing-after-the-fibroblast-rna-analysis).
