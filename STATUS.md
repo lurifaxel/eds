@@ -2,6 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Corneal endpoint appraisal queued, 2026-12-11
+
+[P2 #165](https://github.com/lurifaxel/eds/issues/165) is the sole runnable task. It compares human corneal measurements with mouse mechanics and checks evidence for longitudinal use.
+Ten other open issues remain blocked. See the [lead check](research/lead-exploration.md#2026-12-11-corneal-outcomes-as-a-tissue-specific-readout).
+
 ## Portfolio check after issue #164, 2026-12-11
 
 All ten open issues are blocked. No pull request was open.

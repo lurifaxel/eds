@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Corneal outcomes as a tissue-specific readout
+
+- Could an objective ocular measurement track change in cEDS? The decision is whether to retain a local exploratory endpoint and what would justify extending it across tissues.
+- [Segev et al.](https://pubmed.ncbi.nlm.nih.gov/16431952/) measured corneal morphology in seven people with COL5A1 haploinsufficiency and one COL5A2 splice case. [Kling et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8405695/) studied ex vivo corneal mechanics in heterozygous mice. Premature rupture affected measured specimens.
+- [P2 #165](https://github.com/lurifaxel/eds/issues/165) will assess study units, repeatability, longitudinal responsiveness and tissue specificity. The existing corneal injury appraisal addresses TGF-β signaling.
+- A [periodontal case](https://pmc.ncbi.nlm.nih.gov/articles/PMC7912441/) combines classical and periodontal EDS. A [wound reconstruction case](https://pmc.ncbi.nlm.nih.gov/articles/PMC13520600/) bundles interventions. Neither offers an attributable compensation contrast.
+- Advance #165 first. Ten other issues remain blocked. No track ranking changed.
+
 ## 2026-12-11 Matrix composition after the human sheet appraisal
 
 - Could an existing matrix composition contrast identify compensation with independent functional data?
