@@ -25,6 +25,8 @@ Cells isolated from 3-week-old menisci formed newly synthesized PCM in culture. 
 
 The cell-level experiments contain nested observations: cells came from at least three mice and multiple independent experiments. The paper reports mixed models for several outcomes, but tests strain-transfer outcomes with unpaired t-tests. Its description does not establish whether animal or culture-batch clustering was handled for those t-tests. Per-specimen data are available by reasonable request, which this task excludes.
 
+For cell-culture work, the Methods state that eight menisci from two sibling mice were pooled into one flask as a biological replicate. Figure captions also summarize at least three mice and/or three independent experiments. This upstream pooling limits the number of independent culture units; cell counts should not be read as donor or animal replication.
+
 Fibril summaries also involve many measurements from few animals: at least 640 fibrils from five mice per genotype for diameter analyses, and over 300 fibrils from four animals per group for orientation. The figure captions do not make clear whether mouse-level aggregation was used for every fibril-level comparison. These measurements should not be read as hundreds of independent animals.
 
 Human meniscus, articular cartilage, and intervertebral-disc samples showed PCM-like features. The authors did not observe a PCM domain in human patellar tendon. No human dermis was examined. This tissue-specific architecture limits transfer to dermal fibroblasts.
