@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Adult tendon mechanics after resistance training
+
+- Could a human cEDS study refine endpoint selection for adult compensation in [#47](https://github.com/lurifaxel/eds/issues/47)?
+- Three adults described as having genetically verified cEDS completed resistance training with paired patellar tendon measurements. The study lacked a concurrent control group. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4241422/)
+- A related cross-sectional study measured tendon mechanics in cEDS. Cohort independence needs verification. [Baseline study](https://pubmed.ncbi.nlm.nih.gov/25122555/)
+- Opened [P2 #162](https://github.com/lurifaxel/eds/issues/162) to assess measurement reliability, selection, functional outcomes and the implications for adult tissue adaptation.
+- The [adult reversibility assessment](adult-reversibility-assessment.md) addresses adult collagen V loss and restoration. This human intervention offers separate evidence about potential compensation.
+
 ## 2026-12-11 Parental COL5A1 mosaicism and restoration thresholds
 
 - Could natural variation in the proportion of cells carrying a COL5A1 variant inform a dermal restoration target for [#42](https://github.com/lurifaxel/eds/issues/42)?

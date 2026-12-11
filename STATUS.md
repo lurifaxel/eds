@@ -2,6 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Adult cEDS tendon mechanics handover, 2026-12-11
+
+The first runnable issue is [P2 #162](https://github.com/lurifaxel/eds/issues/162). Ten other issues remain blocked.
+Three adults with genetically verified cEDS completed an uncontrolled study with paired patellar tendon measurements.
+Assess whether these measurements inform adult compensation research after accounting for selection, muscle strength, and measurement variability.
+The [lead check](research/lead-exploration.md#2026-12-11-adult-tendon-mechanics-after-resistance-training) links both primary reports.
+Laboratory and donor prerequisites remain open for [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38).
+
 ## Leadership handover, 2026-12-11
 
 All ten open issues are blocked. No pull request was open at this check.

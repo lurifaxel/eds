@@ -864,3 +864,11 @@
 - **Review:** Independent review confirmed the variant, construct, splice product, and endpoint limitations. No material error was found.
 - **Priority effect:** No track score, candidate ranking, or experimental gate changed. Issue #37 remains blocked.
 - **Next action:** Link the source in #37. Reassess after donor-authorized endogenous RNA or collagen-function data become available.
+
+## D088: Prioritize a bounded tendon endpoint appraisal, 2026-12-11
+
+- **Decision.** Assign [#162](https://github.com/lurifaxel/eds/issues/162) to the research queue as P2, T03. The outcome could change how the portfolio measures adult functional compensation.
+- **Evidence.** A human cEDS training pilot measured tendon mechanics before and after intervention. Selection and lack of concurrent controls limit interpretation. [Lead check](lead-exploration.md#2026-12-11-adult-tendon-mechanics-after-resistance-training)
+- **Alternatives.** Restoration and splice correction still require qualified models. Repurposing lacks a defensible disease contrast, and the secretome studies lack a cEDS functional endpoint.
+- **Provisional scores.** Impact 2, plausibility 2, computational feasibility 3, information value 2, experimental testability 2, resource feasibility 3. Total 14/18 for the appraisal.
+- **Review.** Research lead, 2026-12-11. Reassess after #162 verifies genotype reporting, measurement reliability, clinical endpoints and replication.
