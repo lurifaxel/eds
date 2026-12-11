@@ -881,3 +881,12 @@
 - **Alternatives:** Omit the row because renal disease and unmatched specimens limit transfer. Retaining a clearly labeled co-measurement precedent may still inform assay design alongside #97 and #160.
 - **Priority effect:** No track score, therapeutic ranking, or experimental gate changed. Keep #36 and #38 blocked.
 - **Review:** Independent AI critical review found no material scientific error. It requested association-focused wording and an explicit statement that the study had no intervention arm; both corrections are incorporated. Reassess the checklist entry if donor-resolved paired values, a cEDS validation, or a source correction becomes available.
+
+## D090: Retain corneal outcomes as exploratory and tissue-specific, 2026-12-11
+
+- **Decision:** Retain corneal morphology and mechanics as exploratory outcomes in ocular research. Do not use them as validated longitudinal endpoints or markers of repair elsewhere.
+- **Evidence:** Segev et al. report cross-sectional corneal thinning in seven COL5A1 haploinsufficient participants and one COL5A2 splice case. Villani et al. report corneal differences in 50 clinically labeled cEDS patients, but accessible metadata do not establish molecular ascertainment. Col5a1-haploinsufficient mice show structural and biomechanical differences.
+- **Limitations:** No genotype-defined cEDS repeatability or prospective response evidence was found in a bounded search. Segev eye-level analysis is unclear. Kling et al. have a relaxation sample-count discrepancy, and rupture removes corneas from mechanical analyses.
+- **Alternatives:** Corneal measures may reflect stable development, device or loading effects, and local tissue biology. Shared matrix biology does not establish response transfer to skin, tendon, or wounds.
+- **Priority effect:** No treatment candidate or track priority changed. The single most decision-changing evidence would be a repeated, genotype-resolved human cEDS dataset with standardized ocular measurements, patient-relevant visual outcomes, and person-level analysis.
+- **Review:** Provisional pending independent critical review. See [the #165 assessment](issue-165-corneal-outcome-assessment.md).
