@@ -6,7 +6,7 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 
 The processed PXD052154 matrix contains accession rows for both collagen V chains, but its Day1/Day2 labels cannot be reconciled with the article's D0/D1/D7 design. Its SHA-1 matches the archived digest. No ratios were calculated. See the [provisional assessment](research/issue-169-human-wound-proteomics.md), [E237](registries/evidence.csv), and [lead check](research/lead-exploration.md#2026-12-11-human-wound-protein-timing-after-the-fibroblast-rna-analysis).
 
-Four focused parser tests pass. Independent critical review found no remaining material error; it caught a checksum-algorithm misinterpretation, now corrected to SHA-1. Close #169 as a feasibility result. Ten other open issues remain blocked. No candidate advances. Keep #36 and #38 blocked.
+Four focused tests pass. Independent critical review found no remaining material error; it caught a checksum-algorithm misinterpretation, now corrected to SHA-1. Issue #169 was closed after integration at `03ed0f4`. Ten other open issues remain blocked. No candidate advances. Keep #36 and #38 blocked.
 
 ## Issue #168 completed, 2026-12-11
 
