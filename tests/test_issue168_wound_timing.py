@@ -3,12 +3,30 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from unittest.mock import patch
 
 from scripts import analyze_issue168_wound_timing as analysis
 from scripts import fetch_issue168_wound_data as acquisition
 
 
 class WoundTimingTest(unittest.TestCase):
+    def test_analysis_output_guard_blocks_nonignored_repository_paths(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            repo = Path(temp_dir)
+            tracked_output = repo / "research" / "sample_values.tsv"
+            with patch.object(analysis.subprocess, "run", return_value=type("Result", (), {"returncode": 1})()) as run:
+                with self.assertRaisesRegex(ValueError, "ignored path"):
+                    analysis.validate_output_path(tracked_output, repo)
+                run.assert_called_once()
+            ignored_output = repo / "data" / "issue-168" / "results"
+            with patch.object(analysis.subprocess, "run", return_value=type("Result", (), {"returncode": 0})()) as run:
+                analysis.validate_output_path(ignored_output, repo)
+                run.assert_called_once()
+            outside_output = Path(temp_dir).parent / "outside-eds-results"
+            with patch.object(analysis.subprocess, "run") as run:
+                analysis.validate_output_path(outside_output, repo)
+                run.assert_not_called()
+
     def test_acquisition_filelist_excludes_full_archive_and_reads_sample_sizes(self):
         text = (
             "#Archive/File\tName\tTime\tSize\tType\n"

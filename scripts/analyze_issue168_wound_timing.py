@@ -9,6 +9,7 @@ import gzip
 import hashlib
 import json
 import math
+import subprocess
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -54,6 +55,22 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def validate_output_path(output_dir: Path, repo_root: Path) -> None:
+    output_dir = output_dir.resolve()
+    repo_root = repo_root.resolve()
+    try:
+        relative = output_dir.relative_to(repo_root)
+    except ValueError:
+        return
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", str(relative)],
+        cwd=repo_root,
+        check=False,
+    )
+    if result.returncode != 0:
+        raise ValueError("sample-level outputs inside the repository must use an ignored path")
 
 
 def read_metadata(path: Path) -> dict[str, dict[str, str]]:
@@ -229,6 +246,8 @@ def aggregate_condition(per_gene: Iterable[dict[str, object]], condition: str) -
 
 
 def run(metadata_path: Path, count_dir: Path, output_dir: Path) -> dict[str, object]:
+    repo_root = Path(__file__).resolve().parents[1]
+    validate_output_path(output_dir, repo_root)
     metadata = read_metadata(metadata_path)
     sample_summaries = []
     gene_rows = []

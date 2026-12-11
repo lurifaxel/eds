@@ -5,7 +5,7 @@
 
 ## Finding
 
-COL5A1 and COL5A2 counts rose within source-labeled fibroblasts at day 7 and day 30, but fell at day 1. These are geometric means of three donor-paired pseudobulk CPM ratios, using a 0.5-count pseudocount. Donor-level ratios remain local under `data/issue-168-wound-timing/results/`.
+Donor-paired pseudobulk CPM ratios for COL5A1 and COL5A2 were lower at day 1 and higher at days 7 and 30. Values are geometric means across three donors, using a 0.5-count pseudocount. Donor-level ratios remain local under `data/issue-168-wound-timing/results/`.
 
 | Stage versus intact skin | COL5A1 geometric mean ratio | Donors higher / lower | COL5A2 geometric mean ratio | Donors higher / lower |
 | --- | ---: | ---: | ---: | ---: |
