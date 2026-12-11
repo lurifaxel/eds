@@ -6,9 +6,9 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 
 The primary evidence supports a cEDS corneal phenotype and exploratory ocular outcomes. It does not validate longitudinal monitoring or cross-tissue repair surrogacy. The assessment flags unknown human eye-level units, uncertain molecular ascertainment in Villani et al., and a relaxation sample-count discrepancy in the mouse study. Independent AI review found no material error; reviewer clarifications are incorporated. Qualified specialist review remains pending. See [the report](research/issue-165-corneal-outcome-assessment.md), [E233](registries/evidence.csv), and D090. No candidate or priority changed.
 
-## Corneal endpoint appraisal reviewed, 2026-12-11
+## Corneal endpoint appraisal completed, 2026-12-11
 
-The assessment for [#165](https://github.com/lurifaxel/eds/issues/165) is complete and independently reviewed. Human and mouse evidence supports exploratory, tissue-specific ocular outcomes, but not longitudinal monitoring or cross-tissue surrogacy. The issue remains open until integration. Ten other open issues remain blocked. See the [assessment](research/issue-165-corneal-outcome-assessment.md) and [lead check](research/lead-exploration.md#2026-12-11-corneal-outcomes-as-a-tissue-specific-readout).
+Closed [#165](https://github.com/lurifaxel/eds/issues/165) after integrating its assessment into main at `b412820`. Human and mouse evidence supports exploratory, tissue-specific ocular outcomes, but not longitudinal monitoring or cross-tissue surrogacy. Independent AI review found no material error; clarifications are incorporated. Ten other open issues remain blocked pending a fresh leadership reassessment. See the [assessment](research/issue-165-corneal-outcome-assessment.md) and [lead check](research/lead-exploration.md#2026-12-11-corneal-outcomes-as-a-tissue-specific-readout).
 
 ## Portfolio check after issue #164, 2026-12-11
 
