@@ -8,11 +8,18 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Matrix composition after the human sheet appraisal
+
+- Could an existing matrix composition contrast identify compensation with independent functional data?
+- A [sulfated hyaluronan study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3506194/) used isotope labels to compare healthy dermal fibroblast lysates on different matrices. It did not report collagen V chain results or directly measure matrix mechanics.
+- #164 supports measuring deposited chains alongside mechanics. It leaves assembly and analytical qualification open. The [maturation assessment](collagen-maturation-preservation.md) already addresses processing as a separate assay question.
+- No new issue. Revisit matrix composition after controlled functional evidence in a relevant model. T02 still requires an identifiable human disease contrast, and T04 needs variant-defined endogenous data. T05 needs functional cEDS evidence.
+
 ## 2026-12-11 Human fibroblast matrix protein and mechanics
 
 - Can an existing human matrix assay inform protein and mechanical readouts for [#36](https://github.com/lurifaxel/eds/issues/36)? This compares analytical options while donor and laboratory access remain blocked.
 - [Kawecki et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9275472/) detected both type V chains in cultured fibroblast matrices from 21 renal-disease donors and measured sheet perforation strength separately.
-- Completed [P2 #164](https://github.com/lurifaxel/eds/issues/164): both type V chains were detected, but they tracked hydroxyproline and were not reported to track sheet strength. The source has no cEDS model, no machine-readable donor values, and an internal strength-hydroxyproline correlation discrepancy. Added a cautious co-measurement precedent to the checklist; independent critical review is pending. See the [assessment](issue-164-human-cam-matrix-assay.md).
+- Completed [P2 #164](https://github.com/lurifaxel/eds/issues/164). Both type V chains correlated with hydroxyproline. The study did not report either chain as correlated with sheet strength. The checklist now records the precedent and limitations. Independent AI review is complete. See the [assessment](issue-164-human-cam-matrix-assay.md).
 - T03 canine COL5A1 case reports show variable skin findings but cannot separate treatment effects from natural recovery. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11423452/)
 - T05 porcine dermal matrix ink datasets describe proteomic composition after processing without functional evaluation. That makes them a lower priority for this decision. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13521069/)
 - T02 still lacks an identifiable human disease signature. The existing GTEx work does not resolve T04 allele-specific rescue. No track ranking changed.
