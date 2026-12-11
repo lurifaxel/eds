@@ -7,7 +7,7 @@ Estimate whether COL5A1 and COL5A2 RNA within source-labeled fibroblasts changes
 ## Frozen scope and panel
 
 - Primary comparison: donor-matched day 7 versus intact skin for each of the three GEO-described donors.
-- Secondary: day 1 and day 30 remain out of the initial contrast. They may be summarized only if the primary mapping and analysis validate.
+- Secondary: after the primary barcode, count-scale, and gene-panel checks passed, day 1 and day 30 were retained as descriptive paired contrasts using the same fixed panel and normalization.
 - Primary targets: COL5A1 and COL5A2.
 - Fixed context panel: COL1A1, COL3A1, FN1, POSTN, DCN, LUM, and PDGFRA. These provide limited matrix and fibroblast-context checks, not candidate-selection targets.
 - No additional genes or gene sets will be selected after viewing target results.
@@ -23,7 +23,7 @@ Estimate whether COL5A1 and COL5A2 RNA within source-labeled fibroblasts changes
 
 ## Summaries and interpretation
 
-- Report target and fixed-panel CPM by donor and stage, each donor's day-7/intact CPM ratio, and the geometric mean of the three donor ratios. Add a pseudocount of 0.5 to gene counts before ratios; disclose it.
+- Report target and fixed-panel CPM by donor and stage, paired day-7/intact ratios, and secondary day-1/intact and day-30/intact ratios. Summarize ratios with the geometric mean and range across three donors. Add a pseudocount of 0.5 to gene counts before ratios; disclose it.
 - Report cell counts and fibroblast fractions per sample. These fractions reflect cell recovery and annotation, not unbiased tissue composition.
 - Do not calculate cell-level p-values, pooled significance, or a treatment score. No gene-expression change establishes collagen V protein, assembly, deposition, fibrillogenesis, or tissue function.
 - The key comparison is within fibroblasts, distinct from sample-composition changes. Donor count, biopsy location, wound context, dissociation, capture, and annotation remain possible limitations.

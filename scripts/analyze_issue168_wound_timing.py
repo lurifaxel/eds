@@ -20,19 +20,31 @@ PANEL = (
 )
 SAMPLES = (
     ("GSM7717079", "Donor5", "PWH26D0", "Skin"),
+    ("GSM7717080", "Donor5", "PWH26D1", "Wound1"),
     ("GSM7717081", "Donor5", "PWH26D7", "Wound7"),
+    ("GSM7717082", "Donor5", "PWH26D30", "Wound30"),
     ("GSM7717083", "Donor4", "PWH27D0", "Skin"),
+    ("GSM7717084", "Donor4", "PWH27D1", "Wound1"),
     ("GSM7717085", "Donor4", "PWH27D7", "Wound7"),
+    ("GSM7717086", "Donor4", "PWH27D30", "Wound30"),
     ("GSM7717087", "Donor3", "PWH28D0", "Skin"),
+    ("GSM7717088", "Donor3", "PWH28D1", "Wound1"),
     ("GSM7717089", "Donor3", "PWH28D7", "Wound7"),
+    ("GSM7717090", "Donor3", "PWH28D30", "Wound30"),
 )
 EXPECTED_SIZES = {
     "GSM7717079_PWH26D0.zip": 51_157_062,
+    "GSM7717080_PWH26D1.zip": 64_868_661,
     "GSM7717081_PWH26D7.zip": 66_276_766,
+    "GSM7717082_PWH26D30.zip": 41_861_347,
     "GSM7717083_PWH27D0.zip": 42_377_414,
+    "GSM7717084_PWH27D1.zip": 83_361_013,
     "GSM7717085_PWH27D7.zip": 92_028_725,
+    "GSM7717086_PWH27D30.zip": 75_711_938,
     "GSM7717087_PWH28D0.zip": 49_292_125,
+    "GSM7717088_PWH28D1.zip": 68_331_389,
     "GSM7717089_PWH28D7.zip": 75_283_055,
+    "GSM7717090_PWH28D30.zip": 65_341_983,
 }
 
 
@@ -188,6 +200,10 @@ def summarize_sample(
 
 
 def aggregate(per_gene: Iterable[dict[str, object]]) -> list[dict[str, object]]:
+    return aggregate_condition(per_gene, "Wound7")
+
+
+def aggregate_condition(per_gene: Iterable[dict[str, object]], condition: str) -> list[dict[str, object]]:
     rows = list(per_gene)
     by_key = {(str(row["donor"]), str(row["condition"]), str(row["gene"])): row for row in rows}
     outputs = []
@@ -195,11 +211,12 @@ def aggregate(per_gene: Iterable[dict[str, object]]) -> list[dict[str, object]]:
         ratios = []
         for donor in ("Donor3", "Donor4", "Donor5"):
             base = float(by_key[(donor, "Skin", gene)]["count_pseudocount_cpm"])
-            wound = float(by_key[(donor, "Wound7", gene)]["count_pseudocount_cpm"])
+            wound = float(by_key[(donor, condition, gene)]["count_pseudocount_cpm"])
             ratios.append((donor, wound / base))
         values = [ratio for _, ratio in ratios]
         outputs.append({
             "gene": gene,
+            "contrast": f"{condition}_versus_Skin",
             "paired_donor_count": len(values),
             "geometric_mean_day7_to_skin_ratio": math.exp(sum(math.log(x) for x in values) / len(values)),
             "minimum_donor_ratio": min(values),
@@ -221,6 +238,7 @@ def run(metadata_path: Path, count_dir: Path, output_dir: Path) -> dict[str, obj
         sample_summaries.append(sample)
         gene_rows.extend(genes)
     aggregate_rows = aggregate(gene_rows)
+    secondary_rows = aggregate_condition(gene_rows, "Wound1") + aggregate_condition(gene_rows, "Wound30")
     output_dir.mkdir(parents=True, exist_ok=True)
     with (output_dir / "sample_gene_summaries.tsv").open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=gene_rows[0].keys(), delimiter="\t")
@@ -234,7 +252,11 @@ def run(metadata_path: Path, count_dir: Path, output_dir: Path) -> dict[str, obj
         writer = csv.DictWriter(handle, fieldnames=aggregate_rows[0].keys(), delimiter="\t")
         writer.writeheader()
         writer.writerows(aggregate_rows)
-    return {"samples": sample_summaries, "aggregate": aggregate_rows}
+    with (output_dir / "secondary_summary.tsv").open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=secondary_rows[0].keys(), delimiter="\t")
+        writer.writeheader()
+        writer.writerows(secondary_rows)
+    return {"samples": sample_summaries, "primary_aggregate": aggregate_rows, "secondary_aggregates": secondary_rows}
 
 
 def main() -> None:
