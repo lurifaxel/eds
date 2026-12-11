@@ -8,6 +8,15 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Circulating collagen V turnover after the GSE266914 access check
+
+- Could a circulating marker inform collagen V restoration while the donor-cell assays in [#36](https://github.com/lurifaxel/eds/issues/36) await access?
+- A study compared 31 people with suspected inherited bleeding disorders and collagen-gene variants of uncertain significance against 20 controls. Two met clinical cEDS criteria. [Primary study](https://doi.org/10.1111/hae.14195)
+- Serum C5M, a collagen V degradation fragment, was lower across the mixed patient group. The study did not establish a COL5A1-haploinsufficiency effect or connect C5M with functional dermal collagen.
+- Revisit when a genotype-characterized cEDS study links repeated serum measurements to deposited collagen V and tissue function. The [functional assay requirements](functional-collagen-assays.md) still apply.
+- Repurposing needs a disease contrast or independent validation. Splice correction needs an authorized model, and the secretome studies lack a cEDS functional endpoint.
+- All ten open issues remain blocked. [#140](https://github.com/lurifaxel/eds/issues/140) still requires an authoritative count-column mapping and reconciled harvest time. No new issue was justified.
+
 ## 2026-12-11 GSE266914 count-column crosswalk resumption check
 
 - Could the previously blocked #140 mouse fibroblast audit resume after #138 closed?
