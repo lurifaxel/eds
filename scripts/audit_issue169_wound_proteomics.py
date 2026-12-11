@@ -67,6 +67,14 @@ def parse_channel_header(header: str) -> tuple[str, str, str] | None:
     return parts[0], donor_match.group(0), day_match.group(1)
 
 
+def workbook_sha1_matches(content: bytes, expected_sha1: str | None) -> bool:
+    return bool(
+        expected_sha1
+        and re.fullmatch(r"[0-9a-fA-F]{40}", expected_sha1)
+        and hashlib.sha1(content).hexdigest() == expected_sha1.lower()
+    )
+
+
 def audit(workbook_path: Path, sdrf_path: Path, checksum_path: Path) -> dict:
     headers, accessions, protein_rows = workbook_metadata(workbook_path)
     channels = [parse_channel_header(header) for header in headers[1:]]
@@ -87,13 +95,14 @@ def audit(workbook_path: Path, sdrf_path: Path, checksum_path: Path) -> dict:
 
     with sdrf_path.open(encoding="utf-8", newline="") as handle:
         sdrf_rows = list(csv.DictReader(handle, delimiter="\t"))
-    md5 = hashlib.md5(workbook_path.read_bytes()).hexdigest()
+    workbook_bytes = workbook_path.read_bytes()
+    sha1 = hashlib.sha1(workbook_bytes).hexdigest()
     checksum_text = checksum_path.read_text(encoding="utf-8", errors="replace")
-    expected_md5 = None
+    expected_sha1 = None
     workbook_name = workbook_path.name
     for line in checksum_text.splitlines():
         if workbook_name in line:
-            expected_md5 = line.split()[-1].lower()
+            expected_sha1 = line.split()[-1].lower()
     unique_samples = {row.get("source name", "") for row in sdrf_rows}
     unique_files = {row.get("comment[data file]", "") for row in sdrf_rows}
     annotation_tools = {
@@ -104,9 +113,11 @@ def audit(workbook_path: Path, sdrf_path: Path, checksum_path: Path) -> dict:
         "audit_date": date.today().isoformat(),
         "workbook_bytes": workbook_path.stat().st_size,
         "workbook_sha256": hashlib.sha256(workbook_path.read_bytes()).hexdigest(),
-        "workbook_md5": md5,
-        "checksum_file_md5_for_workbook": expected_md5,
-        "workbook_md5_matches_checksum": md5 == expected_md5,
+        "workbook_sha1": sha1,
+        "checksum_file_sha1_for_workbook": expected_sha1,
+        "workbook_sha1_matches_checksum": workbook_sha1_matches(
+            workbook_bytes, expected_sha1
+        ),
         "workbook_sheet_count": 1,
         "workbook_measurement_rows": protein_rows,
         "workbook_channel_count": len(parsed),

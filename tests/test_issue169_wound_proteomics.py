@@ -19,6 +19,13 @@ class WoundProteomicsAuditTest(unittest.TestCase):
     def test_rejects_heading_without_a_stage(self):
         self.assertIsNone(audit.parse_channel_header("F8, 126, P4 sample"))
 
+    def test_verifies_the_published_40_character_sha1_digest(self):
+        content = b"processed workbook fixture"
+        expected = audit.hashlib.sha1(content).hexdigest()
+        self.assertTrue(audit.workbook_sha1_matches(content, expected))
+        self.assertFalse(audit.workbook_sha1_matches(content, expected[:32]))
+        self.assertFalse(audit.workbook_sha1_matches(content, None))
+
 
 if __name__ == "__main__":
     unittest.main()

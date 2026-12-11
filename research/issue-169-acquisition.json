@@ -10,9 +10,9 @@
       "name": "Combined_raw_data_matrix.xlsx.xlsx",
       "bytes": 1185001,
       "sha256": "70861ca0b076515da67f6ebc59d2350e3d576bde19547c5acdd8645dd01ce330",
-      "archived_checksum_md5": "d82b3ae3668409704072762bdbf73d03c79bf95f",
-      "downloaded_md5": "e4b8101af3c309aedfdd409a478075f1",
-      "checksum_matches": false
+      "archived_checksum_sha1": "d82b3ae3668409704072762bdbf73d03c79bf95f",
+      "downloaded_sha1": "d82b3ae3668409704072762bdbf73d03c79bf95f",
+      "checksum_matches": true
     },
     {
       "name": "PXD052154_community_annotated.sdrf.tsv",

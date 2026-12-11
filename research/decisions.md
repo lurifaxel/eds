@@ -921,3 +921,13 @@
 - **Priority effect:** No candidate, track score, or experiment gate changed. Day 7 represents proliferation and day 30 remodeling; future functional measurements must establish the useful stage.
 - **Review:** Independent AI critical review re-read all twelve matrices and recalculated all 27 fixed-panel ratios and directions. It found no material error. Qualified wound-healing and laboratory review remains appropriate before experimental stage selection.
 - **Next review:** Reassess after genotype-defined cEDS wound data or qualified matrix-function assays become available. Keep #36 and #38 blocked under their recorded prerequisites.
+
+## D094: treat PXD052154 as a protein-timing feasibility result, 2026-12-11
+
+- **Decision:** Do not calculate or retain a day-7-versus-baseline collagen V protein estimate from PXD052154 yet. The dataset provides accession-level rows, but the stage map does not match the publication.
+- **Evidence:** The article reports D0/D1/D7 in 14 donors. The workbook and community SDRF use Day1/Day2/Day7 labels; the SDRF identifies an agentic annotator. The workbook SHA-1 matches the archived digest. Both COL5A1 and COL5A2 accessions occur in the matrix [E237].
+- **Alternatives:** Treat Day1 as D0 or Day2 as D1 based on label order. Reject this because no source-authored channel key verifies either mapping. Use the paper's Supplementary Table S3a/b if it becomes publicly accessible, while retaining the distinction between published and recalculated estimates.
+- **Limitations:** The workbook's scale and peptide-to-protein-group evidence remain unavailable. Accession-level rows do not prove chain-unique peptide support. Bulk skin from aged healthy donors is not fibroblast-specific or cEDS evidence.
+- **Review:** Independent AI review identified and corrected a checksum-algorithm misinterpretation. It independently verified the SHA-1 match, sample counts, accession mappings, stage mismatch, and no-ratio decision; no material error remains.
+- **Priority effect:** No track score, candidate ranking, or experimental gate changed. The assessment completes #169 as a feasibility audit. Keep #36 and #38 blocked.
+- **Resume when:** Supplementary Table S3a/b or a source-authored channel/stage key and processing record becomes available. No outreach or experiment is authorized by this decision.
