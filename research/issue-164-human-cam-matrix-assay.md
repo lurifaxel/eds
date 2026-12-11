@@ -62,9 +62,9 @@ The article is © Royal Society of Chemistry 2022. No open reuse license was ide
 
 The study supports the feasibility of combining deposited-matrix proteomics with mechanical outcomes across multiple human fibroblast donors. It also demonstrates substantial donor-to-donor variation in both chain signals and sheet properties.
 
-The two type V chains track total hydroxyproline, and many matrix proteins show broad co-variation. This pattern is consistent with general matrix-output differences; it does not demonstrate selective type V regulation.
+Reported donor-level signals for COL5A1 and COL5A2 were positively correlated with hydroxyproline, and many matrix proteins show broad co-variation. This pattern is consistent with general matrix-output differences; it does not demonstrate selective type V regulation.
 
-The assay measured peptide-detectable chains after matrix extraction. It did not establish intact chains, native trimer assembly, fibril incorporation, collagen-V-specific function, analytical repeatability, or response to intervention. The ESRD cohort is not a cEDS model, and cEDS transfer remains untested.
+The assay measured peptide-detectable chains after matrix extraction. It had no intervention or experimental control arm. It did not establish intact chains, native trimer assembly, fibril incorporation, collagen-V-specific function, or analytical repeatability. The ESRD cohort is not a cEDS model, and cEDS transfer remains untested.
 
 The result most likely to change the decision would be donor-resolved, machine-readable data linking type V measurements to matched mechanics, with assay replicates and a prespecified collagen comparator panel. This could test whether either chain adds a distinct association beyond bulk collagen and donor-wide matrix output.
 
@@ -74,8 +74,10 @@ This desk assessment used the published article tables, methods, figures’ capt
 
 The four CV checks are reproducible from the aggregate mean and SD values printed in Table 1 using `100 × SD / mean`. Correlations cannot be independently recomputed without donor-level data. No scripts or external data files were needed.
 
+The repository registry test suite ran but had three unrelated failures: a case-sensitive expectation, older rows with incorrect column counts, and duplicate legacy source URLs. The new S418 and E232 entries parsed with the expected columns and cross-reference.
+
 ## Review and disposition
 
 The checklist now includes this study as a co-measurement precedent, with explicit donor, assay, and transfer limitations. This updates assay discussion only; it does not clear access, model, resource, or expert-review gates.
 
-Independent AI critical review is required before integration. Qualified laboratory review remains necessary before any assay is selected for #36. No experiment, outreach, purchase, or therapeutic recommendation occurred.
+Independent AI critical review found no material scientific error. The review recommended association-focused wording and an explicit statement that no intervention arm existed; both are included. Qualified laboratory review remains necessary before any assay is selected for #36. No experiment, outreach, purchase, or therapeutic recommendation occurred.
