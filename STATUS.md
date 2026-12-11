@@ -2,6 +2,12 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Assay appraisal queued, 2026-12-11
+
+[P2 #164](https://github.com/lurifaxel/eds/issues/164) is the sole runnable task. Published human fibroblast sheets provide type V chain measurements and separate mechanical data.
+Assess whether the method merits a comparator entry for #36. The published cohort has end-stage renal disease, and applicability to cEDS remains untested.
+Ten other open issues remain blocked. See the [lead check](research/lead-exploration.md#2026-12-11-human-fibroblast-matrix-protein-and-mechanics).
+
 ## Queue after the skin perfusion check, 2026-12-11
 
 All ten open issues are blocked. No pull request was open.
