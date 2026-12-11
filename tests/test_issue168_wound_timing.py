@@ -5,9 +5,18 @@ import zipfile
 from pathlib import Path
 
 from scripts import analyze_issue168_wound_timing as analysis
+from scripts import fetch_issue168_wound_data as acquisition
 
 
 class WoundTimingTest(unittest.TestCase):
+    def test_acquisition_filelist_excludes_full_archive_and_reads_sample_sizes(self):
+        text = (
+            "#Archive/File\tName\tTime\tSize\tType\n"
+            "Archive\tGSE241132_RAW.tar\t2024-09-05\t775905280\tTAR\n"
+            "File\tGSM7717079_PWH26D0.zip\t2023-08-17\t51157062\tZIP\n"
+        )
+        self.assertEqual(acquisition.parse_filelist(text), {"GSM7717079_PWH26D0.zip": 51157062})
+
     def test_reads_source_labels_and_aggregates_fibroblast_counts(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
