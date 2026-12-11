@@ -2,6 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Issue #171 completed, 2026-12-11
+
+The healthy-volunteer studies show selected volar-fibroblast-associated skin features and a collagen/PMMA-associated host-remodeling signal. They do not establish injury protection, cEDS benefit, or treatment efficacy. The 2026 abstract reports clinical conditions with and without scaffold; its full allocation, pairing, arm sizes, and endpoint-specific comparisons remain inaccessible. GEO’s three scaffold-treated single-cell libraries were integrated with historical cell-only samples. Independent review caught and corrected a broader overstatement about the study’s scaffold controls. No candidate, priority, or blocker changed. See [the report](research/issue-171-volar-fibroblast-scaffold-comparison.md), E239, and D096. Close #171 after integration.
+
+## Queue after issue #171, 2026-12-11
+
+Nine open issues remain; all are blocked. No pull request is open. The research-lead follow-up is unavailable due to the account usage limit. Continue only if a documented access, model, or resource prerequisite changes, or a new decision-relevant public source appears. Keep #36 and #38 blocked.
+
 ## Issue #170: GTEx transcript-end feasibility audit complete
 
 GTEx v9 files and API metadata verify six skin-derived cultured-fibroblast sample IDs, but not their preparation or perturbation conditions. Zero columns qualify as primary controls. Exploratory count summaries are excluded from primary evidence. Neither FLAIR nor GENCODE counts establish complete, sample-matched 3′ ends. Retain both transcript-reference categories. The first missing prerequisite is an authoritative sample-to-condition and replicate crosswalk. The report documents the protocol deviation. Independent review identified and resolved misleading eligibility labels and an unchecked column-order assumption. Six focused tests pass. See [the report](research/issue-170-gtex-transcript-ends.md). The feasibility assessment does not change #36, #38, or #70. Issue #171 is next in the queue.
