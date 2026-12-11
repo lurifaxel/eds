@@ -12,7 +12,7 @@ Use this format:
 
 - Can an existing human matrix assay inform protein and mechanical readouts for [#36](https://github.com/lurifaxel/eds/issues/36)? This compares analytical options while donor and laboratory access remain blocked.
 - [Kawecki et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC9275472/) detected both type V chains in cultured fibroblast matrices from 21 renal-disease donors and measured sheet perforation strength separately.
-- Opened [P2 #164](https://github.com/lurifaxel/eds/issues/164) to assess detectability, donor variation and measurement limitations. This adds mechanical context to the peptide evidence in #97 and the tensile assay in #160.
+- Completed [P2 #164](https://github.com/lurifaxel/eds/issues/164): both type V chains were detected, but they tracked hydroxyproline and were not reported to track sheet strength. The source has no cEDS model, no machine-readable donor values, and an internal strength-hydroxyproline correlation discrepancy. Added a cautious co-measurement precedent to the checklist; independent critical review is pending. See the [assessment](issue-164-human-cam-matrix-assay.md).
 - T03 canine COL5A1 case reports show variable skin findings but cannot separate treatment effects from natural recovery. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11423452/)
 - T05 porcine dermal matrix ink datasets describe proteomic composition after processing without functional evaluation. That makes them a lower priority for this decision. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13521069/)
 - T02 still lacks an identifiable human disease signature. The existing GTEx work does not resolve T04 allele-specific rescue. No track ranking changed.
