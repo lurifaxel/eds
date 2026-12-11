@@ -6,7 +6,7 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 
 [P2 #167](https://github.com/lurifaxel/eds/issues/167) asks whether local cell-adjacent mechanics add value beyond bulk measures. The provisional assessment finds that they may help when the hypothesis is local mechanosensing, but indentation alone does not measure tissue-scale function or necessarily reflect the matrix deformation experienced by dermal fibroblasts. The mouse meniscus paper compares PCM with adjacent ECM, not macroscopic tissue tension; the human dermal-gel study is non-cEDS. See the [assessment](research/issue-167-local-bulk-mechanics-assessment.md), [E235](registries/evidence.csv), and D092. The lab-review checklist now includes this conditional comparator.
 
-No experiment gate or treatment ranking changed. Independent critical review is pending. Ten other open issues remain blocked, and no open PR exists. See the [lead check](research/lead-exploration.md#2026-12-11-local-and-bulk-mechanics-after-the-muscle-appraisal).
+No experiment gate or treatment ranking changed. Independent AI critical review found no material error. Ten other open issues remain blocked, and no open PR exists. See the [lead check](research/lead-exploration.md#2026-12-11-local-and-bulk-mechanics-after-the-muscle-appraisal).
 
 ## Issue #166 completed, 2026-12-11
 

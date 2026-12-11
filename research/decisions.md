@@ -909,6 +909,6 @@
 - **Limitations:** Meniscus is specialized fibrocartilage; its local ECM comparison is not whole-tissue tension. The dermal study is non-cEDS. Its hydrogels lack intact dermal composition. Cell, site, fibril, animal, and culture units are nested.
 - **Alternatives:** A local indentation difference may mark matrix composition or hydration without representing cellular traction or meaningful tissue function. Cell responses may be mechanistically informative without predicting repair.
 - **Most decision-changing evidence:** Donor-resolved COL5A1-haploinsufficient dermal models jointly measuring local matrix mechanics, cell-generated strain or response, and tissue-relevant function under a controlled intervention.
-- **Review:** Independent critical review pending; no specialist has qualified a specific instrument or assay.
+- **Review:** Independent AI critical review found no material error. Qualified biomechanics or laboratory review remains pending before any instrument or assay is selected.
 - **Priority effect:** No track score, treatment ranking, or experiment gate changed. Keep #36 and #38 blocked.
 - **Next action:** Close #167 after independent review and update the lab-review checklist with this conditional comparator.
