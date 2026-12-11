@@ -2,9 +2,9 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
-## Issue #170: GTEx transcript-end feasibility audit in review
+## Issue #170: GTEx transcript-end feasibility audit complete
 
-GTEx v9 public files and API metadata verify six skin-derived cultured-fibroblast sample IDs, but not their preparation or perturbation conditions. Their exploratory count summaries are excluded from the prespecified primary evidence. Neither FLAIR nor GENCODE counts establish complete, sample-matched 3′ ends. Keep both transcript-reference categories. The first missing prerequisite is an authoritative sample-to-condition and replicate crosswalk. The report documents the protocol deviation; the independent reviewer identified a missing count-column order check, now fixed. Focused offline tests pass; a second critical review is pending. See [the report](research/issue-170-gtex-transcript-ends.md). Issue #170 remains open until the feasibility result is reviewed and recorded. Issue #171 remains queued and must not overlap this review.
+GTEx v9 files and API metadata verify six skin-derived cultured-fibroblast sample IDs, but not their preparation or perturbation conditions. Zero columns qualify as primary controls. Exploratory count summaries are excluded from primary evidence. Neither FLAIR nor GENCODE counts establish complete, sample-matched 3′ ends. Retain both transcript-reference categories. The first missing prerequisite is an authoritative sample-to-condition and replicate crosswalk. The report documents the protocol deviation. Independent review identified and resolved misleading eligibility labels and an unchecked column-order assumption. Six focused tests pass. See [the report](research/issue-170-gtex-transcript-ends.md). The feasibility assessment does not change #36, #38, or #70. Issue #171 is next in the queue.
 
 ## Human skin remodeling evidence queued, 2026-12-11
 
