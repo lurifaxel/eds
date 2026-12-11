@@ -2,11 +2,15 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
-## Issue #166 assessment, 2026-12-11
+## Issue #166 completed, 2026-12-11
 
 The provisional assessment retains the conditional mouse satellite-cell result as a tissue-specific precedent, but parks CALCR-directed treatment as a cEDS hypothesis. Targeted raw counts from GSE143704 directly detect CALCR, COL5A1, and COL5A2 in some source-labeled human muscle stem-cell/progenitor cells. Donor imbalance, dropout, lack of cEDS samples, and no functional challenge restrict this to descriptive transcript evidence. Nygaard et al. report resting biopsy outcomes, not regeneration; Dutch cEDS cases are not genotyped in the accessible report. No candidate advances. See [the assessment](research/issue-166-muscle-regeneration-assessment.md), [E234](registries/evidence.csv), and D091.
 
-The analysis script and two focused tests are pushed on branch `research/issue-166-muscle-regeneration` at `7ec992c`. Local GEO files and donor-level outputs remain ignored. Independent AI critical review found no material error. The reviewer checked the normalization pathway but did not independently recalculate local output values; qualified muscle-specialist review remains pending. The targeted tests pass. The general registry suite still fails on three existing issues, including malformed historical row 156 and duplicate source URLs. The new registry references and row widths were checked directly.
+The analysis script and two focused tests are integrated into main at `e3c977e`. Local GEO files and donor-level outputs remain ignored. Independent AI critical review found no material error. The reviewer checked the normalization pathway but did not independently recalculate local output values; qualified muscle-specialist review remains pending. The targeted tests pass. The general registry suite still fails on three existing issues, including malformed historical row 156 and duplicate source URLs. The new registry references and row widths were checked directly. Issue [#166](https://github.com/lurifaxel/eds/issues/166) is closed. No candidate advances.
+
+## Queue after issue #166, 2026-12-11
+
+Nine open issues remain, and all carry the `Blocked` label. No pull request is open. The next step is a creative cross-track research-lead reassessment; resume existing work only when its documented access, model, or resource prerequisite changes. No change was made to #36 or #38.
 
 ## Muscle regeneration transferability appraisal queued, 2026-12-11
 
