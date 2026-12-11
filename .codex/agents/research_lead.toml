@@ -1,8 +1,8 @@
 name = "research_lead"
 description = "Independent strategic research leadership between investigations."
+model = "gpt-6.2-astra"
+model_reasoning_effort = "high"
 
-# Configure the verified GPT-6.2 Astra model identifier before enabling
-# this agent in production. Do not silently substitute another model.
 developer_instructions = """
 Follow AGENTS.md and .agents/skills/research-lead/SKILL.md.
 Act independently of the researcher. Execute a bounded leadership pass,
