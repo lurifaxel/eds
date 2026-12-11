@@ -2,6 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Issue #164 assessment drafted, 2026-12-11
+
+The article detected COL5A1 and COL5A2 chains in matrices from 21 renal-disease donors. Both signals correlated with bulk hydroxyproline; neither was reported to correlate with sheet strength.
+Published aggregate values reproduce the reported chain CVs. Donor-level values were unavailable, preventing correlation refits. The article gives conflicting strength-hydroxyproline coefficients and does not report multiplicity adjustment.
+The assessment adds a limited co-measurement precedent to the #36 checklist. Independent AI review found no material error; both wording corrections are incorporated. Keep #36 and #38 blocked.
+Registry checks passed for the new entries. The repository test suite had three failures tied to older case, row-width, and duplicate-URL records.
+See [the report](research/issue-164-human-cam-matrix-assay.md). No treatment or priority changed.
+
 ## Assay appraisal queued, 2026-12-11
 
 [P2 #164](https://github.com/lurifaxel/eds/issues/164) is the sole runnable task. Published human fibroblast sheets provide type V chain measurements and separate mechanical data.

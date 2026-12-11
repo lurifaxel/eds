@@ -872,3 +872,12 @@
 - **Alternatives.** Restoration and splice correction still require qualified models. Repurposing lacks a defensible disease contrast, and the secretome studies lack a cEDS functional endpoint.
 - **Provisional scores.** Impact 2, plausibility 2, computational feasibility 3, information value 2, experimental testability 2, resource feasibility 3. Total 14/18 for the appraisal.
 - **Review.** Research lead, 2026-12-11. Reassess after #162 verifies genotype reporting, measurement reliability, clinical endpoints and replication.
+
+## D089: Use the human CAM study as a limited assay precedent, 2026-12-11
+
+- **Decision:** Add the Kawecki et al. fibroblast-sheet study to the #36 laboratory checklist as a co-measurement precedent. Do not treat it as a cEDS assay or evidence for collagen-V-specific strength.
+- **Evidence:** The paper measured peptide-detected COL5A1 and COL5A2 chains and separate mechanical sheet outcomes across 21 donors. Both chain signals correlated with hydroxyproline; only COL1A1 was reported to correlate with strength [E232].
+- **Limitations:** The donors had end-stage renal disease, and no cEDS model was studied. Proteomics and mechanics were not documented as same-specimen measures. The paper reports conflicting strength-hydroxyproline coefficients, nominal p-values without stated multiplicity correction, and no accessible donor-level matrix.
+- **Alternatives:** Omit the row because renal disease and unmatched specimens limit transfer. Retaining a clearly labeled co-measurement precedent may still inform assay design alongside #97 and #160.
+- **Priority effect:** No track score, therapeutic ranking, or experimental gate changed. Keep #36 and #38 blocked.
+- **Review:** Independent AI critical review found no material scientific error. It requested association-focused wording and an explicit statement that the study had no intervention arm; both corrections are incorporated. Reassess the checklist entry if donor-resolved paired values, a cEDS validation, or a source correction becomes available.
