@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Local and bulk mechanics after the muscle appraisal
+
+- Would a future matrix compensation study miss an altered cell environment if it measured only bulk mechanics? This is a separate decision from the muscle regeneration mechanism parked in #166.
+- A [Col5a1 haploinsufficiency study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12407281/) measured pericellular and bulk matrix properties in mouse meniscus. It also measured cell responses and newly deposited matrix. Per-specimen data require a request.
+- An [independent dermal-equivalent study](https://pubmed.ncbi.nlm.nih.gov/37598792/) found indentation stiffness did not predict fibroblast behavior in its collagen hydrogels. This makes measurement choice an explicit testable assumption.
+- [P2 #167](https://github.com/lurifaxel/eds/issues/167) will appraise whether a local readout adds value to future cEDS studies. It will assess sample nesting and what transfers to dermal assays.
+- T02 lacks an identifiable disease contrast. T04 still requires authorized variant-defined material. The muscle regeneration assessment parked treatment ranking pending functional evidence. No track ranking changed.
+
 ## 2026-12-11 Muscle stem cell context for collagen V signaling
 
 - Could an existing rescue result distinguish collagen V signaling from structural replacement in a neglected regeneration track?
