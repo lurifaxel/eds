@@ -8,6 +8,15 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Skin hydration and epidermal collagen V after the tendon appraisal
+
+- Could a public skin study qualify a human barrier endpoint or calibrate dermal collagen V restoration without laboratory access?
+- A matched clinical series measured hydration and sebum. The reported increases concerned the historical hypermobility group. The [primary abstract](https://pubmed.ncbi.nlm.nih.gov/19832951/) supplies no longitudinal cEDS barrier response.
+- In a separate mouse study, epidermal COL5A1 overexpression altered collagen fiber reorganization during skin stretching. It did not test restoration in Col5a1-haploinsufficient dermis. [Primary study](https://www.nature.com/articles/srep17635)
+- The [skin endpoint assessment](issue-121-skin-measure-tracking.md) already covers the clinical series. The [dosage assessment](collagen-v-dose-function.md) already requires assembled protein and functional measurements.
+- No new issue. Revisit with repeated, genotype-characterized human barrier measurements linked to wound function, or direct dermal restoration data linking assembled protein to mechanics.
+- Across other tracks, repurposing still lacks a defensible disease contrast, splice correction needs suitable cells, and the secretome studies lack a cEDS functional endpoint.
+
 ## 2026-12-11 Adult tendon mechanics after resistance training
 
 - Could a human cEDS study refine endpoint selection for adult compensation in [#47](https://github.com/lurifaxel/eds/issues/47)?

@@ -2,6 +2,13 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Queue after the tendon appraisal, 2026-12-11
+
+All ten open issues are blocked. No pull request was open at this check.
+Skin hydration and epidermal collagen V studies supplied neither a longitudinal human cEDS barrier endpoint nor a dermal restoration threshold.
+The [source check](research/lead-exploration.md#2026-12-11-skin-hydration-and-epidermal-collagen-v-after-the-tendon-appraisal) records both leads and their resumption conditions.
+Resume when a documented issue prerequisite changes or new evidence can change a research decision.
+
 ## Issue #162 completed, 2026-12-11
 
 The completed [P2 #162](https://github.com/lurifaxel/eds/issues/162) assessment is merged to main and closed. Ten open issues remain blocked.
