@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Mechanical pain as a compensation endpoint
+
+- [P2 #163](https://github.com/lurifaxel/eds/issues/163) was the only unblocked task. It asks whether mechanically evoked pain merits tracking alongside tissue mechanics in compensation studies.
+- The [human case-control study](https://pubmed.ncbi.nlm.nih.gov/37380025/) and [Col5a1 mouse study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7967806/) provide starting evidence for the appraisal. The task will verify repeatability and responsiveness separately.
+- A distinct [Tnxb-null mouse study](https://www.nature.com/articles/s41598-020-63499-2) also reports mechanical allodynia. This is a comparator for endpoint specificity across different matrix defects.
+- A focused search found no independent human fibroblast contrast to reopen [#3](https://github.com/lurifaxel/eds/issues/3). The restoration and splice studies still require qualified assays or authorized models.
+- Advance #163 first. No additional issue or track priority change is justified. Ten other issues remain blocked.
+
 ## 2026-12-11 Circulating collagen V turnover after the GSE266914 access check
 
 - Could a circulating marker inform collagen V restoration while the donor-cell assays in [#36](https://github.com/lurifaxel/eds/issues/36) await access?
