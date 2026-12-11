@@ -75,3 +75,5 @@ Validation: `python -m unittest discover -s tests -p 'test_issue166_gse143704.py
 - [NCBI GEO data-use disclaimer](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html).
 
 This is an AI research assessment, not qualified muscle-specialist review or clinical advice. It supports retaining a mechanism as a research precedent only. No human or animal experiment was performed.
+
+**Independent critical review:** A separate AI reviewer found no material scientific, computational, or interpretive errors. The reviewer verified the primary claims and confirmed that the script's donor-level denominator and normalization match the stated method. The reviewer did not independently recalculate local output values. Qualified muscle-specialist review remains pending.

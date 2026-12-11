@@ -898,6 +898,6 @@
 - **Limitations:** The mouse deletion is not systemic heterozygous cEDS. Human cEDS biopsy data are resting measures with incomplete genotype ascertainment, and the atlas has no cEDS participants or regeneration challenge. The human aging atlas uses CALCR in its state definition.
 - **Alternatives:** Human atlas signals may reflect donor, muscle site, cell composition, dissociation, or dropout. The mouse phenotype may depend on cell-autonomous deletion or injury context.
 - **Most decision-changing evidence:** A genotype-resolved human cEDS muscle regeneration study measuring satellite-cell state and functional repair after a defined challenge.
-- **Review:** Independent critical review pending. Qualified muscle-specialist review remains appropriate before any experimental or clinical interpretation.
+- **Review:** Independent AI critical review found no material error in the sources, script, normalization, or interpretation. The reviewer did not independently recalculate local output values. Qualified muscle-specialist review remains appropriate before experimental or clinical interpretation.
 - **Priority effect:** No treatment ranking changed. Keep #36 and #38 blocked.
 - **Next action:** Close #166 after independent review; reassess the queue and preserve the human-data and laboratory prerequisites.
