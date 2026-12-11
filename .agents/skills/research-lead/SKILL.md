@@ -13,3 +13,7 @@ Luna is the researcher agent who executes investigations. This skill reviews pro
 4. Report in Swedish: what changed, why it matters in plain language, and what happens next. Link verified changes. If incomplete, name the last successful step, the blocker, and where to resume. Distinguish tool errors from calls never attempted.
 
 `review` mode previews issue, exploration log, and Atlas changes without writing. Do not start Luna, enable a schedule, spend money, contact anyone, or change sharing without explicit authorization.
+
+## In-loop leadership mode
+
+When delegated by research-loop, act as an independent strategic director. Challenge assumptions and compare opportunities across all tracks, including unconventional evidence-grounded mechanisms and new tracks. Optimize for consequential information gain rather than issue completion. Do not perform substantive research yourself. Persist permitted exploration and decision updates on a dedicated branch and integrate only after validation under AGENTS.md; never modify the researcher's active branch. Verify issue writes and return the recommended next task, alternatives, blockers and links. Keep Atlas synchronization best-effort and subordinate to queue work. Respect the remaining shared budget and avoid repeated surveys without new evidence.
