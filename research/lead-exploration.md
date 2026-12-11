@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Fibroblast collagen V across human wound healing stages
+
+- Can normal wound timing help interpret collagen V RNA in future cEDS studies? Cell-resolved counts could distinguish within-fibroblast signal from shifts in the sampled cell mix.
+- [GSE241132](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE241132) has public processed single-cell data from three healthy donors across baseline and wound days 1, 7, and 30. The [file index](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE241nnn/GSE241132/suppl/) lists twelve library archives and a separate annotation file.
+- Opened [P2 #168](https://github.com/lurifaxel/eds/issues/168) for a bounded donor-paired analysis. Check source labels, rights and count scale before examining a fixed panel. This is a timing reference for healthy wounds.
+- A [bulk wound study](https://doi.org/10.7554/eLife.80322) provides a backup comparison after checking cohort overlap. It cannot resolve within-fibroblast changes. The [murine wound atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC12871262/) adds compartments but would introduce a species comparison.
+- T02 still lacks a distinct cEDS disease contrast. T04 awaits authorized variant-defined material. T05 needs a functional regeneration contrast. No track ranking changed.
+
 ## 2026-12-11 Local and bulk mechanics after the muscle appraisal
 
 - Would a future matrix compensation study miss an altered cell environment if it measured only bulk mechanics? This is a separate decision from the muscle regeneration mechanism parked in #166.

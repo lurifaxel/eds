@@ -2,6 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Healthy wound timing analysis queued, 2026-12-11
+
+[P2 #168](https://github.com/lurifaxel/eds/issues/168) is the sole runnable task. It will assess fibroblast COL5A1 and COL5A2 RNA timing in a healthy human wound atlas.
+Ten other open issues remain blocked. No pull request was open. See the [lead check](research/lead-exploration.md#2026-12-11-fibroblast-collagen-v-across-human-wound-healing-stages).
+
 ## Issue #167 completed, 2026-12-11
 
 [P2 #167](https://github.com/lurifaxel/eds/issues/167) asks whether local cell-adjacent mechanics add value beyond bulk measures. The provisional assessment finds that they may help when the hypothesis is local mechanosensing, but indentation alone does not measure tissue-scale function or necessarily reflect the matrix deformation experienced by dermal fibroblasts. The mouse meniscus paper compares PCM with adjacent ECM, not macroscopic tissue tension; the human dermal-gel study is non-cEDS. See the [assessment](research/issue-167-local-bulk-mechanics-assessment.md), [E235](registries/evidence.csv), and D092. The lab-review checklist now includes this conditional comparator.
