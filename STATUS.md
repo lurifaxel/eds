@@ -2,10 +2,11 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
-## Healthy wound proteomics audit queued, 2026-12-11
+## Issue #169 feasibility audit complete, 2026-12-11
 
-[P2 #169](https://github.com/lurifaxel/eds/issues/169) is the sole runnable task. It will assess whether public human wound proteomics supplies an interpretable collagen V chain timing reference.
-Ten other open issues remain blocked. No pull request was open. See the [lead check](research/lead-exploration.md#2026-12-11-human-wound-protein-timing-after-the-fibroblast-rna-analysis).
+The processed PXD052154 matrix contains accession rows for both collagen V chains, but its Day1/Day2 labels cannot be reconciled with the article's D0/D1/D7 design. Its SHA-1 matches the archived digest. No ratios were calculated. See the [provisional assessment](research/issue-169-human-wound-proteomics.md), [E237](registries/evidence.csv), and [lead check](research/lead-exploration.md#2026-12-11-human-wound-protein-timing-after-the-fibroblast-rna-analysis).
+
+Four focused parser tests pass. Independent critical review found no remaining material error; it caught a checksum-algorithm misinterpretation, now corrected to SHA-1. Close #169 as a feasibility result. Ten other open issues remain blocked. No candidate advances. Keep #36 and #38 blocked.
 
 ## Issue #168 completed, 2026-12-11
 

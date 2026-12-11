@@ -1,0 +1,29 @@
+{
+  "accessed": "2026-12-11",
+  "project_accession": "PXD052154",
+  "project_title": "The temporal dynamics of proteins in aged skin wound healing and comparison to gene expression",
+  "license": "Creative Commons Public Domain (CC0), as declared by the official PRIDE project API",
+  "project_api": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD052154",
+  "ftp_directory": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/10/PXD052154/",
+  "files": [
+    {
+      "name": "Combined_raw_data_matrix.xlsx.xlsx",
+      "bytes": 1185001,
+      "sha256": "70861ca0b076515da67f6ebc59d2350e3d576bde19547c5acdd8645dd01ce330",
+      "archived_checksum_sha1": "d82b3ae3668409704072762bdbf73d03c79bf95f",
+      "downloaded_sha1": "d82b3ae3668409704072762bdbf73d03c79bf95f",
+      "checksum_matches": true
+    },
+    {
+      "name": "PXD052154_community_annotated.sdrf.tsv",
+      "bytes": 379432,
+      "sha256": "52c0f39794d9c8dd31c1086214c3c11d4e07f0eb9d2f5093c5f33655aec71616"
+    },
+    {
+      "name": "checksum.txt",
+      "bytes": 4778,
+      "sha256": "6e390fba647c63aa8714b96cf8f9ab609a3f24a4121b8aecacbc7b1f7256656b"
+    }
+  ],
+  "not_downloaded": "Raw mass-spectrometry files"
+}
