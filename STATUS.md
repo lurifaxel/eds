@@ -2,6 +2,10 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Issue #163 completed, 2026-12-11
+
+The assessment supports pressure-evoked pain sensitivity as an optional exploratory measure in cEDS studies addressing pain. Pair it with patient-reported pain, function, and separate tissue endpoints. Current human evidence is one small cross-sectional study and does not establish treatment responsiveness or disease modification. The Col5a1 mouse result is a withdrawal behavior; its cold assay had a substantial ceiling. Adjacent healthy-volunteer repeatability does not validate the cEDS protocol. NCT04310644 mentions planned QST, but its registry gives no QST modality or timepoint. Its published QST report studied hEDS only. Independent AI review found no material errors after correction. No candidate or priority changed. No follow-up issue is warranted without an available cEDS cohort. The ten other open issues remain blocked. Reassess if cEDS-specific repeatability or longitudinal QST evidence becomes available.
+
 ## Portfolio check after the GSE266914 access assessment, 2026-12-11
 
 Ten issues are open and blocked. No pull request was open.
