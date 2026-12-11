@@ -2,6 +2,12 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Portfolio check after issue #164, 2026-12-11
+
+All ten open issues are blocked. No pull request was open.
+An [adjacent matrix study](research/lead-exploration.md#2026-12-11-matrix-composition-after-the-human-sheet-appraisal) supplied cell-lysate measurements without direct mechanics or reported collagen V chain results. No new issue was justified.
+Resume after an access or assay prerequisite changes, an identifiable human disease contrast appears, or a controlled study reports relevant functional outcomes in a genotype-defined model.
+
 ## Issue #164 completed, 2026-12-11
 
 Closed [#164](https://github.com/lurifaxel/eds/issues/164) after integrating the assessment. Both type V chains were detected in matrices from 21 renal-disease donors and correlated with bulk hydroxyproline. Neither was reported to correlate with sheet strength.
