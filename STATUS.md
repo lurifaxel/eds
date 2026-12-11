@@ -4,7 +4,7 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 
 ## Issue #171 completed, 2026-12-11
 
-The healthy-volunteer studies show selected volar-fibroblast-associated skin features and a collagen/PMMA-associated host-remodeling signal. They do not establish injury protection, cEDS benefit, or treatment efficacy. The 2026 abstract reports clinical conditions with and without scaffold; its full allocation, pairing, arm sizes, and endpoint-specific comparisons remain inaccessible. GEO’s three scaffold-treated single-cell libraries were integrated with historical cell-only samples. Independent review caught and corrected a broader overstatement about the study’s scaffold controls. No candidate, priority, or blocker changed. See [the report](research/issue-171-volar-fibroblast-scaffold-comparison.md), E239, and D096. Close #171 after integration.
+The healthy-volunteer studies show selected volar-fibroblast-associated skin features and a collagen/PMMA-associated host-remodeling signal. They do not establish injury protection, cEDS benefit, or treatment efficacy. The 2026 abstract reports clinical conditions with and without scaffold; its full allocation, pairing, arm sizes, and endpoint-specific comparisons remain inaccessible. GEO’s three scaffold-treated single-cell libraries were integrated with historical cell-only samples. Independent review caught and corrected a broader overstatement about the study’s scaffold controls. No candidate, priority, or blocker changed. See [the report](research/issue-171-volar-fibroblast-scaffold-comparison.md), E239, and D096. Issue #171 closed after integration.
 
 ## Queue after issue #171, 2026-12-11
 
