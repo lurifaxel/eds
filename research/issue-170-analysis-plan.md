@@ -12,6 +12,8 @@ This analysis can assess support for transcript models in cultured healthy fibro
 
 Use only COL5A1 and COL5A2. Reuse the five COL5A1 GRCh38 positions in [the #75 transcript map](col5a1-mir29-transcript-map.md): 134842856–134842861, 134843342–134843348, 134843382–134843389, 134843716–134843723, and 134844097–134844103. Do not rescan motifs, add sites, or inspect a wider gene panel.
 
+For the fixed COL5A2 comparator, use only the two previously mapped positions, 189032951–189032957 and 189032873–189032880 on the negative strand. Include them only if their full site intervals and coding-region relationship crosswalk to the GENCODE v26 transcript model. Otherwise report the comparator as unresolved. These are sequence matches, not binding evidence.
+
 For each transcript model, orient coordinates by strand and record which fixed sites lie within its annotated exons and downstream of its coding sequence. Classify models as:
 
 1. **All-site model:** annotated 3′ structure includes all five sites.
