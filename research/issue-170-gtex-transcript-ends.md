@@ -6,7 +6,7 @@ Issue [#170](https://github.com/lurifaxel/eds/issues/170). Provisional feasibili
 
 Do public GTEx v9 long-read counts establish whether cultured human skin fibroblasts use COL5A1 transcript models carrying or omitting the five previously mapped miR-29 seed matches?
 
-The public files and API establish that the six selected sample IDs represent cultured skin fibroblasts, but do not establish their preparation or perturbation conditions. The prespecified primary analysis therefore has no verified eligible controls. The count summaries below are exploratory only and excluded from primary evidence. The FLAIR annotation also lacks explicit UTR features and does not resolve complete COL5A1 transcript ends. These data do not justify dropping either transcript reference from future assay design.
+The public files and API establish that the six selected sample IDs represent cultured skin fibroblasts, but do not establish their preparation or perturbation conditions. The prespecified primary analysis therefore has zero verified eligible controls. The count summaries below are exploratory only and excluded from primary evidence. The FLAIR annotation also lacks explicit UTR features and does not resolve complete COL5A1 transcript ends. These data do not justify dropping either transcript reference from future assay design.
 
 This is not selective enrichment, a binding-site result, or evidence of cEDS biology. No protein, matrix, or functional endpoint was measured.
 
@@ -84,4 +84,4 @@ GTEx acknowledgement: Data for this audit were obtained from the GTEx Portal on 
 
 ## Review status
 
-This report and code are provisional until independent critical review checks the sample selection, transcript mapping, counts, and limits. Review identified the unverified sample-condition issue, a missing count-column order check, and labels that could imply sample eligibility. The script now checks exact header order and describes these columns as sample-classified only. The report excludes their counts from primary evidence. Review confirmed the conservative aggregation and transcript classification; a final recheck of the revised labels is pending. Qualified human review remains appropriate before any experimental assay or clinical claim.
+Independent critical review identified the unverified sample-condition issue, a missing count-column order check, and labels that could imply sample eligibility. The script now checks exact header order and describes these columns as sample-classified only. The report excludes their counts from primary evidence. Review confirmed the conservative aggregation and transcript classification; a follow-up check confirmed that all labels were corrected. The authoritative condition and replicate crosswalk remains missing. Qualified human review remains appropriate before any experimental assay or clinical claim.
