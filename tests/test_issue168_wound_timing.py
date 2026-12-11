@@ -1,0 +1,80 @@
+import gzip
+import tempfile
+import unittest
+import zipfile
+from pathlib import Path
+
+from scripts import analyze_issue168_wound_timing as analysis
+
+
+class WoundTimingTest(unittest.TestCase):
+    def test_reads_source_labels_and_aggregates_fibroblast_counts(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            archive_path = root / "GSM7717079_PWH26D0.zip"
+            features = "".join(f"ENSG{i:06d}\t{gene}\tGene Expression\n" for i, gene in enumerate(analysis.PANEL))
+            barcodes = "B1-1\nB2-1\nB3-1\nB4-1\nB5-1\n"
+            entries = []
+            for col in (1, 2):
+                for row in range(1, len(analysis.PANEL) + 1):
+                    entries.append(f"{row} {col} {10 if row == 1 else 2}\n")
+            for row in range(1, len(analysis.PANEL) + 1):
+                entries.append(f"{row} 3 100\n")
+            matrix = (
+                "%%MatrixMarket matrix coordinate integer general\n"
+                "%metadata_json: {}\n"
+                f"{len(analysis.PANEL)} 5 {len(entries)}\n"
+                + "".join(entries)
+            )
+            with zipfile.ZipFile(archive_path, "w") as archive:
+                for name, content in (
+                    ("PWH26D0/PWH26D0_features.tsv.gz", features),
+                    ("PWH26D0/PWH26D0_barcodes.tsv.gz", barcodes),
+                    ("PWH26D0/PWH26D0_matrix.mtx.gz", matrix),
+                ):
+                    archive.writestr(name, gzip.compress(content.encode()))
+            analysis.EXPECTED_SIZES[archive_path.name] = archive_path.stat().st_size
+
+            metadata_path = root / "metadata.tsv.gz"
+            with gzip.open(metadata_path, "wt") as output:
+                output.write("barcode\torig.ident\tCondition\tDoublet\tnewMainCellTypes\n")
+                output.write("PWH26D0_B1-1\tPWH26D0\tSkin\tSinglet\tFibroblast\n")
+                output.write("PWH26D0_B2-1\tPWH26D0\tSkin\tSinglet\tFibroblast\n")
+                output.write("PWH26D0_B3-1\tPWH26D0\tSkin\tSinglet\tKeratinocyte\n")
+                output.write("PWH26D0_B4-1\tPWH26D0\tSkin\tDoublet\tFibroblast\n")
+
+            sample, genes = analysis.summarize_sample(
+                archive_path,
+                "GSM7717079",
+                "Donor5",
+                "PWH26D0",
+                "Skin",
+                analysis.read_metadata(metadata_path),
+            )
+
+            self.assertEqual(sample["total_matrix_cells"], 5)
+            self.assertEqual(sample["all_singlet_cells"], 3)
+            self.assertEqual(sample["fibroblast_singlet_cells"], 2)
+            self.assertEqual(sample["unannotated_filtered_barcodes_excluded"], 1)
+            self.assertEqual(sample["fibroblast_umi_denominator"], 52)
+            self.assertEqual(genes[0]["count"], 20)
+            self.assertAlmostEqual(genes[0]["cpm"], 20 / 52 * 1_000_000)
+
+    def test_aggregate_reports_donor_direction_without_cell_level_inference(self):
+        rows = []
+        for donor, condition, ratio in (
+            ("Donor3", "Skin", 1), ("Donor3", "Wound7", 2),
+            ("Donor4", "Skin", 1), ("Donor4", "Wound7", 4),
+            ("Donor5", "Skin", 1), ("Donor5", "Wound7", 8),
+        ):
+            for gene in analysis.PANEL:
+                cpm = ratio if condition == "Wound7" else 1
+                rows.append({"donor": donor, "condition": condition, "gene": gene, "cpm": cpm, "count_pseudocount_cpm": cpm})
+        result = analysis.aggregate(rows)[0]
+        self.assertEqual(result["paired_donor_count"], 3)
+        self.assertAlmostEqual(result["geometric_mean_day7_to_skin_ratio"], 4)
+        self.assertEqual(result["donors_increased"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
