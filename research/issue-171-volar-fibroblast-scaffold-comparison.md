@@ -4,11 +4,11 @@ Issue [#171](https://github.com/lurifaxel/eds/issues/171). Provisional evidence 
 
 ## Question and conclusion
 
-Can human skin studies distinguish cell-origin effects from the tissue response to a collagen/PMMA scaffold, and do either demonstrate resistance to skin injury?
+Do human skin studies separate cell-origin effects from scaffold responses? Do either show resistance to injury?
 
 The studies support two distinct signals in healthy human nonvolar skin. Sole-derived fibroblast injections are associated with selected volar-like features, including epidermal thickening and collagen-fiber measures. In the later study, collagen/PMMA was associated with recruitment of fibroblasts, endothelial cells, and immune cells across injection groups. This pattern is consistent with a host scaffold response, including foreign-body features.
 
-The 2026 abstract explicitly reports treatment groups with and without collagen/PMMA, so the clinical study appears to include both scaffold conditions. However, the accessible abstract does not establish randomization, subject/site pairing, arm denominators, or which endpoints use contemporaneous controls. GEO says the three deposited scaffold-treated libraries were integrated with previously published cell-only samples; it does not show whether other endpoints use the study’s reported no-scaffold arms. The available records do not let us determine whether the study’s clinical results support a causal scaffold estimate or cell-by-scaffold interaction.
+The 2026 abstract explicitly reports treatment groups with and without collagen/PMMA, so the clinical study appears to include both scaffold conditions. However, the accessible abstract does not establish randomization, subject/site pairing, arm denominators, or which endpoints use contemporaneous controls. GEO says three scaffold-treated libraries were integrated with earlier cell-only samples. It does not show whether other endpoints use the study’s reported no-scaffold arms. The available records do not let us determine whether the study’s clinical results support a causal scaffold estimate or cell-by-scaffold interaction.
 
 Neither study tested cEDS, COL5A1 haploinsufficiency, resistance to a controlled injurious load, wound incidence, or tissue failure. Increased firmness, epidermal thickness, collagen-fiber length, and cell density are structural or mechanical proxies. They do not prove protection from skin breakdown or generalized connective-tissue benefit.
 
@@ -24,7 +24,7 @@ The authors' stated aim was pressure adaptation and future protection from press
 
 ### Collagen/PMMA study and its comparison structure
 
-Lee et al. 2026 studied healthy volunteers receiving vehicle, scalp-derived fibroblast, or sole-derived fibroblast injections at nonvolar skin sites, with and without collagen/PMMA according to the abstract. The investigators reported durometer, OCT, histology, single-cell, and spatial-transcriptomic outcomes. The abstract states that the scaffold promoted fibroblast, immune, and endothelial accumulation across treatment groups, while distinguishing these features from volar-fibroblast-associated changes in skin identity [S449].
+Lee et al. 2026 studied healthy volunteers receiving vehicle, scalp-derived fibroblast, or sole-derived fibroblast injections at nonvolar skin sites, with and without collagen/PMMA according to the abstract. The investigators reported durometer, OCT, histology, single-cell, and spatial-transcriptomic outcomes. The abstract reports scaffold-associated fibroblast, immune, and endothelial accumulation across treatment groups. It distinguishes these findings from volar-fibroblast-associated skin identity changes [S449].
 
 The institutional study release describes ten healthy adults followed for five months. It says the same participants received control, scalp, and sole fibroblast sites, after collagen/PMMA was applied at predetermined sites. It also says the study was not designed to track transplanted fibroblasts separately from native cells [S453]. These details support within-person cell-source contrasts in the new cohort, but do not resolve how scaffold conditions were allocated or paired, nor endpoint-level denominators.
 
@@ -34,12 +34,12 @@ GSE350894 has three GEO sample records: one vehicle, one scalp-fibroblast, and o
 
 The 2024 paper's public GEO series GSE231998 contains multiple modalities, time points, and treatment records. Its series metadata does not provide a participant crosswalk to the 2026 samples [S451]. The GEO metadata do not establish whether the historical cell-only samples are matched by participant, site, time point, dose, or protocol. We did not reanalyze cohort-level data.
 
-The abstract reports both with-scaffold and without-scaffold conditions, but the accessible records do not show whether each endpoint uses a concurrent, paired contrast or the historical cell-only samples noted by GEO. The three deposited single-cell libraries are scaffold-treated and therefore cannot themselves estimate the scaffold effect. Recruitment across scaffold-treated vehicle and cell arms is consistent with a scaffold-associated response; it does not isolate PMMA from collagen, injection trauma, or other effects without the condition-specific design and analysis.
+The abstract reports conditions with and without scaffold. Available records do not show which endpoints use concurrent paired contrasts or GEO’s historical cell-only samples. The three deposited single-cell libraries are all scaffold-treated. They cannot estimate the scaffold effect. Recruitment across scaffold-treated vehicle and cell arms is consistent with a scaffold response. Without condition-specific analyses, it cannot separate PMMA, collagen, injection trauma, or cohort effects.
 
 ## Competing explanations
 
 1. **Cell identity:** Sole-derived fibroblasts carry site-specific programs and modify selected skin features. Within-person comparisons against scalp fibroblasts and vehicle provide relevant evidence, though the outcomes remain proxies and vary by endpoint and participant subset.
-2. **Scaffold or host response:** Collagen/PMMA is associated with increased stromal, endothelial, and immune-cell presence. The abstract reports with- and without-scaffold conditions, but available records do not show whether each endpoint used a concurrent paired contrast or establish allocation and arm denominators.
+2. **Scaffold or host response:** Collagen/PMMA is associated with more stromal, endothelial, and immune cells. The abstract reports both scaffold conditions. Available records do not show endpoint-specific paired contrasts, allocation, or arm denominators.
 3. **Both:** Volar-like features may follow the source of injected fibroblasts while the scaffold independently recruits host cells. This best fits the reported pattern. The available abstract and GEO record do not show whether the clinical study estimated independent effects or an interaction with paired allocation.
 
 Other explanations include injection injury, the collagen carrier, persistent PMMA, dose and schedule differences, and native-cell recruitment. The abstract describes foreign-body features and possible inflammatory or fibrotic/myofibroblast-associated programs. The institutional summary reports mononuclear/histiocyte-like cells around persistent PMMA, while stating that long-term effects remain unknown [S453]. These signals should not be equated with established progressive fibrosis.
@@ -48,7 +48,7 @@ Other explanations include injection injury, the collagen carrier, persistent PM
 
 These are healthy-volunteer studies, not cEDS or genotype-defined models. Their transferability to COL5A1 haploinsufficiency is untested. The studies do not measure collagen V chain assembly, deposited type V collagen, fibril architecture specific to collagen V, or cEDS tissue function. The collagen/PMMA product is a mixed collagen and persistent synthetic-particle scaffold; its effects cannot be attributed to collagen V restoration.
 
-For future cEDS compensation work that includes a scaffold, the design should separate: (a) scaffold plus vehicle, (b) scaffold plus cells or intervention, (c) the same cells or intervention without scaffold, and (d) a matched injection vehicle. Use contemporaneous donor-paired allocation when feasible. Track source-cell identity and persistence separately from native-cell recruitment. Pair cell counts and histology with prespecified tissue-level mechanics or resistance to a relevant controlled load. Include inflammation, foreign-body response, myofibroblast activation, fibrosis, tissue damage, and adverse events as separate outcomes.
+For cEDS compensation studies using a scaffold, separate scaffold plus vehicle from scaffold plus cells or intervention. Also test the same cells without scaffold and include matched injection vehicle. Use contemporaneous donor-paired allocation when feasible. Track graft-cell persistence separately from native-cell recruitment. Pair histology with tissue mechanics or controlled-load resistance. Measure inflammation, foreign-body response, myofibroblast activation, fibrosis, damage, and adverse events separately.
 
 A cEDS study should not treat firmness or collagen quantity alone as functional rescue. If the hypothesis is protection from injury, directly measure an appropriate injury or load-bearing endpoint. If the hypothesis is matrix compensation, measure matrix architecture and mechanics alongside cell survival and tissue integrity. These controls refine the lab-review checklist but do not satisfy its cell, assay, permission, resource, or expert-review prerequisites.
 
@@ -56,7 +56,7 @@ A cEDS study should not treat firmness or collagen quantity alone as functional 
 
 This evidence changes assay-design guidance: a scaffold can alter host-cell composition and should have a scaffold-only control. It does not advance volar fibroblasts, collagen/PMMA, or a regenerative treatment for cEDS. It does not change T03 or T05 priority scores or unblock #36 or #38.
 
-The most decision-changing missing evidence is the full source-authored design and endpoint table, including participant/site allocation, scaffold condition, endpoint denominators, and which outcomes use the concurrent no-scaffold arms versus historical GEO comparators. This would establish which estimates are paired and which support scaffold-specific causal inference. A cEDS functional injury challenge would still be needed before disease-modifying claims.
+The most decision-changing missing evidence is the source-authored design and endpoint table. It should show participant and site allocation, scaffold condition, arm denominators, and endpoint comparators. This would identify paired estimates and clarify scaffold-specific causal inference. A cEDS functional injury challenge would still be needed before disease-modifying claims.
 
 ## Data access and reuse
 
