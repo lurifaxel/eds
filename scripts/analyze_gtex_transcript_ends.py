@@ -35,8 +35,8 @@ def attributes(text: str) -> dict[str, str]:
     return dict(ATTR_RE.findall(text))
 
 
-def eligible_columns(columns: list[str]) -> dict[str, list[int]]:
-    """Return library indices grouped by donor for untreated 0008 samples."""
+def sample_classified_columns(columns: list[str]) -> dict[str, list[int]]:
+    """Group 0008 cultured-fibroblast sample-class columns by donor, without inferring condition."""
     donors: dict[str, list[int]] = defaultdict(list)
     for index, name in enumerate(columns):
         if not name.startswith("GTEX-") or "-0008-" not in name:
@@ -220,22 +220,23 @@ def analyze(gtf: Path, flair_counts: Path, gencode_gtf: Path, gencode_counts: Pa
     _, flair_models = read_gtf(gtf, "FLAIR", target_bounds=gencode_genes)
     with gzip.open(flair_counts, "rt", encoding="utf-8") as handle:
         flair_columns = next(handle).rstrip("\n").split("\t")[1:]
-    donors = eligible_columns(flair_columns)
+    donors = sample_classified_columns(flair_columns)
     wanted_flair = set(flair_models)
     flair_columns, flair_values = read_target_counts(flair_counts, None, wanted_flair)
-    if eligible_columns(flair_columns) != donors:
-        raise ValueError("eligible donor map changed while reading FLAIR counts")
+    if sample_classified_columns(flair_columns) != donors:
+        raise ValueError("sample-classified donor map changed while reading FLAIR counts")
     wanted_gencode = set(gencode_models)
     _, gencode_values = read_target_counts(gencode_counts, flair_columns, wanted_gencode)
     return {
         "scope": "COL5A1 primary; COL5A2 fixed comparator",
-        "sample_selection": {
-            "eligible_donor_lines": len(donors),
-            "eligible_library_columns": sum(len(v) for v in donors.values()),
-            "rule": "GTEX cultured-fibroblast sample code 0008; exclude all _ctrl/_exp condition-coded samples",
+        "sample_scope": {
+            "sample_classified_donor_lines": len(donors),
+            "sample_classified_library_columns": sum(len(v) for v in donors.values()),
+            "primary_eligible_controls": 0,
+            "rule": "GTEX sample code 0008 and GTEx cultured-fibroblast tissue label; exclude explicitly suffixed _ctrl/_exp columns; unsuffixed sample condition remains unverified",
         },
         "count_scale": "deposited unnormalized transcript read counts",
-        "donor_aggregation": "maximum single count across eligible libraries and class members; no library summation",
+        "donor_aggregation": "maximum single count across sample-classified libraries and class members; no library summation; no column is verified as a primary control",
         "threshold_reads": MIN_READS,
         "inference": "descriptive donor-level support; no statistical tests",
         "flair": {

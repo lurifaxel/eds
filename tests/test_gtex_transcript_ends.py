@@ -1,7 +1,7 @@
 import unittest
 
 from scripts.analyze_gtex_transcript_ends import (
-    eligible_columns,
+    sample_classified_columns,
     matching_transcript_id,
     site_class,
     summarize,
@@ -9,8 +9,8 @@ from scripts.analyze_gtex_transcript_ends import (
 )
 
 
-class EligibleColumnTests(unittest.TestCase):
-    def test_treats_library_repeats_as_one_donor_and_excludes_condition_arms(self):
+class SampleClassifiedColumnTests(unittest.TestCase):
+    def test_groups_sample_classified_repeats_without_calling_them_controls(self):
         columns = [
             "GTEX-AAAA-0008-SM-12345",
             "GTEX-BBBB-0008-SM-12346_ctrl1",
@@ -18,7 +18,7 @@ class EligibleColumnTests(unittest.TestCase):
             "GTEX-BBBB-0008-SM-12346_exp2",
             "K562_ampure",
         ]
-        self.assertEqual(eligible_columns(columns), {"GTEX-AAAA": [0, 2]})
+        self.assertEqual(sample_classified_columns(columns), {"GTEX-AAAA": [0, 2]})
 
 
 class TranscriptRowMappingTests(unittest.TestCase):
