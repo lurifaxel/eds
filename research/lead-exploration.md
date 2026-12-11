@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Skin perfusion after the pain endpoint appraisal
+
+- Could an existing measure of wound perfusion help distinguish vascular contributions from matrix repair in T03?
+- The [Col5a1 haploinsufficiency study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232/) measured reduced skin Tsp1. The increased dermal vascular density it cites concerns a separate Thbs1-null model.
+- The [conditional Col5a1 wound study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/) reports wound closure and mechanics. A targeted check found no direct perfusion outcome.
+- A focused search found no genotype-confirmed human study pairing quantitative skin perfusion with cEDS wound healing. Revisit when a controlled study measures both.
+- No new issue or priority change. The ten open issues remain blocked, including restoration assay qualification and the independent disease expression contrast.
+
 ## 2026-12-11 Mechanical pain as a compensation endpoint
 
 - [P2 #163](https://github.com/lurifaxel/eds/issues/163) was the only unblocked task. It asks whether mechanically evoked pain merits tracking alongside tissue mechanics in compensation studies.
