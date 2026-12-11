@@ -8,6 +8,15 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Parental COL5A1 mosaicism and restoration thresholds
+
+- Could natural variation in the proportion of cells carrying a COL5A1 variant inform a dermal restoration target for [#42](https://github.com/lurifaxel/eds/issues/42)?
+- Two family reports quantified paternal mosaicism in blood. Micale and colleagues also detected the variant in saliva, hair bulbs, and nails. [Micale et al.](https://pubmed.ncbi.nlm.nih.gov/34946877/) and [Chesneau et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC8110803/)
+- Neither report links a measured dermal variant fraction to assembled collagen V and skin mechanics in the same tissue. Lifelong mosaicism also differs from adult restoration.
+- The [dosage assessment](collagen-v-dose-function.md) therefore retains its existing conclusion. Revisit this lead if tissue-matched human mosaicism data connect those measurements.
+- For repurposing, [#3](https://github.com/lurifaxel/eds/issues/3) still lacks an identifiable disease contrast. For compensation and regeneration, the [secretome audit](issue-159-gse251807-secretome-fractions.md) lacks a cEDS functional endpoint.
+- Neither the mosaicism reports nor these alternatives resolve the model and assay prerequisites for restoration, splice correction, or matrix supplementation. All ten open issues carry the Blocked label.
+
 ## 2026-12-09 11:34 CET: Queue reassessment and aged-fibroblast mechanobiology
 
 - **Question:** Did new dermal fibroblast mechanobiology evidence create an unblocked cEDS task for T03 or T05?

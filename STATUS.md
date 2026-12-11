@@ -1,6 +1,14 @@
 # Status
 
-Updated 2026-12-09. Bootstrap research is exploratory and has not produced treatment recommendations.
+Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
+
+## Leadership handover, 2026-12-11
+
+All ten open issues are blocked. No pull request was open at this check.
+Published parental mosaicism reports lack paired dermal dosage and functional measurements needed to estimate a restoration threshold. See the [lead check](research/lead-exploration.md#2026-12-11-parental-col5a1-mosaicism-and-restoration-thresholds).
+The first experimental dependency remains [#36](https://github.com/lurifaxel/eds/issues/36), which requires authorized cells, laboratory resources, assay qualification, and specialist review.
+Matrix supplementation [#38](https://github.com/lurifaxel/eds/issues/38) also requires suitable materials and a reviewed protocol.
+Resume desk work when an existing access or data blocker clears, or a public source measures a decision-relevant cEDS tissue outcome.
 
 ## Queue reassessment: 11:34 CET, 2026-12-09
 
