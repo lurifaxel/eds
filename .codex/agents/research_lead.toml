@@ -1,7 +1,7 @@
 name = "research_lead"
 description = "Independent strategic research leadership between investigations."
-model = "gpt-6.2-astra"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 
 developer_instructions = """
 Follow AGENTS.md and .agents/skills/research-lead/SKILL.md.
