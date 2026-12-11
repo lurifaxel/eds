@@ -945,9 +945,9 @@
 ## D096: separate scaffold response from cell identity and functional protection, 2026-12-11
 
 - **Decision:** When a cEDS compensation hypothesis uses a scaffold or carrier, require controls that separate the scaffold from the cell or intervention, and measure a prespecified function relevant to the claimed protection. Record host-cell recruitment and adverse remodeling separately.
-- **Evidence:** Healthy-volunteer volar fibroblast studies report cell-source-associated skin features and a collagen/PMMA-associated host-cell response. The later study's cell-only comparison is historical according to GEO; participant and condition matching are unresolved [E239].
+- **Evidence:** Healthy-volunteer volar fibroblast studies report cell-source-associated skin features and a collagen/PMMA-associated host-cell response. The abstract reports conditions with and without scaffold, while GEO states its three deposited scaffold-treated libraries were integrated with historical cell-only samples; the public record does not establish participant matching or endpoint-specific comparator use [E239]. Independent review corrected an earlier overstatement by distinguishing the clinical study’s reported with/without-scaffold conditions from the historical cell-only GEO integration.
 - **Alternatives:** Treat added firmness, thickness, or collagen signal as proof of functional protection, or attribute all changes to transplanted-cell identity. Neither is supported by the available contrasts.
-- **Limitations:** No cEDS model, genotype, collagen V assembly or tissue-injury endpoint; endpoint-level denominators and historical-cohort matching remain unresolved.
+- **Limitations:** No cEDS model, genotype, collagen V assembly or tissue-injury endpoint; endpoint-level denominators and the GEO historical-cohort matching remain unresolved.
 - **Priority effect:** No treatment, track score, or laboratory prerequisite changed. Keep #36 and #38 blocked.
 - **Review:** Provisional pending independent critical review. The 2026 full article was not accessible; claims rely on its abstract, official GEO metadata, and clearly labeled institutional information.
 - **Next review:** Reassess if a source-authored cohort crosswalk establishes contemporaneous paired controls or genotype-defined cEDS functional data become available.
