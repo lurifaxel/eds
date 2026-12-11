@@ -8,6 +8,13 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Human skin remodeling through fibroblast identity (T05/T03)
+
+- **Decision:** Would a future cEDS compensation assay miss a cell-identity effect or mistake a scaffold response for functional improvement?
+- **Sources:** [Lee et al. 2024](https://pubmed.ncbi.nlm.nih.gov/39236183/) studied ectopic sole fibroblasts in healthy volunteers. [Lee et al. 2026](https://pubmed.ncbi.nlm.nih.gov/43008965/) added collagen/PMMA comparisons and reported scaffold-associated cell recruitment.
+- **Outcome:** Opened [P2 #171](https://github.com/lurifaxel/eds/issues/171) for a bounded comparison. Check whether the reports distinguish cell identity, scaffold response, and resistance to injury. No cEDS effect is established.
+- #170 is already in progress. A separate [forearm wound preprint](https://pubmed.ncbi.nlm.nih.gov/42051305/) offers perivascular context. Its abstract does not resolve fibroblast collagen V protein or function.
+
 ## 2026-12-11 Public cultured fibroblast long-read transcript reference
 
 - Can observed transcript ends narrow the COL5A1 assay references proposed in #75? The earlier tissue atlas did not resolve fibroblast usage.
