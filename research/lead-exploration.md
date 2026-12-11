@@ -8,6 +8,15 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Muscle stem cell context for collagen V signaling
+
+- Could an existing rescue result distinguish collagen V signaling from structural replacement in a neglected regeneration track?
+- A [conditional mouse study](https://pubmed.ncbi.nlm.nih.gov/29795344/) reports rescue of satellite cell state after Col5a1 deletion. A [human cEDS muscle study](https://pubmed.ncbi.nlm.nih.gov/28596275/) measured resting outcomes and cannot resolve regeneration after injury.
+- The [human ageing atlas](https://pmc.ncbi.nlm.nih.gov/articles/PMC11062927/) used CALCR to define quiescent cells. [GSE143704](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE143704) provides a separate reference for a bounded, independently labelled transcript check.
+- Opened [P2 #166](https://github.com/lurifaxel/eds/issues/166) for a transferability appraisal. This is the first runnable task and supplies no basis to rank a treatment.
+- A [meniscal matrix study](https://pmc.ncbi.nlm.nih.gov/articles/PMC12407281/) is a backup for comparing readouts around cells and in bulk tissue. Public summaries can support an appraisal. Per-specimen data require a request.
+- The ten existing blockers remain. Keep T02 disease-signature work and T04 allele-specific rescue parked until their data and model gates change.
+
 ## 2026-12-11 Corneal outcomes as a tissue-specific readout
 
 - Could an objective ocular measurement track change in cEDS? The decision is whether to retain a local exploratory endpoint and what would justify extending it across tissues.
