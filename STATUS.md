@@ -2,6 +2,12 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Issue #166 assessment, 2026-12-11
+
+The provisional assessment retains the conditional mouse satellite-cell result as a tissue-specific precedent, but parks CALCR-directed treatment as a cEDS hypothesis. Targeted raw counts from GSE143704 directly detect CALCR, COL5A1, and COL5A2 in some source-labeled human muscle stem-cell/progenitor cells. Donor imbalance, dropout, lack of cEDS samples, and no functional challenge restrict this to descriptive transcript evidence. Nygaard et al. report resting biopsy outcomes, not regeneration; Dutch cEDS cases are not genotyped in the accessible report. No candidate advances. See [the assessment](research/issue-166-muscle-regeneration-assessment.md), [E234](registries/evidence.csv), and D091.
+
+The analysis script and two focused tests are pushed on branch `research/issue-166-muscle-regeneration` at `7ec992c`. Local GEO files and donor-level outputs remain ignored. Independent critical review is pending. The targeted tests pass; the general registry suite still fails on three existing issues, including malformed historical row 156 and duplicate source URLs. Do not close #166 or integrate until review and focused registry validation are complete.
+
 ## Muscle regeneration transferability appraisal queued, 2026-12-11
 
 [P2 #166](https://github.com/lurifaxel/eds/issues/166) is the sole runnable task. It compares muscle stem cell findings from a conditional mouse model with independent human reference data and the available cEDS evidence.
