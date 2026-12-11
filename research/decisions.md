@@ -901,3 +901,14 @@
 - **Review:** Independent AI critical review found no material error in the sources, script, normalization, or interpretation. The reviewer did not independently recalculate local output values. Qualified muscle-specialist review remains appropriate before experimental or clinical interpretation.
 - **Priority effect:** No treatment ranking changed. Keep #36 and #38 blocked.
 - **Next action:** Close #166 after independent review; reassess the queue and preserve the human-data and laboratory prerequisites.
+
+## D092: Use local mechanics conditionally, not as a universal cEDS assay gate, 2026-12-11
+
+- **Decision:** Retain local or cell-response readouts for future #36/#38 work only when the hypothesis concerns cell-adjacent mechanics or mechanosensing. Do not treat AFM indentation alone as tissue strength or cell-perceived load.
+- **Evidence:** In Col5a1+/− mouse meniscus, PCM and adjacent ECM both showed altered micromechanics; finite-element scenarios suggested a substantial local PCM contribution to cell strain. A human dermal-equivalent study found indentation did not predict fibroblast behavior in the tested collagen gels [E235].
+- **Limitations:** Meniscus is specialized fibrocartilage; its local ECM comparison is not whole-tissue tension. The dermal study is non-cEDS. Its hydrogels lack intact dermal composition. Cell, site, fibril, animal, and culture units are nested.
+- **Alternatives:** A local indentation difference may mark matrix composition or hydration without representing cellular traction or meaningful tissue function. Cell responses may be mechanistically informative without predicting repair.
+- **Most decision-changing evidence:** Donor-resolved COL5A1-haploinsufficient dermal models jointly measuring local matrix mechanics, cell-generated strain or response, and tissue-relevant function under a controlled intervention.
+- **Review:** Independent critical review pending; no specialist has qualified a specific instrument or assay.
+- **Priority effect:** No track score, treatment ranking, or experiment gate changed. Keep #36 and #38 blocked.
+- **Next action:** Close #167 after independent review and update the lab-review checklist with this conditional comparator.
