@@ -8,6 +8,14 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-11 Fibroblast transcript ends as a sequence-targeting check
+
+- Could an annotated COL5A1 transcript end misrepresent wound fibroblasts and change which RNA assays are informative?
+- A [human wound Iso-Seq preprint](https://doi.org/10.21203/rs.3.rs-11209387/v1) provides an [author browser](https://shiny.xulandenlab.com/shiny/Long_Reads/). Its reported GEO accession, GSE323998, did not yield a public file listing in this check.
+- Revisit when a permitted export links COL5A1 isoforms to specimen and fibroblast state. Establish transcript-end coverage before assessing whether the result changes an RNA targeting decision.
+- A [GTEx long-read study](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337767/) includes cultured skin fibroblasts. Culture data could provide a baseline but cannot answer the wound-state question.
+- No new issue. #169 remains the first runnable task. This check does not change T04 access requirements or supply a new disease contrast.
+
 ## 2026-12-11 Human wound protein timing after the fibroblast RNA analysis
 
 - Can direct protein measurements inform the normal day 7 wound reference after #168? Repeating another RNA comparison would leave the protein timing question open.
