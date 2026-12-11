@@ -7,8 +7,8 @@ Updated 2026-12-11. Bootstrap research is exploratory and has not produced treat
 [P2 #168](https://github.com/lurifaxel/eds/issues/168) remains the sole runnable task. Public processed counts from all twelve GEO libraries have been analyzed using three healthy donor trajectories.
 Donor-paired pseudobulk CPM ratios for COL5A1 and COL5A2 are lower at day 1 and higher at days 7 and 30. Other matrix genes change broadly, so the results do not support selective collagen V regulation.
 Day 7 and day 30 remain useful normal reference stages; no candidate or priority advances. The 59-barcode difference between GEO matrices and the paper's pre-filter total is documented. All 58,823 annotated cells map to counts.
-The report, plan, acquisition manifest, analysis script, and four focused tests are on the pushed research branch. Source data and sample-level outputs remain ignored under `data/`.
-Independent critical review is pending. Keep #36 and #38 blocked. Ten other open issues remain blocked. No PR is open.
+The report, plan, acquisition manifest, analysis script, and five focused tests are on the pushed research branch. Source data and sample-level outputs remain ignored under `data/`.
+Independent AI critical review directly recalculated all 27 fixed-panel ratios from the twelve matrices and found no material error. The source-count discrepancy remains unresolved. Keep #36 and #38 blocked. Ten other open issues remain blocked. No PR is open.
 See the [assessment](research/issue-168-wound-fibroblast-timing.md) and [lead check](research/lead-exploration.md#2026-12-11-fibroblast-collagen-v-across-human-wound-healing-stages).
 
 ## Issue #167 completed, 2026-12-11

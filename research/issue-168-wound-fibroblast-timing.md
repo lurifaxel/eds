@@ -60,4 +60,4 @@ Input file names, byte counts, source URLs, and SHA-256 checksums are recorded i
 - **Limitations:** Three donors; changing cell-state composition; potential biopsy-location differences; donor-level sampling is small; broad fibroblast labels; one normalization approach; no uncertainty estimate; a 59-barcode mismatch between matrix and paper pre-filter totals.
 - **Resumption:** Revisit when genotype-defined cEDS wound data or qualified fibroblast and matrix assays become available. Keep #36 and #38 blocked under their existing prerequisites.
 
-Evidence grade: C for an indirect human wound-timing observation. Independent AI critical review is pending. Qualified wound-healing and laboratory review remains appropriate before experimental stage selection.
+Evidence grade: C for an indirect human wound-timing observation. Independent AI critical review reread all twelve matrices and recalculated the 27 fixed-panel ratios and directions. It found no material error; the 59-barcode discrepancy remains unresolved. Qualified wound-healing and laboratory review remains appropriate before experimental stage selection.
