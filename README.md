@@ -39,6 +39,19 @@ Rscript scripts/analyze_gse320602_tissue_origin.R \
 The script writes line-level and library-level outputs only under ignored `data/` paths or outside the checkout.
 See the [analysis report](research/issue-151-gse320602-tissue-origin.md) for the frozen checksum and scientific limitations.
 
+For issue #170, obtain the three public GTEx v9 long-read files listed in
+[the analysis plan](research/issue-170-analysis-plan.md) and GENCODE v26 annotation.
+Store them under ignored `data/issue-170-gtex-transcript-ends/`. Run:
+
+```sh
+python3 -m unittest tests/test_gtex_transcript_ends.py -v
+python3 scripts/analyze_gtex_transcript_ends.py \
+  --data-dir data/issue-170-gtex-transcript-ends \
+  --output data/issue-170-gtex-transcript-ends/analysis-aggregate.json
+```
+
+The audit verifies count-column order and preserves aggregate outputs locally. Current sample metadata does not establish preparation conditions, so the exploratory counts are not eligible primary evidence. See [the report](research/issue-170-gtex-transcript-ends.md).
+
 Start with [MISSION.md](MISSION.md), [STATUS.md](STATUS.md), [ROADMAP.md](ROADMAP.md), [TRACKS.md](TRACKS.md), and [AGENTS.md](AGENTS.md). Read the [initial assessment](research/initial-assessment.md) before proposing analyses.
 
 ## Reproduce the initial acquisition

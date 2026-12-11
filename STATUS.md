@@ -2,6 +2,10 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Issue #170: GTEx transcript-end feasibility audit complete
+
+GTEx v9 files and API metadata verify six skin-derived cultured-fibroblast sample IDs, but not their preparation or perturbation conditions. Zero columns qualify as primary controls. Exploratory count summaries are excluded from primary evidence. Neither FLAIR nor GENCODE counts establish complete, sample-matched 3′ ends. Retain both transcript-reference categories. The first missing prerequisite is an authoritative sample-to-condition and replicate crosswalk. The report documents the protocol deviation. Independent review identified and resolved misleading eligibility labels and an unchecked column-order assumption. Six focused tests pass. See [the report](research/issue-170-gtex-transcript-ends.md). The feasibility assessment does not change #36, #38, or #70. Issue #171 is next in the queue.
+
 ## Human skin remodeling evidence queued, 2026-12-11
 
 [P2 #171](https://github.com/lurifaxel/eds/issues/171) will compare healthy human skin studies that vary fibroblast source and scaffold exposure. It follows #170.
