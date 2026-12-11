@@ -72,8 +72,20 @@ class WoundTimingTest(unittest.TestCase):
                 rows.append({"donor": donor, "condition": condition, "gene": gene, "cpm": cpm, "count_pseudocount_cpm": cpm})
         result = analysis.aggregate(rows)[0]
         self.assertEqual(result["paired_donor_count"], 3)
-        self.assertAlmostEqual(result["geometric_mean_day7_to_skin_ratio"], 4)
+        self.assertAlmostEqual(result["geometric_mean_ratio"], 4)
         self.assertEqual(result["donors_increased"], 3)
+
+    def test_secondary_condition_uses_same_donor_paired_summary(self):
+        rows = []
+        for donor in ("Donor3", "Donor4", "Donor5"):
+            for condition, value in (("Skin", 1), ("Wound1", 0.25), ("Wound30", 9)):
+                for gene in analysis.PANEL:
+                    rows.append({"donor": donor, "condition": condition, "gene": gene, "count_pseudocount_cpm": value})
+        day1 = analysis.aggregate_condition(rows, "Wound1")[0]
+        day30 = analysis.aggregate_condition(rows, "Wound30")[0]
+        self.assertEqual(day1["contrast"], "Wound1_versus_Skin")
+        self.assertAlmostEqual(day1["geometric_mean_ratio"], 0.25)
+        self.assertAlmostEqual(day30["geometric_mean_ratio"], 9)
 
 
 if __name__ == "__main__":

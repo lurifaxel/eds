@@ -218,7 +218,7 @@ def aggregate_condition(per_gene: Iterable[dict[str, object]], condition: str) -
             "gene": gene,
             "contrast": f"{condition}_versus_Skin",
             "paired_donor_count": len(values),
-            "geometric_mean_day7_to_skin_ratio": math.exp(sum(math.log(x) for x in values) / len(values)),
+            "geometric_mean_ratio": math.exp(sum(math.log(x) for x in values) / len(values)),
             "minimum_donor_ratio": min(values),
             "maximum_donor_ratio": max(values),
             "donors_increased": sum(x > 1 for x in values),
