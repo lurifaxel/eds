@@ -2,14 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
-## Adult cEDS tendon mechanics handover, 2026-12-11
+## Issue #162 completed, 2026-12-11
 
-The active issue is [P2 #162](https://github.com/lurifaxel/eds/issues/162). Ten other issues remain blocked.
+The completed [P2 #162](https://github.com/lurifaxel/eds/issues/162) assessment is merged to main and closed. Ten open issues remain blocked.
 The desk assessment found a provisional stiffness-response signal in three selected completers, without causal or disease-modification evidence.
 All three estimates rose by 21–70%; changes exceed general repeatability estimates, which are not cEDS-specific.
 The baseline-study cohort may overlap. Public participant mapping is unavailable, so the reports are not counted as independent.
 The [assessment](research/issue-162-resistance-training-assessment.md) passed independent AI critical review. Review corrections clarify balance-protocol consistency and qualify the repeatability comparison; no material scientific error remains. A bounded search found no controlled cEDS replication. Qualified specialist review remains appropriate before clinical recommendations.
-The [lead check](research/lead-exploration.md#2026-12-11-adult-tendon-mechanics-after-resistance-training) links both primary reports.
+The [lead check](research/lead-exploration.md#2026-12-11-adult-tendon-mechanics-after-resistance-training) links both primary reports. The next step is a portfolio reassessment for any newly unblocked work.
 Laboratory and donor prerequisites remain open for [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38).
 
 ## Leadership handover, 2026-12-11
