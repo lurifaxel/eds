@@ -2,9 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## Human skin remodeling evidence queued, 2026-12-11
+
+[P2 #171](https://github.com/lurifaxel/eds/issues/171) will compare healthy human skin studies that vary fibroblast source and scaffold exposure. It follows #170.
+The appraisal will distinguish measured tissue changes from demonstrated function. The laboratory blockers for #36 and #38 remain in place.
+
 ## Cultured fibroblast transcript-end audit queued, 2026-12-11
 
-[P2 #170](https://github.com/lurifaxel/eds/issues/170) is the sole runnable task. It will assess whether public long-read data support COL5A1 transcript ends in cultured skin fibroblasts.
+[P2 #170](https://github.com/lurifaxel/eds/issues/170) is the first runnable task. It will assess whether public long-read data support COL5A1 transcript ends in cultured skin fibroblasts.
 Ten other open issues remain blocked. No pull request was open. See the [lead check](research/lead-exploration.md#2026-12-11-public-cultured-fibroblast-long-read-transcript-reference).
 
 ## Issue #169 feasibility audit complete, 2026-12-11
