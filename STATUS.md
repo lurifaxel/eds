@@ -2,6 +2,14 @@
 
 Updated 2026-12-11. Bootstrap research is exploratory and has not produced treatment recommendations.
 
+## GSE266914 crosswalk blocker, 2026-12-11
+
+Focused public-source checks found no authoritative mapping between the four processed count columns and GEO genotypes.
+Harvest timing remains inconsistent: GEO samples say 24 h, the series says 40 h, and the paper says 48 h.
+Issue [#140](https://github.com/lurifaxel/eds/issues/140) now has `Needs human access` and remains `Blocked`.
+The issue records the missing information, verified public contact, and a draft request. No message was sent.
+All ten open issues remain blocked, and no pull request is open. Resume #140 only when the sample mapping and harvest time are documented.
+
 ## Queue after the tendon appraisal, 2026-12-11
 
 All ten open issues are blocked. No pull request was open at this check.
