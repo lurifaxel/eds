@@ -6,7 +6,7 @@ Reviewed 2026-12-11. This desk appraisal evaluates an outcome measure. It is not
 
 Include pressure-evoked pain sensitivity as an optional exploratory symptom-mechanism outcome when a cEDS study addresses pain. Measure it alongside patient-reported pain and function, and any objective tissue-mechanics endpoint. Do not treat it as a surrogate for tissue repair, collagen V restoration, or disease modification.
 
-The human and mouse studies provide a cross-species signal of increased mechanically evoked nocifensive responses. The human result is a small, single-center, cross-sectional comparison. No cEDS study establishes test-retest performance, intervention responsiveness, or a clinically meaningful change threshold for the published pressure-algometer protocol. It is therefore not ready as a primary efficacy endpoint or required measure.
+The human study reports increased participant-reported mechanical pain sensitivity, while the mouse study reports increased nocifensive withdrawal responses. The human result is a small, single-center, cross-sectional comparison. No cEDS study establishes test-retest performance, intervention responsiveness, or a clinically meaningful change threshold for the published pressure-algometer protocol. It is therefore not ready as a primary efficacy endpoint or required measure.
 
 ## Evidence reviewed
 
@@ -44,7 +44,7 @@ The Swedish rehabilitation registry study already catalogued as S158 followed 40
 
 In 22 healthy pain-free volunteers, Nothnagel et al. reported 10-week intraclass correlation coefficients (ICCs) for pressure pain threshold of 0.65 at the lower back and 0.49 at the hand dorsum. The study classified these as substantial and moderate, respectively. Its separate pinprick mechanical pain-threshold ICCs were 0.50 at the back and 0.42 at the hand. Those measures, sites, and protocols differ from Colman et al.'s pressure-algometer test at brachioradialis and gastrocnemius. These results show that repeatability depends on measure and site; they do not establish cEDS-specific reliability or a detectable change for Colman et al.'s protocol [S412].
 
-The active ClinicalTrials.gov record NCT04310644 includes adults with hypermobile or classical EDS and lists repeated blood pressure, heart rate, and autonomic-severity outcomes at baseline, 3 months, and 18 months. It does not list QST among the registered outcomes. The associated published QST report studied 31 people with hEDS, not cEDS, and does not provide longitudinal cEDS QST results [S416, S417]. This registry is therefore not evidence of cEDS QST responsiveness.
+The active ClinicalTrials.gov record NCT04310644 includes adults with hypermobile or classical EDS and lists repeated blood pressure, heart rate, and autonomic-severity outcomes at baseline, 3 months, and 18 months. Its detailed description mentions QST among planned examinations, but registered outcomes do not specify QST modality or timing. The associated published QST report studied 31 people with hEDS, not cEDS, and does not report longitudinal cEDS QST results [S416, S417]. The registry is a follow-up lead, not evidence of cEDS QST responsiveness. Reassess if cEDS-specific QST results or a protocol update specifies repeat measurements.
 
 A focused PubMed and open-web search on 2026-12-11 found no longitudinal cEDS QST study or cEDS intervention study reporting change in mechanically evoked thresholds. This was a bounded search, not a systematic review. Existing longitudinal and rehabilitation studies track symptoms or function instead of sensory thresholds.
 
@@ -66,7 +66,7 @@ For future cEDS compensation studies, QST may help distinguish sensory change fr
 - Pressure thresholds are psychophysical and can reflect attention, expectation, medication, mood, sleep, and peripheral or central sensory processing. Standardization and one assessor reduce, but do not eliminate, these influences.
 - Pain-free controls and the recruitment from an existing cohort limit generalization. The human and mouse reports share investigators.
 - One alternative explanation is that mechanical hypersensitivity reflects neural processing or pain experience independently of measurable tissue repair. Another is that local tissue mechanics contributes to nociceptor loading. Existing data do not distinguish these explanations.
-- The mouse study found no significant heat difference, but its cold assay had a substantial ceiling at the 30-second cutoff. The human study found lower cold pain thresholds at one site and more paradoxical thermal sensations. Do not generalize a mechanical result to all sensory modalities or treat the mouse cold null as strong evidence of no difference.
+- The mouse study found no significant heat difference, but its cold assay had a substantial ceiling at the 30-second cutoff. The human study found a higher cold-pain threshold temperature at the gastrocnemius (6.88 vs 0.77°C, p=0.005), indicating pain at a less-cold stimulus, and more paradoxical thermal sensations. Do not generalize a mechanical result to all sensory modalities or treat the mouse cold null as strong evidence of no difference.
 
 ## Advancement and falsification criteria
 
