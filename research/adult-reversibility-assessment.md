@@ -37,6 +37,10 @@ These are loss-of-function timing experiments. They support a time-sensitive rol
 
 Earlier haploinsufficient mouse studies reported altered skin and tendon mechanics and impaired recovery after injury. Those models carry the defect from development. Their wound and tendon outcomes cannot isolate adult reversal. The existing [wound appraisal](wound-intervention-appraisal.md) also concerns acute wound treatment, not chronic tissue restoration.
 
+### Human resistance training shows a mechanical response, not reversal
+
+In an uncontrolled four-month pilot, three selected adults with genetically verified cEDS completed progressive resistance training. All three showed higher patellar tendon stiffness, measured using common-force pre/post curves. Changes exceeded adjacent repeatability benchmarks from healthy participants; protocols differed, and cEDS-specific reliability is unknown. The study lacked a comparator, had substantial attrition, and did not report completer variants. Its related baseline cohort may overlap; independence is unverified. No collagen V, fibril, chronic tissue, or durable patient-important outcome was assessed. Retain stiffness as an exploratory responsive endpoint, not a surrogate or disease-modification measure. See the [full assessment](issue-162-resistance-training-assessment.md) [S406–S408].
+
 ## Analogous inherited matrix disorders
 
 ### Collagen IV: one adult endpoint improved while others persisted

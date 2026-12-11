@@ -15,6 +15,7 @@ Use this format:
 - A related cross-sectional study measured tendon mechanics in cEDS. Cohort independence needs verification. [Baseline study](https://pubmed.ncbi.nlm.nih.gov/25122555/)
 - Opened [P2 #162](https://github.com/lurifaxel/eds/issues/162) to assess measurement reliability, selection, functional outcomes and the implications for adult tissue adaptation.
 - The [adult reversibility assessment](adult-reversibility-assessment.md) addresses adult collagen V loss and restoration. This human intervention offers separate evidence about potential compensation.
+- **Assessment:** All three completers' stiffness estimates rose by 21–70%, exceeding adjacent healthy-participant repeatability benchmarks. Selection, no control, unspecified variants, strength changes, and uncertain cohort overlap prevent causal interpretation. A bounded search found no controlled cEDS replication. Retain stiffness only as an exploratory responsive endpoint. See the [assessment](issue-162-resistance-training-assessment.md); independent review is complete.
 
 ## 2026-12-11 Parental COL5A1 mosaicism and restoration thresholds
 
