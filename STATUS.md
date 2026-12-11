@@ -8,7 +8,7 @@ The healthy-volunteer studies show selected volar-fibroblast-associated skin fea
 
 ## Queue after issue #171, 2026-12-11
 
-Nine open issues remain; all are blocked. No pull request is open. The research-lead follow-up is unavailable due to the account usage limit. Continue only if a documented access, model, or resource prerequisite changes, or a new decision-relevant public source appears. Keep #36 and #38 blocked.
+Ten open issues remain; all are blocked. No pull request is open. The research-lead follow-up is unavailable due to the account usage limit. Continue only if a documented access, model, or resource prerequisite changes, or a new decision-relevant public source appears. Keep #36 and #38 blocked.
 
 ## Issue #170: GTEx transcript-end feasibility audit complete
 
