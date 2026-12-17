@@ -990,3 +990,12 @@
 - **Blockers:** Keep #36 and #38 blocked. This review does not satisfy donor, control, assay qualification, resource, or specialist-review prerequisites.
 - **Priority effect:** No new experiment, candidate, or issue. #175 should assess this claim-specific distinction when the lead review selects it.
 - **Review:** Independent critical review found no material issue. The reviewer confirmed that functional change can be described separately from restoration status and causal mechanism. No issue body or blocker was changed.
+
+## D101: retain D097 allocations after the first three staged reviews, 2026-12-17
+
+- **Decision:** Retain the provisional 35/30/20/10/5 allocation to T01/T03/T04/T02/T05 and the existing scores. Prioritize a measurable model and endpoint; do not broaden repurposing screens [E243].
+- **Evidence:** #172 documented capability without access. #173 found no public donor-level functional contrast. #174 separated functional change from restoration claims. The #112 CellGemma output-cap comparison increased coverage but worsened predictive metrics. A CHST14 gel assay is an adjacent method precedent, not cEDS evidence [S463; S464].
+- **Alternatives:** Raise T02 because computation is accessible, or lower T01/T03 because models are unavailable. Neither changes the next decision while there is no validated model or assay. Maintain bounded T04 work because an allele-aware review may change future model criteria.
+- **Reversal triggers:** Change scores if qualified donor access, independent cEDS functional data, a validated candidate-to-assay path, or a mechanism-relevant intervention result changes feasibility or value of information. Reassess T02 only when predictions could alter a specific validation choice.
+- **Next:** Complete unsent staged planning in #176. Use #177 or #179 as fallback if model or endpoint feasibility remains the limiting uncertainty. No track total is an efficacy ranking.
+- **Review:** Independent critical review found no material issue. The reviewer noted that dimension-level rationales remain qualitative judgments. No experiment, outreach, purchase, or external commitment occurred.
