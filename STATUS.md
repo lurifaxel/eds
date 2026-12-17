@@ -12,6 +12,12 @@ Ten new desk reviews are runnable. The five backups cover models (#177), reversa
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
 No outreach, purchases or experiments are authorized. Recheck live labels and replies before selecting work.
 
+### Validation notes
+
+Both track tests pass. The unchanged baseline at b6522e2 reproduces three registry failures.
+These concern E49 capitalization, evidence.csv row 156 width and duplicate source URLs.
+Check affected records against original sources before relying on automated registry summaries in #175.
+
 ## Historical updates
 
 ## Issue #171 completed, 2026-12-11

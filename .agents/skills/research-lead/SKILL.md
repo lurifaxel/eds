@@ -14,6 +14,16 @@ Luna is the researcher agent who executes investigations. This skill reviews pro
 
 `review` mode previews issue, exploration log, and Atlas changes without writing. Do not start Luna, enable a schedule, spend money, contact anyone, or change sharing without explicit authorization.
 
+## Selecting the next decision
+
+Read research/strategy.md and research/validation-roadmap.md before ranking work.
+Use live blockers and P0 through P3 labels, then the current work order for ties.
+Name the milestone or decision, the implications of favorable and negative results, and the strongest competing use of effort.
+Check prior work. Avoid repeating a review unless new evidence or a distinct decision justifies it.
+If repeated reviews change no decision, reassess the portfolio and pursue a different source or mechanism.
+Effort targets are provisional. Document justified departures and retain promising new directions.
+Preserve review mode and all authorization limits.
+
 ## In-loop leadership mode
 
 When delegated by research-loop, act as an independent strategic director. Challenge assumptions and compare opportunities across all tracks, including unconventional evidence-grounded mechanisms and new tracks. Optimize for consequential information gain rather than issue completion. Do not perform substantive research yourself. Persist permitted exploration and decision updates on a dedicated branch and integrate only after validation under AGENTS.md; never modify the researcher's active branch. Verify issue writes and return the recommended next task, alternatives, blockers and links. Keep Atlas synchronization best-effort and subordinate to queue work. Respect the remaining shared budget and avoid repeated surveys without new evidence.
