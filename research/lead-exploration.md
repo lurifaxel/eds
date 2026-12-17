@@ -320,3 +320,11 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - Powell et al. reported greater tensile strength in some mechanically loaded human engineered-skin constructs than in unstrained controls. The constructs included keratinocytes and collagen scaffolds. The design tested loading during culture and had no established cEDS defect [S471].
 - Under #179, record loading and restraint as potential sources of variation if an engineered-skin endpoint remains viable. Strength differences could reflect cell state or scaffold remodeling.
 - #177 stays first because model eligibility defines assay relevance. #179 is the strongest alternative. The source check warrants no new issue, intervention priority, or blocker change.
+
+## 2026-12-17: Separate measurement precision from donor variation
+
+- Start [#179](https://github.com/lurifaxel/eds/issues/179). Four P1 tasks are runnable, ten are blocked, and no pull requests are open at `2d5c894`.
+- D103 leaves both human and mouse model access unverified. Compare endpoints against the intended human dermal claim and the conditional mouse claim. Name the minimum missing evidence if neither warrants selection.
+- Schillers et al. reported improved agreement after standardizing atomic force microscopy calibration on polyacrylamide gels and MDCK cells. If this method enters #179, compare instrument repeatability separately from variation across culture days and donors. Its precision does not transfer to fibroblast matrices or cEDS. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5505948/).
+- [#181](https://github.com/lurifaxel/eds/issues/181) is the strongest alternative. An endpoint shortlist helps distinguish a meaningful functional test from a change in matrix appearance. #178 and #180 remain distinct checks on timing and intact allele evidence.
+- Keep #36 and #38 blocked. This comparison warrants no new issue. The private Atlas destination remains unverified under #150.
