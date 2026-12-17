@@ -305,3 +305,11 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - [#177](https://github.com/lurifaxel/eds/issues/177) is the strongest alternative if human model access fails. Use #179 if measurement feasibility becomes decisive. Keep #178, #180, and #181 for the bounded reversal, intact-allele, and compensation questions.
 - Two official rate schedules offer component benchmarks for #176. Heidelberg lists category-dependent training, device, and contract charges. Penn distinguishes staff-operated and self-service rates. Eligibility, specimen suitability, and full project costs remain unverified. [Heidelberg 2026 fee schedule](https://backend.imseam.uni-heidelberg.de/en/documents/biomechanics-core-facility-agreement/download#page=2), [Penn rates](https://www.med.upenn.edu/pcmd/biomechanics-rates).
 - Keep #36 and #38 blocked. The rate check adds evidence for #176 and warrants no separate issue. The private Atlas destination remains unverified under #150.
+
+## 2026-12-17: Model fallback after the collaboration brief
+
+- Start [P1 #177](https://github.com/lurifaxel/eds/issues/177) for M1. Five issues are runnable, ten are blocked, and no pull requests are open at checkpoint `f932764`.
+- D102 leaves human model access and assay costs unresolved. Compare existing models by mechanism, endpoint and documented access. Select one fallback for a specific claim, or name the missing prerequisite if none qualifies.
+- [#179](https://github.com/lurifaxel/eds/issues/179) addresses measurement choice. Model scope determines which endpoint comparison will be informative. #178 tests post-baseline reversal, #180 addresses intact-allele output, and #181 compares compensation hypotheses. None has a new source that changes the immediate model decision.
+- A bounded search for a stem-cell registry fallback surfaced the published JHUi007-A and JHUi007-A-1 patient and isogenic pair in vascular EDS. These lines concern a COL3A1 missense variant and a vascular smooth muscle phenotype. The search did not verify a corresponding COL5A1 dermal resource. [Primary study](https://doi.org/10.1016/j.scr.2026.103945).
+- Keep #36 and #38 blocked. A fallback appraisal does not establish model access or qualify an assay. The search does not warrant a separate issue. The private Atlas destination remains unverified under #150.
