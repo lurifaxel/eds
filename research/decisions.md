@@ -981,3 +981,12 @@
 - **Missing evidence:** Donor-level functional measurements linked to the exact COL5A1/COL5A2 mechanism, independent culture replicates, and matched controls, with lawful reuse terms.
 - **Priority effect:** No track score or experiment gate changed. Revisit only when a verified dataset or sample crosswalk becomes available. No outreach or new issue is warranted.
 - **Review:** Independent critical review found no material scientific issue. Reviewer confirmed that author-held data availability remains unknown. No experiment or external contact occurred.
+
+## D100: separate functional endpoint claims from restoration status, 2026-12-17
+
+- **Decision:** A qualified functional change can be described without measuring native collagen V assembly. It cannot establish restoration status or compensation independent of restoration when endogenous functional collagen V is unmeasured [E242].
+- **Evidence:** Existing assay and interpretation reviews distinguish RNA, chain abundance, native assembly, matrix deposition, and function. Human supplementation and tendon studies support limited endpoints, not general restoration or mechanism claims [S32; S33; S38; S406; S407].
+- **Alternatives:** Retain #38's endpoint-specific question, but separate it from the stronger “without restoration” claim. If assembly is unavailable, classify restoration status and mechanism as unknown.
+- **Blockers:** Keep #36 and #38 blocked. This review does not satisfy donor, control, assay qualification, resource, or specialist-review prerequisites.
+- **Priority effect:** No new experiment, candidate, or issue. #175 should assess this claim-specific distinction when the lead review selects it.
+- **Review:** Independent critical review found no material issue. The reviewer confirmed that functional change can be described separately from restoration status and causal mechanism. No issue body or blocker was changed.

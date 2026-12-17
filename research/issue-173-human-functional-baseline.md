@@ -26,7 +26,8 @@ Nielsen's study supports a human cEDS tendon phenotype. It does not show that th
 
 No public contrast qualifies for quantitative reanalysis under this issue's criteria. Existing aggregate reports support these limited observations, but they cannot be refit or stratified by mechanism.
 
-The single evidence item most likely to change this conclusion is a permissioned donor-level functional dataset that links exact COL5A1/COL5A2 mechanism to independent culture measurements and matched controls. It should include raw or minimally processed matrix or functional outcomes, sample identifiers, and replicate definitions. Author-held availability remains unconfirmed; no request was made.
+The single evidence item most likely to change this conclusion is a permissioned donor-level functional dataset. It must link the exact COL5A1/COL5A2 mechanism to independent culture measurements and matched controls.
+It should include raw or minimally processed matrix or functional outcomes, sample identifiers, and replicate definitions. Author-held availability remains unconfirmed; no request was made.
 
 GSE117680 is accessible for expression analysis, but that cannot replace missing functional endpoints. The 48-patient diagnostic study found abnormal type V collagen electrophoresis in only two lines and judged it poor for routine diagnosis [S458]. That assay history cautions against assuming that a remembered collection or old assay supplies a qualified current model.
 
@@ -42,7 +43,8 @@ No study, experiment, data transfer, purchase, or external contact was initiated
 - [Viglio et al., 2008, PubMed](https://pubmed.ncbi.nlm.nih.gov/18305566/): source record S38; article-level assessment in #71 used the publisher full text.
 - [Nielsen et al., 2014, DOI](https://doi.org/10.1096/fj.14-249656): source record S407; assessed with the existing #162 report.
 - [Møller et al., 2014, PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC4241422/): source record S406; assessed with the existing #162 report.
-- [GSE117680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680): source record S1; use its public data terms, but do not interpret expression as function.
+- [GSE117680](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117680): source record S1. Its public data terms apply to expression reuse.
+  Expression must not be interpreted as function.
 - [Malfait et al., 2005, PubMed](https://pubmed.ncbi.nlm.nih.gov/15580559/): source record S458; assessed in the #172 partner review.
 
 The review is bounded and not systematic. No private, donor-level, or restricted data were accessed or reproduced.
