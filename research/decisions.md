@@ -980,4 +980,4 @@
 - **Alternatives:** GSE117680 is accessible but measures RNA. The tendon studies have clinical or selected pilot cohorts, not a fully mapped COL5A1-haploinsufficient dermal contrast. Keep those signals distinct from the target baseline.
 - **Missing evidence:** Donor-level functional measurements linked to the exact COL5A1/COL5A2 mechanism, independent culture replicates, and matched controls, with lawful reuse terms.
 - **Priority effect:** No track score or experiment gate changed. Revisit only when a verified dataset or sample crosswalk becomes available. No outreach or new issue is warranted.
-- **Review:** Provisional pending independent critical review. No experiment or external contact occurred.
+- **Review:** Independent critical review found no material scientific issue. Reviewer confirmed that author-held data availability remains unknown. No experiment or external contact occurred.
