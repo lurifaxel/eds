@@ -51,4 +51,4 @@ No patient material, experiment, external contact, purchase, or transfer occurre
 
 ## Independent review
 
-Pending independent critical review. This assessment is provisional until review is complete. #36 and #38 remain blocked.
+An independent critical reviewer verified that the report distinguishes engineered-construct mechanics from native tissue mechanics. The reviewer also confirmed that the baseline-difference gate applies to M2 and defect-correction claims, while a separately prespecified compensation function may proceed without a demonstrated baseline deficit. No material issue remains in these corrections. The endpoint remains conditional and requires qualified laboratory review. #36 and #38 remain blocked.
