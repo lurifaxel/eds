@@ -15,7 +15,7 @@ Issue [#177](https://github.com/lurifaxel/eds/issues/177) has a reviewed desk as
 Issue #179 is complete and merged at `b1ae86a`. Its reviewed report identifies fibroblast ring tensile strength as a conditional construct endpoint. A fallback remains unverified. Scratch closure remains eligible for a separately prespecified cell behavior question. The report also corrected the GSE117680 variant summary in three maintained documents.
 Start [P1 #178](https://github.com/lurifaxel/eds/issues/178), the only runnable issue at the post-#180 queue check. It asks whether function improved after a documented pre-existing defect.
 Ten issues remain blocked, with no runnable backup. The [skin-equivalent lead check](research/lead-exploration.md#2026-12-17-skin-equivalents-as-a-possible-fallback-after-180) did not establish a qualifying cEDS model or functional contrast.
-Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
+The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
 Issue #181 is closed and merged at `a70e509`. Independent critical review found no remaining material issue. No reviewed route qualifies for a cEDS functional test. Cilengitide was given before injury and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin studies paired breaking strength and scar size in acute wounds in pigs without cEDS.
