@@ -344,3 +344,14 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - A bounded T01/T02 search found a non-cEDS study that reported lower COL5A1 protein alongside several other matrix proteins in secretome measurements after blocking collagen export. It links mass spectrometry data to PXD041678. This is a measurement precedent for separating chain output from broad secretion changes. Neither chain-specific assembly nor dataset sample mapping was verified in this scan. [Primary study](https://pubmed.ncbi.nlm.nih.gov/38658535/), [PRIDE record](https://www.ebi.ac.uk/pride/archive/projects/PXD041678).
 - [#178](https://github.com/lurifaxel/eds/issues/178) is the backup for M6. A genotype-linked post-baseline functional contrast could change the timing decision. The scan returned previously reviewed injury studies, including the macrophage infarct study [S321].
 - Keep #36 and #38 blocked. The precedent warrants no separate issue or priority change. Atlas publication was skipped because the owner-only destination remains unverified under #150.
+
+## 2026-12-17: Skin equivalents as a possible fallback after #180
+
+- Start [P1 #178](https://github.com/lurifaxel/eds/issues/178) for M6. One issue is runnable, ten are blocked, and no pull requests are open at `9f7e232`.
+- A controlled improvement after documented dysfunction would inform future intervention timing. If the check finds no qualifying contrast, retain prevention and acute repair as separate claims.
+- The [2024 Colorado conference abstract](https://www.jidonline.org/article/S0022-202X%2824%2900887-X/pdf#page=1) reports work on candidate COL5A1 and TNXB variants in EDS-derived iPSCs. The journal abstract gives no variant identity, haploinsufficiency evidence, functional results, or access terms.
+- The [2026 Colorado abstract](https://www.jidonline.org/article/S0022-202X%2826%2901944-5/pdf#page=1) reports collagen fibril organization after intervention in hEDS skin equivalents. It does not report tensile function or a genotype-confirmed COL5A1-haploinsufficiency comparison.
+- A skin equivalent could inform T01, T04, or T05 if a future report establishes the allele mechanism and functional contrast. Authorized access and reproducibility would still be needed to qualify a fallback.
+- D105 and D106 leave T03 compensation and T01/T04 restoration without evidence for validation investment. T02 screening still lacks an identifiable disease contrast or a specific assay decision.
+- No separate issue, runnable backup, or priority change. The strongest conditional fallback is M1 and M3 work under #36 if qualified model and assay access is confirmed. Keep #36 and #38 blocked.
+- Atlas synchronization remains blocked under [#150](https://github.com/lurifaxel/eds/issues/150). The recorded route has no approved publication destination. No Sites call was made.
