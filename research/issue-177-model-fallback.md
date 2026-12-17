@@ -4,7 +4,7 @@ Issue [#177](https://github.com/lurifaxel/eds/issues/177). Desk assessment check
 
 ## Decision
 
-No currently accessible alternative qualifies as a functional, human COL5A1-haploinsufficiency fallback. The closest disease model is a constitutive heterozygous Col5a1-loss mouse, with published skin fibroblast, wound, fibril, and tendon outcomes. It is a conditional preclinical fallback only if a qualified laboratory confirms a permitted colony and suitable controls. Current Mouse Genome Database records show no IMSR strains for two relevant alleles [S468; S469]. This absence does not rule out private colonies.
+No qualifying accessible fallback was verified in this bounded search. The closest characterized nonhuman model is a constitutive heterozygous Col5a1-loss mouse, with published skin fibroblast, wound, fibril, and tendon outcomes. It is a conditional preclinical fallback only if a qualified laboratory confirms a permitted colony and suitable controls. Current Mouse Genome Database records show no IMSR strains for two relevant alleles [S468; S469]. This absence does not rule out private colonies.
 
 A mouse fallback could test mechanism-specific effects in mouse cells or tissues. It cannot establish human fibroblast rescue, a human dose threshold, clinical efficacy, or transfer across COL5A1 variant mechanisms. No strain request, transfer, purchase, or experiment is authorized.
 
@@ -12,7 +12,7 @@ A mouse fallback could test mechanism-specific effects in mouse cells or tissues
 
 | Candidate | Mechanism and cell or tissue | Evidence and possible question | Access and transfer status | Decision |
 | --- | --- | --- | --- | --- |
-| Historical GSE117680 cEDS fibroblasts | Three COL5A1 truncating or splice cases and one COL5A2 splice case. Primary human dermal fibroblasts. | Public microarray expression only. It can describe RNA differences, not functional baseline or intervention response. Case and control scan dates are confounded [S1; S3; E1]. | GEO expression is public. Current cell stocks, permissions, and transfer rights are unconfirmed [S117; S455–S457]. | Strongest human mechanism context, but not a functional fallback. Keep COL5A2 separate. |
+| Historical GSE117680 cEDS fibroblasts | Published sample mapping classifies two COL5A1 cases as haploinsufficient, one COL5A1 case as dominant-negative, and one COL5A2 case as dominant-negative. These are publication classifications, not new variant interpretations [S1; S3]. | Public microarray expression only. It can describe RNA differences, not functional baseline or intervention response. Case and control scan dates are confounded [E1]. | GEO expression is public. Current cell stocks, permissions, and transfer rights are unconfirmed [S117; S455–S457]. | Best human mechanism context, but not a functional fallback. Do not pool the distinct variants. |
 | Coriell GM21815 | Human dermal fibroblasts with COL5A1 p.Ser530Gly, a structural-variant comparator rather than established haploinsufficiency. | Could inform a separately framed structural-variant question. It cannot answer null-allele restoration [S112]. | Catalog and listed prices were checked. Current stock, lot details, and intended-use terms are unconfirmed [S112]. | Not a substitute for haploinsufficient cells. No purchase proposed. |
 | Coriell GM21459 | COL5A1 frameshift in an Epstein–Barr-virus-transformed B-cell line. | Does not provide a dermal matrix-producing cell context [S55]. | Catalog record exists. Current stock and sample-specific terms are unconfirmed [S55]. | Not suitable for fibroblast matrix function. |
 | ATCC CRL-1394 and CRL-1365 | Publicly described as EDS skin fibroblasts; genotype and cEDS subtype are not established on the public pages. | Cannot attribute a result to COL5A1 haploinsufficiency without genotype confirmation [S114; S115]. | Pages showed notification-only availability in the prior catalog check; no lot or stock confirmation exists [S114; S115]. | Not qualified as cEDS models. |
@@ -22,7 +22,7 @@ A mouse fallback could test mechanism-specific effects in mouse cells or tissues
 
 ## Interpretation and claim boundary
 
-The constitutive mouse is the only candidate with both a close loss-of-function mechanism and published functional skin phenotypes. Published Col5a1+/− mouse studies report reduced collagen V and abnormal fibril assembly; primary mutant dermal fibroblasts show altered behaviors relevant to wound repair [S9; S27]. Those findings support model relevance, not therapeutic rescue or a transferable human threshold.
+Among nonhuman models reviewed, the constitutive mouse best matches chronic haploinsufficiency and has published functional skin phenotypes. Human COL5A1-haploinsufficient fibroblast studies also report functional abnormalities, but donor-level data and current access are unconfirmed [S33; E241]. Published Col5a1+/− mouse studies report reduced collagen V and abnormal fibril assembly; primary mutant dermal fibroblasts show altered behaviors relevant to wound repair [S9; S27]. Those findings support model relevance, not therapeutic rescue or a transferable human threshold.
 
 The acute conditional model asks a different question. Col5a1 deletion is induced in fibroblasts in the setting of adult injury. Its wound responses cannot be treated as evidence for lifelong heterozygous haploinsufficiency [S5]. A treatment effect in that model would support an acute mouse wound mechanism only, unless a separate study validates broader transfer.
 
@@ -36,7 +36,7 @@ Suspend model selection if colony access, genotype, controls, or permissions rem
 
 ## Handoff
 
-No presently accessible fallback qualifies. The constitutive Col5a1+/− mouse is the nearest conditional model, while human cEDS fibroblasts remain the preferred model if lawful access is verified. Keep #36 and #38 blocked. Issue #179 can now choose endpoints against explicit model claims. Revisit #177 only when a permitted mouse colony, genotype-confirmed human cells, or donor-level functional data are documented.
+No qualifying access was verified in this bounded search. The constitutive Col5a1+/− mouse is the nearest conditional nonhuman model, while human cEDS fibroblasts remain preferred if lawful access is verified. Keep #36 and #38 blocked. Issue #179 can choose endpoints against explicit model claims. Revisit #177 when a permitted mouse colony, genotype-confirmed human cells, or donor-level functional data are documented.
 
 No new treatment candidate, experiment, purchase, transfer, or external contact resulted. Source and access checks were limited to public records and published literature. The assessment does not establish efficacy, safety, or clinical relevance.
 
@@ -50,4 +50,4 @@ No new treatment candidate, experiment, purchase, transfer, or external contact 
 
 ## Independent review
 
-Pending independent critical review. This assessment is provisional until review is complete. Qualified scientific and laboratory review remains necessary before experimental use.
+Independent critical review identified three material wording corrections. The report now describes the search as bounded, distinguishes human functional studies from physical model access, and separates the two COL5A1 haploinsufficiency cases from the dominant-negative cases. The reviewer verified MGI availability records and checked the cited mouse and adjacent-model abstracts. Current catalog stock, private colony access, and sample permissions remain unverified. Qualified scientific and laboratory review remains necessary before experimental use.
