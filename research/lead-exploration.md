@@ -328,3 +328,11 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - Schillers et al. reported improved agreement after standardizing atomic force microscopy calibration on polyacrylamide gels and MDCK cells. If this method enters #179, compare instrument repeatability separately from variation across culture days and donors. Its precision does not transfer to fibroblast matrices or cEDS. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5505948/).
 - [#181](https://github.com/lurifaxel/eds/issues/181) is the strongest alternative. An endpoint shortlist helps distinguish a meaningful functional test from a change in matrix appearance. #178 and #180 remain distinct checks on timing and intact allele evidence.
 - Keep #36 and #38 blocked. This comparison warrants no new issue. The private Atlas destination remains unverified under #150.
+
+## 2026-12-17: Compare functional benefit and adverse remodeling after #179
+
+- Start [P1 #181](https://github.com/lurifaxel/eds/issues/181) for M3 and M4. Three issues are runnable, ten are blocked, and no pull requests are open at `b1ae86a`.
+- Use D104 to test which compensation claim has a suitable functional measure and adverse outcome. If none qualifies, name the minimum evidence that would change the decision.
+- A bounded T03/T05 search found two primary fibromodulin papers reporting tensile strength and scar size in acute wounds. The overlapping authors limit claims of independent replication. The studies do not establish benefit in COL5A1 cEDS or reversal of an established defect. Use them as an adjacent example of measuring benefit and adverse remodeling together. [Rodent and porcine studies](https://pubmed.ncbi.nlm.nih.gov/29201497/), [red Duroc study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5867110/).
+- [#180](https://github.com/lurifaxel/eds/issues/180) is the strongest alternative. An intact allele strategy still needs assembly and function evidence. [#178](https://github.com/lurifaxel/eds/issues/178) remains the separate timing check. No new public perturbation result warrants displacing these tasks.
+- Keep #36 and #38 blocked. No separate issue or priority change. The private Atlas destination remains unverified under #150.
