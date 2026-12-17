@@ -371,5 +371,6 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - At `5f7ef24`, all ten open issues are blocked and no pull requests are open. GitHub searches found no issue covering these registry failures.
 - Three of five registry tests fail. E49 differs in capitalization. Unquoted commas shift fields in E156, E158, E219, and E220. The 465 source rows contain 448 distinct URLs. Eleven URLs are repeated.
 - Recommend one P2 maintenance task before the next automated synthesis. Verify malformed records against the underlying reports and preserve historical source IDs through a documented mapping. Require all registry checks to pass.
+- The researcher opened [issue #182](https://github.com/lurifaxel/eds/issues/182) with these completion criteria.
 - If a record cannot be reconciled, document the affected citation and use the underlying report for interpretation. The apparent structural defects warrant no change to scientific conclusions without checking those reports.
 - The strongest scientific alternative remains model access and assay qualification under [#36](https://github.com/lurifaxel/eds/issues/36). Its prerequisites remain unresolved. Keep [#38](https://github.com/lurifaxel/eds/issues/38) blocked and retain D097's allocation.

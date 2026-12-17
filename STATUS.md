@@ -24,9 +24,8 @@ Issue #180 is reviewed on `research/issue-180-intact-allele-output`. No COL5A1 r
 
 ### Validation notes
 
-On 2026-12-18, `5f7ef24` reproduced three registry failures. Both track checks pass.
-The failures cover E49 capitalization, four malformed evidence rows (E156, E158, E219, E220), and 11 groups of duplicate source URLs.
-Check affected records against original sources before using automated registry summaries. See the [maintenance recommendation](research/lead-exploration.md#2026-12-18-evidence-registry-integrity-before-reuse).
+Issue [#182](https://github.com/lurifaxel/eds/issues/182) repaired four malformed evidence rows and documented 17 source aliases across 11 repeated-URL groups. The six registry tests pass.
+The full suite ran 173 tests; four modules could not import because NumPy is absent, and six tests were skipped. Registry findings are documented in [the repair report](research/issue-182-registry-integrity.md).
 
 ## Historical updates
 
