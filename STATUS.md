@@ -13,11 +13,11 @@ Reassess the live queue before starting another task. See the [work order](resea
 
 Issue [#177](https://github.com/lurifaxel/eds/issues/177) has a reviewed desk assessment on `research/issue-177-model-fallback`. This bounded search verified no qualifying accessible fallback. A constitutive Col5a1+/− mouse is the closest characterized nonhuman model, but exact IMSR strains were unavailable. The independent reviewer verified corrections and found no remaining material issue. Catalog stock and private colony access remain unverified. Keep #36 and #38 blocked.
 Issue #179 is complete and merged at `b1ae86a`. Its reviewed report identifies fibroblast ring tensile strength as a conditional construct endpoint. A fallback remains unverified. Scratch closure remains eligible for a separately prespecified cell behavior question. The report also corrected the GSE117680 variant summary in three maintained documents.
-Start #181 to compare functional benefit and adverse remodeling. The remaining desk review issues are #178, #180, and #181. See the [lead check](research/lead-exploration.md).
+Start #180 to identify the evidence needed to advance intact COL5A1 allele output. The remaining desk review issues are #180 and #178. See the [lead check](research/lead-exploration.md).
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
-Issue #181 is complete on `research/issue-181-compensation-comparison`; independent critical review found no material issue. No route is ready for a cEDS functional test. Cilengitide has the closest cEDS-like acute-wound observation, but used pre-injury dosing and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin provides an adjacent paired strength/scar precedent, not cEDS evidence. No new issue or track-score change is proposed. #36 and #38 remain blocked.
+Issue #181 is closed and merged at `a70e509`. Independent critical review found no remaining material issue. No reviewed route qualifies for a cEDS functional test. Cilengitide was given before injury and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin studies paired breaking strength and scar size in acute wounds in pigs without cEDS.
 
 ### Validation notes
 
