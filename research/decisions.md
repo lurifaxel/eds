@@ -962,3 +962,13 @@
 - **Allocation** T01 35%, T03 30%, T04 20%, T02 10%, T05 5%. Protect a bounded genetic review despite delivery uncertainty. Override targets for stronger opportunities.
 - **Uncertainty** No new access, assay qualification or efficacy finding. #174 will test whether every existing prerequisite applies to each compensation claim. No experimental gate changes here.
 - **Review** Operational planning only. #175 will challenge the allocation. Material findings require independent review and experimental planning requires qualified specialists.
+
+
+## D098: recommend Ghent as the first cEDS partner inquiry, 2026-12-17
+
+- **Decision:** Recommend human review of an unsent feasibility inquiry to Ghent. Retain Baylor as the strongest alternate.
+- **Evidence:** Ghent documents current EDS research using patient cells and animal models. Baylor documents current type V cEDS work in patients and models. Penn provides tendon mechanics expertise. USF has relevant historical mouse dermal-fibroblast work, but current group status is uncertain [E240].
+- **Alternatives:** Begin with Baylor, or prioritize Penn for function. Ghent is the closest current fit to human cEDS and dermal assay questions. Baylor is the backup if Ghent cannot contribute. Penn is relevant if a tendon endpoint is chosen.
+- **Limitations:** No source confirms permissioned COL5A1-haploinsufficient human cells, donor-level controls, external assay access, or collaboration. The older Ghent collagen-V electrophoresis method performed poorly as routine diagnosis.
+- **Priority effect:** No track score or experiment gate changed. Keep #36 and #38 blocked. Issue #173 is next in the current strategy, subject to leadership reassessment.
+- **Review:** Provisional pending independent critical review. No outreach, purchase, transfer, or experiment occurred.
