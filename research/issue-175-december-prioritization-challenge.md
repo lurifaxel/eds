@@ -64,3 +64,7 @@ No score, experiment gate, candidate, or blocker changed. No outreach, purchase,
 - S463 is a primary mcEDS-CHST14 method precedent. Its open-access article is available under CC BY; no patient-level dataset was accessed or reused.
 
 This reassessment is not a systematic review. It does not rank clinical efficacy or authorize experimental work.
+
+## Independent review
+
+Independent critical review found no material issue. The reviewer agreed that the CHST14 gel results remain limited to two patient donors and nested measurements. The reviewer noted that dimension-level score rationales remain qualitative judgments. The scores are provisional portfolio aids, not measured scientific quantities.
