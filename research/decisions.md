@@ -1008,3 +1008,12 @@
 - **Stop and fallback:** Stop if identity, permissions, independent units, a suitable functional assay, or full costs cannot be documented. Use #177 if model access is decisive or #179 if endpoint selection is decisive.
 - **Blockers:** Keep #36 and #38 blocked. This draft does not authorize contact, purchase, transfer, data sharing, or experiments.
 - **Review:** Independent critical review found no material issue. The reviewer agreed that missing access and assay costs justify leaving the project total unestimated. No external commitment occurred.
+
+## D103: no qualifying fallback access verified in bounded search, retain Col5a1+/− mouse conditionally, 2026-12-17
+
+- **Decision:** Do not select an unverified cell line or mouse strain as an accessible fallback. The constitutive Col5a1+/− mouse is the closest conditional nonhuman model if a permitted colony is documented [E245].
+- **Evidence:** Human cEDS fibroblast expression data are not functional assays. GSE117680 contains two publication-classified COL5A1-haploinsufficient cases and distinct COL5A1 and COL5A2 dominant-negative cases. Current cell access is unconfirmed. Published Col5a1+/− mice have relevant skin and fibroblast phenotypes, but MGI lists zero IMSR strains for the two named alleles [S1; S3; S468; S469].
+- **Alternatives:** The acute fibroblast-lineage conditional knockout models injury-time deletion, not lifelong heterozygous loss. vEDS COL3A1 iPSCs provide only adjacent platform precedent [S5; S470].
+- **Claim boundary:** A mouse result could test a mechanism in that model. It cannot establish human rescue, a human dose threshold, clinical efficacy, or cross-variant transfer.
+- **Priority effect:** No track score changes. Keep #36 and #38 blocked. Issue #179 can choose endpoints using this explicit model boundary.
+- **Review:** Independent review required bounded wording, explicit separation of human functional literature from model access, and accurate GSE117680 mechanism counts. Follow-up review verified corrections and found no material issue remaining. No access request, purchase, transfer, or experiment occurred.
