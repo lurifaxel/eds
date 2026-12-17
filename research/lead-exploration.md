@@ -287,3 +287,12 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Alternatives.** P0 #175 reviews allocation and gains a direct input from #174. P1 #176 should use both results. Keep #177 and #179 for model and endpoint choices, and #178, #180, and #181 for the bounded mechanism comparisons.
 - **Adjacent lead.** Fonseca et al. compared decellularized microtissues produced by primary human fibroblasts, including healthy and fibrotic lung sources. The paper describes differences in matrix composition and microstructure. Data are available by request. The study could inform #179 if a submitted assay plan needs a matrix preparation comparator. It cannot resolve the cEDS baseline. [Primary study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11263529/).
 - **Handoff.** Retain D097 pending #175. No additional issue is justified by this scan. The Atlas destination stays unverified under #150.
+
+## 2026-12-17: Portfolio decision after the compensation review
+
+- Start [P0 #175](https://github.com/lurifaxel/eds/issues/175). Seven issues are runnable, ten are blocked, and no pull requests are open. Checkpoint verified at `e27cd16`.
+- Compare all five tracks using the six dimensions in D097. D098 leaves partner access unconfirmed. D099 found no eligible public dermal baseline. D100 permits endpoint-specific interpretation while restoration status remains unresolved.
+- If these findings change information value or feasibility, revise the allocation and name the evidence that could reverse it. Otherwise retain the allocation with reasons. Count shared model and measurement work once across tracks.
+- [#176](https://github.com/lurifaxel/eds/issues/176) is the strongest alternative and should use #175's conclusion. If access remains unavailable, use #177 for a fallback. Use #179 for endpoint choices and #178, #180, and #181 for mechanism-specific decisions.
+- An adjacent assay study used type I collagen gels with patient-derived dermal fibroblasts from two people with CHST14-related musculocontractural EDS. The study compared patient, control, and cell-free gels and reported gel failure stress. Gels and fibrils are nested observations. Consider its controls under #179 if a gel assay is relevant. The study addresses a different molecular mechanism and provides no COL5A1 baseline. [Primary study](https://www.mdpi.com/2073-4425/14/2/308).
+- Keep #36 and #38 blocked. The source check did not justify a separate issue. The private Atlas destination remains unverified under #150.
