@@ -19,6 +19,8 @@ No outreach, purchases, transfers, or experiments are authorized. The Ghent inqu
 
 Issue #181 is closed and merged at `a70e509`. Independent critical review found no remaining material issue. No reviewed route qualifies for a cEDS functional test. Cilengitide was given before injury and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin studies paired breaking strength and scar size in acute wounds in pigs without cEDS.
 
+Issue #180 is reviewed on `research/issue-180-intact-allele-output`. No COL5A1 restoration strategy meets the threshold for comparative validation investment. PXD010747 contains single-line lysate proteomics, with descriptive PDGF-BB-only ratios below one for COL5A1 and COL5A2. PXD041678 is a broad secretion-inhibition precedent, not a cEDS restoration study; its SDRF sample replication annotations are not author-verified. The article reports n=3 samples per group, but donor independence is unverified. No raw files were downloaded. Keep #36 and #38 blocked. No new issue or track score change is warranted. Resume strategy ranking only with donor-resolved genotype-confirmed intervention evidence or authorized model and assay access. See [the assessment](research/issue-180-intact-allele-output-assessment.md), E248, and D106.
+
 ### Validation notes
 
 Both track tests pass. The unchanged baseline at b6522e2 reproduces three registry failures.
