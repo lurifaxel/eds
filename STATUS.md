@@ -17,6 +17,8 @@ Start #181 to compare functional benefit and adverse remodeling. The remaining d
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
+Issue #181 is complete on `research/issue-181-compensation-comparison`; independent critical review found no material issue. No route is ready for a cEDS functional test. Cilengitide has the closest cEDS-like acute-wound observation, but used pre-injury dosing and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin provides an adjacent paired strength/scar precedent, not cEDS evidence. No new issue or track-score change is proposed. #36 and #38 remain blocked.
+
 ### Validation notes
 
 Both track tests pass. The unchanged baseline at b6522e2 reproduces three registry failures.
