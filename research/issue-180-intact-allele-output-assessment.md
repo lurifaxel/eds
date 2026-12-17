@@ -37,7 +37,7 @@ The maintained reanalysis of PXD010747 identifies COL5A1 and COL5A2 in BJ fibrob
 
 ### PXD041678: secretome suppression precedent
 
-Keufgens et al. treated normal human dermal fibroblasts with TANGO1/cTAGE5-interface peptides. The article reports three biological samples per group and lower secreted COL5A1 alongside multiple collagens and other ECM proteins after combined P2/P5 treatment. This is a useful negative-direction assay precedent: perturbing collagen export can change a broad secretome. It is not a cEDS model, restoration strategy, allele-specific result, or functional collagen V assay. The article does not establish a COL5A2 treatment effect or native heterotrimer assembly [S475; S476].
+Keufgens et al. treated normal human dermal fibroblasts with TANGO1/cTAGE5-interface peptides. The article reports three samples per group and lower secreted COL5A1 alongside multiple collagens and other ECM proteins after combined P2/P5 treatment. This is a useful negative-direction assay precedent: perturbing collagen export can change a broad secretome. It is not a cEDS model, restoration strategy, allele-specific result, or functional collagen V assay. The article does not establish a COL5A2 treatment effect or native heterotrimer assembly [S475; S476].
 
 The official PXD041678 SDRF lists three control and three treated files. Its replicate annotation is attributed to an agentic annotator, not the authors, so donor identity and independence are not independently established by that file. No raw or processed proteomics files were downloaded for this assessment. The journal article is CC BY 4.0; the PRIDE project record did not show a dataset-specific reuse license. No dataset values are redistributed here.
 
@@ -91,4 +91,4 @@ The potential impact is high if functional collagen V restoration is achieved. C
 
 ## Review status
 
-Provisional pending independent critical review. No raw dataset was downloaded, no experiment or outreach occurred, and no treatment recommendation follows. The review should verify the PXD041678 sample interpretation, collagen V assembly claims, and decision to park strategy ranking.
+Independent AI critical review found no material error that changes the decision. It requested describing PXD041678's n=3 per group as reported sample counts without implying independent donors; this correction is incorporated. The reviewer did not examine raw files or independently verify every inherited source summary. No experiment or outreach occurred, and no treatment recommendation follows. Qualified human review remains pending.
