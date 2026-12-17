@@ -1008,3 +1008,12 @@
 - **Stop and fallback:** Stop if identity, permissions, independent units, a suitable functional assay, or full costs cannot be documented. Use #177 if model access is decisive or #179 if endpoint selection is decisive.
 - **Blockers:** Keep #36 and #38 blocked. This draft does not authorize contact, purchase, transfer, data sharing, or experiments.
 - **Review:** Independent critical review found no material issue. The reviewer agreed that missing access and assay costs justify leaving the project total unestimated. No external commitment occurred.
+
+## D103: no currently accessible fallback model, retain Col5a1+/− mouse conditionally, 2026-12-17
+
+- **Decision:** Do not select an unverified cell line or inaccessible mouse strain as an available fallback. The constitutive Col5a1+/− mouse is the closest conditional preclinical model if a permitted colony is documented [E245].
+- **Evidence:** Human cEDS fibroblast expression data are not functional assays. Structural-variant and ungenotyped lines do not establish COL5A1 haploinsufficiency. Published Col5a1+/− mice have relevant skin and fibroblast phenotypes, but MGI lists zero IMSR strains for the two named alleles [S468; S469].
+- **Alternatives:** The acute fibroblast-lineage conditional knockout models injury-time deletion, not lifelong heterozygous loss. vEDS COL3A1 iPSCs provide only adjacent platform precedent [S5; S470].
+- **Claim boundary:** A mouse result could test a mechanism in that model. It cannot establish human rescue, a human dose threshold, clinical efficacy, or cross-variant transfer.
+- **Priority effect:** No track score changes. Keep #36 and #38 blocked. Issue #179 can choose endpoints using this explicit model boundary.
+- **Review:** Provisional pending independent critical review. No access request, purchase, transfer, or experiment occurred.
