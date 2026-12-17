@@ -6,7 +6,8 @@ Updated 2026-12-17. Research remains exploratory. No treatment recommendation.
 
 Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, Penn, and USF capabilities. Independent review is complete. Ghent remains an unsent inquiry draft; no access is confirmed.
 Issue [#173](https://github.com/lurifaxel/eds/issues/173) is complete after independent review. Human studies show functional signals, but no public donor-level, mechanism-linked dataset qualifies for reanalysis. Author-held data availability remains unknown.
-Reassess the live queue before starting #174. See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D099. This supersedes the December 11 stop instruction.
+Issue [#174](https://github.com/lurifaxel/eds/issues/174) is the current P0 review. It separates endpoint-specific function from restoration and compensation claims when native assembly is unavailable.
+See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D100. This supersedes the December 11 stop instruction.
 
 Eight reviews remain in the new desk-work sequence. The five backups cover models (#177), reversal (#178), measurements (#179), intact alleles (#180) and compensation (#181).
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
