@@ -1016,4 +1016,4 @@
 - **Alternatives:** The acute fibroblast-lineage conditional knockout models injury-time deletion, not lifelong heterozygous loss. vEDS COL3A1 iPSCs provide only adjacent platform precedent [S5; S470].
 - **Claim boundary:** A mouse result could test a mechanism in that model. It cannot establish human rescue, a human dose threshold, clinical efficacy, or cross-variant transfer.
 - **Priority effect:** No track score changes. Keep #36 and #38 blocked. Issue #179 can choose endpoints using this explicit model boundary.
-- **Review:** Independent review required bounded wording, explicit separation of human functional literature from model access, and accurate GSE117680 mechanism counts. Corrections were incorporated. No access request, purchase, transfer, or experiment occurred.
+- **Review:** Independent review required bounded wording, explicit separation of human functional literature from model access, and accurate GSE117680 mechanism counts. Follow-up review verified corrections and found no material issue remaining. No access request, purchase, transfer, or experiment occurred.
