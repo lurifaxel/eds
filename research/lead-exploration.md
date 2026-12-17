@@ -365,3 +365,11 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - The strongest alternative remains M1 and M3 under [#36](https://github.com/lurifaxel/eds/issues/36) when model access and assay qualification are documented. Under T03, [#38](https://github.com/lurifaxel/eds/issues/38) needs shared safeguards and a qualified functional contrast. [#122](https://github.com/lurifaxel/eds/issues/122) is a conditional cell-free alternative with separate laboratory and reagent gates.
 - T01/T04 intact-allele ranking needs a productive output-to-function comparison under D106. T02 needs an identifiable disease contrast or a specific assay decision. T05 needs a genotype-relevant functional result. D097's allocation stands. Reassess when access changes or a decision-relevant source appears.
 - Live Atlas metadata showed custom owner-only access, one owner grant, no groups or external viewers, and no attached Page. No Atlas content was accessed or published. The public route in [#150](https://github.com/lurifaxel/eds/issues/150) still needs owner authorization.
+
+## 2026-12-18: Evidence registry integrity before reuse
+
+- At `5f7ef24`, all ten open issues are blocked and no pull requests are open. GitHub searches found no issue covering these registry failures.
+- Three of five registry tests fail. E49 differs in capitalization. Unquoted commas shift fields in E156, E158, E219, and E220. The 465 source rows contain 448 distinct URLs. Eleven URLs are repeated.
+- Recommend one P2 maintenance task before the next automated synthesis. Verify malformed records against the underlying reports and preserve historical source IDs through a documented mapping. Require all registry checks to pass.
+- If a record cannot be reconciled, document the affected citation and use the underlying report for interpretation. The apparent structural defects warrant no change to scientific conclusions without checking those reports.
+- The strongest scientific alternative remains model access and assay qualification under [#36](https://github.com/lurifaxel/eds/issues/36). Its prerequisites remain unresolved. Keep [#38](https://github.com/lurifaxel/eds/issues/38) blocked and retain D097's allocation.
