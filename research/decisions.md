@@ -972,3 +972,12 @@
 - **Limitations:** No source confirms permissioned COL5A1-haploinsufficient human cells, donor-level controls, external assay access, or collaboration. The older Ghent collagen-V electrophoresis method performed poorly as routine diagnosis.
 - **Priority effect:** No track score or experiment gate changed. Keep #36 and #38 blocked. Issue #173 is next in the current strategy, subject to leadership reassessment.
 - **Review:** Provisional pending independent critical review. No outreach, purchase, transfer, or experiment occurred.
+
+## D099: retain no public reanalysis contrast for cEDS baseline, 2026-12-17
+
+- **Decision:** Preserve existing human cEDS functional findings as descriptive assay precedents. No public dataset qualifies for donor-level reanalysis of a genotype-defined COL5A1-haploinsufficient dermal contrast [E241].
+- **Evidence:** Wenstrup et al. report matrix and fibril abnormalities in COL5A1-haploinsufficient dermal fibroblasts. Viglio et al. report scratch-repair observations in three patient strains. Nielsen et al. report tendon stiffness differences in clinically diagnosed cEDS.
+- **Alternatives:** GSE117680 is accessible but measures RNA. The tendon studies have clinical or selected pilot cohorts, not a fully mapped COL5A1-haploinsufficient dermal contrast. Keep those signals distinct from the target baseline.
+- **Missing evidence:** Donor-level functional measurements linked to the exact COL5A1/COL5A2 mechanism, independent culture replicates, and matched controls, with lawful reuse terms.
+- **Priority effect:** No track score or experiment gate changed. Revisit only when a verified dataset or sample crosswalk becomes available. No outreach or new issue is warranted.
+- **Review:** Provisional pending independent critical review. No experiment or external contact occurred.

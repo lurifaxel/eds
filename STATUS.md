@@ -4,13 +4,13 @@ Updated 2026-12-17. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
-Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, Penn, and USF capabilities. Ghent is the recommended first inquiry for human review; no access is confirmed.
-Reassess the queue, then continue with existing data (#173), compensation prerequisites (#174), portfolio priorities (#175), and a staged proposal (#176).
-See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D097. This supersedes the December 11 stop instruction.
+Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, Penn, and USF capabilities. Independent review is complete. Ghent remains an unsent inquiry draft; no access is confirmed.
+Issue [#173](https://github.com/lurifaxel/eds/issues/173) is the current P0 review. Published studies show limited human cEDS functional signals, but no public donor-level, mechanism-linked functional dataset qualifies for reanalysis.
+See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D098. This supersedes the December 11 stop instruction.
 
 Nine reviews remain in the new desk-work sequence. The five backups cover models (#177), reversal (#178), measurements (#179), intact alleles (#180) and compensation (#181).
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
-No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. Independent review of #172 is pending. Recheck live labels and replies before selecting work.
+No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
 ### Validation notes
 
