@@ -999,3 +999,12 @@
 - **Reversal triggers:** Change scores if qualified donor access, independent cEDS functional data, a validated candidate-to-assay path, or a mechanism-relevant intervention result changes feasibility or value of information. Reassess T02 only when predictions could alter a specific validation choice.
 - **Next:** Complete unsent staged planning in #176. Use #177 or #179 as fallback if model or endpoint feasibility remains the limiting uncertainty. No track total is an efficacy ranking.
 - **Review:** Independent critical review found no material issue. The reviewer noted that dimension-level rationales remain qualitative judgments. No experiment, outreach, purchase, or external commitment occurred.
+
+## D102: stage any academic collaboration around verified model and assay access, 2026-12-17
+
+- **Decision:** Start with public and already-authorized data review, then require model and assay feasibility before considering functional work. Keep the collaboration request unsent [E244].
+- **Evidence:** No public, donor-level COL5A1-haploinsufficiency functional dataset qualifies for reanalysis. Ghent and Baylor document relevant capabilities but not external model access. Public core rates are method-specific, not project quotes [E240; E241; E244].
+- **Cost:** Existing rates provide partial anchors only. The Coriell price is for a structural-variant line excluded from the intended baseline. No total budget can be estimated without a qualified partner, sample count, assay plan, and written quotes.
+- **Stop and fallback:** Stop if identity, permissions, independent units, a suitable functional assay, or full costs cannot be documented. Use #177 if model access is decisive or #179 if endpoint selection is decisive.
+- **Blockers:** Keep #36 and #38 blocked. This draft does not authorize contact, purchase, transfer, data sharing, or experiments.
+- **Review:** Independent critical review found no material issue. The reviewer agreed that missing access and assay costs justify leaving the project total unestimated. No external commitment occurred.
