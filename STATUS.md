@@ -24,9 +24,9 @@ Issue #180 is reviewed on `research/issue-180-intact-allele-output`. No COL5A1 r
 
 ### Validation notes
 
-Both track tests pass. The unchanged baseline at b6522e2 reproduces three registry failures.
-These concern E49 capitalization, evidence.csv row 156 width and duplicate source URLs.
-Check affected records against original sources before relying on automated registry summaries in #175.
+On 2026-12-18, `5f7ef24` reproduced three registry failures. Both track checks pass.
+The failures cover E49 capitalization, four malformed evidence rows (E156, E158, E219, E220), and 11 groups of duplicate source URLs.
+Check affected records against original sources before using automated registry summaries. See the [maintenance recommendation](research/lead-exploration.md#2026-12-18-evidence-registry-integrity-before-reuse).
 
 ## Historical updates
 
