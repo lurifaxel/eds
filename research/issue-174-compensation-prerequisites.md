@@ -46,12 +46,21 @@ These distinctions align with the existing [#104 laboratory checklist](lab-revie
 
 The present issue does not select a specific supplementation material, endpoint, or assay. Those choices require a qualified collaborator, available donor material, and a claim-specific review. Without those inputs, more detailed protocol design would be speculative.
 
-Next, retain #38 as blocked and reassess only when its #36 dependencies materially change. Keep #36 and #38 separate: restoration and compensation may be evaluated with distinct evidence, but both require valid donors, controls, function measures, and qualified human oversight before experiments.
+Next, retain #38 as blocked and reassess only when its #36 dependencies materially change.
+Keep #36 and #38 separate. They may use distinct evidence for restoration and compensation.
+Both still require valid donors, controls, functional measures, and qualified human oversight before experiments.
 
 No outreach, purchases, transfers, or experiments occurred. No patient-facing advice or treatment claim follows from this assessment.
 
 ## Evidence and provenance
 
-This document synthesizes existing repository assessments, not new biological measurements. Relevant evidence includes the assay gates in [#104](lab-review-checklist.md), interpretation states in [#105](restoration-compensation-interpretation.md), and the current live requirements in [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38). Newer tissue, dose-function, and compensation assessments remain in their registered reports.
+This document synthesizes existing repository assessments, not new biological measurements.
+It applies the assay gates in [#104](lab-review-checklist.md) and interpretation states in [#105](restoration-compensation-interpretation.md).
+It also compares the live requirements in [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38).
+Newer tissue, dose-function, and compensation assessments remain in their registered reports.
 
 No private or restricted data were accessed. No claims, source records, or numerical thresholds were added beyond existing reviewed evidence.
+
+## Review
+
+Independent critical review found no material issue. The reviewer confirmed the separation between endpoint-specific functional change, restoration status, and causal mechanism. This assessment remains desk work; qualified human review is still required before experimental decisions.

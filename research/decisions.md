@@ -989,4 +989,4 @@
 - **Alternatives:** Retain #38's endpoint-specific question, but separate it from the stronger “without restoration” claim. If assembly is unavailable, classify restoration status and mechanism as unknown.
 - **Blockers:** Keep #36 and #38 blocked. This review does not satisfy donor, control, assay qualification, resource, or specialist-review prerequisites.
 - **Priority effect:** No new experiment, candidate, or issue. #175 should assess this claim-specific distinction when the lead review selects it.
-- **Review:** Provisional pending independent critical review. No issue body or blocker was changed.
+- **Review:** Independent critical review found no material issue. The reviewer confirmed that functional change can be described separately from restoration status and causal mechanism. No issue body or blocker was changed.
