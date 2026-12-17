@@ -28,7 +28,7 @@ See the [priority assessment](research/prioritization.md), [track registry](regi
 
 - **Age calibration:** Issue [#146](https://github.com/lurifaxel/eds/issues/146) found no material COL5A1/COL5A2 age effect in healthy GESTALT fibroblasts. The provisional threshold was 20% per 20 years. This does not change cEDS priorities or unblock #36/#38.
 
-- **Endpoint review:** Issue [#179](https://github.com/lurifaxel/eds/issues/179) provisionally identifies fibroblast-ring tensile strength as the leading functional endpoint candidate, with modulus secondary. No cEDS model, donor-level repeatability, local capacity, or costs are verified; no fallback is selected. Independent review is pending.
+- **Endpoint review:** Issue [#179](https://github.com/lurifaxel/eds/issues/179) identifies fibroblast ring tensile strength as the leading conditional construct endpoint, with modulus secondary. Model access, donor repeatability, local capacity, and costs remain unverified. Independent critical review is complete. A fallback still requires evidence.
 
 - **Sampling baseline:** Issue [#148](https://github.com/lurifaxel/eds/issues/148) found mixed donor-level papillary/reticular patterns in GSE109822, without selective collagen V support. The processed scale is not fully documented. GSE104318 was not contrasted because its three-patient design conflicts with repeated six-donor protocol text. See [the assessment](research/issue-148-dermal-subtype-assessment.md). No priority or assay status changed.
 
