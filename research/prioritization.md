@@ -17,12 +17,21 @@ Choose the unblocked task most likely to change a research decision for the leas
 
 Reassess at least quarterly and when material evidence, feasibility, safety, or resources change. Record what changed, sources, alternatives, scores, decision, owner, and review date. Seek independent critical review for material provisional conclusions; qualified human review is required before validated efficacy claims or clinical work.
 
+## D097 provisional review, 2026-12-17
+
+The [strategy](strategy.md) assigns effort by remaining decisions and dependencies. See [track allocations](../TRACKS.md) for the provisional split.
+The baseline ratings below retain D001 except for T02 information value.
+[Inferred gene measurements and mixed cohorts](portfolio-evidence.md) limit the decision value of further broad screening without a qualified validation route.
+Revisit T02 when a measurable biological contrast can discriminate competing predictions.
+T04 retains substantial access and delivery uncertainty. Its allocation protects a bounded review of intact-allele strategies.
+[Issue #175](https://github.com/lurifaxel/eds/issues/175) will challenge these judgments after the first three reviews.
+
 | Track | Impact | Plausibility | Computation | Information | Testability | Resources | Total | Rationale |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | T01 | 3 | 3 | 2 | 3 | 2 | 1 | 14 | Primary defect and relevant models; protein assays and cells need partners. |
-| T02 | 2 | 2 | 3 | 3 | 2 | 3 | 15 | Accessible metadata can test feasibility; inferred genes and small cohorts limit conclusions. |
+| T02 | 2 | 2 | 3 | 1 | 2 | 3 | 13 | Accessible inputs offer limited new discrimination until validation is feasible. |
 | T03 | 3 | 2 | 2 | 3 | 2 | 2 | 14 | Mouse wound findings warrant scrutiny; tissue context limits translation. |
 | T04 | 3 | 2 | 1 | 2 | 1 | 1 | 10 | Allele-aware strategies could address the defect; delivery and models remain uncertain. |
 | T05 | 2 | 1 | 1 | 1 | 1 | 1 | 7 | Broad potential is speculative; direct cEDS evidence and defined assays are limited. |
 
-These scores express initial allocation judgments, not clinical outcomes. No comparative intervention study supports a numerical ranking of therapeutic effects.
+These scores express provisional allocation judgments, not clinical outcomes. No comparative intervention study supports a numerical ranking of therapeutic effects.

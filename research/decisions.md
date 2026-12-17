@@ -951,3 +951,14 @@
 - **Priority effect:** No treatment, track score, or laboratory prerequisite changed. Keep #36 and #38 blocked.
 - **Review:** Provisional pending independent critical review. The 2026 full article was not accessible; claims rely on its abstract, official GEO metadata, and clearly labeled institutional information.
 - **Next review:** Reassess if a source-authored cohort crosswalk establishes contemporaneous paired controls or genotype-defined cEDS functional data become available.
+
+## D097: prioritize a measurable functional deficit and partner access, 2026-12-17
+
+- **Owner** Luna with research-lead oversight. Provisional allocation requested by the project owner. Reassess after #175, upon material change or by 2027-03-17.
+- **Evidence** The [synthesis](cross-track-evidence-synthesis.md) and [access brief](collaboration-resource-brief.md) identify missing models and measurements. D094 through D096 recorded further limits without clearing these dependencies.
+- **Decision** Follow [#172 through #176](strategy.md) before the P1 backups unless evidence changes. Preserve independent compensation and restoration questions. Keep #36 and #38 blocked at P0.
+- **Scores** In [framework](prioritization.md) order, T01 3/3/2/3/2/1 (14), T03 3/2/2/3/2/2 (14), T04 3/2/1/2/1/1 (10), T02 2/2/3/1/2/3 (13), T05 2/1/1/1/1/1 (7).
+- **Alternatives** Further broad screening offers less immediate decision value while validation is unavailable. Waiting for one partner leaves independent evidence and access routes unexplored.
+- **Allocation** T01 35%, T03 30%, T04 20%, T02 10%, T05 5%. Protect a bounded genetic review despite delivery uncertainty. Override targets for stronger opportunities.
+- **Uncertainty** No new access, assay qualification or efficacy finding. #174 will test whether every existing prerequisite applies to each compensation claim. No experimental gate changes here.
+- **Review** Operational planning only. #175 will challenge the allocation. Material findings require independent review and experimental planning requires qualified specialists.
