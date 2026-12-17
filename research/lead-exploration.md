@@ -8,6 +8,12 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-17 Genotype-linked clinical measurements and pilot baseline
+
+- **Decision** Could published clinical measurements establish a baseline defect while the team verifies model access under #172?
+- **Source** A [familial cEDS report](https://pmc.ncbi.nlm.nih.gov/articles/PMC13566190/) describes clinical skin extensibility and a shared COL5A1 frameshift in two sequenced relatives. The paper predicts a loss mechanism. It reports no matched controls or dermal fibroblast function. The data availability statement directs requests to the author.
+- **Outcome** Keep #172 first and #173 as the strongest alternative. The report offers clinical context. Related cases and clinical extensibility cannot establish the independent donor contrast sought by #173. No separate inquiry is justified without a lead on genotype-linked functional measurements with independent controls.
+
 ## 2026-12-17 Additional partner and existing measurements
 
 - **Decision** Can a second group help resolve M1 or M2 while the owner awaits Brescia under #36?
