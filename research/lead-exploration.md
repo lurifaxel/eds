@@ -270,3 +270,12 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Source:** Wu et al. ([PMID 40160211](https://pubmed.ncbi.nlm.nih.gov/40160211/); [full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC11950444/)). Checked the current lab-review checklist and #36.
 - **Assessment:** Juvenile normal human dermal fibroblasts produced rings containing collagen I, collagen III, and fibronectin. Tensile strength and stiffness changed after MMP and LOXL2 inhibitor exposure. The study did not use cEDS cells or measure collagen V. Its data are available by author request, and the methods require ring molds and tensile testing.
 - **Outcome:** Completed [issue #160](https://github.com/lurifaxel/eds/issues/160) as a desk assessment. Added the model as a candidate assay to the lab-review checklist, with transfer limits. Independent AI review found no material error. No drug candidate or priority advanced. Keep #36 and #38 blocked.
+
+## 2026-12-17: Functional baseline after the partner review
+
+- **Decision:** Start [#173](https://github.com/lurifaxel/eds/issues/173) at P0 after #172. Nine reviews are runnable and ten earlier issues remain blocked. Follow D097 without changing allocation.
+- **Value:** A usable donor-level dermal fibroblast contrast could inform M1 and M2 before acquiring cells. A negative result should identify the exact missing data and route any access gap through the existing queue.
+- **Alternative:** [#174](https://github.com/lurifaxel/eds/issues/174) can narrow compensation assay requirements. Establishing what existing functional measurements can support is the more immediate shared uncertainty.
+- **Search:** A bounded search for 3D human fibroblast and matrix mechanics studies returned the previously screened HHGM precedent and the existing clinical tendon study (S407). Neither supplies the intended COL5A1 dermal function contrast.
+- **Adjacent precedent:** Doherty et al. measured viscoelasticity of matrices produced by fibroblasts from donors with COL3A1-related vascular EDS. Consider that approach within an existing measurement review if it improves endpoint selection. Its vascular context and genotype limit transfer to cEDS. [Primary study](https://doi.org/10.1016/j.actbio.2023.05.015).
+- **Handoff:** Prioritize public source and repository checks under #173. Use #71 for existing access gaps. Preserve #36 and #38 blockers and the unsent Ghent inquiry. No new issue or change to track priorities.
