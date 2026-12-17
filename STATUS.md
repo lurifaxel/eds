@@ -12,7 +12,7 @@ Issue [#176](https://github.com/lurifaxel/eds/issues/176) is complete after inde
 Reassess the live queue before starting another task. See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D102. This supersedes the December 11 stop instruction.
 
 Issue [#177](https://github.com/lurifaxel/eds/issues/177) has a reviewed desk assessment on `research/issue-177-model-fallback`. This bounded search verified no qualifying accessible fallback. A constitutive Col5a1+/− mouse is the closest characterized nonhuman model, but exact IMSR strains were unavailable. The independent reviewer verified corrections and found no remaining material issue. Catalog stock and private colony access remain unverified. Keep #36 and #38 blocked.
-Four reviews remain: post-baseline reversal (#178), measurements (#179), intact alleles (#180), and compensation (#181). The lead reassessment keeps #179 as the strongest next alternative because model claims shape endpoint selection. Reassess the live queue after #177 review and integration.
+The remaining desk-review queue is #178–#181. Issue #179 is underway on `research/issue-179-functional-endpoint`; its provisional report names fibroblast-ring tensile strength as a conditional candidate, but selects no fallback. Independent review is pending. It also corrected the GSE117680 variant summary in three maintained documents. #36 and #38 remain blocked.
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
