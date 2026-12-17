@@ -56,6 +56,8 @@ A 2022 systematic review included ten exercise or rehabilitation studies with 33
 
 A Swedish quality-registry study included 406 EDS or HSD cases in interdisciplinary pain rehabilitation. At one year, changes in quality of life, mental health, and fatigue were not significantly different from other diagnostic groups [S158]. This observational comparison does not show that rehabilitation is ineffective. It means this study cannot promise a distinct average benefit for EDS or HSD.
 
+A later prospective study enrolled 25 adults meeting 2017 hEDS criteria. It found no significant change during a nine-week no-intervention period, then reported improvements in exercise capacity, balance, fatigue, and quality of life after a nine-week rehabilitation program. Some gains persisted six months. The study was nonrandomized and had 19 follow-up completers; it did not study cEDS [S477].
+
 A psychological-intervention review found six studies. Most interventions included physiotherapy, and the review noted a lack of larger randomized trials [S159]. Pain support should not imply that pain is imagined or purely psychological. It may offer another way to address coping, sleep, or distress alongside physical and medical care.
 
 The 1177 professional-care guideline says it mainly concerns hEDS. It should not be read as a treatment protocol for cEDS or vascular EDS [S153]. GeneReviews gives separate clinical management notes for cEDS and hEDS. For cEDS, it highlights skin fragility and wound-healing concerns; wound closure instructions are for clinicians, not self-treatment [S154–S155].

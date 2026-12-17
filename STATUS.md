@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-17. Research remains exploratory. No treatment recommendation.
+Updated 2026-12-18. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
@@ -13,8 +13,8 @@ Reassess the live queue before starting another task. See the [work order](resea
 
 Issue [#177](https://github.com/lurifaxel/eds/issues/177) has a reviewed desk assessment on `research/issue-177-model-fallback`. This bounded search verified no qualifying accessible fallback. A constitutive Col5a1+/− mouse is the closest characterized nonhuman model, but exact IMSR strains were unavailable. The independent reviewer verified corrections and found no remaining material issue. Catalog stock and private colony access remain unverified. Keep #36 and #38 blocked.
 Issue #179 is complete and merged at `b1ae86a`. Its reviewed report identifies fibroblast ring tensile strength as a conditional construct endpoint. A fallback remains unverified. Scratch closure remains eligible for a separately prespecified cell behavior question. The report also corrected the GSE117680 variant summary in three maintained documents.
-Start [P1 #178](https://github.com/lurifaxel/eds/issues/178), the only runnable issue at the post-#180 queue check. It asks whether function improved after a documented pre-existing defect.
-Ten issues remain blocked, with no runnable backup. The [skin-equivalent lead check](research/lead-exploration.md#2026-12-17-skin-equivalents-as-a-possible-fallback-after-180) did not establish a qualifying cEDS model or functional contrast.
+Issue #178 is complete after independent review and is ready to merge. No new cEDS-specific post-baseline tissue-function reversal was identified. A small hEDS rehabilitation study and a mixed EDS/HSD Swedish registry report selected symptom or function changes, but neither establishes cEDS matrix disease modification. See [the assessment](research/issue-178-post-baseline-reversal.md), E249, D107, and the [symptom-support update](research/eds-symptom-support-today-sweden.md).
+The post-#180 leadership pass found #178 was the only runnable issue; ten others were blocked. Its separate [skin-equivalent lead check](research/lead-exploration.md#2026-12-17-skin-equivalents-as-a-possible-fallback-after-180) did not establish a qualifying cEDS model or functional contrast. Reassess the live queue after merging #178.
 The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 

@@ -1043,4 +1043,14 @@
 - **Limitations:** PXD041678's SDRF maps three samples per condition, but its replicate annotations are not author-verified. The project record shows no dataset-specific reuse license. No raw files were downloaded. Dataset and source restrictions may constrain future reuse.
 - **Priority effect:** No track score changes and no new issue. Keep #36 and #38 blocked. #70 may inform endogenous site occupancy only if its CLIP controls and position-resolved evidence qualify. Do not infer protein rescue from occupancy.
 - **Resume when:** A donor-resolved, genotype-confirmed intervention dataset or authorized model-and-assay access can assess productive allele output, both chains, assembly or matrix incorporation, and a prespecified function.
-- **Review:** Provisional pending independent critical review. No experiment, outreach, data transfer, or treatment recommendation occurred.
+- **Review:** Independent AI critical review found no material error that changed the decision. It requested describing PXD041678's n=3 per group as reported sample counts without implying independent donors; this correction is incorporated. No raw files were examined. No experiment, outreach, data transfer, or treatment recommendation occurred. Qualified human review remains pending.
+
+## D107: keep rehabilitation outcomes separate from cEDS matrix reversal, 2026-12-18
+
+- **Decision:** Preserve new hEDS and existing EDS/HSD rehabilitation findings as supportive symptom/function evidence. Do not treat them as cEDS disease modification or collagen V matrix reversal [E249].
+- **Evidence:** A 25-person nonrandomized hEDS study reported improved exercise capacity and selected outcomes after a nine-week program, with some gains at six months. The Swedish registry study of 406 mixed EDS/HSD cases found largely comparable change across chronic-pain diagnosis groups; neither study isolates cEDS [S158; S477].
+- **Alternatives:** Extrapolate the studies to cEDS or discard them because they do not address genotype. The bounded conclusion retains their patient-function relevance while limiting subtype and mechanism claims.
+- **Limitations:** The hEDS study used a sequential control period, had attrition, and measured no matrix function. The registry could not validate subtype, had no untreated comparator, and only 40% of EDS/HSD participants returned at one year.
+- **Priority effect:** No track score, candidate, or experiment gate changed. Keep #36 and #38 blocked. No separate issue is warranted.
+- **Resume when:** A controlled longitudinal cEDS source measures a documented functional deficit before intervention and repeats the same relevant function afterward.
+- **Review:** Independent AI critical review found no decision-changing scientific error. The author attribution for the wound study, unverified reuse license for the hEDS rehabilitation article, and registry missing-data sensitivity caveats were corrected. Qualified human review remains pending.
