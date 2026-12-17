@@ -2,6 +2,10 @@
 
 These are scientific milestones, not the execution queue. See [TRACKS.md](TRACKS.md) and [prioritization](research/prioritization.md) for the portfolio. Follow priority labels and dependencies in [GitHub issues](https://github.com/lurifaxel/eds/issues) for operational task selection.
 
+Start with the [current strategy](research/strategy.md). Record the [validation milestone](research/validation-roadmap.md) or decision each task advances.
+The current cycle targets model access (M1), a reproducible functional deficit (M2) and qualified measurements (M3).
+Functional improvement (M4), independent replication (M5) and established dysfunction (M6) require separate evidence.
+
 1. Investigate direct COL5A1 restoration and distinct functional compensation mechanisms independently of historical dataset curation.
 2. Curate the sample metadata, variants, experimental contrasts, and raw-data availability required for selected analyses. Obtain expert review of subtype classification.
 3. Verify platform annotations, perturbation data, controls, doses, and access terms for selected analyses. Prefer direct measurements where available.

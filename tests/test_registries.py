@@ -56,6 +56,11 @@ class RegistryTests(unittest.TestCase):
         for row in tables["tracks"]:
             self.assertIn(row["decision"], decisions, row["id"])
 
+    def test_track_effort_allocation(self):
+        effort = [int(row["effort_percent"]) for row in read("tracks")]
+        self.assertTrue(all(0 <= share <= 100 for share in effort))
+        self.assertEqual(sum(effort), 100)
+
     def test_track_score_totals(self):
         fields = ("impact", "plausibility", "computational_feasibility", "value_of_information",
                   "experimental_testability", "resource_feasibility")

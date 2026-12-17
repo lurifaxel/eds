@@ -1,8 +1,19 @@
 # Research portfolio
 
-The initial allocation prioritizes T01, T02, and T03. T04 and T05 receive limited exploratory attention. This allocation is a working decision, not a finding of efficacy. Functional connective tissue improvement is the shared objective. Restoration and compensation are independent hypotheses; compare them using mechanism-appropriate functional endpoints. See D012 for the broadened tactical portfolio.
+D097 directs the next cycle toward an accessible model and a measurable improvement in connective tissue function.
+Review effort against these provisional targets. They express research priorities and carry no estimate of treatment success.
 
-Read [the evidence assessment](research/portfolio-evidence.md), [prioritization framework](research/prioritization.md), [track registry](registries/tracks.csv), and [decision log](research/decisions.md). GitHub issues are the operational queue. Their priority labels determine task selection, not the initial track scores. See D003 for the current tactical shift.
+| Track | Effort | Next decision |
+| --- | ---: | --- |
+| T01 | 35% | Can the model support measurement of assembled collagen V and function? |
+| T03 | 30% | Which functional claims can be tested independently of restoration assays? |
+| T04 | 20% | What evidence would justify an intact-allele strategy? |
+| T02 | 10% | Would a computational result change the next validation choice? |
+| T05 | 5% | Does new evidence distinguish tissue protection from remodeling? |
+
+Follow the [strategy](research/strategy.md) and live [GitHub queue](https://github.com/lurifaxel/eds/issues) for current work.
+The track histories below retain earlier tasks and evidence.
+See the [priority assessment](research/prioritization.md), [track registry](registries/tracks.csv) and [decision log](research/decisions.md).
 
 ## T01: Functional collagen V restoration
 

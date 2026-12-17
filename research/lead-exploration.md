@@ -8,6 +8,12 @@ Use this format:
 - **Search and sources:** Where did you look? Link the best sources.
 - **Outcome:** Link the issue, or give the reason and any condition for revisiting.
 
+## 2026-12-17 Additional partner and existing measurements
+
+- **Decision** Can a second group help resolve M1 or M2 while the owner awaits Brescia under #36?
+- **Source** [Ghent Connective Tissue Lab](https://www.ugent.be/ge/biomolecular-medicine/en/research/research-labs/connective-tissue-lab) lists EDS and patient-cell research. Checked 2026-12-17. Public page, summarized only.
+- **Outcome** [#172](https://github.com/lurifaxel/eds/issues/172) will verify specific capabilities beyond #48. [#173](https://github.com/lurifaxel/eds/issues/173) will assess data availability. No suitable stocks, access or collaboration confirmed.
+
 ## 2026-12-11 Human skin remodeling through fibroblast identity (T05/T03)
 
 - **Decision:** Would a future cEDS compensation assay miss a cell-identity effect or mistake a scaffold response for functional improvement?
