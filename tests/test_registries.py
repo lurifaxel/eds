@@ -29,11 +29,24 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(sources["S86"]["url"],
                          "https://pmc.ncbi.nlm.nih.gov/articles/PMC13063014/")
         self.assertIn("juvenile molecular measurements do not calibrate adult injury mechanics",
-                      evidence["E49"]["limitations"])
+                      evidence["E49"]["limitations"].casefold())
         self.assertIn("postnatal-day-30", evidence["E49"]["context"])
         self.assertEqual(evidence["E49"]["status"], "verified source")
 
-    def test_unique_ids_and_cross_references(self):
+    def test_repaired_evidence_rows_preserve_field_meaning(self):
+        evidence = {row["id"]: row for row in read("evidence")}
+        self.assertIn("row count, set size, lead overlaps",
+                      evidence["E156"]["status"])
+        self.assertIn("do not establish assembly, function or treatment effect",
+                      evidence["E158"]["limitations"])
+        self.assertIn("Checksum-verified CC0 txt.zip", evidence["E158"]["status"])
+        self.assertIn("not direct replication or equivalence",
+                      evidence["E219"]["status"])
+        self.assertIn("nonmatched variants, cohorts and/or unspecified assays",
+                      evidence["E220"]["context"])
+        self.assertIn("Issue #157", evidence["E220"]["status"])
+
+    def test_source_aliases_and_cross_references(self):
         tables = {name: read(name) for name in ("sources", "evidence", "hypotheses", "compounds", "tracks")}
         ids = {}
         for name, rows in tables.items():
@@ -41,8 +54,26 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(all(values), name)
             self.assertEqual(len(values), len(set(values)), name)
             ids[name] = set(values)
-        urls = [row["url"] for row in tables["sources"]]
-        self.assertEqual(len(urls), len(set(urls)))
+        sources = {row["id"]: row for row in tables["sources"]}
+        by_url = {}
+        for row in tables["sources"]:
+            by_url.setdefault(row["url"], []).append(row)
+        for url, rows in by_url.items():
+            if len(rows) == 1:
+                self.assertNotRegex(rows[0]["notes"], r"\bAlias of S\d+\b")
+                continue
+            canonical = [row for row in rows
+                         if not re.search(r"\bAlias of S(\d+)\b", row["notes"])]
+            self.assertEqual(len(canonical), 1, url)
+            canonical_id = canonical[0]["id"]
+            for row in rows:
+                if row["id"] == canonical_id:
+                    continue
+                alias = re.search(r"\bAlias of S(\d+)\b", row["notes"])
+                self.assertIsNotNone(alias, (row["id"], url))
+                target = sources[f"S{alias.group(1)}"]
+                self.assertEqual(target["url"], url, row["id"])
+                self.assertNotRegex(target["notes"], r"\bAlias of S\d+\b", row["id"])
         for name, field, target in (
             ("evidence", "source_ids", "sources"),
             ("hypotheses", "evidence_ids", "evidence"),

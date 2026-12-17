@@ -77,7 +77,7 @@ This desk assessment used the published article tables, methods, figures’ capt
 
 The four CV checks are reproducible from the aggregate mean and SD values printed in Table 1 using `100 × SD / mean`. Correlations cannot be independently recomputed without donor-level data. No scripts or external data files were needed.
 
-The repository registry test suite ran but had three unrelated failures: a case-sensitive expectation, older rows with incorrect column counts, and duplicate legacy source URLs. The new S418 and E232 entries parsed with the expected columns and cross-reference.
+The repository registry test suite ran but had three unrelated failures: a case-sensitive expectation, older rows with incorrect column counts, and duplicate legacy source URLs. The new S418 and E232 entries parsed with the expected columns and cross-reference. The later registry integrity follow-up is documented in [issue #182](issue-182-registry-integrity.md).
 
 ## Review and disposition
 

@@ -71,7 +71,7 @@ python3 -m unittest tests.test_issue148_dermal_subtype -v
 
 The script uses Python’s standard library. It validates expected sample maps, direct target mappings, zero-value handling, and fixed-panel outputs. Donor-level values are written only under ignored `data/issue-148-dermal-subtype/derived/`. It does not retrieve data, fit inferential models, or estimate disease or treatment effects.
 
-All five focused tests pass. The existing registry test suite still fails on malformed evidence rows 34, 156, and 158, one case-sensitive assertion, and nine duplicate source URLs already present on `origin/main`. The new registry rows independently parse to their expected column counts, and their source URLs do not duplicate `origin/main` URLs.
+All five focused tests pass. At the time, the registry suite failed on malformed evidence rows 34, 156, and 158, one case-sensitive assertion, and nine duplicate source URLs already present on `origin/main`. The new registry rows independently parsed to their expected column counts, and their source URLs did not duplicate `origin/main` URLs. The later registry integrity follow-up is documented in [issue #182](issue-182-registry-integrity.md).
 
 ## Decision and next action
 
