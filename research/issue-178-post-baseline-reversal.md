@@ -33,7 +33,7 @@ This trial did not enroll cEDS or verify COL5A1 genotype. It did not measure col
 
 The 2024 Swedish Quality Registry analysis included 406 EDS/HSD participants receiving interdisciplinary pain rehabilitation. It compared outcomes before rehabilitation, shortly afterward, and about one year later. Reported improvements were broadly similar across diagnostic groups, with some smaller gains than the spinal-pain group. It had no untreated EDS/HSD comparator [S158].
 
-The registry used one ICD diagnostic code and could not validate diagnoses or separate EDS subtypes. Most patients were likely hEDS, according to the authors. Only 161 of 406 EDS/HSD participants provided one-year responses. These data do not establish cEDS-specific benefit [S158].
+The registry used one ICD diagnostic code and could not validate diagnoses or separate EDS subtypes. Most patients were likely hEDS, according to the authors. Only 161 of 406 EDS/HSD participants provided one-year responses. Pattern-mixture sensitivity estimates changed little, but relied on untestable assumptions and the paper reported missingness interactions. These data do not establish cEDS-specific benefit [S158].
 
 ## Hypothesis and alternatives
 
@@ -52,13 +52,13 @@ Resume this search when a new source provides such a contrast. Keep symptomatic 
 
 ## Sources and limitations
 
-- S5: Machol et al., conditional Col5a1 mouse wound study, [primary article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/).
+- S5: Kelly-Scumpia et al., conditional Col5a1 mouse wound study, [primary article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/). CC BY 4.0.
 - S38: Viglio et al., COL5A1-haploinsufficient fibroblast scratch closure with collagen V addition, [primary article](https://www.jidonline.org/article/S0022202X15339932/pdf).
 - S158: Molander et al., Swedish registry cohort, [primary article](https://pmc.ncbi.nlm.nih.gov/articles/PMC10863620/).
-- S477: Hakimi et al., prospective controlled-period hEDS rehabilitation study, [publisher record](https://doi.org/10.1016/j.apmr.2023.06.012). CC BY 4.0. No data were downloaded.
+- S477: Hakimi et al., prospective controlled-period hEDS rehabilitation study, [publisher record](https://doi.org/10.1016/j.apmr.2023.06.012). Reuse license was not verified. No data or manuscript were downloaded.
 
 Searches used PubMed, publisher records, the primary study sources, existing issue reviews, and repository-wide source and report searches. The screen did not retrieve private data or contact authors. It cannot prove that no unindexed or unpublished cEDS study exists.
 
 ## Review status
 
-Provisional pending independent critical review. No experiment, data transfer, outreach, purchase, or treatment recommendation occurred.
+Independent AI critical review found no scientific error changing the conclusion. It corrected the wound-study author attribution and license statement, and requested missing-data sensitivity caveats for the Swedish registry. These changes are incorporated. The review did not establish cEDS-specific benefit. No experiment, data transfer, outreach, purchase, or treatment recommendation occurred. Qualified human review remains pending.
