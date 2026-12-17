@@ -1007,4 +1007,4 @@
 - **Cost:** Existing rates provide partial anchors only. The Coriell price is for a structural-variant line excluded from the intended baseline. No total budget can be estimated without a qualified partner, sample count, assay plan, and written quotes.
 - **Stop and fallback:** Stop if identity, permissions, independent units, a suitable functional assay, or full costs cannot be documented. Use #177 if model access is decisive or #179 if endpoint selection is decisive.
 - **Blockers:** Keep #36 and #38 blocked. This draft does not authorize contact, purchase, transfer, data sharing, or experiments.
-- **Review:** Provisional pending independent critical review. No external commitment occurred.
+- **Review:** Independent critical review found no material issue. The reviewer agreed that missing access and assay costs justify leaving the project total unestimated. No external commitment occurred.

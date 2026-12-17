@@ -54,3 +54,7 @@ This draft remains unsent. Any collaboration request needs human review, owner a
 Before a future pilot, the host institution must determine ethics and consent requirements, material and data transfer terms, biosafety, security, and funding. Qualified specialists must review the model, assay, controls, and interpretation. The owner must approve all costs and any contact. This document satisfies none of these gates.
 
 Cost sources were verified on 2026-12-17. Heidelberg's agreement gives 2026 fees and user-specific conditions. Penn's public table lists rates effective April 1, 2024. UAB's current page lists external academic TEM fees. Coriell's catalog listing was rechecked; its priced line is unsuitable for the intended baseline. No data, equipment, service, or materials were accessed or purchased.
+
+## Independent review
+
+Independent critical review found no material issue. The reviewer agreed that published fee benchmarks do not support a project total while model access and assay requirements remain unknown. The inquiry remains unsent.

@@ -8,10 +8,10 @@ Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, 
 Issue [#173](https://github.com/lurifaxel/eds/issues/173) is complete after independent review. Human studies show functional signals, but no public donor-level, mechanism-linked dataset qualifies for reanalysis. Author-held data availability remains unknown.
 Issue [#174](https://github.com/lurifaxel/eds/issues/174) is complete after independent review. Without native assembly data, endpoint-specific function may be reported; restoration status and independence remain unresolved.
 Issue [#175](https://github.com/lurifaxel/eds/issues/175) is complete after independent review. It retains D097's provisional allocation after reviewing the first three staged tasks.
-Issue [#176](https://github.com/lurifaxel/eds/issues/176) is the current P1 task. It drafts staged collaboration scope and public cost anchors; no credible project total is available without a confirmed model, assay, and partner quote.
-See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D101. This supersedes the December 11 stop instruction.
+Issue [#176](https://github.com/lurifaxel/eds/issues/176) is complete after independent review. Public core rates provide benchmarks, but no project total is credible without a confirmed model, assay, and partner quote.
+Reassess the live queue before starting another task. See the [work order](research/strategy.md), [milestones](research/validation-roadmap.md) and D102. This supersedes the December 11 stop instruction.
 
-Six reviews remain in the new desk-work sequence. The five backups cover models (#177), reversal (#178), measurements (#179), intact alleles (#180) and compensation (#181).
+Five reviews remain in the new desk-work sequence. They cover models (#177), reversal (#178), measurements (#179), intact alleles (#180) and compensation (#181).
 Ten earlier issues remain blocked, including P0 #36 and #38. The owner already contacted Brescia according to #36.
 No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.
 
