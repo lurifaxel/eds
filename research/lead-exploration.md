@@ -305,3 +305,10 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - [#177](https://github.com/lurifaxel/eds/issues/177) is the strongest alternative if human model access fails. Use #179 if measurement feasibility becomes decisive. Keep #178, #180, and #181 for the bounded reversal, intact-allele, and compensation questions.
 - Two official rate schedules offer component benchmarks for #176. Heidelberg lists category-dependent training, device, and contract charges. Penn distinguishes staff-operated and self-service rates. Eligibility, specimen suitability, and full project costs remain unverified. [Heidelberg 2026 fee schedule](https://backend.imseam.uni-heidelberg.de/en/documents/biomechanics-core-facility-agreement/download#page=2), [Penn rates](https://www.med.upenn.edu/pcmd/biomechanics-rates).
 - Keep #36 and #38 blocked. The rate check adds evidence for #176 and warrants no separate issue. The private Atlas destination remains unverified under #150.
+
+## 2026-12-17: Mechanical loading as an endpoint control
+
+- A distinct T03/T05 search for post-baseline functional improvement surfaced the already catalogued corneal injury model and COL5A1 natural history review [S16; S330].
+- Powell et al. reported greater tensile strength in some mechanically loaded human engineered skin constructs than in unstrained controls. The constructs included keratinocytes and collagen scaffolds. The design tested loading during culture and had no established cEDS defect. [Primary study abstract](https://pubmed.ncbi.nlm.nih.gov/19845460/).
+- Under #179, record loading and restraint as potential sources of variation if an engineered skin endpoint remains viable. Strength differences could reflect cell state or scaffold remodeling.
+- #177 stays first because model eligibility defines assay relevance. #179 is the strongest alternative. The current source check warrants no new issue, intervention priority, or blocker change.
