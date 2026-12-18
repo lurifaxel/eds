@@ -394,3 +394,12 @@ Preliminary scoping for [#183](https://github.com/lurifaxel/eds/issues/183), acc
 - Ask whether rectal wall distensibility explains altered volume thresholds. Similar pressure thresholds despite different volumes would weaken a sensory-only explanation.
 - Backup question from the [EDS-HT water challenge](https://pubmed.ncbi.nlm.nih.gov/28568908/). Does upper abdominal pain track stomach contractions, emptying or neither? A water challenge cannot establish meal responses.
 - Separate symptoms associated with stool changes from meal-related or posture-related symptoms. Check medication exposure and competing GI conditions. No cEDS mechanism selected.
+
+## 2026-12-18 Unexplained abdominal pain
+
+[Issue #184](https://github.com/lurifaxel/eds/issues/184) scopes pain independently of bowel dysfunction. Public records accessed 2026-12-18. No data copied or reuse rights assumed.
+
+[Ritelli et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) report unexplained abdominal pain in 16% of their cEDS cohort. Verify how the label was assigned before interpreting it.
+[Somatosensory profiling in cEDS](https://pubmed.ncbi.nlm.nih.gov/37380025/) motivates checking whether any study links sensory measures to abdominal pain specifically.
+Compare cEDS groups with and without abdominal pain. Look for localization, movement triggers, visceral associations and effects on daily activities.
+Keep missing investigations distinct from documented negative results. No pain mechanism selected.

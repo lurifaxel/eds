@@ -4,6 +4,8 @@ Updated 2026-12-18. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
+Start [P1 #184](https://github.com/lurifaxel/eds/issues/184) under D109. Check how cEDS studies define unexplained abdominal pain, including pain without bowel symptoms. Compare pain patterns and daily function. No mechanism established. #183 remains independently runnable.
+
 P1 [#183](https://github.com/lurifaxel/eds/issues/183) is now runnable under D108. Start with bowel sensation, evacuation and transit, then assess abdominal pain patterns. This supersedes the earlier pause below. The GI hypotheses await review. Laboratory blockers remain unchanged.
 
 Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, Penn, and USF capabilities. Independent review is complete. Ghent remains an unsent inquiry draft; no access is confirmed.
