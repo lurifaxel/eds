@@ -1061,3 +1061,10 @@
 - [Scoping sources](lead-exploration.md#2026-12-18-abdominal-pain-and-bowel-function) support checking whether cEDS symptoms have objective functional correlates. Transfer from hypermobility cohorts remains uncertain.
 - Task scores in rubric order are 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct validation lacks a qualified model.
 - Prefer this review over repeating #65 or awaiting #36. Require a direct controlled cEDS association before prioritizing a measure. Record missing evidence otherwise.
+
+## D109: separate unexplained abdominal pain from bowel physiology, 2026-12-18
+
+- Owner Luna. Review after [#184](https://github.com/lurifaxel/eds/issues/184) or by 2027-03-17. P1, T03, M2/M3. Allocations unchanged.
+- Start #184 first given owner priority and the [reported cEDS symptom](lead-exploration.md#2026-12-18-unexplained-abdominal-pain). Restricting review to #183 could miss pain without bowel dysfunction.
+- Provisional task scores in rubric order are 2/2/3/2/1/3 (13). Public scoping is feasible. Direct comparisons and consistent pain definitions remain uncertain.
+- Require evidence discriminating competing explanations before prioritizing one. Otherwise record missing contrasts and continue #183.
