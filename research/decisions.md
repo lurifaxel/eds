@@ -1054,3 +1054,10 @@
 - **Priority effect:** No track score, candidate, or experiment gate changed. Keep #36 and #38 blocked. No separate issue is warranted.
 - **Resume when:** A controlled longitudinal cEDS source measures a documented functional deficit before intervention and repeats the same relevant function afterward.
 - **Review:** Independent AI critical review found no decision-changing scientific error. The author attribution for the wound study, unverified reuse license for the hEDS rehabilitation article, and registry missing-data sensitivity caveats were corrected. Qualified human review remains pending.
+
+## D108: prioritize gastrointestinal symptom mapping, 2026-12-18
+
+- Owner Luna. Review after [#183](https://github.com/lurifaxel/eds/issues/183) or by 2027-03-17. Provisional P1 within T03, M2/M3. Allocations unchanged.
+- [Scoping sources](lead-exploration.md#2026-12-18-abdominal-pain-and-bowel-function) support checking whether cEDS symptoms have objective functional correlates. Transfer from hypermobility cohorts remains uncertain.
+- Task scores in rubric order are 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct validation lacks a qualified model.
+- Prefer this review over repeating #65 or awaiting #36. Require a direct controlled cEDS association before prioritizing a measure. Record missing evidence otherwise.
