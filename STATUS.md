@@ -4,7 +4,7 @@ Updated 2026-12-19. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
-Start [P1 #185](https://github.com/lurifaxel/eds/issues/185) under D110. Review symptom relief first. Assess both meal-related pain and adequate intake. No treatment conclusion yet.
+Issue [#185](https://github.com/lurifaxel/eds/issues/185) is complete after two rounds of independent review and is merged into main. No controlled or longitudinal EDS study reports meal-related pain and measured intake together, so combined benefit cannot be assessed. Cross-sectional hEDS/HSD data do pair measured intake with a pain item in 425 adults ([Topan 2026](https://doi.org/10.1016/j.clnu.2025.11.022), S490) and in 680 adults (S494): pain did not differ across dietary patterns (p=0.69) and a fear-of-eating ARFID screen predicted restriction, so pain alone does not explain low intake. Under D110 a combined outcome is feasible to instrument, and intake, an ARFID screen and pain should be selected together. These data are hEDS/HSD, not cEDS, with no variant data. Do not hand #183 or #184 an unqualified "absent" finding for intake and pain. The reusable Ritelli 2020 cEDS extraction is in [the report](research/issue-185-eating-intake-relief.md); registry rows S481-S495 (S486 merged into S175) and E252-E263. Six registry tests pass; the full suite was not run because NumPy is absent. No priority, allocation or blocker changed.
 
 Next, take [P1 #184](https://github.com/lurifaxel/eds/issues/184) under D109. Check how cEDS studies define unexplained abdominal pain, including pain without bowel symptoms. Compare pain patterns and daily function. No mechanism established. #183 remains independently runnable.
 

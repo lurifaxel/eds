@@ -1,6 +1,6 @@
 # Issue #185: Eating enough with less abdominal pain in EDS
 
-Updated 2026-12-19 (revision 2 after independent Opus 5.5 review, which found material issues; each is resolved or disputed below). Provisional. The review is not yet re-reviewed. Exploratory desk review of public sources; no treatment recommendation and no clinical advice. P1, T03, under D110. Public evidence only; no outreach. Language: the issue asks for a plain Swedish evidence table; this report is in English, matching repository precedent for research documents. That is a departure from the issue wording; a Swedish plain-language table has not been produced.
+Updated 2026-12-19 (revision 3). Two rounds of independent Opus 5.5 critical review found sixteen findings and then two further material items; all are resolved or explicitly disputed below, and the re-review confirmed the five material items of round one as fixed. Provisional, pending qualified human review. Exploratory desk review of public sources; no treatment recommendation and no clinical advice. P1, T03, under D110. Public evidence only; no outreach. Language: the issue asks for a plain Swedish evidence table; this report is in English, matching repository precedent for research documents. That is a departure from the issue wording; a Swedish plain-language table has not been produced.
 
 ## Task record
 
