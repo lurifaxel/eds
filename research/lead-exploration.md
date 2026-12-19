@@ -403,3 +403,10 @@ Preliminary scoping for [#183](https://github.com/lurifaxel/eds/issues/183), acc
 [Somatosensory profiling in cEDS](https://pubmed.ncbi.nlm.nih.gov/37380025/) motivates checking whether any study links sensory measures to abdominal pain specifically.
 Compare cEDS groups with and without abdominal pain. Look for localization, movement triggers, visceral associations and effects on daily activities.
 Keep missing investigations distinct from documented negative results. No pain mechanism selected.
+
+## 2026-12-19 Eating difficulty and meal-related pain
+
+[Issue #185](https://github.com/lurifaxel/eds/issues/185) prioritizes symptom relief. Public records checked 2026-12-19. No datasets copied or reuse rights assumed.
+Check whether [cEDS symptom reporting](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) links pain and eating difficulty within individuals. Separate [hEDS/JHS referrals](https://pubmed.ncbi.nlm.nih.gov/38747032/) from molecular cEDS.
+Use the [AGA review](https://pubmed.ncbi.nlm.nih.gov/40387691/) for source discovery and the [functional dyspepsia trial](https://pubmed.ncbi.nlm.nih.gov/26538208/) for indirect outcome comparisons.
+A lower pain score could reflect fewer meals. Check actual intake alongside pain and distinguish measured nutrient tolerance from daily nutrition. No intervention selected.
