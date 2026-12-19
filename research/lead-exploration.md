@@ -384,3 +384,29 @@ GitHub issues remain the work queue. Record research decisions in [the decision 
 - **Calgary.** The published ca109 allele is a 4-bp deletion and reported null. Under normal conditions, 0/39 heterozygotes and 0/11 wild types showed trunk hemorrhage; homozygotes showed 3/25. The report states both `col5a1` copies had to be lost for the phenotype. This embryonic vascular result does not establish a heterozygous dermal mechanical deficit. ZFIN's “no data available” source field does not prove that the line is inaccessible. [Primary study, Figure 6](https://doi.org/10.1371/journal.pgen.1008800), [ZFIN genotype record](https://zfin.org/ZDB-GENO-220908-11).
 - **Review and ranking.** Independent AI review confirmed the key observations and identified omitted null findings and the cardiac inconsistency; these are now recorded in E250–E251. Keep the conditional mouse fallback and D097 allocations. Revisit fish only when reproducible adult heterozygous soft-tissue measurements, sample provenance, and lawful strain access are documented.
 - **Alternatives.** [#36](https://github.com/lurifaxel/eds/issues/36) remains first if authorized human model and assay access changes. [#38](https://github.com/lurifaxel/eds/issues/38) and [#122](https://github.com/lurifaxel/eds/issues/122) retain their separate material, laboratory, and review requirements. T04 needs productive allele output linked to function. T02 needs an identifiable contrast or concrete validation choice. T05 needs a genotype-relevant regeneration result. No new issue is warranted. Atlas publication was skipped under #150 because the publication route remains unverified.
+
+## 2026-12-18 Abdominal pain and bowel function
+
+Preliminary scoping for [#183](https://github.com/lurifaxel/eds/issues/183), accessed 2026-12-18. Public articles and abstracts only. No datasets copied or reuse rights assumed.
+
+- [Ritelli et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) report defecatory dysfunction and unexplained abdominal pain in molecularly confirmed cEDS. Check denominators and objective measurements before interpreting mechanisms.
+- Start with constipation. [One referred female hEDS/HSD cohort](https://pubmed.ncbi.nlm.nih.gov/35758859/) showed more rectal hyposensitivity despite similar delayed transit rates. [Another study](https://pubmed.ncbi.nlm.nih.gov/36564719/) found comparable sensory levels and less anal relaxation. Compare referral criteria, measurement protocols and controls before extrapolating.
+- Ask whether rectal wall distensibility explains altered volume thresholds. Similar pressure thresholds despite different volumes would weaken a sensory-only explanation.
+- Backup question from the [EDS-HT water challenge](https://pubmed.ncbi.nlm.nih.gov/28568908/). Does upper abdominal pain track stomach contractions, emptying or neither? A water challenge cannot establish meal responses.
+- Separate symptoms associated with stool changes from meal-related or posture-related symptoms. Check medication exposure and competing GI conditions. No cEDS mechanism selected.
+
+## 2026-12-18 Unexplained abdominal pain
+
+[Issue #184](https://github.com/lurifaxel/eds/issues/184) scopes pain independently of bowel dysfunction. Public records accessed 2026-12-18. No data copied or reuse rights assumed.
+
+[Ritelli et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) report unexplained abdominal pain in 16% of their cEDS cohort. Verify how the label was assigned before interpreting it.
+[Somatosensory profiling in cEDS](https://pubmed.ncbi.nlm.nih.gov/37380025/) motivates checking whether any study links sensory measures to abdominal pain specifically.
+Compare cEDS groups with and without abdominal pain. Look for localization, movement triggers, visceral associations and effects on daily activities.
+Keep missing investigations distinct from documented negative results. No pain mechanism selected.
+
+## 2026-12-19 Eating difficulty and meal-related pain
+
+[Issue #185](https://github.com/lurifaxel/eds/issues/185) prioritizes symptom relief. Public records checked 2026-12-19. No datasets copied or reuse rights assumed.
+Check whether [cEDS symptom reporting](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) links pain and eating difficulty within individuals. Separate [hEDS/JHS referrals](https://pubmed.ncbi.nlm.nih.gov/38747032/) from molecular cEDS.
+Use the [AGA review](https://pubmed.ncbi.nlm.nih.gov/40387691/) for source discovery and the [functional dyspepsia trial](https://pubmed.ncbi.nlm.nih.gov/26538208/) for indirect outcome comparisons.
+A lower pain score could reflect fewer meals. Check actual intake alongside pain and distinguish measured nutrient tolerance from daily nutrition. No intervention selected.

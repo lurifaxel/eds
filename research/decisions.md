@@ -1054,3 +1054,24 @@
 - **Priority effect:** No track score, candidate, or experiment gate changed. Keep #36 and #38 blocked. No separate issue is warranted.
 - **Resume when:** A controlled longitudinal cEDS source measures a documented functional deficit before intervention and repeats the same relevant function afterward.
 - **Review:** Independent AI critical review found no decision-changing scientific error. The author attribution for the wound study, unverified reuse license for the hEDS rehabilitation article, and registry missing-data sensitivity caveats were corrected. Qualified human review remains pending.
+
+## D108: prioritize gastrointestinal symptom mapping, 2026-12-18
+
+- Owner Luna. Review after [#183](https://github.com/lurifaxel/eds/issues/183) or by 2027-03-17. Provisional P1 within T03, M2/M3. Allocations unchanged.
+- [Scoping sources](lead-exploration.md#2026-12-18-abdominal-pain-and-bowel-function) support checking whether cEDS symptoms have objective functional correlates. Transfer from hypermobility cohorts remains uncertain.
+- Task scores in rubric order are 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct validation lacks a qualified model.
+- Prefer this review over repeating #65 or awaiting #36. Require a direct controlled cEDS association before prioritizing a measure. Record missing evidence otherwise.
+
+## D109: separate unexplained abdominal pain from bowel physiology, 2026-12-18
+
+- Owner Luna. Review after [#184](https://github.com/lurifaxel/eds/issues/184) or by 2027-03-17. P1, T03, M2/M3. Allocations unchanged.
+- Start #184 first given owner priority and the [reported cEDS symptom](lead-exploration.md#2026-12-18-unexplained-abdominal-pain). Restricting review to #183 could miss pain without bowel dysfunction.
+- Provisional task scores in rubric order are 2/2/3/2/1/3 (13). Public scoping is feasible. Direct comparisons and consistent pain definitions remain uncertain.
+- Require evidence discriminating competing explanations before prioritizing one. Otherwise record missing contrasts and continue #183.
+
+## D110: prioritize relief of eating difficulties and abdominal pain, 2026-12-19
+
+- Owner Luna. Review after [#185](https://github.com/lurifaxel/eds/issues/185) or by 2027-03-17. P1 within T03. Track allocations unchanged.
+- Start #185 before #184 and #183 given owner priority. Neither existing task compares symptom relief against maintained intake. See [sources](lead-exploration.md#2026-12-19-eating-difficulty-and-meal-related-pain).
+- Provisional rubric scores 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct paired outcomes in cEDS remain uncertain.
+- Report single-outcome evidence separately. If combined benefit cannot be assessed, record missing measures and resume #184.
