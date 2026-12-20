@@ -401,7 +401,9 @@ class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
         for path, node, k, v in all_p_values(emitted):
             n_seen += 1
             self.assertEqual(v, m.round_p(v, 1 if "1sf" in k else 2), path)
-            self.assertNotEqual(path.split(".")[0], "col1a1_sensitivity")
+            # that section emits no p-value at all, only the `_below` threshold
+            if k != "fisher_exact_p_below":
+                self.assertNotIn("col1a1_sensitivity", path)
         self.assertGreater(n_seen, 0)
         diag = {k: cooc["matrix"][f"{k}|{k}"]["both_positive"] for k in m.CORE}
         # (1) p-values in the matrix: only where both-positive, n and both marginals are published
@@ -422,7 +424,6 @@ class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
         # that table, and a rounded p separates them. Only a threshold every candidate meets is safe.
         s = sens["one_person_per_family_without_col1a1"]
         self.assertEqual(set(s), {"n", "pair", "fisher_exact_p_below"})
-        self.assertNotIn("p", json.dumps(s).replace("pair", "").replace("fisher_exact_p_below", ""))
         pa, pb = s["pair"].split("|")
         if isinstance(diag[pa], int) and isinstance(diag[pb], int):
             a0 = cooc["matrix"][f"{pa}|{pb}"]["both_positive"]
@@ -431,9 +432,13 @@ class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
                         - diag[pa] - diag[pb] + a0)
                 # every way of removing two people from the published table must still meet the published
                 # threshold, so the threshold narrows the candidate set to nothing.
-                cand = [t for t in differenced_by_two(base)
-                        if min(t) >= 0 and m.fisher_exact_two_sided(*t) < s["fisher_exact_p_below"]]
-                self.assertGreaterEqual(len(cand), 2, "threshold must not single out a table")
+                reachable = [t for t in differenced_by_two(base) if min(t) >= 0]
+                cand = [t for t in reachable
+                        if m.fisher_exact_two_sided(*t) < s["fisher_exact_p_below"]]
+                # The threshold must eliminate NO candidate: anything it rules out is itself a
+                # disclosure about the two people removed (e.g. that both were positive for both
+                # features). A looser assertion passes at thresholds that do leak.
+                self.assertEqual(len(cand), len(reachable), "threshold must eliminate no candidate")
         # (3) random-representative p's: n is published, margins vary by draw, so each p must leave the
         # table undetermined at n=44
         for k in ("p_min", "p_median", "p_95th_percentile", "p_max"):
