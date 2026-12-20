@@ -68,6 +68,15 @@ def n_per_group(p1, p2, alpha=0.05, power=0.8):
     return math.ceil(num / (p1 - p2) ** 2)
 
 
+def detectable_prevalence(p0, n, alpha=0.05, power=0.8):
+    """Smallest case prevalence above control prevalence p0 detectable with n per group (bisection)."""
+    lo, hi = p0, 0.999
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if n_per_group(mid, p0, alpha, power) > n else (lo, mid)
+    return round(hi, 3)
+
+
 def main():
     # Rectal hyposensitivity counts as printed (35758859 Tables 3 and 4; 36564719 Table 2).
     rl_cases1, rl_n1 = 29, 67      # Royal London cohort 1
@@ -94,6 +103,9 @@ def main():
         "20.1% vs 30%": n_per_group(0.30, 0.201),
         "36.1% vs 38.9% (the Stanford contrast)": n_per_group(0.389, 0.361),
         "note": "normal-approximation planning arithmetic, unrelated individuals assumed; not a result"}
+    out["detectable_case_prevalence_80pct_power_control_20.1pct"] = {
+        f"n={n} per group": detectable_prevalence(0.201, n) for n in (19, 44)}
+    out["delayed_transit_n_per_group_for_35.3_vs_41.7pct"] = n_per_group(0.353, 0.417)
     print(json.dumps(out, indent=2))
 
 

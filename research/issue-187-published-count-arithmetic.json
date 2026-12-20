@@ -127,5 +127,10 @@
     "20.1% vs 30%": 300,
     "36.1% vs 38.9% (the Stanford contrast)": 4692,
     "note": "normal-approximation planning arithmetic, unrelated individuals assumed; not a result"
-  }
+  },
+  "detectable_case_prevalence_80pct_power_control_20.1pct": {
+    "n=19 per group": 0.636,
+    "n=44 per group": 0.48
+  },
+  "delayed_transit_n_per_group_for_35.3_vs_41.7pct": 907
 }
