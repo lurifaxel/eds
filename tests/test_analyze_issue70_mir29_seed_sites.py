@@ -43,6 +43,24 @@ class SeedDefinitions(unittest.TestCase):
         self.assertEqual(set(precursor) <= set("ACGU"), True)
         self.assertIn(module.MIR29A_3P, precursor)
 
+    def test_binomial_tail_against_known_values(self):
+        self.assertAlmostEqual(module.binomial_tail(0, 5, 0.3), 1.0, places=9)
+        self.assertAlmostEqual(module.binomial_tail(6, 5, 0.3), 0.0, places=9)
+        self.assertAlmostEqual(module.binomial_tail(1, 1, 0.25), 0.25, places=9)
+        self.assertAlmostEqual(module.binomial_tail(2, 2, 0.5), 0.25, places=9)
+        self.assertAlmostEqual(module.binomial_tail(1, 2, 0.5), 0.75, places=9)
+
+    def test_classify_sites_drops_a_weaker_match_that_merely_touches(self):
+        """Documented limitation, pinned so it is not mistaken for containment.
+
+        Two distinct 6mer cores sharing one nucleotide with an 8mer: the weaker
+        one is dropped. This is the rule's behaviour, not a bug in this report,
+        where every dropped match is strictly contained. Pinned so that reusing
+        the function on other sequence cannot quietly under-count.
+        """
+        sites = module.classify_sites("AAAGGTGCTGGTGCTAAAA")
+        self.assertEqual([(s["start"], s["class"]) for s in sites], [(9, "8mer")])
+
     def test_counting_overlaps(self):
         self.assertEqual(module.count_overlapping("AAAA", "AA"), 3)
         self.assertEqual(module.count_overlapping("GGTGCTGGTGCTA", "GGTGCT"), 2)
@@ -99,6 +117,7 @@ class Results(unittest.TestCase):
             summary["of_those_in_frame_as_gly_ala"],
         )
         self.assertGreater(summary["7mer_m8_matches_in_cds_across_genes"], 0)
+        self.assertEqual(summary["of_those_out_of_frame"], 0)
         for gene in GENES:
             frames = self.result["genes"][gene]["cds_7mer_m8_codon_frames"]
             self.assertEqual(
@@ -171,14 +190,58 @@ class Results(unittest.TestCase):
                 gene,
             )
 
-    def test_density_does_not_favour_col5a1(self):
-        """Honesty check: COL5A1 leads on count but not on sites per kilobase."""
+    def test_density_rank_of_col5a1_is_exactly_fourth_of_five(self):
+        """Honesty check, asserted as a rank so the prose cannot drift.
+
+        An earlier draft of the report said third of five. It is fourth, and
+        three genes are denser. The claim is load-bearing, so it is pinned.
+        """
         density = {
             gene: self.result["genes"][gene]["distinct_sites_per_kb_3utr"]
             for gene in GENES
         }
-        self.assertNotEqual(max(density, key=density.get), "COL5A1")
+        order = sorted(GENES, key=lambda gene: density[gene], reverse=True)
+        self.assertEqual(order.index("COL5A1") + 1, 4)
+        self.assertEqual(
+            [gene for gene in order if density[gene] > density["COL5A1"]],
+            ["COL1A2", "COL3A1", "COL1A1"],
+        )
         self.assertGreater(density["COL5A1"], density["COL5A2"])
+
+    def test_transcript_partition_accounts_for_every_match(self):
+        """5' UTR plus CDS plus 3' UTR must equal the full-transcript count.
+
+        Without the 5' UTR column the published table left four counts
+        unexplained, which is how an overreaching artefact claim slipped in.
+        """
+        for gene in GENES:
+            entry = self.result["genes"][gene]
+            for name in list(dict(module.SITE_CLASSES)) + [
+                "workbook_ATGGTGCT",
+                "workbook_ATGGTGCTA",
+            ]:
+                self.assertEqual(
+                    entry["sites_5utr"][name]
+                    + entry["sites_cds"][name]
+                    + entry["sites_3utr"][name],
+                    entry["sites_full_mrna"][name],
+                    "%s %s" % (gene, name),
+                )
+
+    def test_five_prime_utr_matches_are_not_attributed_to_the_codon_artefact(self):
+        """COL5A2 and COL3A1 carry 5' UTR matches the Gly-Ala story cannot cover."""
+        self.assertEqual(
+            self.result["genes"]["COL5A2"]["positions_5utr_7mer_m8"], [18, 58, 91]
+        )
+        self.assertEqual(self.result["genes"]["COL3A1"]["positions_5utr_7mer_m8"], [50])
+        for gene in ("COL5A1", "COL1A1", "COL1A2"):
+            self.assertEqual(self.result["genes"][gene]["positions_5utr_7mer_m8"], [])
+
+    def test_the_col5a1_col5a2_difference_is_not_significant(self):
+        """The comparison the report rests on must carry its own uncertainty."""
+        comparison = self.result["col5a1_vs_col5a2"]
+        self.assertEqual(comparison["total_sites"], 7)
+        self.assertGreater(comparison["p_col5a1_at_least_observed"], 0.05)
 
     def test_col5a1_has_the_most_three_prime_utr_sites(self):
         """The finding the report rests on, asserted so a data change breaks it."""

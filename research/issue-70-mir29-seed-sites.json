@@ -2,7 +2,21 @@
   "cds_artefact_summary": {
     "7mer_m8_matches_in_cds_across_genes": 56,
     "note": "A TGGTGCT match inside a collagen CDS spells Gly-Ala when its GGTGCT core starts a codon. Collagen triple-helical domains are Gly-X-Y repeats, so these matches track codon usage, not miR-29 targeting, and must not be counted as seed sites.",
-    "of_those_in_frame_as_gly_ala": 56
+    "of_those_in_frame_as_gly_ala": 56,
+    "of_those_out_of_frame": 0
+  },
+  "col5a1_vs_col5a2": {
+    "col5a1_expected_share": 0.539,
+    "col5a1_sites": 5,
+    "col5a2_sites": 2,
+    "interpretation": "Under a per-nucleotide null the COL5A1 share is not distinguishable from chance at any conventional threshold. Reference sequence therefore provides no support for the asserted COL5A2-over-COL5A1 asymmetry; it does not establish the reverse asymmetry either.",
+    "p_col5a1_at_least_observed": 0.295,
+    "total_sites": 7
+  },
+  "environment": {
+    "command": "python3 scripts/analyze_issue70_mir29_seed_sites.py",
+    "modules": "standard library only",
+    "python": "3.13.18"
   },
   "genes": {
     "COL1A1": {
@@ -51,11 +65,20 @@
       "positions_3utr_7mer_m8": [
         923
       ],
+      "positions_5utr_7mer_m8": [],
       "sites_3utr": {
         "6mer": 3,
         "7mer-A1": 3,
         "7mer-m8": 1,
         "8mer": 1,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
         "workbook_ATGGTGCT": 0,
         "workbook_ATGGTGCTA": 0
       },
@@ -126,6 +149,7 @@
       "positions_3utr_7mer_m8": [
         520
       ],
+      "positions_5utr_7mer_m8": [],
       "sites_3utr": {
         "6mer": 3,
         "7mer-A1": 2,
@@ -133,6 +157,14 @@
         "8mer": 1,
         "workbook_ATGGTGCT": 1,
         "workbook_ATGGTGCTA": 1
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
       },
       "sites_7mer_m8_or_stronger_3utr": 1,
       "sites_cds": {
@@ -202,6 +234,9 @@
         242,
         682
       ],
+      "positions_5utr_7mer_m8": [
+        50
+      ],
       "sites_3utr": {
         "6mer": 3,
         "7mer-A1": 2,
@@ -209,6 +244,14 @@
         "8mer": 2,
         "workbook_ATGGTGCT": 2,
         "workbook_ATGGTGCTA": 2
+      },
+      "sites_5utr": {
+        "6mer": 2,
+        "7mer-A1": 1,
+        "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
       },
       "sites_7mer_m8_or_stronger_3utr": 2,
       "sites_cds": {
@@ -288,11 +331,20 @@
         1413,
         1794
       ],
+      "positions_5utr_7mer_m8": [],
       "sites_3utr": {
         "6mer": 5,
         "7mer-A1": 2,
         "7mer-m8": 4,
         "8mer": 2,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
         "workbook_ATGGTGCT": 0,
         "workbook_ATGGTGCTA": 0
       },
@@ -358,10 +410,23 @@
       "positions_3utr_7mer_m8": [
         1190
       ],
+      "positions_5utr_7mer_m8": [
+        18,
+        58,
+        91
+      ],
       "sites_3utr": {
         "6mer": 2,
         "7mer-A1": 2,
         "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
+      },
+      "sites_5utr": {
+        "6mer": 3,
+        "7mer-A1": 1,
+        "7mer-m8": 3,
         "8mer": 1,
         "workbook_ATGGTGCT": 1,
         "workbook_ATGGTGCTA": 1
@@ -387,6 +452,10 @@
       "utr3_length": 2172,
       "utr5_length": 157
     }
+  },
+  "input_sha256": {
+    "mir29a-precursor.fasta": "af4dc55067a7bd83311f982429c6b07a805d5e3cc23277c65e9be20671012b21",
+    "refseq-mrna.fasta": "3d6160c5ca8e012433f2be34f6b71357bd7c93c556903d121362f2722b45b43f"
   },
   "mirna": {
     "name": "hsa-miR-29a-3p",
