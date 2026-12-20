@@ -1,0 +1,699 @@
+{
+  "files": {
+    "MOESM1_ESM.xls": {
+      "sha256": "b0583350b9ae73e06f641bf7e1ae857cfec4457f25672302654acaaa42defb3d",
+      "matches_recorded_checksum": true,
+      "bytes": 465920
+    },
+    "MOESM2_ESM.docx": {
+      "sha256": "80cfee3e7cbdc51ea9a6ead8e56cf7d1cf2ad2349b6bfea2d32726f80c8ab967",
+      "matches_recorded_checksum": true,
+      "bytes": 73133
+    }
+  },
+  "workbook_sheets": {
+    "2017 Criteria": {
+      "rows": 84,
+      "cols": 28
+    },
+    "2017 Criteria-multiple visits": {
+      "rows": 35,
+      "cols": 29
+    },
+    "Mucocutaneous": {
+      "rows": 79,
+      "cols": 41
+    },
+    "Osteoarticular": {
+      "rows": 80,
+      "cols": 21
+    },
+    "Orthopedic and Muscular": {
+      "rows": 80,
+      "cols": 37
+    },
+    "Gastrointestinal": {
+      "rows": 80,
+      "cols": 21
+    },
+    "Cardiovascular": {
+      "rows": 80,
+      "cols": 17
+    },
+    "Uro-gineco and Atopic": {
+      "rows": 80,
+      "cols": 20
+    },
+    "Neuropsychiatric-Pain terapy": {
+      "rows": 80,
+      "cols": 29
+    },
+    "Ocular-facial features": {
+      "rows": 81,
+      "cols": 26
+    }
+  },
+  "structure": {
+    "n_patients": 75,
+    "n_families": 44,
+    "n_labelled_proband_P": 43,
+    "n_not_labelled_P": 32,
+    "n_sex_M": 30,
+    "n_sex_F": 45,
+    "n_age_ge18": 43,
+    "n_age_lt18": 32,
+    "n_age_unparsed": 0,
+    "families_with_ge2_members": 15,
+    "largest_family_size": 8,
+    "gene_counts": {
+      "COL1A1": 6,
+      "COL5A1": 63,
+      "COL5A2": 6
+    }
+  },
+  "gi_feature_denominators": {
+    "dysphagia": {
+      "n_positive": 7,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 9.33,
+      "pct_of_all_rows": 9.33
+    },
+    "reflux": {
+      "n_positive": 30,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 40.0,
+      "pct_of_all_rows": 40.0
+    },
+    "hiatal_hernia": {
+      "n_positive": 3,
+      "n_assessed": 73,
+      "n_not_assessed": 2,
+      "pct_of_assessed": 4.11,
+      "pct_of_all_rows": 4.0
+    },
+    "defecatory_dysfunction": {
+      "n_positive": 25,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 33.33,
+      "pct_of_all_rows": 33.33
+    },
+    "food_intolerance": {
+      "n_positive": 12,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 16.0,
+      "pct_of_all_rows": 16.0
+    },
+    "dolichocolon": {
+      "n_positive": 1,
+      "n_assessed": 74,
+      "n_not_assessed": 1,
+      "pct_of_assessed": 1.35,
+      "pct_of_all_rows": 1.33
+    },
+    "delayed_transit": {
+      "n_positive": 20,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 26.67,
+      "pct_of_all_rows": 26.67
+    },
+    "ibd": {
+      "n_positive": 0,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 0.0,
+      "pct_of_all_rows": 0.0
+    },
+    "celiac": {
+      "n_positive": 1,
+      "n_assessed": 74,
+      "n_not_assessed": 1,
+      "pct_of_assessed": 1.35,
+      "pct_of_all_rows": 1.33
+    },
+    "abdominal_pain": {
+      "n_positive": 12,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 16.0,
+      "pct_of_all_rows": 16.0
+    },
+    "visceroptosis": {
+      "n_positive": 2,
+      "n_assessed": 75,
+      "n_not_assessed": 0,
+      "pct_of_assessed": 2.67,
+      "pct_of_all_rows": 2.67
+    }
+  },
+  "reconciliation_with_published_table": {
+    "reflux": {
+      "splits": {
+        "workbook_male": "14/30",
+        "workbook_female": "16/45",
+        "workbook_lt18": "7/32",
+        "workbook_ge18": "23/43",
+        "published_male": "14/30",
+        "published_female": "16/45",
+        "published_lt18": "7/31",
+        "published_ge18": "23/44"
+      },
+      "published_total": "30/75",
+      "published_pct": "40.00",
+      "workbook_total": "30/75",
+      "workbook_pct": 40.0,
+      "problems": []
+    },
+    "defecatory_dysfunction": {
+      "splits": {
+        "workbook_male": "7/30",
+        "workbook_female": "18/45",
+        "workbook_lt18": "6/32",
+        "workbook_ge18": "19/43",
+        "published_male": "7/30",
+        "published_female": "18/45",
+        "published_lt18": "6/31",
+        "published_ge18": "19/44"
+      },
+      "published_total": "25/75",
+      "published_pct": "33.33",
+      "workbook_total": "25/75",
+      "workbook_pct": 33.33,
+      "problems": []
+    },
+    "delayed_transit": {
+      "splits": {
+        "workbook_male": "5/30",
+        "workbook_female": "15/45",
+        "workbook_lt18": "5/32",
+        "workbook_ge18": "15/43",
+        "published_male": "5/30",
+        "published_female": "25/45",
+        "published_lt18": "5/31",
+        "published_ge18": "15/44"
+      },
+      "published_total": "20/75",
+      "published_pct": "26.66",
+      "workbook_total": "20/75",
+      "workbook_pct": 26.67,
+      "problems": [
+        "published male+female numerators do not sum to published total",
+        "sex split differs from workbook"
+      ]
+    },
+    "food_intolerance": {
+      "splits": {
+        "workbook_male": "5/30",
+        "workbook_female": "7/45",
+        "workbook_lt18": "3/32",
+        "workbook_ge18": "9/43",
+        "published_male": "5/30",
+        "published_female": "7/45",
+        "published_lt18": "3/31",
+        "published_ge18": "9/44"
+      },
+      "published_total": "12/75",
+      "published_pct": "16.00",
+      "workbook_total": "12/75",
+      "workbook_pct": 16.0,
+      "problems": []
+    },
+    "abdominal_pain": {
+      "splits": {
+        "workbook_male": "4/30",
+        "workbook_female": "8/45",
+        "workbook_lt18": "2/32",
+        "workbook_ge18": "10/43",
+        "published_male": "4/30",
+        "published_female": "8/45",
+        "published_lt18": "2/31",
+        "published_ge18": "10/44"
+      },
+      "published_total": "12/75",
+      "published_pct": "16.00",
+      "workbook_total": "12/75",
+      "workbook_pct": 16.0,
+      "problems": []
+    },
+    "dysphagia": {
+      "splits": {
+        "workbook_male": "3/30",
+        "workbook_female": "4/45",
+        "workbook_lt18": "1/32",
+        "workbook_ge18": "6/43",
+        "published_male": "3/30",
+        "published_female": "4/45",
+        "published_lt18": "1/31",
+        "published_ge18": "6/44"
+      },
+      "published_total": "7/75",
+      "published_pct": "9.33",
+      "workbook_total": "7/75",
+      "workbook_pct": 9.33,
+      "problems": []
+    },
+    "hiatal_hernia": {
+      "splits": {
+        "workbook_male": "2/30",
+        "workbook_female": "1/45",
+        "workbook_lt18": "0/32",
+        "workbook_ge18": "3/43",
+        "published_male": "2/29",
+        "published_female": "1/44",
+        "published_lt18": "0/31",
+        "published_ge18": "3/42"
+      },
+      "published_total": "3/73",
+      "published_pct": "4.10",
+      "workbook_total": "3/73",
+      "workbook_pct": 4.11,
+      "problems": []
+    },
+    "visceroptosis": {
+      "splits": {
+        "workbook_male": "0/30",
+        "workbook_female": "2/45",
+        "workbook_lt18": "0/32",
+        "workbook_ge18": "2/43",
+        "published_male": "0/30",
+        "published_female": "2/45",
+        "published_lt18": "0/31",
+        "published_ge18": "2/44"
+      },
+      "published_total": "2/75",
+      "published_pct": "2.66",
+      "workbook_total": "2/75",
+      "workbook_pct": 2.67,
+      "problems": []
+    },
+    "dolichocolon": {
+      "splits": {
+        "workbook_male": "0/30",
+        "workbook_female": "1/45",
+        "workbook_lt18": "0/32",
+        "workbook_ge18": "1/43",
+        "published_male": "0/30",
+        "published_female": "1/44",
+        "published_lt18": "0/31",
+        "published_ge18": "1/43"
+      },
+      "published_total": "1/74",
+      "published_pct": "1.35",
+      "workbook_total": "1/74",
+      "workbook_pct": 1.35,
+      "problems": []
+    },
+    "celiac": {
+      "splits": {
+        "workbook_male": "0/30",
+        "workbook_female": "1/45",
+        "workbook_lt18": "1/32",
+        "workbook_ge18": "0/43",
+        "published_male": "0/30",
+        "published_female": "1/44",
+        "published_lt18": "1/31",
+        "published_ge18": "0/43"
+      },
+      "published_total": "1/74",
+      "published_pct": "1.35",
+      "workbook_total": "1/74",
+      "workbook_pct": 1.35,
+      "problems": []
+    },
+    "ibd": {
+      "splits": {
+        "workbook_male": "0/30",
+        "workbook_female": "0/45",
+        "workbook_lt18": "0/32",
+        "workbook_ge18": "0/43",
+        "published_male": "0/30",
+        "published_female": "0/45",
+        "published_lt18": "0/31",
+        "published_ge18": "0/44"
+      },
+      "published_total": "0/75",
+      "published_pct": "0.00",
+      "workbook_total": "0/75",
+      "workbook_pct": 0.0,
+      "problems": []
+    }
+  },
+  "cooccurrence": {
+    "features": [
+      "abdominal_pain",
+      "dysphagia",
+      "reflux",
+      "defecatory_dysfunction",
+      "delayed_transit",
+      "food_intolerance"
+    ],
+    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is descriptive only (independence is not valid)",
+    "matrix": {
+      "abdominal_pain|abdominal_pain": {
+        "both_positive": 12,
+        "n_pair_assessed": 75
+      },
+      "abdominal_pain|dysphagia": {
+        "both_positive": "<5",
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 1.1
+      },
+      "abdominal_pain|reflux": {
+        "both_positive": 10,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 4.8
+      },
+      "abdominal_pain|defecatory_dysfunction": {
+        "both_positive": 8,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 4.0
+      },
+      "abdominal_pain|delayed_transit": {
+        "both_positive": 8,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 3.2
+      },
+      "abdominal_pain|food_intolerance": {
+        "both_positive": 5,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 1.9
+      },
+      "dysphagia|dysphagia": {
+        "both_positive": 7,
+        "n_pair_assessed": 75
+      },
+      "dysphagia|reflux": {
+        "both_positive": 5,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 2.8
+      },
+      "dysphagia|defecatory_dysfunction": {
+        "both_positive": "<5",
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 2.3
+      },
+      "dysphagia|delayed_transit": {
+        "both_positive": 5,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 1.9
+      },
+      "dysphagia|food_intolerance": {
+        "both_positive": "<5",
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 1.1
+      },
+      "reflux|reflux": {
+        "both_positive": 30,
+        "n_pair_assessed": 75
+      },
+      "reflux|defecatory_dysfunction": {
+        "both_positive": 16,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 10.0
+      },
+      "reflux|delayed_transit": {
+        "both_positive": 13,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 8.0
+      },
+      "reflux|food_intolerance": {
+        "both_positive": 7,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 4.8
+      },
+      "defecatory_dysfunction|defecatory_dysfunction": {
+        "both_positive": 25,
+        "n_pair_assessed": 75
+      },
+      "defecatory_dysfunction|delayed_transit": {
+        "both_positive": 17,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 6.7
+      },
+      "defecatory_dysfunction|food_intolerance": {
+        "both_positive": 7,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 4.0
+      },
+      "delayed_transit|delayed_transit": {
+        "both_positive": 20,
+        "n_pair_assessed": 75
+      },
+      "delayed_transit|food_intolerance": {
+        "both_positive": 6,
+        "n_pair_assessed": 75,
+        "expected_both_if_independent": 3.2
+      },
+      "food_intolerance|food_intolerance": {
+        "both_positive": 12,
+        "n_pair_assessed": 75
+      }
+    },
+    "n_core_features_per_person": {
+      "0_features": 31,
+      "1_feature": 15,
+      "2_features": 10,
+      "3plus_features": 19
+    },
+    "pain_without_any_other_core_bowel_feature": 0,
+    "pain_with_at_least_one_other_core_bowel_feature": 12,
+    "n_abdominal_pain": 12,
+    "n_any_bowel_feature_without_pain": 32,
+    "n_any_core_feature": 44
+  },
+  "cooccurrence_one_person_per_family": {
+    "features": [
+      "abdominal_pain",
+      "dysphagia",
+      "reflux",
+      "defecatory_dysfunction",
+      "delayed_transit",
+      "food_intolerance"
+    ],
+    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is descriptive only (independence is not valid)",
+    "matrix": {
+      "abdominal_pain|abdominal_pain": {
+        "both_positive": 12,
+        "n_pair_assessed": 44
+      },
+      "abdominal_pain|dysphagia": {
+        "both_positive": "<5",
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 1.4
+      },
+      "abdominal_pain|reflux": {
+        "both_positive": 10,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 5.5
+      },
+      "abdominal_pain|defecatory_dysfunction": {
+        "both_positive": 8,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 4.1
+      },
+      "abdominal_pain|delayed_transit": {
+        "both_positive": 8,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 3.5
+      },
+      "abdominal_pain|food_intolerance": {
+        "both_positive": 5,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 2.5
+      },
+      "dysphagia|dysphagia": {
+        "both_positive": 5,
+        "n_pair_assessed": 44
+      },
+      "dysphagia|reflux": {
+        "both_positive": "<5",
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 2.3
+      },
+      "dysphagia|defecatory_dysfunction": {
+        "both_positive": "<5",
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 1.7
+      },
+      "dysphagia|delayed_transit": {
+        "both_positive": "<5",
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 1.5
+      },
+      "dysphagia|food_intolerance": {
+        "both_positive": "<5",
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 1.0
+      },
+      "reflux|reflux": {
+        "both_positive": 20,
+        "n_pair_assessed": 44
+      },
+      "reflux|defecatory_dysfunction": {
+        "both_positive": 11,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 6.8
+      },
+      "reflux|delayed_transit": {
+        "both_positive": 10,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 5.9
+      },
+      "reflux|food_intolerance": {
+        "both_positive": 6,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 4.1
+      },
+      "defecatory_dysfunction|defecatory_dysfunction": {
+        "both_positive": 15,
+        "n_pair_assessed": 44
+      },
+      "defecatory_dysfunction|delayed_transit": {
+        "both_positive": 11,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 4.4
+      },
+      "defecatory_dysfunction|food_intolerance": {
+        "both_positive": 6,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 3.1
+      },
+      "delayed_transit|delayed_transit": {
+        "both_positive": 13,
+        "n_pair_assessed": 44
+      },
+      "delayed_transit|food_intolerance": {
+        "both_positive": 5,
+        "n_pair_assessed": 44,
+        "expected_both_if_independent": 2.7
+      },
+      "food_intolerance|food_intolerance": {
+        "both_positive": 9,
+        "n_pair_assessed": 44
+      }
+    },
+    "n_core_features_per_person": {
+      "0_features": 18,
+      "1_feature": 6,
+      "2_features": 5,
+      "3plus_features": 15
+    },
+    "pain_without_any_other_core_bowel_feature": 0,
+    "pain_with_at_least_one_other_core_bowel_feature": 12,
+    "n_abdominal_pain": 12,
+    "n_any_bowel_feature_without_pain": 14,
+    "n_any_core_feature": 26
+  },
+  "pain_axis_context": {
+    "inguinal_umbilical_incisional_hernia": {
+      "n_feature_positive": 27,
+      "n_assessed": 75,
+      "n_also_abdominal_pain": "<5"
+    },
+    "articular_pain": {
+      "n_feature_positive": 29,
+      "n_assessed": 75,
+      "n_also_abdominal_pain": 6
+    },
+    "back_pain": {
+      "n_feature_positive": 29,
+      "n_assessed": 75,
+      "n_also_abdominal_pain": 9
+    },
+    "headache_migraine": {
+      "n_feature_positive": 31,
+      "n_assessed": 75,
+      "n_also_abdominal_pain": 8
+    },
+    "allodynia": {
+      "n_feature_positive": 10,
+      "n_assessed": 74,
+      "n_also_abdominal_pain": 6
+    }
+  },
+  "mechanism": {
+    "note": "Per-patient mechanism is not stated in the workbook; gene is. Variant class is derived by regular expression from HGVS notation (null_type = nonsense/frameshift, structural = missense/in-frame, unresolved = splice/rearrangement/unparsed) and is our inference, not the authors' prediction. Counts of 1-4 withheld, with complementary suppression across levels.",
+    "gene (stated by authors)": {
+      "n_by_level": {
+        "COL1A1": 6,
+        "COL5A1": 63,
+        "COL5A2": 6
+      },
+      "n_positive_by_level": {
+        "abdominal_pain": {
+          "COL1A1": "<5",
+          "COL5A1": 8,
+          "COL5A2": "<5"
+        },
+        "delayed_transit": {
+          "COL1A1": "<5",
+          "COL5A1": 17,
+          "COL5A2": "<5"
+        },
+        "defecatory_dysfunction": {
+          "COL1A1": "<5",
+          "COL5A1": 20,
+          "COL5A2": "<5"
+        },
+        "reflux": {
+          "COL1A1": "<5",
+          "COL5A1": 22,
+          "COL5A2": "<5"
+        },
+        "dysphagia": {
+          "COL1A1": "<5",
+          "COL5A1": "<5",
+          "COL5A2": 0
+        },
+        "food_intolerance": {
+          "COL1A1": "<5",
+          "COL5A1": 10,
+          "COL5A2": "<5"
+        }
+      }
+    },
+    "variant class (OUR inference from notation)": {
+      "n_by_level": {
+        "null_type": 41,
+        "structural": 26,
+        "unresolved": 8
+      },
+      "n_positive_by_level": {
+        "abdominal_pain": {
+          "null_type": "<5",
+          "structural": 7,
+          "unresolved": "<5"
+        },
+        "delayed_transit": {
+          "null_type": 11,
+          "structural": "<5",
+          "unresolved": "<5"
+        },
+        "defecatory_dysfunction": {
+          "null_type": 14,
+          "structural": "<5",
+          "unresolved": "<5"
+        },
+        "reflux": {
+          "null_type": 16,
+          "structural": "<5",
+          "unresolved": "<5"
+        },
+        "dysphagia": {
+          "null_type": "<5",
+          "structural": "<5",
+          "unresolved": "<5"
+        },
+        "food_intolerance": {
+          "null_type": 7,
+          "structural": 5,
+          "unresolved": 0
+        }
+      }
+    }
+  }
+}
