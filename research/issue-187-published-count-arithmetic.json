@@ -92,6 +92,130 @@
     "z": 2.08,
     "p_two_sided": 0.038
   },
+  "stanford_rule_applied_to_Royal_London_data": {
+    "note": "Stanford defines hyposensitivity as '2 abnormal sensory levels' (read here as at least two). Applying that count rule to London's own per-threshold counts; the thresholds themselves remain London's 97.5th centiles. Counts: cases = two + three abnormal thresholds.",
+    "contrasts": [
+      {
+        "contrast": ">=2 abnormal thresholds, cohort 1 vs controls",
+        "group1": "22/67",
+        "group2": "14/134",
+        "pct1": 32.8,
+        "pct2": 10.4,
+        "fisher_p": 0.00017,
+        "chi2_p": 9.5e-05,
+        "OR": 4.19,
+        "OR_95CI": [
+          1.97,
+          8.89
+        ]
+      },
+      {
+        "contrast": ">=2 abnormal thresholds, cohort 2 vs controls",
+        "group1": "26/72",
+        "group2": "14/134",
+        "pct1": 36.1,
+        "pct2": 10.4,
+        "fisher_p": 2.8e-05,
+        "chi2_p": 9e-06,
+        "OR": 4.84,
+        "OR_95CI": [
+          2.33,
+          10.09
+        ]
+      },
+      {
+        "contrast": "exactly two abnormal thresholds, cohort 2 vs controls (Table 4 row)",
+        "group1": "15/72",
+        "group2": "6/134",
+        "pct1": 20.8,
+        "pct2": 4.5,
+        "fisher_p": 0.00044,
+        "chi2_p": 0.00022,
+        "OR": 5.61,
+        "OR_95CI": [
+          2.07,
+          15.21
+        ]
+      },
+      {
+        "contrast": "three abnormal thresholds, cohort 1 vs controls (Table 3 row)",
+        "group1": "16/67",
+        "group2": "8/134",
+        "pct1": 23.9,
+        "pct2": 6.0,
+        "fisher_p": 0.00042,
+        "chi2_p": 0.00022,
+        "OR": 4.94,
+        "OR_95CI": [
+          1.99,
+          12.26
+        ]
+      },
+      {
+        "contrast": "three abnormal thresholds, cohort 2 vs controls (Table 4 row)",
+        "group1": "11/72",
+        "group2": "8/134",
+        "pct1": 15.3,
+        "pct2": 6.0,
+        "fisher_p": 0.041,
+        "chi2_p": 0.028,
+        "OR": 2.84,
+        "OR_95CI": [
+          1.09,
+          7.42
+        ]
+      }
+    ],
+    "control_rate_discordance_with_Stanford_controls": {
+      "London controls under >=1 rule": {
+        "contrast": "controls: London >=1 vs Stanford",
+        "group1": "27/134",
+        "group2": "26/72",
+        "pct1": 20.1,
+        "pct2": 36.1,
+        "fisher_p": 0.019,
+        "chi2_p": 0.012,
+        "OR": 0.45,
+        "OR_95CI": [
+          0.24,
+          0.85
+        ]
+      },
+      "London controls under >=2 rule": {
+        "contrast": "controls: London >=2 vs Stanford",
+        "group1": "14/134",
+        "group2": "26/72",
+        "pct1": 10.4,
+        "pct2": 36.1,
+        "fisher_p": 2.8e-05,
+        "chi2_p": 9e-06,
+        "OR": 0.21,
+        "OR_95CI": [
+          0.1,
+          0.43
+        ]
+      },
+      "ratio Stanford/London control rate, >=1 rule": 1.79,
+      "ratio Stanford/London control rate, >=2 rule": 3.46
+    }
+  },
+  "stanford_rule_heterogeneity_of_OR_RoyalLondon1_ge2_vs_Stanford": {
+    "ratio_of_ORs": 3.72,
+    "z": 2.55,
+    "p_two_sided": 0.011
+  },
+  "cohort_2_rectal_hypersensitivity_Table_4": {
+    "contrast": "hypersensitivity, cohort 2 vs controls (printed p = 0.018)",
+    "group1": "0/72",
+    "group2": "10/134",
+    "pct1": 0.0,
+    "pct2": 7.5,
+    "fisher_p": 0.016,
+    "chi2_p": 0.017,
+    "OR": null,
+    "OR_95CI": null,
+    "note": "a zero cell: odds ratio and Woolf CI undefined"
+  },
   "delayed_whole_gut_transit_in_Royal_London": [
     {
       "contrast": "cohort 1 vs controls (among those with a transit study)",

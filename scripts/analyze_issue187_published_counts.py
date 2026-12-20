@@ -52,6 +52,18 @@ def contrast(name, pos1, n1, pos2, n2):
             "OR": round(o, 2), "OR_95CI": [round(lo, 2), round(hi, 2)]}
 
 
+def contrast_zero_safe(name, pos1, n1, pos2, n2):
+    """Like contrast(), but reports OR as undefined when any cell is zero (Woolf CI needs all cells >0)."""
+    a, b, c, d = pos1, n1 - pos1, pos2, n2 - pos2
+    if min(a, b, c, d) > 0:
+        return contrast(name, pos1, n1, pos2, n2)
+    return {"contrast": name, "group1": f"{pos1}/{n1}", "group2": f"{pos2}/{n2}",
+            "pct1": round(100 * pos1 / n1, 1), "pct2": round(100 * pos2 / n2, 1),
+            "fisher_p": float(f"{fisher_two_sided(a, b, c, d):.2g}"),
+            "chi2_p": float(f"{chi2_p(a, b, c, d):.2g}"),
+            "OR": None, "OR_95CI": None, "note": "a zero cell: odds ratio and Woolf CI undefined"}
+
+
 def log_or_difference(x, y):
     """z-test that two independent 2x2 tables share one odds ratio."""
     _, _, _, l1, s1 = or_ci(*x)
@@ -95,6 +107,32 @@ def main():
     t1 = (rl_cases1, rl_n1 - rl_cases1, rl_ctrl, rl_nc - rl_ctrl)
     t3 = (st_cases, st_n - st_cases, st_ctrl, st_nc - st_ctrl)
     out["heterogeneity_of_OR_RoyalLondon1_vs_Stanford"] = log_or_difference(t1, t3)
+    # Per-threshold breakdown printed in Choudhary Tables 3 (cohort 1) and 4 (cohort 2); controls in both:
+    # one abnormal threshold 13, two 6, three 8 (sum 27 = the 27 hyposensitive controls).
+    c1_two, c1_three, c2_two, c2_three = 6, 16, 15, 11
+    ctrl_two, ctrl_three = 6, 8
+    assert c1_two + c1_three + 7 == rl_cases1 and c2_two + c2_three + 7 == rl_cases2
+    assert 13 + ctrl_two + ctrl_three == rl_ctrl
+    ge2_ctrl = ctrl_two + ctrl_three
+    out["stanford_rule_applied_to_Royal_London_data"] = {
+        "note": ("Stanford defines hyposensitivity as '2 abnormal sensory levels' (read here as at least two). "
+                 "Applying that count rule to London's own per-threshold counts; the thresholds themselves "
+                 "remain London's 97.5th centiles. Counts: cases = two + three abnormal thresholds."),
+        "contrasts": [
+            contrast(">=2 abnormal thresholds, cohort 1 vs controls", c1_two + c1_three, rl_n1, ge2_ctrl, rl_nc),
+            contrast(">=2 abnormal thresholds, cohort 2 vs controls", c2_two + c2_three, rl_n2, ge2_ctrl, rl_nc),
+            contrast("exactly two abnormal thresholds, cohort 2 vs controls (Table 4 row)", c2_two, rl_n2, ctrl_two, rl_nc),
+            contrast("three abnormal thresholds, cohort 1 vs controls (Table 3 row)", c1_three, rl_n1, ctrl_three, rl_nc),
+            contrast("three abnormal thresholds, cohort 2 vs controls (Table 4 row)", c2_three, rl_n2, ctrl_three, rl_nc)],
+        "control_rate_discordance_with_Stanford_controls": {
+            "London controls under >=1 rule": contrast("controls: London >=1 vs Stanford", rl_ctrl, rl_nc, st_ctrl, st_nc),
+            "London controls under >=2 rule": contrast("controls: London >=2 vs Stanford", ge2_ctrl, rl_nc, st_ctrl, st_nc),
+            "ratio Stanford/London control rate, >=1 rule": round((st_ctrl / st_nc) / (rl_ctrl / rl_nc), 2),
+            "ratio Stanford/London control rate, >=2 rule": round((st_ctrl / st_nc) / (ge2_ctrl / rl_nc), 2)}}
+    out["stanford_rule_heterogeneity_of_OR_RoyalLondon1_ge2_vs_Stanford"] = log_or_difference(
+        (c1_two + c1_three, rl_n1 - c1_two - c1_three, ge2_ctrl, rl_nc - ge2_ctrl), t3)
+    out["cohort_2_rectal_hypersensitivity_Table_4"] = contrast_zero_safe(
+        "hypersensitivity, cohort 2 vs controls (printed p = 0.018)", 0, rl_n2, 10, rl_nc)
     out["delayed_whole_gut_transit_in_Royal_London"] = [
         contrast("cohort 1 vs controls (among those with a transit study)", 18, 51, 35, 84),
         contrast("cohort 2 vs controls (among those with a transit study)", 20, 47, 35, 84)]
