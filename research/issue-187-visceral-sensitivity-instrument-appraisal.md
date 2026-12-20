@@ -1,6 +1,6 @@
 # Issue #187: M3 appraisal of anorectal and transit measures for the defecatory-dysfunction / delayed-transit pair
 
-Updated 2026-12-20. **Provisional. One independent review (Opus 5.5) has been received and its findings are addressed in this revision; no second review yet.** Exploratory desk appraisal of public sources; no treatment recommendation and no clinical advice. P1, T03, under D112 and the 2026-12-20 leadership re-scope of #187. Builds on [#184](issue-184-ceds-gi-phenotype.md) (does not re-derive any prevalence or co-occurrence) and follows the shape of [#179](issue-179-functional-endpoint-selection.md).
+Updated 2026-12-20. **Provisional. Two independent AI review rounds are recorded in merge 1577024.** Exploratory desk appraisal of public sources; no treatment recommendation and no clinical advice. P1, T03, under D112 and the 2026-12-20 leadership re-scope of #187. Builds on [#184](issue-184-ceds-gi-phenotype.md) (does not re-derive any prevalence or co-occurrence) and follows the shape of [#179](issue-179-functional-endpoint-selection.md).
 
 ## Result in one line
 
@@ -106,7 +106,7 @@ Planning arithmetic on the published counts (JSON). **Prediction, not result.**
 - S505 (Mazor) is cited only for what its abstract states, including the direction contrary to the London finding; the full text may show detail that qualifies it.
 - Opioids affect rectal sensation and transit (S519); both anorectal papers adjusted or considered them only partially, and neither measured anticholinergic use fully.
 - Mouse data (S520) and IBS data (S506-S510, S521) are non-cEDS and non-molecular-EDS, and are used only to describe measurement properties.
-- No independent review yet. Qualified clinical review is required before any patient-facing use. No treatment advice is given.
+- Two independent AI review rounds completed. Qualified clinical review is required before any patient-facing use. No treatment advice is given.
 
 ## Reproducibility
 
