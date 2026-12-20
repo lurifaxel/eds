@@ -1,6 +1,6 @@
 # Issue #184: cEDS gastrointestinal symptoms, pain axis and bowel axis
 
-Updated 2026-12-20. **Provisional. First independent review (Opus 5.5, 2026-12-20) confirmed every numeric claim; its four material and nine minor findings are resolved, and a second review then found two further disclosure channels, both closed in this revision (see Review log at the end). Further review welcome.** Exploratory desk review of public sources; no treatment recommendation and no clinical advice. P1, T03, under D109 and D111. Public evidence only; no outreach. Replaces the 2026-12-19 access-failure version.
+Updated 2026-12-20. **Provisional. Three independent reviews (Opus 5.5, 2026-12-20). The first confirmed every numeric claim and raised four material and nine minor findings, all resolved; the second and third each found that the previous privacy fix had moved rather than closed a disclosure channel, and all three channels are now closed (see Review log at the end). Further review welcome.** Exploratory desk review of public sources; no treatment recommendation and no clinical advice. P1, T03, under D109 and D111. Public evidence only; no outreach. Replaces the 2026-12-19 access-failure version.
 
 ## Result in one line
 
