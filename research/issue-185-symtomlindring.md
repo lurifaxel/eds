@@ -23,7 +23,7 @@ Sökningen var begränsad. Det går därför inte att rangordna behandlingarna e
 ## När smärta påverkar viljan att äta
 
 I en [enkät med 680 personer med hEDS/HSD](https://pubmed.ncbi.nlm.nih.gov/37970870/) uppgav 62,3 procent att de regelbundet hoppade över måltider.
-Rädsla för att äta var kopplad till större behov av nutritionsstöd. Enkäten visar inte vad som kom först.
+Ett positivt screeningresultat för ätproblematik, särskilt rädsla för att äta, var kopplat till rapporterat nutritionsstöd. Enkäten visar inte vad som kom först.
 Ett positivt screeningresultat är ingen diagnos. Frågor om oro behöver komplettera bedömningen av smärta, sväljsvårigheter och faktiskt intag.
 
 ## Vad räknas som förbättring?

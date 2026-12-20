@@ -1104,3 +1104,15 @@ D111 still governs broad symptom mapping. The following specific comparisons can
 D111's six scores sum to 14 despite the printed 15. Direct cEDS comparisons remain uncertain. Preserve negative results and stop when evidence is indirect only.
 
 Independent AI review verified E264, adult guidance and cohort summaries. The warning signs are now marked as examples. Six registry tests passed. Clinical review remains outstanding.
+
+## D113: distinguish symptom relief from food intake and prioritize a separate autonomic comparison, 2026-12-20
+
+Owner Luna. Review after #188 or by 2027-03-17. Preserve D112 allocations and provisional task scores.
+The [#185 follow-up](issue-185-eating-intake-relief.md#2026-12-20-follow-up-to-the-original-review) supports separate pain, intake and avoidance measures. No treatment selected.
+Independent AI review prompted correction of a within-arm comparison. The reviewer could not independently verify both registry responses. The primary researcher checked both API records directly.
+Six registry tests and seven #187 arithmetic tests passed. No full-suite claim. Qualified clinical review remains necessary.
+
+Choose #188 (11) before #186 (13) within P2 despite the older scores. [#184](issue-184-ceds-gi-phenotype.md) lacked early satiety measures.
+[#187](issue-187-visceral-sensitivity-instrument-appraisal.md) did not qualify a bowel measure. #188 tests a distinct posture comparison without requiring a bowel instrument.
+This is a sequencing judgment. It does not imply autonomic causation. Keep #189 at P3 pending discriminating evidence.
+A second AI review verified three survey abstracts and prompted clarification of screening versus diagnosis and reported nutrition support versus need.
