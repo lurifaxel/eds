@@ -1,0 +1,137 @@
+"""Tests for the miR-29 seed-site analysis of collagen transcripts (issue #70)."""
+
+import importlib.util
+import json
+import os
+import unittest
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = os.path.join(HERE, "scripts", "analyze_issue70_mir29_seed_sites.py")
+OUTPUT = os.path.join(HERE, "research", "issue-70-mir29-seed-sites.json")
+FASTA = os.path.join(HERE, "research", "issue-70-mir29-seed-sites", "refseq-mrna.fasta")
+
+spec = importlib.util.spec_from_file_location("issue70_seed_sites", SCRIPT)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+GENES = ["COL5A1", "COL5A2", "COL1A1", "COL1A2", "COL3A1"]
+
+
+class SeedDefinitions(unittest.TestCase):
+    def test_site_strings_derive_from_the_mir29_seed(self):
+        """Each site class must be the reverse complement of the stated seed."""
+        seed = module.MIR29A_3P[1:8]  # nucleotides 2-8
+        self.assertEqual(seed, "AGCACCA")
+        complement = {"A": "T", "C": "G", "G": "C", "U": "A"}
+        site_7mer_m8 = "".join(complement[base] for base in reversed(seed))
+        classes = dict(module.SITE_CLASSES)
+        self.assertEqual(classes["7mer-m8"], site_7mer_m8)
+        self.assertEqual(classes["6mer"], site_7mer_m8[1:])
+        self.assertEqual(classes["8mer"], classes["7mer-m8"] + "A")
+        self.assertEqual(classes["7mer-A1"], classes["6mer"] + "A")
+
+    def test_counting_overlaps(self):
+        self.assertEqual(module.count_overlapping("AAAA", "AA"), 3)
+        self.assertEqual(module.count_overlapping("GGTGCTGGTGCTA", "GGTGCT"), 2)
+        self.assertEqual(module.find_positions("GGTGCTGGTGCT", "GGTGCT"), [1, 7])
+
+    def test_expected_occurrences_is_bounded_and_scales(self):
+        uniform = "ACGT" * 250
+        expected = module.expected_occurrences(uniform, "GGTGCT")
+        self.assertGreater(expected, 0.0)
+        self.assertLess(expected, len(uniform))
+        longer = module.expected_occurrences(uniform * 2, "GGTGCT")
+        self.assertGreater(longer, expected)
+        self.assertEqual(module.expected_occurrences("", "GGTGCT"), 0.0)
+
+
+class FastaIntegrity(unittest.TestCase):
+    def setUp(self):
+        self.records = module.read_fasta(FASTA)
+
+    def test_every_expected_gene_is_present_once(self):
+        names = [fields["gene"] for fields, _ in self.records]
+        self.assertEqual(sorted(names), sorted(GENES))
+
+    def test_sequence_lengths_and_reading_frames(self):
+        for fields, sequence in self.records:
+            gene = fields["gene"]
+            self.assertEqual(len(sequence), int(fields["length"]), gene)
+            self.assertEqual(set(sequence) <= set("ACGTN"), True, gene)
+            start, end = int(fields["start"]), int(fields["end"])
+            cds = sequence[start - 1 : end]
+            self.assertEqual(len(cds) % 3, 0, gene)
+            self.assertIn(cds[-3:], ("TAA", "TAG", "TGA"), gene)
+            self.assertEqual(cds[:3], "ATG", gene)
+
+
+class Results(unittest.TestCase):
+    def setUp(self):
+        with open(OUTPUT, encoding="utf-8") as handle:
+            self.result = json.load(handle)
+
+    def test_output_regenerates_byte_identically(self):
+        with open(OUTPUT, "rb") as handle:
+            before = handle.read()
+        module.main()
+        with open(OUTPUT, "rb") as handle:
+            after = handle.read()
+        self.assertEqual(before, after)
+
+    def test_every_cds_match_is_an_in_frame_gly_ala_codon_pair(self):
+        """The coding-sequence artefact claim: no CDS match is out of frame."""
+        summary = self.result["cds_artefact_summary"]
+        self.assertEqual(
+            summary["7mer_m8_matches_in_cds_across_genes"],
+            summary["of_those_in_frame_as_gly_ala"],
+        )
+        self.assertGreater(summary["7mer_m8_matches_in_cds_across_genes"], 0)
+        for gene in GENES:
+            frames = self.result["genes"][gene]["cds_7mer_m8_codon_frames"]
+            self.assertEqual(
+                set(frames) - {"0"}, set(), "%s has out-of-frame CDS matches" % gene
+            )
+
+    def test_counts_are_internally_consistent(self):
+        for gene in GENES:
+            entry = self.result["genes"][gene]
+            self.assertEqual(
+                entry["utr5_length"] + entry["cds_length"] + entry["utr3_length"],
+                entry["mrna_length"],
+                gene,
+            )
+            for name in dict(module.SITE_CLASSES):
+                self.assertLessEqual(
+                    entry["sites_3utr"][name] + entry["sites_cds"][name],
+                    entry["sites_full_mrna"][name],
+                    "%s %s" % (gene, name),
+                )
+            self.assertEqual(
+                len(entry["positions_3utr_7mer_m8"]), entry["sites_3utr"]["7mer-m8"], gene
+            )
+            self.assertLessEqual(
+                entry["sites_3utr"]["8mer"], entry["sites_3utr"]["7mer-m8"], gene
+            )
+            self.assertLessEqual(
+                entry["sites_3utr"]["7mer-m8"], entry["sites_3utr"]["6mer"], gene
+            )
+
+    def test_reported_positions_fall_inside_the_three_prime_utr(self):
+        records = {fields["gene"]: (fields, seq) for fields, seq in module.read_fasta(FASTA)}
+        for gene in GENES:
+            fields, sequence = records[gene]
+            utr3 = sequence[int(fields["end"]) :]
+            for position in self.result["genes"][gene]["positions_3utr_7mer_m8"]:
+                self.assertEqual(utr3[position - 1 : position + 6], "TGGTGCT", gene)
+
+    def test_col5a1_has_the_most_three_prime_utr_sites(self):
+        """The finding the report rests on, asserted so a data change breaks it."""
+        counts = {
+            gene: self.result["genes"][gene]["sites_3utr"]["7mer-m8"] for gene in GENES
+        }
+        self.assertEqual(max(counts, key=counts.get), "COL5A1")
+        self.assertGreater(counts["COL5A1"], counts["COL5A2"])
+
+
+if __name__ == "__main__":
+    unittest.main()
