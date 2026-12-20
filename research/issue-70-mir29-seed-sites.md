@@ -63,7 +63,7 @@ Three measures, pointing three ways, and the report states all three:
 
 - **Absolute count: COL5A1 leads**, five to COL5A2's two, and four strong sites to one.
 - **Sites per kilobase: COL5A1 is fourth of five.** COL1A2, COL3A1 and COL1A1 are denser. Its 3' UTR is the longest of the five. On strong sites per kilobase it is second, behind COL3A1.
-- **Observed over expected: COL5A1 is last of five, below COL5A2.** Every gene here carries far more matches than composition predicts, so none is depleted; but COL5A1 is the least enriched relative to its own sequence.
+- **Observed over expected: COL5A1 is last of five, below COL5A2.** Every gene here carries far more matches than composition predicts, so none is depleted; but COL5A1 is the least enriched relative to its own sequence. For the COL5A1-versus-COL5A2 pair this is the same fact as the composition-matched null below, not a second line of evidence: an observed share below its expected share is algebraically the same statement as the lower of the two observed-over-expected ratios.
 
 The test suite pins the density rank, the composition of the set above it, and COL5A1's last place on observed over expected, so the prose cannot drift back toward treating COL5A1 as exceptional.
 
@@ -76,7 +76,7 @@ The site string is four-sixths G+C, and **the COL5A1 3' UTR is markedly GC-riche
 | Length only | 0.539 | 0.714 | 0.295 |
 | **Composition matched** | **0.784** | 0.714 | **0.823** |
 
-Under the composition-matched null the observed share is **below** expectation. Under either null the difference is not distinguishable from chance at any conventional threshold, and a test requires both p-values to stay above 0.05. Five against two is a difference in a handful of events, and a handful of events is not a result.
+Under the composition-matched null the observed share is **below** expectation. Under either null the difference is not distinguishable from chance at any conventional threshold, and the test suite requires both p-values to stay above 0.05. Five against two is a difference in a handful of events, and a handful of events is not a result.
 
 What survives, stated at the strength the data allow:
 
@@ -104,7 +104,7 @@ The claim is bounded to the coding sequence of these five RefSeq transcripts. It
 
 ## The shared workbook's motif columns count a different window
 
-The workbook's curated motif columns cannot be reconciled with public sequence: its count for COL5A2 on the bare `TGGTGCT` string exceeds anything reproducible from the reference transcript by roughly an order of magnitude, whether the window is the 3' UTR, the coding sequence or the full mRNA.
+The workbook's curated motif columns cannot be reconciled with public sequence: its count for COL5A2 on the bare `TGGTGCT` string exceeds the 3' UTR count reproducible from the reference transcript more than tenfold, and the largest count reproducible from any window of that transcript, the full mRNA included, severalfold.
 
 A separate local check indicates the window is **the whole gene locus including introns**, not a transcript: counts for the longer motif strings reproduce exactly on genomic sequence for three of the tab's genes, COL5A2 among them. That is an inference from three genes and has not been confirmed with the data owner, but it is a sufficient explanation and it means the columns are not comparable with anything here. **The workbook's motif columns must not be read as 3' UTR site counts**, and a count over intronic sequence carries no implication for canonical seed-mediated repression.
 
@@ -112,13 +112,13 @@ COL5A1 is absent from that curated tab, excluded by an abundance cutoff it falls
 
 No figure from the workbook is given here or anywhere else in this repository.
 
-A further local analysis, also held in gitignored storage, tested whether the workbook's own data show any family-level seed signal. On the pulldown-versus-IP measure it does: genes carrying a canonical site are enriched relative to genes without one, the effect is not reproduced by shuffled control strings and is not explained by 3' UTR length, and the bead-corrected measure shows no such signal. That identifies pulldown-versus-IP as the measure to trust in this dataset. On that measure COL5A1 sits mid-pack while COL1A1, COL1A2, COL3A1 and COL5A2 all rank above it. With one library per condition and a low read count behind COL5A1 this does not establish that COL5A1 is not bound, but **the dataset provides no support for specific COL5A1 capture**, which is consistent with the sequence result above: COL5A1 has the sites and does not stand out on the pulldown.
+A further local analysis of the workbook, also held in gitignored storage, tested whether its own data show any family-level seed signal and where the collagens fall on it. Its results are not reproduced here in any form: they are derived from unpublished material whose reuse terms are unagreed, and a rank ordering of named genes is as much that material's content as a figure would be. Whether any of it may be published is the data owner's decision, and she has not been asked. Nothing above depends on it; result 1 and result 2 rest on public sequence alone.
 
 ## Contrary evidence
 
 #75 recorded an Ensembl release-116 translated COL5A1 transcript with a **99-nucleotide 3' UTR and no canonical miR-29 match at all**. If that short-UTR isoform is what dermal fibroblasts predominantly express, every site counted in this report is absent from the transcript that matters, and the question this analysis addresses does not arise. Isoform usage in fibroblasts is unresolved; see next steps.
 
-#75 also found eight candidate skin cleavage positions within the long UTRs, of which **one precedes every match and so retains none**, five retain between one and three, and two retain all five (E125). The range is zero to five, not one to five.
+#75 also found eight candidate skin cleavage positions within the long UTRs, of which **one precedes every match and so retains none**, five retain between one and three, and two retain all five (E125). The range is zero to five, not one to five. In fairness to the finding, that zero-retention position is the lowest-stringency of the eight and drops out at the stringency filter #75 applied.
 
 ## What this does and does not establish
 
@@ -132,13 +132,13 @@ Not assessed, each of which could remove a site from consideration: local AU con
 
 1. The dominant COL5A1 3' UTR isoform in dermal fibroblasts specifically, which #75 could not resolve from PolyASite skin aggregates. This is the highest-value step: the 99-nucleotide annotated transcript would void the whole comparison.
 2. Species conservation of the five COL5A1 sites, from public alignments. Cheap, and non-conservation would materially weaken the finding.
-3. Widen the comparison beyond five genes. With seven sites across two UTRs, no split short of 7-0 could reach significance, so a genome-wide or composition-matched control background would be needed to say anything stronger than "no support for the asserted asymmetry".
+3. Widen the comparison beyond five genes. With seven sites across two UTRs nothing reaches significance under the composition-matched null, not even a 7-0 split (P = 0.182); under the length-only null only a 7-0 split would. A genome-wide or composition-matched control background would be needed to say anything stronger than "no support for the asserted asymmetry".
 4. Unresolved and requiring measurement, not sequence: whether miR-29 inhibition changes COL5A1 or COL5A2 output in fibroblasts. No such data exist publicly or in the shared material.
 
 ## Limitations
 
-The central comparison rests on counts of two to five and is not significant under either null; everything comparative in this report should be read through that. Base composition, not site density, explains most of COL5A1's apparent lead. Single reference transcript per gene, and the annotated long 3' UTR may not be the expressed one. #75 showed the RefSeq variant-2 UTR is 15 nucleotides longer than the matching Ensembl model, so transcript-end detail is annotation-version sensitive. A zero-order composition model is a weak baseline and is used here for two purposes, a depletion check and the matched null, neither of which is a test of site function. Only canonical seed classes counted. No conservation, accessibility, expression or isoform filter. No functional measurement of any kind. The de-overlap rule drops a weaker match overlapping a stronger one by even one nucleotide; for these inputs every dropped match is strictly contained in a kept one, which a test now checks directly, but the rule would under-count genuinely adjacent sites on other sequence. No test reads this document, so its prose is not guarded by the suite; the figures in both tables were checked against the JSON by hand and by two reviewers. The statements about the miR-CLIP workbook rest on a re-analysis held in local gitignored storage and are not reproducible from this repository.
+The central comparison rests on counts of two to five and is not significant under either null; everything comparative in this report should be read through that. Base composition, not site density, explains most of COL5A1's apparent lead. Single reference transcript per gene, and the annotated long 3' UTR may not be the expressed one. #75 showed the RefSeq variant-2 UTR is 15 nucleotides longer than the matching Ensembl model, so transcript-end detail is annotation-version sensitive. A zero-order composition model is a weak baseline, and the reason is visible in the table: observed over expected runs from 8.6 to 54.5 across the five UTRs, a sixfold spread, so the assumption that the expected-count ratio tracks the true relative propensity is itself untested, and with five genes, two of them resting on expectations below 0.06, it cannot be told whether that spread is composition-driven. It is used here for a depletion check and the matched null, neither of which is a test of site function. Only canonical seed classes counted. No conservation, accessibility, expression or isoform filter. No functional measurement of any kind. The de-overlap rule drops a weaker match overlapping a stronger one by even one nucleotide; for these inputs every dropped match is strictly contained in a kept one, which a test now checks directly, but the rule would under-count genuinely adjacent sites on other sequence. No test reads this document, so its prose is not guarded by the suite; the figures in both tables were checked against the JSON by hand and by two reviewers. The statements about the miR-CLIP workbook rest on a re-analysis held in local gitignored storage and are not reproducible from this repository.
 
 ## Sources
 
-S214 miRBase mature miRNA sequences. S215 TargetScan canonical target-site definitions. S217 COL5A1 NM_000093.5. S530 COL5A2 NM_000393.5. S531 COL1A1 NM_000088.4. S532 COL1A2 NM_000089.4. S533 COL3A1 NM_000090.4. S534 MIR29A precursor NR_029503.1. Evidence rows E288, E289, E290. Prior site map E127 and cleavage positions E125, in `research/col5a1-mir29-transcript-map.md`.
+S214 miRBase mature miRNA sequences. S215 TargetScan canonical target-site definitions. S217 COL5A1 NM_000093.5. S530 COL5A2 NM_000393.5. S531 COL1A1 NM_000088.4. S532 COL1A2 NM_000089.4. S533 COL3A1 NM_000090.4. S534 MIR29A precursor NR_029503.1. Evidence rows E288 (site counts and the comparison), E289 (the codon artefact), E290 (the re-implementation check) and E291 (the shared material's counting window; no genomic source row is registered for the sequence that inference was checked against, which is a gap). Prior site map E127 and cleavage positions E125, in `research/col5a1-mir29-transcript-map.md`.
