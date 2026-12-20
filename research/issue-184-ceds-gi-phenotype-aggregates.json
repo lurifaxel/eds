@@ -162,11 +162,33 @@
         "published_lt18": "7/31",
         "published_ge18": "23/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".470",
+        "from_published_sex_counts": {
+          "fisher": 0.3491,
+          "yates_chi2": 0.4705
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.3491,
+          "yates_chi2": 0.4705
+        },
+        "published_p_age": ".019",
+        "from_published_age_counts": {
+          "fisher": 0.016,
+          "yates_chi2": 0.019
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.0085,
+          "yates_chi2": 0.0115
+        }
+      },
       "published_total": "30/75",
       "published_pct": "40.00",
       "workbook_total": "30/75",
       "workbook_pct": 40.0,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "defecatory_dysfunction": {
       "splits": {
@@ -179,11 +201,33 @@
         "published_lt18": "6/31",
         "published_ge18": "19/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".211",
+        "from_published_sex_counts": {
+          "fisher": 0.2109,
+          "yates_chi2": 0.2113
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.2109,
+          "yates_chi2": 0.2113
+        },
+        "published_p_age": ".056",
+        "from_published_age_counts": {
+          "fisher": 0.0461,
+          "yates_chi2": 0.0565
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.0266,
+          "yates_chi2": 0.0391
+        }
+      },
       "published_total": "25/75",
       "published_pct": "33.33",
       "workbook_total": "25/75",
       "workbook_pct": 33.33,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "delayed_transit": {
       "splits": {
@@ -196,13 +240,34 @@
         "published_lt18": "5/31",
         "published_ge18": "15/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".182",
+        "from_published_sex_counts": {
+          "fisher": 0.0008,
+          "yates_chi2": 0.0018
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.1818,
+          "yates_chi2": 0.1827
+        },
+        "published_p_age": ".142",
+        "from_published_age_counts": {
+          "fisher": 0.1132,
+          "yates_chi2": 0.1424
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.0712,
+          "yates_chi2": 0.1093
+        }
+      },
       "published_total": "20/75",
       "published_pct": "26.66",
       "workbook_total": "20/75",
       "workbook_pct": 26.67,
       "problems": [
         "published male+female numerators do not sum to published total",
-        "sex split differs from workbook"
+        "sex split numerators differ from workbook",
+        "age stratum denominators differ from workbook"
       ]
     },
     "food_intolerance": {
@@ -216,11 +281,33 @@
         "published_lt18": "3/31",
         "published_ge18": "9/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".847",
+        "from_published_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "published_p_age": ".350",
+        "from_published_age_counts": {
+          "fisher": 0.3383,
+          "yates_chi2": 0.3504
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.2165,
+          "yates_chi2": 0.3022
+        }
+      },
       "published_total": "12/75",
       "published_pct": "16.00",
       "workbook_total": "12/75",
       "workbook_pct": 16.0,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "abdominal_pain": {
       "splits": {
@@ -233,11 +320,33 @@
         "published_lt18": "2/31",
         "published_ge18": "10/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".847",
+        "from_published_sex_counts": {
+          "fisher": 0.7525,
+          "yates_chi2": 0.8471
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.7525,
+          "yates_chi2": 0.8471
+        },
+        "published_p_age": ".107",
+        "from_published_age_counts": {
+          "fisher": 0.107,
+          "yates_chi2": 0.1156
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.0597,
+          "yates_chi2": 0.0952
+        }
+      },
       "published_total": "12/75",
       "published_pct": "16.00",
       "workbook_total": "12/75",
       "workbook_pct": 16.0,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "dysphagia": {
       "splits": {
@@ -250,28 +359,72 @@
         "published_lt18": "1/31",
         "published_ge18": "6/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".807",
+        "from_published_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "published_p_age": ".228",
+        "from_published_age_counts": {
+          "fisher": 0.2282,
+          "yates_chi2": 0.2614
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.2275,
+          "yates_chi2": 0.2328
+        }
+      },
       "published_total": "7/75",
       "published_pct": "9.33",
       "workbook_total": "7/75",
       "workbook_pct": 9.33,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "hiatal_hernia": {
       "splits": {
-        "workbook_male": "2/30",
-        "workbook_female": "1/45",
+        "workbook_male": "2/29",
+        "workbook_female": "1/44",
         "workbook_lt18": "0/32",
-        "workbook_ge18": "3/43",
+        "workbook_ge18": "3/41",
         "published_male": "2/29",
         "published_female": "1/44",
         "published_lt18": "0/31",
         "published_ge18": "3/42"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".710",
+        "from_published_sex_counts": {
+          "fisher": 0.5589,
+          "yates_chi2": 0.7104
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.5589,
+          "yates_chi2": 0.7104
+        },
+        "published_p_age": ".256",
+        "from_published_age_counts": {
+          "fisher": 0.2568,
+          "yates_chi2": 0.3559
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.2511,
+          "yates_chi2": 0.3328
+        }
+      },
       "published_total": "3/73",
       "published_pct": "4.10",
       "workbook_total": "3/73",
       "workbook_pct": 4.11,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "visceroptosis": {
       "splits": {
@@ -284,45 +437,111 @@
         "published_lt18": "0/31",
         "published_ge18": "2/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": ".513",
+        "from_published_sex_counts": {
+          "fisher": 0.5135,
+          "yates_chi2": 0.6607
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 0.5135,
+          "yates_chi2": 0.6607
+        },
+        "published_p_age": ".508",
+        "from_published_age_counts": {
+          "fisher": 0.5085,
+          "yates_chi2": 0.6345
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.5041,
+          "yates_chi2": 0.6086
+        }
+      },
       "published_total": "2/75",
       "published_pct": "2.66",
       "workbook_total": "2/75",
       "workbook_pct": 2.67,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "dolichocolon": {
       "splits": {
         "workbook_male": "0/30",
-        "workbook_female": "1/45",
+        "workbook_female": "1/44",
         "workbook_lt18": "0/32",
-        "workbook_ge18": "1/43",
+        "workbook_ge18": "1/42",
         "published_male": "0/30",
         "published_female": "1/44",
         "published_lt18": "0/31",
         "published_ge18": "1/43"
       },
-      "published_total": "1/74",
-      "published_pct": "1.35",
-      "workbook_total": "1/74",
-      "workbook_pct": 1.35,
-      "problems": []
-    },
-    "celiac": {
-      "splits": {
-        "workbook_male": "0/30",
-        "workbook_female": "1/45",
-        "workbook_lt18": "1/32",
-        "workbook_ge18": "0/43",
-        "published_male": "0/30",
-        "published_female": "1/44",
-        "published_lt18": "1/31",
-        "published_ge18": "0/43"
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": "1.00",
+        "from_published_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "published_p_age": "1.00",
+        "from_published_age_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "from_workbook_age_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        }
       },
       "published_total": "1/74",
       "published_pct": "1.35",
       "workbook_total": "1/74",
       "workbook_pct": 1.35,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
+    },
+    "celiac": {
+      "splits": {
+        "workbook_male": "0/30",
+        "workbook_female": "1/44",
+        "workbook_lt18": "1/32",
+        "workbook_ge18": "0/42",
+        "published_male": "0/30",
+        "published_female": "1/44",
+        "published_lt18": "1/31",
+        "published_ge18": "0/43"
+      },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": "1.00",
+        "from_published_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "from_workbook_sex_counts": {
+          "fisher": 1.0,
+          "yates_chi2": 1.0
+        },
+        "published_p_age": ".418",
+        "from_published_age_counts": {
+          "fisher": 0.4189,
+          "yates_chi2": 0.8686
+        },
+        "from_workbook_age_counts": {
+          "fisher": 0.4324,
+          "yates_chi2": 0.8908
+        }
+      },
+      "published_total": "1/74",
+      "published_pct": "1.35",
+      "workbook_total": "1/74",
+      "workbook_pct": 1.35,
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     },
     "ibd": {
       "splits": {
@@ -335,11 +554,33 @@
         "published_lt18": "0/31",
         "published_ge18": "0/44"
       },
+      "published_pvalues_vs_recomputed": {
+        "published_p_sex": "-",
+        "from_published_sex_counts": {
+          "fisher": null,
+          "yates_chi2": null
+        },
+        "from_workbook_sex_counts": {
+          "fisher": null,
+          "yates_chi2": null
+        },
+        "published_p_age": "-",
+        "from_published_age_counts": {
+          "fisher": null,
+          "yates_chi2": null
+        },
+        "from_workbook_age_counts": {
+          "fisher": null,
+          "yates_chi2": null
+        }
+      },
       "published_total": "0/75",
       "published_pct": "0.00",
       "workbook_total": "0/75",
       "workbook_pct": 0.0,
-      "problems": []
+      "problems": [
+        "age stratum denominators differ from workbook"
+      ]
     }
   },
   "cooccurrence": {
@@ -351,7 +592,7 @@
       "delayed_transit",
       "food_intolerance"
     ],
-    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is descriptive only (independence is not valid)",
+    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid for related individuals); no p-value (relatives, 44 families)",
     "matrix": {
       "abdominal_pain|abdominal_pain": {
         "both_positive": 12,
@@ -474,7 +715,7 @@
       "delayed_transit",
       "food_intolerance"
     ],
-    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is descriptive only (independence is not valid)",
+    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid for related individuals); Fisher exact p is valid only because this subset is one person per family (mutually unrelated by the authors' Family n\u00b0), is two-sided, unadjusted, and Bonferroni uses the number of pairs; it is shown only where the both-positive count is published",
     "matrix": {
       "abdominal_pain|abdominal_pain": {
         "both_positive": 12,
@@ -483,27 +724,36 @@
       "abdominal_pain|dysphagia": {
         "both_positive": "<5",
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 1.4
+        "expected_both_if_independent": 1.4,
+        "fisher_exact_p": "withheld (would reveal a count of 1-4)"
       },
       "abdominal_pain|reflux": {
         "both_positive": 10,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 5.5
+        "expected_both_if_independent": 5.5,
+        "fisher_exact_p": 0.005110157123770283,
+        "fisher_exact_p_bonferroni": 0.07665235685655425
       },
       "abdominal_pain|defecatory_dysfunction": {
         "both_positive": 8,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 4.1
+        "expected_both_if_independent": 4.1,
+        "fisher_exact_p": 0.01063413413948756,
+        "fisher_exact_p_bonferroni": 0.15951201209231342
       },
       "abdominal_pain|delayed_transit": {
         "both_positive": 8,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 3.5
+        "expected_both_if_independent": 3.5,
+        "fisher_exact_p": 0.0020788706465562513,
+        "fisher_exact_p_bonferroni": 0.03118305969834377
       },
       "abdominal_pain|food_intolerance": {
         "both_positive": 5,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 2.5
+        "expected_both_if_independent": 2.5,
+        "fisher_exact_p": 0.0867800881831989,
+        "fisher_exact_p_bonferroni": 1.0
       },
       "dysphagia|dysphagia": {
         "both_positive": 5,
@@ -512,22 +762,26 @@
       "dysphagia|reflux": {
         "both_positive": "<5",
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 2.3
+        "expected_both_if_independent": 2.3,
+        "fisher_exact_p": "withheld (would reveal a count of 1-4)"
       },
       "dysphagia|defecatory_dysfunction": {
         "both_positive": "<5",
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 1.7
+        "expected_both_if_independent": 1.7,
+        "fisher_exact_p": "withheld (would reveal a count of 1-4)"
       },
       "dysphagia|delayed_transit": {
         "both_positive": "<5",
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 1.5
+        "expected_both_if_independent": 1.5,
+        "fisher_exact_p": "withheld (would reveal a count of 1-4)"
       },
       "dysphagia|food_intolerance": {
         "both_positive": "<5",
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 1.0
+        "expected_both_if_independent": 1.0,
+        "fisher_exact_p": "withheld (would reveal a count of 1-4)"
       },
       "reflux|reflux": {
         "both_positive": 20,
@@ -536,17 +790,23 @@
       "reflux|defecatory_dysfunction": {
         "both_positive": 11,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 6.8
+        "expected_both_if_independent": 6.8,
+        "fisher_exact_p": 0.011207991666520933,
+        "fisher_exact_p_bonferroni": 0.168119874997814
       },
       "reflux|delayed_transit": {
         "both_positive": 10,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 5.9
+        "expected_both_if_independent": 5.9,
+        "fisher_exact_p": 0.009245464719089222,
+        "fisher_exact_p_bonferroni": 0.13868197078633834
       },
       "reflux|food_intolerance": {
         "both_positive": 6,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 4.1
+        "expected_both_if_independent": 4.1,
+        "fisher_exact_p": 0.2606936532064155,
+        "fisher_exact_p_bonferroni": 1.0
       },
       "defecatory_dysfunction|defecatory_dysfunction": {
         "both_positive": 15,
@@ -555,12 +815,16 @@
       "defecatory_dysfunction|delayed_transit": {
         "both_positive": 11,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 4.4
+        "expected_both_if_independent": 4.4,
+        "fisher_exact_p": 1.0931026592657397e-05,
+        "fisher_exact_p_bonferroni": 0.00016396539888986094
       },
       "defecatory_dysfunction|food_intolerance": {
         "both_positive": 6,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 3.1
+        "expected_both_if_independent": 3.1,
+        "fisher_exact_p": 0.04387948416518139,
+        "fisher_exact_p_bonferroni": 0.6581922624777209
       },
       "delayed_transit|delayed_transit": {
         "both_positive": 13,
@@ -569,7 +833,9 @@
       "delayed_transit|food_intolerance": {
         "both_positive": 5,
         "n_pair_assessed": 44,
-        "expected_both_if_independent": 2.7
+        "expected_both_if_independent": 2.7,
+        "fisher_exact_p": 0.09762240617242558,
+        "fisher_exact_p_bonferroni": 1.0
       },
       "food_intolerance|food_intolerance": {
         "both_positive": 9,
@@ -587,6 +853,34 @@
     "n_abdominal_pain": 12,
     "n_any_bowel_feature_without_pain": 14,
     "n_any_core_feature": 26
+  },
+  "col1a1_sensitivity": {
+    "n_col1a1": 6,
+    "n_distinct_variant_strings_in_col1a1": 1,
+    "n_families_with_col1a1": 2,
+    "largest_col1a1_family": 5,
+    "n_without_col1a1": 69,
+    "max_abs_change_in_core_feature_pct_points_when_col1a1_excluded": 1.5,
+    "one_person_per_family_without_col1a1": {
+      "n": 42,
+      "fisher_exact_p_by_pair": {
+        "abdominal_pain|dysphagia": "withheld (would reveal a count of 1-4)",
+        "abdominal_pain|reflux": 0.010363365947448104,
+        "abdominal_pain|defecatory_dysfunction": 0.00162889289220181,
+        "abdominal_pain|delayed_transit": 0.00036939453989971244,
+        "abdominal_pain|food_intolerance": "withheld (would reveal a count of 1-4)",
+        "dysphagia|reflux": "withheld (would reveal a count of 1-4)",
+        "dysphagia|defecatory_dysfunction": "withheld (would reveal a count of 1-4)",
+        "dysphagia|delayed_transit": "withheld (would reveal a count of 1-4)",
+        "dysphagia|food_intolerance": "withheld (would reveal a count of 1-4)",
+        "reflux|defecatory_dysfunction": 0.004203651476116532,
+        "reflux|delayed_transit": 0.005837855744684184,
+        "reflux|food_intolerance": 0.25619016864203,
+        "defecatory_dysfunction|delayed_transit": 1.9260557846980864e-05,
+        "defecatory_dysfunction|food_intolerance": 0.016410505499080595,
+        "delayed_transit|food_intolerance": 0.08254320706182067
+      }
+    }
   },
   "pain_axis_context": {
     "inguinal_umbilical_incisional_hernia": {
@@ -616,44 +910,12 @@
     }
   },
   "mechanism": {
-    "note": "Per-patient mechanism is not stated in the workbook; gene is. Variant class is derived by regular expression from HGVS notation (null_type = nonsense/frameshift, structural = missense/in-frame, unresolved = splice/rearrangement/unparsed) and is our inference, not the authors' prediction. Counts of 1-4 withheld, with complementary suppression across levels.",
+    "note": "Per-patient mechanism is not stated in the workbook; gene is. Variant class is derived by regular expression from HGVS notation (null_type = nonsense/frameshift, structural = missense/in-frame, unresolved = splice/rearrangement/unparsed) and is our inference, not the authors' prediction. Only group sizes are published; no feature-by-gene or feature-by-class table.",
     "gene (stated by authors)": {
       "n_by_level": {
         "COL1A1": 6,
         "COL5A1": 63,
         "COL5A2": 6
-      },
-      "n_positive_by_level": {
-        "abdominal_pain": {
-          "COL1A1": "<5",
-          "COL5A1": 8,
-          "COL5A2": "<5"
-        },
-        "delayed_transit": {
-          "COL1A1": "<5",
-          "COL5A1": 17,
-          "COL5A2": "<5"
-        },
-        "defecatory_dysfunction": {
-          "COL1A1": "<5",
-          "COL5A1": 20,
-          "COL5A2": "<5"
-        },
-        "reflux": {
-          "COL1A1": "<5",
-          "COL5A1": 22,
-          "COL5A2": "<5"
-        },
-        "dysphagia": {
-          "COL1A1": "<5",
-          "COL5A1": "<5",
-          "COL5A2": 0
-        },
-        "food_intolerance": {
-          "COL1A1": "<5",
-          "COL5A1": 10,
-          "COL5A2": "<5"
-        }
       }
     },
     "variant class (OUR inference from notation)": {
@@ -661,38 +923,6 @@
         "null_type": 41,
         "structural": 26,
         "unresolved": 8
-      },
-      "n_positive_by_level": {
-        "abdominal_pain": {
-          "null_type": "<5",
-          "structural": 7,
-          "unresolved": "<5"
-        },
-        "delayed_transit": {
-          "null_type": 11,
-          "structural": "<5",
-          "unresolved": "<5"
-        },
-        "defecatory_dysfunction": {
-          "null_type": 14,
-          "structural": "<5",
-          "unresolved": "<5"
-        },
-        "reflux": {
-          "null_type": 16,
-          "structural": "<5",
-          "unresolved": "<5"
-        },
-        "dysphagia": {
-          "null_type": "<5",
-          "structural": "<5",
-          "unresolved": "<5"
-        },
-        "food_intolerance": {
-          "null_type": 7,
-          "structural": 5,
-          "unresolved": 0
-        }
       }
     }
   }

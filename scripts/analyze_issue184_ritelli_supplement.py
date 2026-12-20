@@ -6,10 +6,17 @@ Inputs (local only, never committed; data/ is gitignored):
   data/issue-184-ceds-gi-phenotype/MOESM2_ESM.docx  published Additional Table 2
 
 Output: aggregate counts and denominators only, as JSON to stdout or --out.
-Nothing per-patient is written anywhere. Cells with 1-4 people are withheld
-("<5"), with complementary suppression where a withheld cell could be
-recovered from published margins. Individuals are NOT independent (relatives
-from 44 families), so no p-values are computed.
+Nothing per-patient is written anywhere. Counts of 1-4 that we derive are
+withheld ("<5"); small counts the authors themselves published (e.g. the
+GI feature denominators) are reproduced. Withholding is identifiability-aware:
+a partition whose published total would let a withheld cell be recovered
+exactly (or narrowed to one value) is further suppressed until every withheld
+cell has at least two feasible values. Gene- and variant-class-stratified
+feature tables are NOT produced (they leaked under the earlier rule).
+Individuals are NOT independent (relatives from 44 families), so no p-value is
+computed on the whole cohort; an exact Fisher test is computed only on the
+one-person-per-family subset, and only for pairs whose both-positive count is
+itself published (a p-value would otherwise reveal a withheld count).
 
 Usage: python3 -I scripts/analyze_issue184_ritelli_supplement.py [--data DIR] [--out FILE]
 Requires: xlrd (legacy .xls). Standard library otherwise.
@@ -18,6 +25,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import re
 import sys
 import zipfile
@@ -96,16 +104,67 @@ def disclose(n):
     return SUPPRESSED if 0 < n < SUPPRESS_BELOW else n
 
 
-def disclose_partition(counts):
-    """Counts that sum to a published total: if exactly one is withheld, also
-    withhold the next-smallest so the withheld one cannot be recovered."""
-    out = [disclose(c) for c in counts]
-    hidden = [i for i, v in enumerate(out) if v == SUPPRESSED]
-    if len(hidden) == 1:
-        rest = [i for i, v in enumerate(out) if v != SUPPRESSED and counts[i] > 0]
-        if rest:
-            out[min(rest, key=lambda i: counts[i])] = SUPPRESSED
+def chi2_yates_p(a, b, c, d):
+    """Two-sided p of the Yates continuity-corrected chi-square for [[a, b], [c, d]]
+    (1 df: p = erfc(sqrt(x/2))). None if a margin is 0."""
+    n, r1, c1 = a + b + c + d, a + b, a + c
+    if min(r1, n - r1, c1, n - c1) == 0:
+        return None
+    x = 0.0
+    for obs, r, cc in ((a, r1, c1), (b, r1, n - c1), (c, n - r1, c1), (d, n - r1, n - c1)):
+        e = r * cc / n
+        x += max(0.0, abs(obs - e) - 0.5) ** 2 / e
+    return math.erfc(math.sqrt(x / 2))
+
+
+def feasible_values(domains, total):
+    """For each cell, the set of integer values it can take given that all cells
+    lie in their (lo, hi) domain and sum to total. Domains are intervals, so the
+    remaining cells can reach total-v iff it lies within their summed bounds."""
+    lo_sum = sum(lo for lo, _ in domains)
+    hi_sum = sum(hi for _, hi in domains)
+    out = []
+    for lo, hi in domains:
+        out.append({v for v in range(lo, hi + 1)
+                    if lo_sum - lo <= total - v <= hi_sum - hi})
     return out
+
+
+def disclose_partition(counts):
+    """Counts that sum to a total that is published elsewhere. Small cells (1-4)
+    are withheld; then, until every withheld cell has at least two feasible
+    values given the published remainder, the next-smallest published positive
+    cell is also withheld (zeros print as 0, so a withheld cell is never 0).
+    Cells withheld for complementarity are only known to be >= 5."""
+    total = sum(counts)
+    out = [disclose(c) for c in counts]
+    domain = {i: (1, SUPPRESS_BELOW - 1) for i, v in enumerate(out) if v == SUPPRESSED}
+    while domain:
+        idx = sorted(domain)
+        residual = total - sum(c for i, c in enumerate(counts) if i not in domain)
+        feas = feasible_values([domain[i] for i in idx], residual)
+        if all(len(f) >= 2 for f in feas):
+            break
+        rest = [i for i, v in enumerate(out) if v != SUPPRESSED and counts[i] > 0]
+        if not rest:
+            break
+        j = min(rest, key=lambda i: counts[i])
+        out[j] = SUPPRESSED
+        domain[j] = (SUPPRESS_BELOW, total)
+    return out
+
+
+def fisher_exact_two_sided(a, b, c, d):
+    """Exact two-sided Fisher p for [[a, b], [c, d]] (sum of hypergeometric
+    probabilities not exceeding the observed one; same convention as
+    scipy.stats.fisher_exact). Integer arithmetic only. None if a margin is 0."""
+    n, r1, c1 = a + b + c + d, a + b, a + c
+    if min(r1, n - r1, c1, n - c1) == 0:
+        return None
+    lo, hi = max(0, c1 - (n - r1)), min(r1, c1)
+    weight = {x: math.comb(r1, x) * math.comb(n - r1, c1 - x) for x in range(lo, hi + 1)}
+    obs = weight[a]
+    return sum(w for w in weight.values() if w <= obs) / math.comb(n, c1)
 
 
 def classify_variant(text):
@@ -218,7 +277,7 @@ def structure(data):
             "gene_counts": {g: data["_gene"].count(g) for g in sorted(set(data["_gene"]))}}
 
 
-def cooccurrence(data, keys=CORE):
+def cooccurrence(data, keys=CORE, exact_tests=False):
     n = len(data["_ids"])
     matrix = {}
     for a, b in itertools.combinations_with_replacement(keys, 2):
@@ -230,6 +289,16 @@ def cooccurrence(data, keys=CORE):
         cell = {"both_positive": c if a == b else disclose(c), "n_pair_assessed": T}
         if a != b:
             cell["expected_both_if_independent"] = round(na * nb / T, 1) if T else None
+            if exact_tests:
+                pairs = [(x, y) for x, y in zip(data[a], data[b]) if x is not None and y is not None]
+                t = [sum(x == i and y == j for x, y in pairs) for i in (1, 0) for j in (1, 0)]
+                npairs = len(keys) * (len(keys) - 1) // 2
+                if c >= SUPPRESS_BELOW:
+                    p = fisher_exact_two_sided(*t)
+                    cell["fisher_exact_p"] = p
+                    cell["fisher_exact_p_bonferroni"] = None if p is None else min(1.0, p * npairs)
+                else:
+                    cell["fisher_exact_p"] = "withheld (would reveal a count of 1-4)"
         matrix[f"{a}|{b}"] = cell
     per_person = [sum(data[k][i] == 1 for k in keys) for i in range(n)]
     dist = [sum(1 for v in per_person if v == j) for j in range(len(keys) + 1)]
@@ -244,7 +313,11 @@ def cooccurrence(data, keys=CORE):
     bowel_no_pain = sum(data["abdominal_pain"][i] != 1 and any(data[k][i] == 1 for k in BOWEL_OTHER)
                         for i in range(n))
     return {"features": keys, "cell_rule": f"counts 1-{SUPPRESS_BELOW - 1} withheld as '{SUPPRESSED}'; "
-            "diagonal = n positive; expected count is descriptive only (independence is not valid)",
+            "diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid "
+            "for related individuals)" + ("; Fisher exact p is valid only because this subset is one person per "
+            "family (mutually unrelated by the authors' Family n\u00b0), is two-sided, unadjusted, and Bonferroni "
+            "uses the number of pairs; it is shown only where the both-positive count is published"
+            if exact_tests else "; no p-value (relatives, 44 families)"),
             "matrix": matrix,
             "n_core_features_per_person": labelled,
             "pain_without_any_other_core_bowel_feature": pain_split[0],
@@ -280,25 +353,52 @@ def pain_context(data):
 
 
 def mechanism_split(data):
+    """Group sizes only. Feature-by-gene and feature-by-class count tables are deliberately
+    not produced: the report draws no conclusion from them and, with published whole-cohort
+    totals, small cells in them could be recovered (see disclose_partition)."""
     n = len(data["_ids"])
     cls = [classify_variant(v) for v in data["_variant"]]
-    groups = {}
-    labelled = {"gene (stated by authors)": data["_gene"], "variant class (OUR inference from notation)": cls}
-    for title, vec in labelled.items():
+    out = {"note": "Per-patient mechanism is not stated in the workbook; gene is. Variant class is derived "
+           "by regular expression from HGVS notation (null_type = nonsense/frameshift, structural = "
+           "missense/in-frame, unresolved = splice/rearrangement/unparsed) and is our inference, not the "
+           "authors' prediction. Only group sizes are published; no feature-by-gene or feature-by-class table."}
+    for title, vec in (("gene (stated by authors)", data["_gene"]),
+                       ("variant class (OUR inference from notation)", cls)):
         levels = sorted(set(vec))
-        table = {}
         sizes = [sum(v == lv for v in vec) for lv in levels]
-        size_disc = disclose_partition(sizes)
-        for key in ("abdominal_pain", "delayed_transit", "defecatory_dysfunction", "reflux",
-                    "dysphagia", "food_intolerance"):
-            raw = [sum(vec[i] == lv and data[key][i] == 1 for i in range(n)) for lv in levels]
-            table[key] = dict(zip(levels, disclose_partition(raw)))
-        groups[title] = {"n_by_level": dict(zip(levels, size_disc)), "n_positive_by_level": table}
-    return {"note": "Per-patient mechanism is not stated in the workbook; gene is. Variant class is "
-            "derived by regular expression from HGVS notation (null_type = nonsense/frameshift, "
-            "structural = missense/in-frame, unresolved = splice/rearrangement/unparsed) and is our "
-            "inference, not the authors' prediction. Counts of 1-4 withheld, with complementary "
-            "suppression across levels.", **groups}
+        assert all(sz >= SUPPRESS_BELOW for sz in sizes), "group size below the disclosure threshold"
+        out[title] = {"n_by_level": dict(zip(levels, sizes))}
+    return out
+
+
+def col1a1_sensitivity(data):
+    """Composition of the COL1A1 subgroup and a sensitivity analysis excluding it. Published as group
+    composition, p-values and a maximum shift only: prevalences or counts for the 69-patient remainder
+    would, by subtraction from the whole-cohort figures, reveal COL1A1 feature counts of 1-3."""
+    n = len(data["_ids"])
+    c1 = [i for i in range(n) if data["_gene"][i] == "COL1A1"]
+    rest = [i for i in range(n) if data["_gene"][i] != "COL1A1"]
+    fams = {}
+    for i in c1:
+        fams[data["_family"][i]] = fams.get(data["_family"][i], 0) + 1
+    shifts = []
+    for k in CORE:
+        pa = 100 * sum(data[k][i] == 1 for i in range(n)) / sum(v is not None for v in data[k])
+        sub = [data[k][i] for i in rest]
+        pb = 100 * sum(v == 1 for v in sub) / sum(v is not None for v in sub)
+        shifts.append(abs(pa - pb))
+    sub = subset(data, rest)
+    uf = subset(sub, one_per_family(sub))
+    return {"n_col1a1": len(c1), "n_distinct_variant_strings_in_col1a1": len({data["_variant"][i] for i in c1}),
+            "n_families_with_col1a1": len(fams), "largest_col1a1_family": max(fams.values()),
+            "n_without_col1a1": len(rest),
+            "max_abs_change_in_core_feature_pct_points_when_col1a1_excluded": round(max(shifts), 1),
+            "one_person_per_family_without_col1a1": {
+                "n": len(uf["_ids"]),
+                "fisher_exact_p_by_pair": {
+                    pair: cell["fisher_exact_p"]
+                    for pair, cell in cooccurrence(uf, exact_tests=True)["matrix"].items()
+                    if "fisher_exact_p" in cell}}}
 
 
 # --------------------------------------------------------------------- docx
@@ -319,9 +419,12 @@ def nt(cell):
 
 
 def reconcile(docx_rows, data):
-    """Compare published Additional Table 2 GI rows with counts recomputed from the workbook,
-    and check the table's own internal arithmetic. Published values are public aggregates."""
+    """Compare published Additional Table 2 GI rows with counts and stratum denominators recomputed
+    from the workbook, and check the table's own internal arithmetic and its printed p-values.
+    Published values are public aggregates."""
     out = {}
+    sex = data["_sex"]
+    adl = data["_adult"]
     for cells in docx_rows:
         label = norm(cells[0]) if cells else ""
         key = DOCX_LABELS.get(label)
@@ -332,12 +435,13 @@ def reconcile(docx_rows, data):
         vals = data[key]
         T = sum(v is not None for v in vals)
         n = sum(v == 1 for v in vals)
-        sex = data["_sex"]
-        adl = data["_adult"]
-        wb_m = sum(v == 1 and s == "M" for v, s in zip(vals, sex))
-        wb_f = sum(v == 1 and s == "F" for v, s in zip(vals, sex))
-        wb_a = sum(v == 1 and a is True for v, a in zip(vals, adl))
-        wb_y = sum(v == 1 and a is False for v, a in zip(vals, adl))
+
+        def stratum(mask):
+            sel = [v for v, ok in zip(vals, mask) if ok]
+            return sum(v == 1 for v in sel), sum(v is not None for v in sel)
+
+        wb_m, wb_f = stratum([s == "M" for s in sex]), stratum([s == "F" for s in sex])
+        wb_a, wb_y = stratum([a is True for a in adl]), stratum([a is False for a in adl])
         problems = []
         if tot and tot != (n, T):
             problems.append("total differs from workbook")
@@ -345,23 +449,45 @@ def reconcile(docx_rows, data):
             problems.append("published male+female numerators do not sum to published total")
         if minor and adult and tot and minor[0] + adult[0] != tot[0]:
             problems.append("published <18 + >=18 numerators do not sum to published total")
-        if male and (wb_m != male[0]) or fem and (wb_f != fem[0]):
-            problems.append("sex split differs from workbook")
-        if minor and (wb_y != minor[0]) or adult and (wb_a != adult[0]):
-            problems.append("age split differs from workbook")
+        if (male and wb_m[0] != male[0]) or (fem and wb_f[0] != fem[0]):
+            problems.append("sex split numerators differ from workbook")
+        if (minor and wb_y[0] != minor[0]) or (adult and wb_a[0] != adult[0]):
+            problems.append("age split numerators differ from workbook")
+        if (male and wb_m[1] != male[1]) or (fem and wb_f[1] != fem[1]):
+            problems.append("sex stratum denominators differ from workbook")
+        if (minor and wb_y[1] != minor[1]) or (adult and wb_a[1] != adult[1]):
+            problems.append("age stratum denominators differ from workbook")
         try:
             pct = float(cells[2])
             if tot and abs(100 * tot[0] / tot[1] - pct) > 0.06:
                 problems.append("published % does not equal published N/T")
         except ValueError:
             pass
-        split = {"workbook_male": f"{wb_m}/{sex.count('M')}", "workbook_female": f"{wb_f}/{sex.count('F')}",
-                 "workbook_lt18": f"{wb_y}/{adl.count(False)}", "workbook_ge18": f"{wb_a}/{adl.count(True)}",
+
+        def tests_for(x, y):
+            """Fisher exact and Yates chi-square p for two N/T strata (the authors do not state
+            their test; the printed values match Fisher for some rows and Yates for others)."""
+            if not (x and y):
+                return None
+            t = (x[0], x[1] - x[0], y[0], y[1] - y[0])
+            if min(t) < 0:
+                return None  # inconsistent N/T in the published cell
+            f, c = fisher_exact_two_sided(*t), chi2_yates_p(*t)
+            return {"fisher": None if f is None else round(f, 4),
+                    "yates_chi2": None if c is None else round(c, 4)}
+
+        split = {"workbook_male": f"{wb_m[0]}/{wb_m[1]}", "workbook_female": f"{wb_f[0]}/{wb_f[1]}",
+                 "workbook_lt18": f"{wb_y[0]}/{wb_y[1]}", "workbook_ge18": f"{wb_a[0]}/{wb_a[1]}",
                  "published_male": f"{male[0]}/{male[1]}" if male else None,
                  "published_female": f"{fem[0]}/{fem[1]}" if fem else None,
                  "published_lt18": f"{minor[0]}/{minor[1]}" if minor else None,
                  "published_ge18": f"{adult[0]}/{adult[1]}" if adult else None}
-        out[key] = {"splits": split, "published_total": f"{tot[0]}/{tot[1]}" if tot else None,
+        pvalues = {"published_p_sex": cells[7], "from_published_sex_counts": tests_for(male, fem),
+                   "from_workbook_sex_counts": tests_for(wb_m, wb_f),
+                   "published_p_age": cells[12], "from_published_age_counts": tests_for(minor, adult),
+                   "from_workbook_age_counts": tests_for(wb_y, wb_a)}
+        out[key] = {"splits": split, "published_pvalues_vs_recomputed": pvalues,
+                    "published_total": f"{tot[0]}/{tot[1]}" if tot else None,
                     "published_pct": cells[2], "workbook_total": f"{n}/{T}",
                     "workbook_pct": round(100 * n / T, 2) if T else None,
                     "problems": problems}
@@ -385,7 +511,8 @@ def audit(data_dir):
         "gi_feature_denominators": feature_table(data),
         "reconciliation_with_published_table": reconcile(docx_rows, data),
         "cooccurrence": cooccurrence(data),
-        "cooccurrence_one_person_per_family": cooccurrence(subset(data, one_per_family(data))),
+        "cooccurrence_one_person_per_family": cooccurrence(subset(data, one_per_family(data)), exact_tests=True),
+        "col1a1_sensitivity": col1a1_sensitivity(data),
         "pain_axis_context": pain_context(data),
         "mechanism": mechanism_split(data),
     }
