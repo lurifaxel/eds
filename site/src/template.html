@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A static, evidence-led atlas of the EDS research portfolio.">
+  <meta name="color-scheme" content="light dark">
+  <title>EDS Research Atlas</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="EDS Research Atlas home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span><strong>EDS Research Atlas</strong><small>Evidence · questions · next steps</small></span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <label class="search-wrap" for="site-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="site-search" type="search" placeholder="Search this atlas" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Atlas navigation">
+      <p class="nav-label">Explore</p>
+      <nav id="navigation"></nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span><strong>Research status</strong><small>Exploratory · no treatment recommendations</small></span>
+      </div>
+      <a class="repo-link" href="https://github.com/lurifaxel/eds" target="_blank" rel="noreferrer">Open repository <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <main id="main" class="content">
+      <section id="overview" class="hero page-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Research portfolio <span class="eyebrow-line"></span> cEDS</p>
+          <h1>From evidence<br>to testable questions.</h1>
+          <p class="lede">A living map of research into credible ways to restore or compensate for connective tissue function in classical Ehlers-Danlos syndrome.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#tracks">Explore research tracks <span aria-hidden="true">↓</span></a>
+            <a class="button quiet" href="#status">Read current status <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="metric-card"><span class="metric-label">Research tracks</span><strong id="track-count">05</strong><span>connected questions</span></div>
+          <div class="metric-card"><span class="metric-label">Current posture</span><strong class="metric-text">Evidence first</strong><span>signals are not treatment claims</span></div>
+          <div class="hero-stamp"><span>EDS</span><span>RESEARCH<br>ATLAS</span><span>cEDS · COL5A1</span></div>
+        </div>
+      </section>
+
+      <section class="mission-strip page-section" aria-labelledby="mission-title">
+        <div class="section-kicker"><span>01</span><span>Purpose</span></div>
+        <div><h2 id="mission-title">The mission</h2><div id="mission-copy" class="prose compact"></div></div>
+        <a class="text-link" href="#status">See the latest handoff <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="tracks" class="page-section tracks-section" aria-labelledby="tracks-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>02</span><span>Portfolio</span></div><h2 id="tracks-title">Five tracks, one objective.</h2><p class="section-intro">Priority scores are provisional judgments. They describe attention and feasibility, not odds of success.</p></div>
+          <div class="track-filters" role="group" aria-label="Filter research tracks">
+            <button class="filter-chip active" data-track-filter="all" aria-pressed="true">All tracks</button>
+            <button class="filter-chip" data-track-filter="priority" aria-pressed="false">Priority</button>
+            <button class="filter-chip" data-track-filter="supporting" aria-pressed="false">Supporting</button>
+            <button class="filter-chip" data-track-filter="exploratory" aria-pressed="false">Exploratory</button>
+          </div>
+        </div>
+        <div id="track-grid" class="track-grid"></div>
+      </section>
+
+      <section id="status" class="page-section status-section" aria-labelledby="status-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>03</span><span>Handoff</span></div><h2 id="status-title">Where the work stands.</h2><p class="section-intro">The current status is taken from the repository handoff. The GitHub issue queue remains the operational source for task state.</p></div>
+          <a class="button outline" href="https://github.com/lurifaxel/eds/issues" target="_blank" rel="noreferrer">Open issue queue ↗</a>
+        </div>
+        <div class="status-layout">
+          <div class="status-summary"><span class="summary-label">Current handoff</span><div id="status-copy" class="prose"></div></div>
+          <aside class="status-callout"><span class="callout-index">Research guardrail</span><p>RNA expression is not functional collagen. A computational match is a hypothesis, not evidence of benefit.</p><span class="callout-rule"></span><a href="#method">How evidence is handled <span aria-hidden="true">→</span></a></aside>
+        </div>
+      </section>
+
+      <section id="roadmap" class="page-section roadmap-section" aria-labelledby="roadmap-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>04</span><span>Sequence</span></div><h2 id="roadmap-title">From access to function.</h2><p class="section-intro">Milestones distinguish a measurable deficit, a qualified assay, and actual functional improvement.</p></div>
+        </div>
+        <div class="roadmap-layout"><div id="roadmap-copy" class="prose roadmap-prose"></div><div class="roadmap-side"><div class="roadmap-number">M<span>1—6</span></div><p>Model access, reproducible deficit, qualified measurements, improvement, replication, and established dysfunction.</p><a class="text-link" href="#tracks">View track dependencies →</a></div></div>
+      </section>
+
+      <section id="method" class="page-section method-section" aria-labelledby="method-title">
+        <div class="section-kicker"><span>05</span><span>Method</span></div>
+        <h2 id="method-title">Trust the chain of evidence.</h2>
+        <div class="method-grid">
+          <article><span class="method-num">A</span><h3>Separate evidence types</h3><p>Established facts, experimental findings, computational predictions, and hypotheses are labeled distinctly.</p></article>
+          <article><span class="method-num">B</span><h3>Keep context attached</h3><p>Cell type, genotype, species, controls, replicate structure, and limitations travel with each result.</p></article>
+          <article><span class="method-num">C</span><h3>Look for disconfirmation</h3><p>Competing explanations and falsification criteria are recorded before interpretation.</p></article>
+          <article><span class="method-num">D</span><h3>Preserve null results</h3><p>Negative findings stay visible when they narrow a question or prevent duplicate work.</p></article>
+        </div>
+        <div class="decision-panel"><div><span class="summary-label">Recent portfolio decisions</span><h3>Why priorities move.</h3><p>Decisions are dated, evidence-linked, and open to reassessment when a trigger changes.</p></div><div id="decisions-copy" class="prose compact decisions-copy"></div></div>
+      </section>
+
+      <section id="source" class="source-footer page-section">
+        <div><p class="eyebrow">Source of truth</p><h2>The repository is the record.</h2><p>Research documents, registries, analysis code, and issue history remain in the public repository. This atlas is a static view of selected materials.</p></div>
+        <a class="button light" href="https://github.com/lurifaxel/eds" target="_blank" rel="noreferrer">Browse source on GitHub ↗</a>
+      </section>
+      <footer class="footer"><span>EDS Research Atlas</span><span>Exploratory biomedical research · not medical advice</span><span>© 2026 Axel Norell</span></footer>
+    </main>
+  </div>
+  <script>window.EDS_ATLAS = @@DATA@@;</script>
+  <script>@@JS@@</script>
+</body>
+</html>

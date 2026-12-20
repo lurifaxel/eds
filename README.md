@@ -9,6 +9,16 @@ prespecified analysis plans, and research reports. Acquisition scripts record pr
 hashes; downloaded source files stay in ignored data directories. Source datasets are not
 included in Git. Analyses are bounded by the available cell types, sample metadata, and study designs.
 
+## Static research atlas
+
+The [EDS Research Atlas](site/dist/index.html) is a standalone, offline-friendly view of the portfolio.
+It bundles its styles, scripts, and selected research documents into one HTML file.
+Open `site/dist/index.html` directly, or serve it locally with `python3 -m http.server 8000 --directory site/dist`.
+Then visit `http://localhost:8000` in a browser. No package installation or network connection is required.
+Rebuild it after changing its source documents with `python3 scripts/build_static_atlas.py`.
+The source template, styles, and interactions live in `site/src/`; the generated HTML is committed for direct viewing.
+External links require a network connection. The GitHub issue queue remains the live source for task state.
+
 Reproduction commands either download inputs locally or require you to place them under ignored
 `data/` paths first. Check each workflow below for its required inputs.
 

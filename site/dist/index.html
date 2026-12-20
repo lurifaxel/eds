@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A static, evidence-led atlas of the EDS research portfolio.">
+  <meta name="color-scheme" content="light dark">
+  <title>EDS Research Atlas</title>
+  <style>:root {
+  color-scheme:light dark;
+  --ink:#17231f;
+  --muted:#66736c;
+  --paper:#f6f7f3;
+  --white:#fff;
+  --line:#dce2dc;
+  --green:#3c7257;
+  --green-dark:#244e3b;
+  --green-soft:#e7efe8;
+  --gold:#c8a562;
+  --night:#162c25;
+  --shadow:0 12px 35px rgba(27,48,38,.08);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+* {
+  box-sizing:border-box
+}
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:92px
+}
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.55
+}
+.skip-link {
+  position:absolute;
+  left:-999px;
+  top:10px;
+  z-index:20;
+  background:#fff;
+  padding:10px
+}
+.skip-link:focus {
+  left:10px
+}
+.topbar {
+  height:74px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 4.5vw;
+  background:rgba(255,255,255,.94);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px)
+}
+.brand {
+  display:flex;
+  gap:12px;
+  align-items:center;
+  color:var(--ink);
+  text-decoration:none
+}
+.brand-mark {
+  width:37px;
+  height:37px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:var(--green-dark);
+  color:#e8c980;
+  font-family:Georgia,serif;
+  font-size:23px
+}
+.brand strong,.brand small {
+  display:block
+}
+.brand strong {
+  font-size:14px;
+  letter-spacing:.01em
+}
+.brand small {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:1px
+}
+.search-wrap {
+  width:min(360px,35vw);
+  height:40px;
+  padding:0 11px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#66736c;
+  background:#f4f6f2;
+  border:1px solid #e6e9e4;
+  border-radius:9px
+}
+.search-wrap input {
+  min-width:0;
+  flex:1;
+  background:transparent;
+  border:0;
+  outline:0;
+  color:var(--ink);
+  font:inherit;
+  font-size:13px
+}
+.search-wrap kbd {
+  padding:1px 5px;
+  border:1px solid #d5dad4;
+  border-radius:4px;
+  font-size:11px
+}
+.menu-toggle {
+  display:none
+}
+.layout {
+  display:grid;
+  grid-template-columns:244px minmax(0,1fr);
+  max-width:1600px;
+  margin:auto
+}
+.sidebar {
+  position:sticky;
+  top:74px;
+  align-self:start;
+  height:calc(100vh - 74px);
+  padding:38px 21px 22px 4.5vw;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  background:#f8f9f6
+}
+.nav-label,.section-kicker,.eyebrow,.summary-label,.metric-label,.callout-index {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  text-transform:uppercase
+}
+.nav-label {
+  margin:0 0 15px 9px;
+  color:#8a958e
+}
+#navigation {
+  display:grid;
+  gap:3px
+}
+.nav-item {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 10px;
+  border-radius:7px;
+  color:#59655f;
+  text-decoration:none;
+  font-size:12px
+}
+.nav-item:hover,.nav-item.active {
+  color:var(--green-dark);
+  background:#e8eee8
+}
+.nav-item .nav-index {
+  font-size:10px;
+  color:#91a096;
+  font-variant-numeric:tabular-nums
+}
+.sidebar-note {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin-top:auto;
+  padding:13px 10px;
+  border-top:1px solid var(--line)
+}
+.sidebar-note strong,.sidebar-note small {
+  display:block
+}
+.sidebar-note strong {
+  font-size:11px
+}
+.sidebar-note small {
+  margin-top:3px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.45
+}
+.status-dot {
+  width:7px;
+  height:7px;
+  margin-top:5px;
+  border-radius:50%;
+  background:#c59f4f;
+  box-shadow:0 0 0 3px #f4eddd
+}
+.repo-link {
+  display:flex;
+  justify-content:space-between;
+  padding:12px 10px 0;
+  color:var(--green-dark);
+  text-decoration:none;
+  font-size:11px;
+  font-weight:650
+}
+.content {
+  min-width:0
+}
+.page-section {
+  padding:84px clamp(28px,6.2vw,102px);
+  border-bottom:1px solid var(--line)
+}
+.hero {
+  min-height:510px;
+  display:grid;
+  grid-template-columns:1.35fr .65fr;
+  gap:32px;
+  align-items:center;
+  padding-top:74px;
+  padding-bottom:72px;
+  background:radial-gradient(ellipse at 82% 18%,rgba(191,211,190,.35),transparent 40%),linear-gradient(120deg,#f8f8f4,#f0f3ed)
+}
+.eyebrow {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--green);
+  margin:0 0 21px
+}
+.eyebrow-line {
+  width:25px;
+  height:1px;
+  background:var(--gold)
+}
+h1,h2,h3,p {
+  margin-top:0
+}
+h1 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(43px,6vw,76px);
+  line-height:1.02;
+  letter-spacing:-.045em;
+  font-weight:500;
+  margin-bottom:22px;
+  color:#172e24
+}
+.lede {
+  max-width:520px;
+  color:#5f6c63;
+  font-size:17px;
+  line-height:1.7
+}
+.hero-actions {
+  display:flex;
+  gap:11px;
+  align-items:center;
+  margin-top:31px
+}
+.button {
+  min-height:42px;
+  padding:11px 15px;
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  border-radius:6px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:650
+}
+.button.primary {
+  background:var(--green-dark);
+  color:#fff
+}
+.button.quiet {
+  color:var(--green-dark)
+}
+.button.outline {
+  border:1px solid #c8d1c9;
+  color:var(--green-dark);
+  white-space:nowrap
+}
+.button.light {
+  background:#fff;
+  color:var(--green-dark)
+}
+.hero-aside {
+  min-height:320px;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px
+}
+.metric-card {
+  width:70%;
+  padding:13px 16px;
+  background:rgba(255,255,255,.77);
+  border:1px solid #e2e8df;
+  border-radius:6px;
+  box-shadow:0 7px 21px rgba(36,78,59,.04)
+}
+.metric-card:nth-child(2) {
+  align-self:flex-end
+}
+.metric-card strong {
+  display:block;
+  margin:4px 0 2px;
+  color:var(--green-dark);
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:500
+}
+.metric-card .metric-text {
+  font-size:19px
+}
+.metric-card span:last-child {
+  font-size:10px;
+  color:var(--muted)
+}
+.metric-label {
+  color:#8a958e
+}
+.hero-stamp {
+  position:absolute;
+  right:4%;
+  bottom:4%;
+  width:112px;
+  height:112px;
+  border:1px solid rgba(60,114,87,.3);
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  color:var(--green);
+  transform:rotate(-11deg);
+  text-align:center;
+  font-size:9px;
+  letter-spacing:.14em
+}
+.hero-stamp span:first-child {
+  font-family:Georgia,serif;
+  font-size:29px;
+  letter-spacing:0
+}
+.hero-stamp span:last-child {
+  margin-top:6px;
+  font-size:7px
+}
+.mission-strip {
+  display:grid;
+  grid-template-columns:100px 1fr auto;
+  gap:24px;
+  align-items:start;
+  background:#fff
+}
+.section-kicker {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#89968d
+}
+.section-kicker span:first-child {
+  color:#bd9955;
+  font-variant-numeric:tabular-nums
+}
+.section-kicker span:last-child {
+  letter-spacing:.1em
+}
+h2 {
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(30px,3.8vw,46px);
+  line-height:1.13;
+  letter-spacing:-.025em;
+  font-weight:500;
+  color:#1b3328;
+  margin:0 0 15px
+}
+.mission-strip h2 {
+  font-size:29px
+}
+.prose {
+  color:#546158;
+  font-size:13px;
+  line-height:1.75
+}
+.prose p {
+  margin:0 0 12px
+}
+.prose p:last-child {
+  margin-bottom:0
+}
+.prose h1,.prose h2,.prose h3,.prose h4 {
+  font-family:inherit;
+  color:#22382b;
+  font-size:15px;
+  letter-spacing:0;
+  font-weight:700;
+  margin:22px 0 8px
+}
+.prose h2 {
+  font-size:17px
+}
+.prose h3 {
+  font-size:14px
+}
+.prose ul,.prose ol {
+  padding-left:20px;
+  margin:6px 0 15px
+}
+.prose li {
+  padding-left:3px;
+  margin:4px 0
+}
+.prose a {
+  color:#2e6a4b;
+  text-decoration-thickness:1px;
+  text-underline-offset:2px
+}
+.prose strong {
+  color:#27392f
+}
+.prose code {
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:.92em;
+  background:#eff2ed;
+  padding:1px 4px;
+  border-radius:3px
+}
+.prose table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:11px
+}
+.prose th,.prose td {
+  padding:8px;
+  border:1px solid var(--line);
+  text-align:left
+}
+.prose th {
+  background:#edf1eb;
+  color:#304536
+}
+.text-link {
+  color:var(--green-dark);
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+  white-space:nowrap
+}
+.text-link:hover,.repo-link:hover {
+  text-decoration:underline
+}
+.tracks-section {
+  background:#f5f7f3
+}
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:25px;
+  margin-bottom:35px
+}
+.section-intro {
+  max-width:580px;
+  margin:0;
+  color:var(--muted);
+  font-size:13px
+}
+.track-filters {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  justify-content:flex-end
+}
+.filter-chip {
+  padding:7px 10px;
+  border:1px solid #dbe1da;
+  border-radius:20px;
+  background:transparent;
+  color:#68756b;
+  font:inherit;
+  font-size:10px;
+  cursor:pointer
+}
+.filter-chip.active {
+  background:var(--green-dark);
+  border-color:var(--green-dark);
+  color:#fff
+}
+.track-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px
+}
+.track-card {
+  position:relative;
+  min-width:0;
+  padding:20px 21px 18px;
+  background:#fff;
+  border:1px solid #e2e7e0;
+  border-radius:7px;
+  box-shadow:0 3px 14px rgba(30,53,40,.025);
+  transition:transform .18s ease,box-shadow .18s ease
+}
+.track-card:hover {
+  transform:translateY(-2px);
+  box-shadow:var(--shadow)
+}
+.track-card.wide {
+  grid-column:1/-1
+}
+.track-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px
+}
+.track-id {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#829086;
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.07em
+}
+.track-id span {
+  display:grid;
+  place-items:center;
+  width:25px;
+  height:25px;
+  border:1px solid #e2e8e0;
+  border-radius:50%;
+  color:var(--green);
+  font-size:9px
+}
+.track-status {
+  padding:4px 7px;
+  border-radius:20px;
+  background:#eff2ed;
+  color:#6b796e;
+  font-size:9px;
+  text-transform:capitalize
+}
+.track-status.priority {
+  background:#eee5d3;
+  color:#78602c
+}
+.track-card h3 {
+  min-height:45px;
+  margin:0 0 9px;
+  color:#23372b;
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:500;
+  line-height:1.2
+}
+.track-card p {
+  max-width:720px;
+  color:#657168;
+  font-size:11px;
+  line-height:1.65
+}
+.track-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:18px;
+  padding-top:12px;
+  border-top:1px solid #edf0ec
+}
+.track-score {
+  font-variant-numeric:tabular-nums;
+  color:#68756b;
+  font-size:10px
+}
+.track-score strong {
+  color:var(--green-dark);
+  font-size:14px
+}
+.track-open {
+  border:0;
+  background:transparent;
+  color:var(--green);
+  font:inherit;
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer
+}
+.track-detail {
+  display:none;
+  margin-top:15px;
+  padding-top:14px;
+  border-top:1px dashed #dfe5dd
+}
+.track-card.expanded .track-detail {
+  display:block
+}
+.track-card.expanded .track-open::after {
+  content:"−"
+}
+.track-open::after {
+  content:"+";
+  display:inline-grid;
+  place-items:center;
+  width:16px;
+  height:16px;
+  margin-left:6px;
+  border:1px solid #d5ded5;
+  border-radius:50%
+}
+.status-section {
+  background:#fff
+}
+.status-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.55fr) minmax(220px,.65fr);
+  gap:22px;
+  align-items:start
+}
+.status-summary {
+  padding:22px 23px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#fff
+}
+.summary-label {
+  display:block;
+  margin-bottom:13px;
+  color:#8a958e
+}
+.status-callout {
+  padding:23px;
+  background:var(--night);
+  color:#fff;
+  border-radius:7px
+}
+.callout-index {
+  color:#cdb477
+}
+.status-callout p {
+  margin:18px 0 24px;
+  font-family:Georgia,serif;
+  font-size:19px;
+  line-height:1.42
+}
+.callout-rule {
+  display:block;
+  width:35px;
+  height:1px;
+  background:#cdb477;
+  margin-bottom:17px
+}
+.status-callout a {
+  color:#dde7df;
+  font-size:10px;
+  text-decoration:none
+}
+.roadmap-section {
+  background:#eef2ec
+}
+.roadmap-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(190px,.55fr);
+  gap:30px;
+  align-items:start
+}
+.roadmap-prose {
+  padding:22px;
+  background:#fff;
+  border:1px solid #dfe6dc;
+  border-radius:7px
+}
+.roadmap-prose ol {
+  padding:0;
+  list-style:none;
+  counter-reset:roadmap
+}
+.roadmap-prose li {
+  counter-increment:roadmap;
+  position:relative;
+  min-height:33px;
+  padding-left:34px;
+  margin:0 0 11px
+}
+.roadmap-prose li::before {
+  content:counter(roadmap,decimal-leading-zero);
+  position:absolute;
+  left:0;
+  top:0;
+  color:#b29251;
+  font-size:10px;
+  font-weight:700
+}
+.roadmap-side {
+  padding:18px 7px
+}
+.roadmap-number {
+  font-family:Georgia,serif;
+  font-size:62px;
+  line-height:1;
+  color:#c5d3c4
+}
+.roadmap-number span {
+  font-size:22px;
+  color:var(--green)
+}
+.roadmap-side p {
+  max-width:230px;
+  margin:14px 0;
+  color:#627064;
+  font-size:12px
+}
+.method-section {
+  background:#f8f8f5
+}
+.method-section>.section-kicker {
+  margin-bottom:17px
+}
+.method-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin:35px 0 46px
+}
+.method-grid article {
+  padding:17px 15px;
+  border-top:1px solid #ccd8cd;
+  background:#fff
+}
+.method-num {
+  color:#bd9955;
+  font-size:10px;
+  font-weight:750
+}
+.method-grid h3 {
+  margin:13px 0 7px;
+  font-family:Georgia,serif;
+  font-size:16px;
+  font-weight:500;
+  color:#243a2c
+}
+.method-grid p {
+  margin:0;
+  color:#6b766e;
+  font-size:10px;
+  line-height:1.6
+}
+.decision-panel {
+  display:grid;
+  grid-template-columns:.7fr 1.3fr;
+  gap:28px;
+  padding:23px;
+  background:#edf1eb;
+  border-radius:7px
+}
+.decision-panel h3 {
+  margin:0 0 9px;
+  color:#25382b;
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:500
+}
+.decision-panel p {
+  max-width:230px;
+  color:#6b766e;
+  font-size:11px
+}
+.decisions-copy {
+  max-height:330px;
+  overflow:auto;
+  padding-right:10px
+}
+.decisions-copy h2 {
+  margin-top:0
+}
+.source-footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+  background:var(--green-dark);
+  color:#fff
+}
+.source-footer .eyebrow {
+  color:#cdb477
+}
+.source-footer h2 {
+  max-width:560px;
+  color:#fff
+}
+.source-footer p {
+  max-width:560px;
+  margin:0;
+  color:#d1ddd4;
+  font-size:12px
+}
+.footer {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  padding:18px clamp(28px,6.2vw,102px);
+  background:#12251d;
+  color:#9daea1;
+  font-size:9px;
+  letter-spacing:.02em
+}
+.no-results {
+  grid-column:1/-1;
+  padding:22px;
+  background:#fff;
+  border:1px dashed var(--line);
+  color:var(--muted);
+  text-align:center
+}
+.search-match {
+  outline:2px solid #c4a259;
+  outline-offset:3px
+}
+.hidden-by-search {
+  display:none!important
+}
+.reveal {
+  opacity:0;
+  transform:translateY(12px);
+  transition:opacity .4s ease,transform .4s ease
+}
+.reveal.visible {
+  opacity:1;
+  transform:none
+}
+@media(max-width:1050px) {
+  .layout {
+    grid-template-columns:205px minmax(0,1fr)
+  }
+  .sidebar {
+    padding-left:25px
+  }
+  .page-section {
+    padding-left:5vw;
+    padding-right:5vw
+  }
+  .hero {
+    grid-template-columns:1.2fr .8fr
+  }
+  .track-filters {
+    max-width:280px
+  }
+  .mission-strip {
+    grid-template-columns:75px 1fr
+  }
+  .mission-strip>.text-link {
+    grid-column:2
+  }
+  .method-grid {
+    grid-template-columns:repeat(2,1fr)
+  }
+}
+@media(max-width:760px) {
+  .topbar {
+    height:64px;
+    padding:0 18px;
+    gap:12px
+  }
+  .brand small {
+    display:none
+  }
+  .brand-mark {
+    width:33px;
+    height:33px
+  }
+  .menu-toggle {
+    display:block;
+    margin-left:auto;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    background:#fff;
+    color:var(--ink);
+    font:inherit;
+    font-size:11px
+  }
+  .search-wrap {
+    order:3;
+    width:40px;
+    padding:0;
+    justify-content:center;
+    border:0;
+    background:transparent
+  }
+  .search-wrap input,.search-wrap kbd {
+    display:none
+  }
+  .search-wrap.open {
+    position:absolute;
+    right:12px;
+    top:68px;
+    width:calc(100vw - 24px);
+    height:42px;
+    padding:0 11px;
+    background:#fff;
+    border:1px solid var(--line);
+    box-shadow:var(--shadow)
+  }
+  .search-wrap.open input {
+    display:block
+  }
+  .search-wrap.open kbd {
+    display:none
+  }
+  .layout {
+    display:block
+  }
+  .sidebar {
+    display:none;
+    position:fixed;
+    z-index:9;
+    top:64px;
+    left:0;
+    width:min(290px,84vw);
+    height:calc(100vh - 64px);
+    padding:20px;
+    background:#f8f9f6;
+    box-shadow:var(--shadow)
+  }
+  .sidebar.open {
+    display:flex
+  }
+  .page-section {
+    padding:52px 22px
+  }
+  .hero {
+    min-height:auto;
+    grid-template-columns:1fr;
+    padding-top:55px;
+    padding-bottom:44px
+  }
+  .hero-aside {
+    min-height:190px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:start
+  }
+  .metric-card {
+    width:100%
+  }
+  .metric-card:nth-child(2) {
+    align-self:start
+  }
+  .hero-stamp {
+    width:84px;
+    height:84px;
+    right:4%;
+    bottom:4%
+  }
+  .hero-stamp span:first-child {
+    font-size:21px
+  }
+  .hero-stamp span:last-child {
+    font-size:6px
+  }
+  .hero-actions {
+    flex-wrap:wrap
+  }
+  .mission-strip {
+    grid-template-columns:1fr;
+    gap:13px
+  }
+  .mission-strip>.text-link {
+    grid-column:1
+  }
+  .section-heading {
+    display:block
+  }
+  .section-heading>.button {
+    margin-top:18px
+  }
+  .track-filters {
+    max-width:none;
+    justify-content:flex-start;
+    margin-top:20px
+  }
+  .track-grid {
+    grid-template-columns:1fr
+  }
+  .track-card.wide {
+    grid-column:auto
+  }
+  .status-layout,.roadmap-layout {
+    grid-template-columns:1fr
+  }
+  .method-grid {
+    grid-template-columns:1fr 1fr
+  }
+  .decision-panel {
+    grid-template-columns:1fr;
+    gap:15px
+  }
+  .decision-panel p {
+    max-width:none
+  }
+  .source-footer {
+    display:block
+  }
+  .source-footer .button {
+    margin-top:22px
+  }
+  .footer {
+    flex-direction:column;
+    padding:17px 22px;
+    gap:6px
+  }
+}
+@media(max-width:420px) {
+  .method-grid {
+    grid-template-columns:1fr
+  }
+  .hero-aside {
+    grid-template-columns:1fr
+  }
+  .hero-stamp {
+    display:none
+  }
+  .hero-actions .button {
+    width:100%;
+    justify-content:space-between
+  }
+  .track-card {
+    padding:17px
+  }
+  .footer {
+    font-size:8px
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important
+  }
+  .reveal {
+    opacity:1;
+    transform:none
+  }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="EDS Research Atlas home">
+      <span class="brand-mark" aria-hidden="true">V</span>
+      <span><strong>EDS Research Atlas</strong><small>Evidence · questions · next steps</small></span>
+    </a>
+    <button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="sidebar">Menu</button>
+    <label class="search-wrap" for="site-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="site-search" type="search" placeholder="Search this atlas" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </header>
+
+  <div class="layout">
+    <aside id="sidebar" class="sidebar" aria-label="Atlas navigation">
+      <p class="nav-label">Explore</p>
+      <nav id="navigation"></nav>
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        <span><strong>Research status</strong><small>Exploratory · no treatment recommendations</small></span>
+      </div>
+      <a class="repo-link" href="https://github.com/lurifaxel/eds" target="_blank" rel="noreferrer">Open repository <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <main id="main" class="content">
+      <section id="overview" class="hero page-section">
+        <div class="hero-copy">
+          <p class="eyebrow">Research portfolio <span class="eyebrow-line"></span> cEDS</p>
+          <h1>From evidence<br>to testable questions.</h1>
+          <p class="lede">A living map of research into credible ways to restore or compensate for connective tissue function in classical Ehlers-Danlos syndrome.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#tracks">Explore research tracks <span aria-hidden="true">↓</span></a>
+            <a class="button quiet" href="#status">Read current status <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="hero-aside">
+          <div class="metric-card"><span class="metric-label">Research tracks</span><strong id="track-count">05</strong><span>connected questions</span></div>
+          <div class="metric-card"><span class="metric-label">Current posture</span><strong class="metric-text">Evidence first</strong><span>signals are not treatment claims</span></div>
+          <div class="hero-stamp"><span>EDS</span><span>RESEARCH<br>ATLAS</span><span>cEDS · COL5A1</span></div>
+        </div>
+      </section>
+
+      <section class="mission-strip page-section" aria-labelledby="mission-title">
+        <div class="section-kicker"><span>01</span><span>Purpose</span></div>
+        <div><h2 id="mission-title">The mission</h2><div id="mission-copy" class="prose compact"></div></div>
+        <a class="text-link" href="#status">See the latest handoff <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section id="tracks" class="page-section tracks-section" aria-labelledby="tracks-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>02</span><span>Portfolio</span></div><h2 id="tracks-title">Five tracks, one objective.</h2><p class="section-intro">Priority scores are provisional judgments. They describe attention and feasibility, not odds of success.</p></div>
+          <div class="track-filters" role="group" aria-label="Filter research tracks">
+            <button class="filter-chip active" data-track-filter="all" aria-pressed="true">All tracks</button>
+            <button class="filter-chip" data-track-filter="priority" aria-pressed="false">Priority</button>
+            <button class="filter-chip" data-track-filter="supporting" aria-pressed="false">Supporting</button>
+            <button class="filter-chip" data-track-filter="exploratory" aria-pressed="false">Exploratory</button>
+          </div>
+        </div>
+        <div id="track-grid" class="track-grid"></div>
+      </section>
+
+      <section id="status" class="page-section status-section" aria-labelledby="status-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>03</span><span>Handoff</span></div><h2 id="status-title">Where the work stands.</h2><p class="section-intro">The current status is taken from the repository handoff. The GitHub issue queue remains the operational source for task state.</p></div>
+          <a class="button outline" href="https://github.com/lurifaxel/eds/issues" target="_blank" rel="noreferrer">Open issue queue ↗</a>
+        </div>
+        <div class="status-layout">
+          <div class="status-summary"><span class="summary-label">Current handoff</span><div id="status-copy" class="prose"></div></div>
+          <aside class="status-callout"><span class="callout-index">Research guardrail</span><p>RNA expression is not functional collagen. A computational match is a hypothesis, not evidence of benefit.</p><span class="callout-rule"></span><a href="#method">How evidence is handled <span aria-hidden="true">→</span></a></aside>
+        </div>
+      </section>
+
+      <section id="roadmap" class="page-section roadmap-section" aria-labelledby="roadmap-title">
+        <div class="section-heading">
+          <div><div class="section-kicker"><span>04</span><span>Sequence</span></div><h2 id="roadmap-title">From access to function.</h2><p class="section-intro">Milestones distinguish a measurable deficit, a qualified assay, and actual functional improvement.</p></div>
+        </div>
+        <div class="roadmap-layout"><div id="roadmap-copy" class="prose roadmap-prose"></div><div class="roadmap-side"><div class="roadmap-number">M<span>1—6</span></div><p>Model access, reproducible deficit, qualified measurements, improvement, replication, and established dysfunction.</p><a class="text-link" href="#tracks">View track dependencies →</a></div></div>
+      </section>
+
+      <section id="method" class="page-section method-section" aria-labelledby="method-title">
+        <div class="section-kicker"><span>05</span><span>Method</span></div>
+        <h2 id="method-title">Trust the chain of evidence.</h2>
+        <div class="method-grid">
+          <article><span class="method-num">A</span><h3>Separate evidence types</h3><p>Established facts, experimental findings, computational predictions, and hypotheses are labeled distinctly.</p></article>
+          <article><span class="method-num">B</span><h3>Keep context attached</h3><p>Cell type, genotype, species, controls, replicate structure, and limitations travel with each result.</p></article>
+          <article><span class="method-num">C</span><h3>Look for disconfirmation</h3><p>Competing explanations and falsification criteria are recorded before interpretation.</p></article>
+          <article><span class="method-num">D</span><h3>Preserve null results</h3><p>Negative findings stay visible when they narrow a question or prevent duplicate work.</p></article>
+        </div>
+        <div class="decision-panel"><div><span class="summary-label">Recent portfolio decisions</span><h3>Why priorities move.</h3><p>Decisions are dated, evidence-linked, and open to reassessment when a trigger changes.</p></div><div id="decisions-copy" class="prose compact decisions-copy"></div></div>
+      </section>
+
+      <section id="source" class="source-footer page-section">
+        <div><p class="eyebrow">Source of truth</p><h2>The repository is the record.</h2><p>Research documents, registries, analysis code, and issue history remain in the public repository. This atlas is a static view of selected materials.</p></div>
+        <a class="button light" href="https://github.com/lurifaxel/eds" target="_blank" rel="noreferrer">Browse source on GitHub ↗</a>
+      </section>
+      <footer class="footer"><span>EDS Research Atlas</span><span>Exploratory biomedical research · not medical advice</span><span>© 2026 Axel Norell</span></footer>
+    </main>
+  </div>
+  <script>window.EDS_ATLAS = {"tracks":[{"id":"T01","name":"Functional collagen V restoration","shortName":"Restoration","allocation":"priority","effort":"35","total":"14","objective":"Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency, including through productive maturation or preservation rather than transcription alone. Characterize fibrils and matrix function.","detailText":" Objective and scope Increase correctly assembled secreted and deposited type V collagen in COL5A1 haploinsufficiency including through productive maturation or preservation rather than transcription alone Characterize fibrils and matrix function Evidence Human cEDS fibroblast work and mouse models support type V collagen s role in matrix organization See E6 and E7 in the evidence registry registries evidence csv E5 illustrates a relevant counterexample Hypothesis Increasing functional collagen V improves fibril organization Alternative More RNA or protein fails to assemble deposit or restore function Dependencies T02 may nominate perturbations T04 may provide allele specific strategies T03 supplies downstream phenotypes Uncertainties Allelic response chain stoichiometry tissue specificity assay sensitivity and attainable expression remain unresolved Falsification In prespecified adequately sensitive independent donor experiments increased functional protein fails to improve the selected matrix endpoint versus matched controls Impact and feasibility Potentially addresses a primary defect Assay design is feasible validated donor cells protein measurements and expert laboratories are needed Next tasks Issue 119 https github com lurifaxel eds issues 119 produced a provisional image measurement no go for published composites after failing its threshold robustness gate Original resolution calibrated TEM fields and expert contours would be needed to resume The COL5A1 regulation survey and follow ups 10 32 34 are complete Task 42 merged in PR 46 Assessments 44 45 and 123 are complete Assay qualification remains blocked at 36 https github com lurifaxel eds issues 36 The 3D fibroblast ring model offers a tensile function precedent but uses normal cells and does not measure collagen V E222 See the focused assessment research issue 160 ring assay assessment md Issue 177 https github com lurifaxel eds issues 177 verified no qualifying accessible fallback in its bounded search Constitutive Col5a1 mouse models remain conditional on verified colony access See the model assessment research issue 177 model fallback md Revisit restoration after 36 and donor laboratory feasibility in 38 https github com lurifaxel eds issues 38 Adult reversibility is assessed in 47 Age calibration Issue 146 https github com lurifaxel eds issues 146 found no material COL5A1 COL5A2 age effect in healthy GESTALT fibroblasts The provisional threshold was 20 per 20 years This does not change cEDS priorities or unblock 36 38 Endpoint review Issue 179 https github com lurifaxel eds issues 179 identifies fibroblast ring tensile strength as the leading conditional construct endpoint with modulus secondary Model access donor repeatability local capacity and costs remain unverified Independent critical review is complete A fallback still requires evidence Sampling baseline Issue 148 https github com lurifaxel eds issues 148 found mixed donor level papillary reticular patterns in GSE109822 without selective collagen V support The processed scale is not fully documented GSE104318 was not contrasted because its three patient design conflicts with repeated six donor protocol text See the assessment research issue 148 dermal subtype assessment md No priority or assay status changed Next tasks The initial COL5A1 regulation survey https github com lurifaxel eds issues 10 and follow ups 32 https github com lurifaxel eds issues 32 33 https github com lurifaxel eds issues 33 and 34 https github com lurifaxel eds issues 34 are complete Issue 42 https github com lurifaxel eds issues 42 found no transferable restoration threshold Laboratory feasibility 5 https github com lurifaxel eds issues 5 is complete 36 https github com lurifaxel eds issues 36 and 38 https github com lurifaxel eds issues 38 remain blocked Assess maturation and preservation in 44 https github com lurifaxel eds issues 44 Decisions Advance after reproducible protein and matrix rescue with controls Suspend for unavailable validated models Discontinue a specific approach after replicated adequately powered failure or unacceptable harm ","content":"<ul>\n<li><strong>Objective and scope:<\/strong> Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency, including through productive maturation or preservation rather than transcription alone. Characterize fibrils and matrix function.<\/li>\n<li><strong>Evidence:<\/strong> Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See E6 and E7 in <a href=\"https://github.com/lurifaxel/eds/blob/main/registries/evidence.csv\" target=\"_blank\" rel=\"noreferrer\">the evidence registry<\/a>. E5 illustrates a relevant counterexample.<\/li>\n<li><strong>Hypothesis:<\/strong> Increasing functional collagen V improves fibril organization. <strong>Alternative:<\/strong> More RNA or protein fails to assemble, deposit, or restore function.<\/li>\n<li><strong>Dependencies:<\/strong> T02 may nominate perturbations; T04 may provide allele-specific strategies. T03 supplies downstream phenotypes.<\/li>\n<li><strong>Uncertainties:<\/strong> Allelic response, chain stoichiometry, tissue specificity, assay sensitivity, and attainable expression remain unresolved.<\/li>\n<li><strong>Falsification:<\/strong> In prespecified, adequately sensitive independent donor experiments, increased functional protein fails to improve the selected matrix endpoint versus matched controls.<\/li>\n<li><strong>Impact and feasibility:<\/strong> Potentially addresses a primary defect. Assay design is feasible; validated donor cells, protein measurements, and expert laboratories are needed.<\/li>\n<li><strong>Next tasks:<\/strong> Issue <a href=\"https://github.com/lurifaxel/eds/issues/119\" target=\"_blank\" rel=\"noreferrer\">#119<\/a> produced a provisional image-measurement no-go for published composites after failing its threshold-robustness gate. Original-resolution calibrated TEM fields and expert contours would be needed to resume. The COL5A1 regulation survey and follow-ups #10, #32–#34 are complete. Task #42 merged in PR #46. Assessments #44, #45, and #123 are complete. Assay qualification remains blocked at <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a>. The 3D fibroblast-ring model offers a tensile-function precedent, but uses normal cells and does not measure collagen V (E222). See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-160-ring-assay-assessment.md\" target=\"_blank\" rel=\"noreferrer\">focused assessment<\/a>. Issue <a href=\"https://github.com/lurifaxel/eds/issues/177\" target=\"_blank\" rel=\"noreferrer\">#177<\/a> verified no qualifying accessible fallback in its bounded search. Constitutive Col5a1+/− mouse models remain conditional on verified colony access. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-177-model-fallback.md\" target=\"_blank\" rel=\"noreferrer\">model assessment<\/a>. Revisit restoration after #36 and donor/laboratory feasibility in <a href=\"https://github.com/lurifaxel/eds/issues/38\" target=\"_blank\" rel=\"noreferrer\">#38<\/a>. Adult reversibility is assessed in #47.<\/li>\n<\/ul>\n<ul>\n<li><strong>Age calibration:<\/strong> Issue <a href=\"https://github.com/lurifaxel/eds/issues/146\" target=\"_blank\" rel=\"noreferrer\">#146<\/a> found no material COL5A1/COL5A2 age effect in healthy GESTALT fibroblasts. The provisional threshold was 20% per 20 years. This does not change cEDS priorities or unblock #36/#38.<\/li>\n<\/ul>\n<ul>\n<li><strong>Endpoint review:<\/strong> Issue <a href=\"https://github.com/lurifaxel/eds/issues/179\" target=\"_blank\" rel=\"noreferrer\">#179<\/a> identifies fibroblast ring tensile strength as the leading conditional construct endpoint, with modulus secondary. Model access, donor repeatability, local capacity, and costs remain unverified. Independent critical review is complete. A fallback still requires evidence.<\/li>\n<\/ul>\n<ul>\n<li><strong>Sampling baseline:<\/strong> Issue <a href=\"https://github.com/lurifaxel/eds/issues/148\" target=\"_blank\" rel=\"noreferrer\">#148<\/a> found mixed donor-level papillary/reticular patterns in GSE109822, without selective collagen V support. The processed scale is not fully documented. GSE104318 was not contrasted because its three-patient design conflicts with repeated six-donor protocol text. See <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-148-dermal-subtype-assessment.md\" target=\"_blank\" rel=\"noreferrer\">the assessment<\/a>. No priority or assay status changed.<\/li>\n<\/ul>\n<ul>\n<li><strong>Next tasks:<\/strong> The initial <a href=\"https://github.com/lurifaxel/eds/issues/10\" target=\"_blank\" rel=\"noreferrer\">COL5A1 regulation survey<\/a> and follow-ups <a href=\"https://github.com/lurifaxel/eds/issues/32\" target=\"_blank\" rel=\"noreferrer\">#32<\/a>, <a href=\"https://github.com/lurifaxel/eds/issues/33\" target=\"_blank\" rel=\"noreferrer\">#33<\/a>, and <a href=\"https://github.com/lurifaxel/eds/issues/34\" target=\"_blank\" rel=\"noreferrer\">#34<\/a> are complete. Issue <a href=\"https://github.com/lurifaxel/eds/issues/42\" target=\"_blank\" rel=\"noreferrer\">#42<\/a> found no transferable restoration threshold. Laboratory feasibility <a href=\"https://github.com/lurifaxel/eds/issues/5\" target=\"_blank\" rel=\"noreferrer\">#5<\/a> is complete; <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a> and <a href=\"https://github.com/lurifaxel/eds/issues/38\" target=\"_blank\" rel=\"noreferrer\">#38<\/a> remain blocked. Assess maturation and preservation in <a href=\"https://github.com/lurifaxel/eds/issues/44\" target=\"_blank\" rel=\"noreferrer\">#44<\/a>.<\/li>\n<li><strong>Decisions:<\/strong> Advance after reproducible protein and matrix rescue with controls. Suspend for unavailable validated models. Discontinue a specific approach after replicated, adequately powered failure or unacceptable harm.<\/li>\n<\/ul>"},{"id":"T02","name":"Computational drug repurposing","shortName":"Repurposing","allocation":"supporting","effort":"10","total":"13","objective":"Evaluate whether perturbation data can nominate testable mechanisms for T01 or T03.","detailText":" Objective and scope Evaluate whether perturbation data can nominate testable mechanisms for T01 or T03 Evidence GSE117680 contains four cases COL5A1 and COL5A2 are inferred in LINCS 2020 See E1 and E3 Hypothesis Reproducible context matched perturbation signatures identify useful testable leads Alternative Cell context inference or confounding drives apparent matches Dependencies T01 defines protein endpoints T03 supplies phenotypes 1 establishes sample metadata Uncertainties Fibroblast coverage variant specific signatures dose controls licensing and independent validation remain open Falsification Prespecified benchmarking fails against appropriate null controls or independent direct measurements fail to confirm prioritized effects Impact and feasibility Potentially accelerates candidate selection but predictions alone cannot establish therapeutic activity Initial metadata work needs modest computing resources Next tasks The direct perturbation analysis 32 https github com lurifaxel eds issues 32 and independent dataset cross check 41 https github com lurifaxel eds issues 41 are complete See the cross check report research mir29 dataset crosscheck md Broad auditing in 2 https github com lurifaxel eds issues 2 is parked disease signature work in 3 https github com lurifaxel eds issues 3 remains blocked pending a defensible contrast Decisions Advance only with robust controls reproducibility and a plausible functional assay Suspend if data or contrasts are inadequate Discontinue a specific approach after replicated failure to outperform controls ","content":"<ul>\n<li><strong>Objective and scope:<\/strong> Evaluate whether perturbation data can nominate testable mechanisms for T01 or T03.<\/li>\n<li><strong>Evidence:<\/strong> GSE117680 contains four cases; COL5A1 and COL5A2 are inferred in LINCS 2020. See E1 and E3.<\/li>\n<li><strong>Hypothesis:<\/strong> Reproducible, context-matched perturbation signatures identify useful testable leads. <strong>Alternative:<\/strong> Cell context, inference, or confounding drives apparent matches.<\/li>\n<li><strong>Dependencies:<\/strong> T01 defines protein endpoints; T03 supplies phenotypes; #1 establishes sample metadata.<\/li>\n<li><strong>Uncertainties:<\/strong> Fibroblast coverage, variant-specific signatures, dose, controls, licensing, and independent validation remain open.<\/li>\n<li><strong>Falsification:<\/strong> Prespecified benchmarking fails against appropriate null controls, or independent direct measurements fail to confirm prioritized effects.<\/li>\n<li><strong>Impact and feasibility:<\/strong> Potentially accelerates candidate selection, but predictions alone cannot establish therapeutic activity. Initial metadata work needs modest computing resources.<\/li>\n<li><strong>Next tasks:<\/strong> The direct perturbation analysis <a href=\"https://github.com/lurifaxel/eds/issues/32\" target=\"_blank\" rel=\"noreferrer\">#32<\/a> and independent dataset cross-check <a href=\"https://github.com/lurifaxel/eds/issues/41\" target=\"_blank\" rel=\"noreferrer\">#41<\/a> are complete. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/mir29-dataset-crosscheck.md\" target=\"_blank\" rel=\"noreferrer\">cross-check report<\/a>. Broad auditing in <a href=\"https://github.com/lurifaxel/eds/issues/2\" target=\"_blank\" rel=\"noreferrer\">#2<\/a> is parked; disease-signature work in <a href=\"https://github.com/lurifaxel/eds/issues/3\" target=\"_blank\" rel=\"noreferrer\">#3<\/a> remains blocked pending a defensible contrast.<\/li>\n<li><strong>Decisions:<\/strong> Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.<\/li>\n<\/ul>"},{"id":"T03","name":"Downstream biological compensation","shortName":"Compensation","allocation":"priority","effort":"30","total":"14","objective":"Test whether matrix architecture, cell state, or wound and tissue function can improve without correcting the causal variant or increasing endogenous functional collagen V.","detailText":" Objective and scope Test whether matrix architecture cell state or wound and tissue function can improve without correcting the causal variant or increasing endogenous functional collagen V Evidence The human volar fibroblast scaffold review in 171 research issue 171 volar fibroblast scaffold comparison md supports cell source and scaffold associated remodeling signals in healthy skin E239 It does not establish injury protection or cEDS benefit Clinical scaffold allocation and endpoint specific contrasts remain unclear A conditional Col5a1 mouse wound study reported responses to distinct interventions E4 E47 A related group 2025 renal study found worse kidney injury after fibroblast specific conditional Col5a1 loss and cilengitide associated improvement in adenine injury function and fibrosis E162 this is a cross organ extension not independent replication or cEDS validation Matrix defective EDS fibroblast findings raise a survival concern E46 The matrix supplementation review research matrix compensation assessment md found cell level fibronectin reorganization but no demonstrated functional rescue through collagen III or fibronectin supplementation E57 E63 Independent AI review found no material errors Qualified specialist review remains pending The two donor non cEDS FAK inhibitor RNA comparison 145 E201 provides mechanistic context only and does not support a treatment lead The GSE293186 ECEV audit 158 E221 found descriptively lower COL5A1 2 RNA alongside other matrix transcripts in primary dermal fibroblasts with uncertain replicate independence The study also reported increased collagen I deposition but did not model cEDS or measure collagen V protein Hypothesis Modulating downstream cell matrix responses improves a relevant function Alternative Effects reflect wound context cell composition or nonspecific changes Dependencies T01 provides collagen and matrix endpoints T02 can prioritize mechanisms 1 and 3 clarify datasets and contrasts Uncertainties Model relevance specificity durability adverse effects cell survival and tissue dependent responses are unknown The αvβ3 survival findings in matrix defective EDS fibroblasts and cilengitide wound result use different contexts Cilengitide also antagonizes αvβ5 E46 E48 Falsification Prespecified functional benefit fails replication in relevant controls and genotype verified models despite confirmed intervention exposure For integrin blockade assess cell survival and matrix outcomes alongside wound function Impact and feasibility Potentially addresses a clinically relevant downstream phenotype Mouse evidence permits critical appraisal human validation requires experimental partners Next tasks The completed 163 mechanical pain appraisal https github com lurifaxel eds issues 163 supports pressure evoked pain sensitivity as an optional exploratory measure alongside patient reported pain function and separate tissue endpoints cEDS specific repeatability and intervention responsiveness remain unknown revisit when qualified longitudinal cEDS QST data become available Issue 120 https github com lurifaxel eds issues 120 finds that cell free collagen I V models support initial co assembly effects not repair of mature matrices Its proposed timing comparison is blocked in 122 https github com lurifaxel eds issues 122 pending qualified laboratory and reagent review Issue 121 https github com lurifaxel eds issues 121 found no currently supported cEDS skin extensibility endpoint for longitudinal efficacy studies POSAS remains exploratory for scar specific studies The integrin appraisal 40 https github com lurifaxel eds issues 40 mouse comparison 6 https github com lurifaxel eds issues 6 and matrix review 43 https github com lurifaxel eds issues 43 are documented Collagen III and cellular fibronectin remain comparators not treatment candidates The focused GSE264169 mapping audit in 1 https github com lurifaxel eds issues 1 is complete two raw count sample identities and day 19 transfer fields remain unresolved and excluded The cell state assessment 45 parks global TGF β modulation and merged in PR 50 Reconsider after qualified cells and assays from 36 https github com lurifaxel eds issues 36 FAK focused follow up from GSE167339 is parked unless genotype defined cEDS functional data or a verified donor 3 hashtag crosswalk becomes available Decisions Advance with replicated mechanistically interpretable functional rescue Suspend when model transferability cannot be assessed Discontinue an approach after reproducible lack of benefit or unacceptable harm ","content":"<ul>\n<li><strong>Objective and scope:<\/strong> Test whether matrix architecture, cell state, or wound and tissue function can improve without correcting the causal variant or increasing endogenous functional collagen V.<\/li>\n<li><strong>Evidence:<\/strong> The human volar-fibroblast/scaffold review in <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-171-volar-fibroblast-scaffold-comparison.md\" target=\"_blank\" rel=\"noreferrer\">#171<\/a> supports cell-source and scaffold-associated remodeling signals in healthy skin (E239). It does not establish injury protection or cEDS benefit. Clinical scaffold allocation and endpoint-specific contrasts remain unclear. A conditional Col5a1 mouse wound study reported responses to distinct interventions (E4, E47). A related-group 2025 renal study found worse kidney injury after fibroblast-specific conditional Col5a1 loss and cilengitide-associated improvement in adenine-injury function and fibrosis (E162); this is a cross-organ extension, not independent replication or cEDS validation. Matrix-defective EDS fibroblast findings raise a survival concern (E46). The <a href=\"https://github.com/lurifaxel/eds/blob/main/research/matrix-compensation-assessment.md\" target=\"_blank\" rel=\"noreferrer\">matrix-supplementation review<\/a> found cell-level fibronectin reorganization, but no demonstrated functional rescue through collagen III or fibronectin supplementation (E57–E63). Independent AI review found no material errors. Qualified specialist review remains pending. The two-donor, non-cEDS FAK inhibitor RNA comparison (#145; E201) provides mechanistic context only and does not support a treatment lead. The GSE293186 ECEV audit (#158; E221) found descriptively lower COL5A1/2 RNA alongside other matrix transcripts in primary dermal fibroblasts, with uncertain replicate independence. The study also reported increased collagen I deposition, but did not model cEDS or measure collagen V protein.<\/li>\n<li><strong>Hypothesis:<\/strong> Modulating downstream cell-matrix responses improves a relevant function. <strong>Alternative:<\/strong> Effects reflect wound context, cell composition, or nonspecific changes.<\/li>\n<li><strong>Dependencies:<\/strong> T01 provides collagen and matrix endpoints; T02 can prioritize mechanisms; #1 and #3 clarify datasets and contrasts.<\/li>\n<li><strong>Uncertainties:<\/strong> Model relevance, specificity, durability, adverse effects, cell survival, and tissue-dependent responses are unknown. The αvβ3 survival findings in matrix-defective EDS fibroblasts and cilengitide wound result use different contexts. Cilengitide also antagonizes αvβ5 (E46–E48).<\/li>\n<li><strong>Falsification:<\/strong> Prespecified functional benefit fails replication in relevant controls and genotype-verified models, despite confirmed intervention exposure. For integrin blockade, assess cell survival and matrix outcomes alongside wound function.<\/li>\n<li><strong>Impact and feasibility:<\/strong> Potentially addresses a clinically relevant downstream phenotype. Mouse evidence permits critical appraisal; human validation requires experimental partners.<\/li>\n<li><strong>Next tasks:<\/strong> The completed <a href=\"https://github.com/lurifaxel/eds/issues/163\" target=\"_blank\" rel=\"noreferrer\">#163 mechanical pain appraisal<\/a> supports pressure-evoked pain sensitivity as an optional exploratory measure alongside patient-reported pain, function, and separate tissue endpoints. cEDS-specific repeatability and intervention responsiveness remain unknown; revisit when qualified longitudinal cEDS QST data become available. Issue <a href=\"https://github.com/lurifaxel/eds/issues/120\" target=\"_blank\" rel=\"noreferrer\">#120<\/a> finds that cell-free collagen I/V models support initial co-assembly effects, not repair of mature matrices. Its proposed timing comparison is blocked in <a href=\"https://github.com/lurifaxel/eds/issues/122\" target=\"_blank\" rel=\"noreferrer\">#122<\/a> pending qualified laboratory and reagent review. Issue <a href=\"https://github.com/lurifaxel/eds/issues/121\" target=\"_blank\" rel=\"noreferrer\">#121<\/a> found no currently supported cEDS skin-extensibility endpoint for longitudinal efficacy studies; POSAS remains exploratory for scar-specific studies. The integrin appraisal <a href=\"https://github.com/lurifaxel/eds/issues/40\" target=\"_blank\" rel=\"noreferrer\">#40<\/a>, mouse comparison <a href=\"https://github.com/lurifaxel/eds/issues/6\" target=\"_blank\" rel=\"noreferrer\">#6<\/a>, and matrix review <a href=\"https://github.com/lurifaxel/eds/issues/43\" target=\"_blank\" rel=\"noreferrer\">#43<\/a> are documented. Collagen III and cellular fibronectin remain comparators, not treatment candidates. The focused GSE264169 mapping audit in <a href=\"https://github.com/lurifaxel/eds/issues/1\" target=\"_blank\" rel=\"noreferrer\">#1<\/a> is complete; two raw-count sample identities and day-19 transfer fields remain unresolved and excluded. The cell-state assessment #45 parks global TGF-β modulation and merged in PR #50. Reconsider after qualified cells and assays from <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a>. FAK-focused follow-up from GSE167339 is parked unless genotype-defined cEDS functional data or a verified donor 3 hashtag crosswalk becomes available.<\/li>\n<li><strong>Decisions:<\/strong> Advance with replicated, mechanistically interpretable functional rescue. Suspend when model transferability cannot be assessed. Discontinue an approach after reproducible lack of benefit or unacceptable harm.<\/li>\n<\/ul>"},{"id":"T04","name":"Genetic and RNA medicine","shortName":"RNA medicine","allocation":"priority","effort":"20","total":"10","objective":"Explore allele-aware genetic or RNA strategies for functional COL5A1 restoration.","detailText":" Objective and scope Explore allele aware genetic or RNA strategies for functional COL5A1 restoration Evidence Null alleles and structural dominant negative variants have distinct mechanisms Existing cEDS evidence does not establish an effective genetic therapy See E1 and initial assessment research initial assessment md Hypothesis An allele specific intervention can increase functional collagen Alternative Delivery variant context or altered protein quality prevents rescue Dependencies T01 defines functional assays 1 establishes variant classifications T02 and T03 may supply supportive context Uncertainties Allele specificity durability off target effects delivery and tissue access are unresolved Falsification A candidate fails to improve functional collagen or matrix endpoints in validated models despite verified target engagement Impact and feasibility Potentially substantial but variant specific experimental development and delivery demand specialized resources Next tasks Compare selective COL5A1 upregulation strategies https github com lurifaxel eds issues 7 the elastin precedent https github com lurifaxel eds issues 33 and intervention candidates https github com lurifaxel eds issues 34 These comparisons are complete Assess endogenous COL5A1 miR 29 binding in 39 https github com lurifaxel eds issues 39 variant specific validation 37 https github com lurifaxel eds issues 37 remains blocked The 2026 proposed dyadic research classification is assessed in 123 https github com lurifaxel eds issues 123 Use T01 assay definitions Decisions Advance when a defined mechanism and feasible validation exist Suspend while delivery or model access blocks assessment Discontinue a candidate after replicated failure or unacceptable harm ","content":"<ul>\n<li><strong>Objective and scope:<\/strong> Explore allele-aware genetic or RNA strategies for functional COL5A1 restoration.<\/li>\n<li><strong>Evidence:<\/strong> Null alleles and structural dominant-negative variants have distinct mechanisms. Existing cEDS evidence does not establish an effective genetic therapy. See E1 and <a href=\"https://github.com/lurifaxel/eds/blob/main/research/initial-assessment.md\" target=\"_blank\" rel=\"noreferrer\">initial assessment<\/a>.<\/li>\n<li><strong>Hypothesis:<\/strong> An allele-specific intervention can increase functional collagen. <strong>Alternative:<\/strong> Delivery, variant context, or altered protein quality prevents rescue.<\/li>\n<li><strong>Dependencies:<\/strong> T01 defines functional assays; #1 establishes variant classifications. T02 and T03 may supply supportive context.<\/li>\n<li><strong>Uncertainties:<\/strong> Allele specificity, durability, off-target effects, delivery, and tissue access are unresolved.<\/li>\n<li><strong>Falsification:<\/strong> A candidate fails to improve functional collagen or matrix endpoints in validated models despite verified target engagement.<\/li>\n<li><strong>Impact and feasibility:<\/strong> Potentially substantial but variant-specific; experimental development and delivery demand specialized resources.<\/li>\n<li><strong>Next tasks:<\/strong> Compare <a href=\"https://github.com/lurifaxel/eds/issues/7\" target=\"_blank\" rel=\"noreferrer\">selective COL5A1 upregulation strategies<\/a>, the <a href=\"https://github.com/lurifaxel/eds/issues/33\" target=\"_blank\" rel=\"noreferrer\">elastin precedent<\/a>, and <a href=\"https://github.com/lurifaxel/eds/issues/34\" target=\"_blank\" rel=\"noreferrer\">intervention candidates<\/a>. These comparisons are complete. Assess endogenous COL5A1–miR-29 binding in <a href=\"https://github.com/lurifaxel/eds/issues/39\" target=\"_blank\" rel=\"noreferrer\">#39<\/a>; variant-specific validation <a href=\"https://github.com/lurifaxel/eds/issues/37\" target=\"_blank\" rel=\"noreferrer\">#37<\/a> remains blocked. The 2026 proposed dyadic research classification is assessed in <a href=\"https://github.com/lurifaxel/eds/issues/123\" target=\"_blank\" rel=\"noreferrer\">#123<\/a>. Use T01 assay definitions.<\/li>\n<li><strong>Decisions:<\/strong> Advance when a defined mechanism and feasible validation exist. Suspend while delivery or model access blocks assessment. Discontinue a candidate after replicated failure or unacceptable harm.<\/li>\n<\/ul>"},{"id":"T05","name":"Epigenetic rejuvenation and regenerative medicine","shortName":"Regeneration","allocation":"exploratory","effort":"5","total":"7","objective":"Survey whether epigenetic or regenerative interventions can improve relevant matrix function without presuming reversal of inherited variants.","detailText":" Objective and scope Survey whether epigenetic or regenerative interventions can improve relevant matrix function without presuming reversal of inherited variants Evidence Fibroblast transfer improved wound outcomes in a conditional mouse model This does not establish epigenetic rejuvenation or human efficacy A 2026 uncontrolled hEDS secretome pilot reported self rated symptom changes but did not test cEDS or matrix function E106 See the critical appraisal research issue 124 secretome appraisal md and E4 Hypothesis A defined regenerative mechanism improves matrix function Alternative Effects arise from donor cells transient wound changes or unrelated culture conditions Dependencies T01 and T03 define functional endpoints and controls T04 informs genetic constraints Uncertainties Mechanism persistence cell identity tumorigenic risk and relevance to COL5A1 haploinsufficiency are unresolved Falsification A candidate fails prespecified functional endpoints in relevant models despite verified target engagement and adequate controls Impact and feasibility Impact is speculative direct cEDS evidence and practical assays are limited Specialized studies carry substantial resource and safety requirements Next tasks The 171 human scaffold assessment is complete no regenerative treatment advances and the 2026 article s full design details remain a source access limitation The bounded comparison in 8 https github com lurifaxel eds issues 8 found no cEDS ready regenerative candidate Donor cell augmentation differs from endogenous regeneration Partial reprogramming evidence is from non cEDS aging models and has endpoint tradeoffs The 2026 hEDS secretome pilot does not change T05 priority 124 https github com lurifaxel eds issues 124 Reassess through adult reversibility 47 https github com lurifaxel eds issues 47 and after cell and assay access in 36 https github com lurifaxel eds issues 36 Resume monitoring only after new cEDS relevant evidence Decisions Advance only with a specific mechanism and relevant independent evidence Suspend when evidence or safety evaluation is inadequate Discontinue a candidate after replicated failure or unacceptable harm ","content":"<ul>\n<li><strong>Objective and scope:<\/strong> Survey whether epigenetic or regenerative interventions can improve relevant matrix function without presuming reversal of inherited variants.<\/li>\n<li><strong>Evidence:<\/strong> Fibroblast transfer improved wound outcomes in a conditional mouse model. This does not establish epigenetic rejuvenation or human efficacy. A 2026 uncontrolled hEDS secretome pilot reported self-rated symptom changes but did not test cEDS or matrix function [E106]. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-124-secretome-appraisal.md\" target=\"_blank\" rel=\"noreferrer\">critical appraisal<\/a> and E4.<\/li>\n<li><strong>Hypothesis:<\/strong> A defined regenerative mechanism improves matrix function. <strong>Alternative:<\/strong> Effects arise from donor cells, transient wound changes, or unrelated culture conditions.<\/li>\n<li><strong>Dependencies:<\/strong> T01 and T03 define functional endpoints and controls; T04 informs genetic constraints.<\/li>\n<li><strong>Uncertainties:<\/strong> Mechanism, persistence, cell identity, tumorigenic risk, and relevance to COL5A1 haploinsufficiency are unresolved.<\/li>\n<li><strong>Falsification:<\/strong> A candidate fails prespecified functional endpoints in relevant models despite verified target engagement and adequate controls.<\/li>\n<li><strong>Impact and feasibility:<\/strong> Impact is speculative; direct cEDS evidence and practical assays are limited. Specialized studies carry substantial resource and safety requirements.<\/li>\n<li><strong>Next tasks:<\/strong> The #171 human scaffold assessment is complete: no regenerative treatment advances, and the 2026 article’s full design details remain a source-access limitation. The bounded comparison in <a href=\"https://github.com/lurifaxel/eds/issues/8\" target=\"_blank\" rel=\"noreferrer\">#8<\/a> found no cEDS-ready regenerative candidate. Donor-cell augmentation differs from endogenous regeneration. Partial reprogramming evidence is from non-cEDS aging models and has endpoint tradeoffs. The 2026 hEDS secretome pilot does not change T05 priority <a href=\"https://github.com/lurifaxel/eds/issues/124\" target=\"_blank\" rel=\"noreferrer\">#124<\/a>. Reassess through <a href=\"https://github.com/lurifaxel/eds/issues/47\" target=\"_blank\" rel=\"noreferrer\">adult reversibility #47<\/a> and after cell and assay access in <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a>. Resume monitoring only after new cEDS-relevant evidence.<\/li>\n<li><strong>Decisions:<\/strong> Advance only with a specific mechanism and relevant independent evidence. Suspend when evidence or safety evaluation is inadequate. Discontinue a candidate after replicated failure or unacceptable harm.<\/li>\n<\/ul>"}],"mission":"<h2>Mission<\/h2>\n<p>Investigate scientifically credible disease-modifying approaches for classical Ehlers-Danlos syndrome (cEDS), initially focusing on COL5A1 haploinsufficiency.<\/p>\n<p>The primary objective is to restore or compensate for impaired connective tissue function. Functional type V collagen restoration is one important strategy, not a required mechanism of improvement.<\/p>\n<p>Investigate direct genetic correction, protein production and preservation, matrix compensation, cellular regulation, and regenerative approaches according to their evidence and expected scientific value. Use computational research and repurposing to identify testable mechanisms across these routes.<\/p>\n<p>Our long-term goal is reproducible research suitable for academic collaboration and experimental validation. Computational signals are hypotheses, not clinical recommendations.<\/p>\n<p>For research stratification, follow the proposed 2026 dyadic framework when phenotype and causative molecular diagnosis are established. It does not replace clinical diagnosis or variant interpretation. Preserve historical study labels and distinguish COL5A1 haploinsufficiency from dominant-negative variants.<\/p>","status":"<p>Updated \u0001.<\/p>\n<p>Research remains exploratory. No treatment recommendation.<\/p>\n<h3>Current handoff for Luna<\/h3>\n<p><a href=\"https://github.com/lurifaxel/eds/issues/185\" target=\"_blank\" rel=\"noreferrer\">Issue #185<\/a> now has an expanded <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-185-symtomlindring.md\" target=\"_blank\" rel=\"noreferrer\">Swedish comparison<\/a> and <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-185-eating-intake-relief.md#2026-12-20-follow-up-to-the-original-review\" target=\"_blank\" rel=\"noreferrer\">source checks<\/a>. The bounded review found no controlled EDS evidence of both improved meal pain and adequate daily intake. Revisit for paired outcomes or new intervention results. S525–S529 and E284–E287 cover indirect harms, dietary limitations, trial records and eating behavior. Clinical review remains necessary before patient-facing use.<\/p>\n<p>Issue <a href=\"https://github.com/lurifaxel/eds/issues/184\" target=\"_blank\" rel=\"noreferrer\">#184<\/a> is complete after four rounds of independent review, merged into main and closed. Its registry rows were renumbered to S499 and E265-E270 on merge, because a concurrent session had taken S496 and E264; its issue comment still cites the pre-merge IDs. It was re-scoped under D111 to own both the pain axis and the bowel axis, and <a href=\"https://github.com/lurifaxel/eds/issues/183\" target=\"_blank\" rel=\"noreferrer\">#183<\/a> was closed as taken up by it. The published patient-level supplement of the Brescia cEDS cohort (Additional file 1 of <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/\" target=\"_blank\" rel=\"noreferrer\">Ritelli 2020<\/a>, CC BY 4.0, S499) carries all 11 GI features for 75 patients in 44 families, so within-individual co-occurrence and per-feature denominators are now answered: defecatory dysfunction and delayed transit overlap strongly (exact Fisher p = 1.1e-05 on the 44 mutually unrelated individuals, 1.6e-04 after Bonferroni over 15 pairs), and all 12 patients with unexplained abdominal pain also have at least one other core bowel feature. No objective GI measurement exists in the cohort, so this is an association between coded signs and not a functional correlate, and the file carries no per-patient mechanism, so the haploinsufficiency versus dominant-negative question stays unanswerable. The published 26.3% delayed-transit figure is a text-versus-table discrepancy against the authors' own 20/75; Additional Table 2 also carries a numerator typo whose own printed p-value matches the corrected figure. See <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-184-ceds-gi-phenotype.md\" target=\"_blank\" rel=\"noreferrer\">the report<\/a>, rows S499 and E265-E270, and the correction noted in <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-185-eating-intake-relief.md\" target=\"_blank\" rel=\"noreferrer\">#185's report<\/a>.<\/p>\n<p>Patient-level data handling, for reuse: the workbook stays under <code>data/issue-184-ceds-gi-phenotype/<\/code> (gitignored); only aggregates are committed; derived counts of 1-4 are withheld, while small counts the authors themselves published are reproduced; and a p-value for a named table is published only where its both-positive count, total and both marginals are published. Review found three successive disclosure channels in this work and all three are closed, the last one because a rounded p-value for a 42-person subset of a published 44-person table can be inverted by differencing. Treat that pattern as the standing lesson: a statistic computed on a subset of a published table discloses the difference.<\/p>\n<p>Avoid further broad cEDS symptom mapping without new primary evidence. D112 adds four distinct comparisons. Issue <a href=\"https://github.com/lurifaxel/eds/issues/187\" target=\"_blank\" rel=\"noreferrer\">#187<\/a> is complete after two rounds of independent review, merged into main and closed: <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-187-visceral-sensitivity-instrument-appraisal.md\" target=\"_blank\" rel=\"noreferrer\">report<\/a>. No anorectal or transit measure meets M3 in any EDS population and no controlled cEDS association exists, so the fallback applies. The two anorectal papers agree on hEDS/HSD cases and differ on controls; Stanford's count rule applied to London's own tables widens, not closes, the control gap, so unit normal values and catheter remain open. The only objective GI testing in any classical-EDS-labelled population (Nelson 2015, S483) is uncontrolled and not molecularly confirmed. Two Opus 5.5 reviews; the first confirmed every figure it could check and raised two material issues, both of which reinforced the conclusion. Registry rows S483 (reused), S500-S524 and E271-E283. Per D111, open no further cEDS GI symptom review without new primary data; the measurement-side successor specified in the report would itself need new primary data, scoping and oversight. Next under D113, P2 <a href=\"https://github.com/lurifaxel/eds/issues/188\" target=\"_blank\" rel=\"noreferrer\">#188<\/a> covers posture and autonomic symptoms after meals. P2 <a href=\"https://github.com/lurifaxel/eds/issues/186\" target=\"_blank\" rel=\"noreferrer\">#186<\/a> covers gastric function. P3 <a href=\"https://github.com/lurifaxel/eds/issues/189\" target=\"_blank\" rel=\"noreferrer\">#189<\/a> needs evidence distinguishing abdominal wall pain. Laboratory access remains blocked.<\/p>\n<p>Issue <a href=\"https://github.com/lurifaxel/eds/issues/172\" target=\"_blank\" rel=\"noreferrer\">#172<\/a> mapped Ghent, Baylor, Penn, and USF capabilities. Independent review is complete. Ghent remains an unsent inquiry draft; no access is confirmed. Issue <a href=\"https://github.com/lurifaxel/eds/issues/173\" target=\"_blank\" rel=\"noreferrer\">#173<\/a> is complete after independent review. Human studies show functional signals, but no public donor-level, mechanism-linked dataset qualifies for reanalysis. Author-held data availability remains unknown. Issue <a href=\"https://github.com/lurifaxel/eds/issues/174\" target=\"_blank\" rel=\"noreferrer\">#174<\/a> is complete after independent review. Without native assembly data, endpoint-specific function may be reported; restoration status and independence remain unresolved. Issue <a href=\"https://github.com/lurifaxel/eds/issues/175\" target=\"_blank\" rel=\"noreferrer\">#175<\/a> is complete after independent review. It retains D097's provisional allocation after reviewing the first three staged tasks. Issue <a href=\"https://github.com/lurifaxel/eds/issues/176\" target=\"_blank\" rel=\"noreferrer\">#176<\/a> is complete after independent review. Public core rates provide benchmarks, but no project total is credible without a confirmed model, assay, and partner quote. Reassess the live queue before starting another task. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/strategy.md\" target=\"_blank\" rel=\"noreferrer\">work order<\/a>, <a href=\"https://github.com/lurifaxel/eds/blob/main/research/validation-roadmap.md\" target=\"_blank\" rel=\"noreferrer\">milestones<\/a> and D102. This supersedes the December 11 stop instruction.<\/p>\n<p>Issue <a href=\"https://github.com/lurifaxel/eds/issues/177\" target=\"_blank\" rel=\"noreferrer\">#177<\/a> has a reviewed desk assessment on <code>research/issue-177-model-fallback<\/code>. This bounded search verified no qualifying accessible fallback. A constitutive Col5a1+/− mouse is the closest characterized nonhuman model, but exact IMSR strains were unavailable. The independent reviewer verified corrections and found no remaining material issue. Catalog stock and private colony access remain unverified. Keep #36 and #38 blocked. Issue #179 is complete and merged at <code>b1ae86a<\/code>. Its reviewed report identifies fibroblast ring tensile strength as a conditional construct endpoint. A fallback remains unverified. Scratch closure remains eligible for a separately prespecified cell behavior question. The report also corrected the GSE117680 variant summary in three maintained documents. Issue #178 is closed and merged at <code>4bdff9f<\/code> after independent review. The review found no new cEDS-specific reversal of a documented tissue-function deficit. The hEDS and mixed EDS/HSD findings address symptoms and patient function. See <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-178-post-baseline-reversal.md\" target=\"_blank\" rel=\"noreferrer\">the assessment<\/a>, E249, D107, and the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/eds-symptom-support-today-sweden.md\" target=\"_blank\" rel=\"noreferrer\">symptom-support update<\/a>. The <a href=\"https://github.com/lurifaxel/eds/blob/main/research/lead-exploration.md#2026-12-18-tensile-test-quality-controls-after-178\" target=\"_blank\" rel=\"noreferrer\">post-#178 leadership pass<\/a> verified ten open issues, all blocked, and zero open pull requests. A human fascia lata dataset offers a possible tensile-test quality check for later assay qualification. No new issue or change in priority is warranted. Resume when a documented prerequisite changes or a decision-relevant source appears. The owner already contacted Brescia according to #36. No outreach, purchases, transfers, or experiments are authorized. The Ghent inquiry draft is unsent. #36 and #38 remain blocked. Recheck live labels and replies before selecting work.<\/p>\n<p>Issue #181 is closed and merged at <code>a70e509<\/code>. Independent critical review found no remaining material issue. No reviewed route qualifies for a cEDS functional test. Cilengitide was given before injury and lacks treatment-associated strength, scar, and survival outcomes. Fibromodulin studies paired breaking strength and scar size in acute wounds in pigs without cEDS.<\/p>\n<p>Issue #180 is reviewed on <code>research/issue-180-intact-allele-output<\/code>. No COL5A1 restoration strategy meets the threshold for comparative validation investment. PXD010747 contains single-line lysate proteomics, with descriptive PDGF-BB-only ratios below one for COL5A1 and COL5A2. PXD041678 is a broad secretion-inhibition precedent, not a cEDS restoration study; its SDRF sample replication annotations are not author-verified. The article reports n=3 samples per group, but donor independence is unverified. No raw files were downloaded. Keep #36 and #38 blocked. No new issue or track score change is warranted. Resume strategy ranking only with donor-resolved genotype-confirmed intervention evidence or authorized model and assay access. See <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-180-intact-allele-output-assessment.md\" target=\"_blank\" rel=\"noreferrer\">the assessment<\/a>, E248, and D106.<\/p>\n<p>After #182, ten issues remain open and blocked, including Atlas synchronization. No pull requests are open. The <a href=\"https://github.com/lurifaxel/eds/blob/main/research/lead-exploration.md#2026-12-18-zebrafish-soft-tissue-function-after-182\" target=\"_blank\" rel=\"noreferrer\">zebrafish fallback check<\/a> found lower <code>col5a1<\/code> RNA in two predicted premature-stop lines, with no protein detection. Reported heterozygous behavior and muscle tests did not detect differences; soft-tissue mechanics remain planned. Cardiac prose and Figure 7B conflict. Independent AI review found no basis to change the model ranking. See E250–E251. Resume <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a> when authorized model and assay access is documented.<\/p>\n<h4>Validation notes<\/h4>\n<p>Issue <a href=\"https://github.com/lurifaxel/eds/issues/182\" target=\"_blank\" rel=\"noreferrer\">#182<\/a> repaired four malformed evidence rows and documented 17 source aliases across 11 repeated-URL groups. The six registry tests pass. The full suite ran 173 tests; four modules could not import because NumPy is absent, and six tests were skipped. Registry findings are documented in <a href=\"https://github.com/lurifaxel/eds/blob/main/research/issue-182-registry-integrity.md\" target=\"_blank\" rel=\"noreferrer\">the repair report<\/a>.<\/p>","roadmap":"<h2>Roadmap<\/h2>\n<p>These are scientific milestones, not the execution queue. See <a href=\"https://github.com/lurifaxel/eds/blob/main/TRACKS.md\" target=\"_blank\" rel=\"noreferrer\">TRACKS.md<\/a> and <a href=\"https://github.com/lurifaxel/eds/blob/main/research/prioritization.md\" target=\"_blank\" rel=\"noreferrer\">prioritization<\/a> for the portfolio. Follow priority labels and dependencies in <a href=\"https://github.com/lurifaxel/eds/issues\" target=\"_blank\" rel=\"noreferrer\">GitHub issues<\/a> for operational task selection.<\/p>\n<p>Start with the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/strategy.md\" target=\"_blank\" rel=\"noreferrer\">current strategy<\/a>. Record the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/validation-roadmap.md\" target=\"_blank\" rel=\"noreferrer\">validation milestone<\/a> or decision each task advances. The current cycle targets model access (M1), a reproducible functional deficit (M2) and qualified measurements (M3). Functional improvement (M4), independent replication (M5) and established dysfunction (M6) require separate evidence.<\/p>\n<ol>\n<li>Investigate direct COL5A1 restoration and distinct functional compensation mechanisms independently of historical dataset curation.<\/li>\n<li>Curate the sample metadata, variants, experimental contrasts, and raw-data availability required for selected analyses. Obtain expert review of subtype classification.<\/li>\n<li>Verify platform annotations, perturbation data, controls, doses, and access terms for selected analyses. Prefer direct measurements where available.<\/li>\n<li>Preregister a feasible, adequately controlled analysis. Quantify confounding, sensitivity to small samples, and cross-species limitations.<\/li>\n<li>Reproduce expression analysis with archived inputs, environments, quality control, uncertainty, and negative results.<\/li>\n<li>Validate prioritized hypotheses independently using relevant human cells. Choose mechanism-appropriate collagen, matrix, cellular, or tissue assays. Compensation need not increase collagen V, but must improve its prespecified functional endpoint. For adult restoration, distinguish prevention, maintenance, wound repair, and reversal after a measurable baseline defect. For integrin blockade, resolve target specificity. Measure cell survival alongside matrix and wound function.<\/li>\n<li>Develop collaborations and ethical protocols before laboratory or patient-facing work.<\/li>\n<\/ol>\n<p>For T01, do not set restoration thresholds from mouse loss-only studies. Quantify assay variance and assembled/deposited collagen V alongside fibril organization and function. Use these measures before selecting effect thresholds. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/research/collagen-v-dose-function.md\" target=\"_blank\" rel=\"noreferrer\">dosage assessment<\/a>. Issues <a href=\"https://github.com/lurifaxel/eds/issues/36\" target=\"_blank\" rel=\"noreferrer\">#36<\/a> and <a href=\"https://github.com/lurifaxel/eds/issues/38\" target=\"_blank\" rel=\"noreferrer\">#38<\/a> track shared blockers.<\/p>\n<p>For sequence-based restoration claims, establish isoform use in the relevant cell type and direct target engagement. A canonical seed match alone does not establish a functional intervention.<\/p>\n<p>No candidate shortlist should precede the relevant evidence and analysis.<\/p>\n<p>Reassess the portfolio at least quarterly and after material changes. Record decisions in <a href=\"https://github.com/lurifaxel/eds/blob/main/research/decisions.md\" target=\"_blank\" rel=\"noreferrer\">the decision log<\/a>. Seek independent critical review for material provisional conclusions. Require qualified human review before validated efficacy claims or clinical work.<\/p>","decisions":"<h3>D106: park comparative COL5A1 restoration ranking pending allele-to-function evidence, 2026-12-17<\/h3>\n<ul>\n<li><strong>Decision:<\/strong> No restoration strategy merits comparative validation investment until intervention effects connect productive intact-allele output to native assembled or matrix-incorporated collagen V and a relevant function in genotype-confirmed haploinsufficiency [E248].<\/li>\n<li><strong>Evidence:<\/strong> Existing strategy reviews identify reporter, transcript, and adjacent disorder evidence but no direct cEDS rescue. PXD010747 provides single-line cell-lysate peak areas with PDGF-BB-only group ratios below one for both chains. PXD041678 reports reduced secreted COL5A1 alongside multiple ECM proteins after TANGO1/cTAGE5 inhibition; it is a broad negative-direction secretion precedent, not cEDS or restoration evidence [S11; S12; S475; S476].<\/li>\n<li><strong>Alternatives:<\/strong> Advance miR-29 site protection based on reporter evidence, promoter activation based on target transcript, or sequence-specific editing based on design plausibility. None currently establishes endogenous allele selectivity, native collagen V output, or function in cEDS haploinsufficiency.<\/li>\n<li><strong>Limitations:<\/strong> PXD041678's SDRF maps three samples per condition, but its replicate annotations are not author-verified. The project record shows no dataset-specific reuse license. No raw files were downloaded. Dataset and source restrictions may constrain future reuse.<\/li>\n<li><strong>Priority effect:<\/strong> No track score changes and no new issue. Keep #36 and #38 blocked. #70 may inform endogenous site occupancy only if its CLIP controls and position-resolved evidence qualify. Do not infer protein rescue from occupancy.<\/li>\n<li><strong>Resume when:<\/strong> A donor-resolved, genotype-confirmed intervention dataset or authorized model-and-assay access can assess productive allele output, both chains, assembly or matrix incorporation, and a prespecified function.<\/li>\n<li><strong>Review:<\/strong> Independent AI critical review found no material error that changed the decision. It requested describing PXD041678's n=3 per group as reported sample counts without implying independent donors; this correction is incorporated. No raw files were examined. No experiment, outreach, data transfer, or treatment recommendation occurred. Qualified human review remains pending.<\/li>\n<\/ul>\n<h3>D107: keep rehabilitation outcomes separate from cEDS matrix reversal, 2026-12-18<\/h3>\n<ul>\n<li><strong>Decision:<\/strong> Preserve new hEDS and existing EDS/HSD rehabilitation findings as supportive symptom/function evidence. Do not treat them as cEDS disease modification or collagen V matrix reversal [E249].<\/li>\n<li><strong>Evidence:<\/strong> A 25-person nonrandomized hEDS study reported improved exercise capacity and selected outcomes after a nine-week program, with some gains at six months. The Swedish registry study of 406 mixed EDS/HSD cases found largely comparable change across chronic-pain diagnosis groups; neither study isolates cEDS [S158; S477].<\/li>\n<li><strong>Alternatives:<\/strong> Extrapolate the studies to cEDS or discard them because they do not address genotype. The bounded conclusion retains their patient-function relevance while limiting subtype and mechanism claims.<\/li>\n<li><strong>Limitations:<\/strong> The hEDS study used a sequential control period, had attrition, and measured no matrix function. The registry could not validate subtype, had no untreated comparator, and only 40% of EDS/HSD participants returned at one year.<\/li>\n<li><strong>Priority effect:<\/strong> No track score, candidate, or experiment gate changed. Keep #36 and #38 blocked. No separate issue is warranted.<\/li>\n<li><strong>Resume when:<\/strong> A controlled longitudinal cEDS source measures a documented functional deficit before intervention and repeats the same relevant function afterward.<\/li>\n<li><strong>Review:<\/strong> Independent AI critical review found no decision-changing scientific error. The author attribution for the wound study, unverified reuse license for the hEDS rehabilitation article, and registry missing-data sensitivity caveats were corrected. Qualified human review remains pending.<\/li>\n<\/ul>\n<h3>D108: prioritize gastrointestinal symptom mapping, 2026-12-18<\/h3>\n<ul>\n<li>Owner Luna. Review after <a href=\"https://github.com/lurifaxel/eds/issues/183\" target=\"_blank\" rel=\"noreferrer\">#183<\/a> or by 2027-03-17. Provisional P1 within T03, M2/M3. Allocations unchanged.<\/li>\n<li><a href=\"https://github.com/lurifaxel/eds/blob/main/lead-exploration.md#2026-12-18-abdominal-pain-and-bowel-function\" target=\"_blank\" rel=\"noreferrer\">Scoping sources<\/a> support checking whether cEDS symptoms have objective functional correlates. Transfer from hypermobility cohorts remains uncertain.<\/li>\n<li>Task scores in rubric order are 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct validation lacks a qualified model.<\/li>\n<li>Prefer this review over repeating #65 or awaiting #36. Require a direct controlled cEDS association before prioritizing a measure. Record missing evidence otherwise.<\/li>\n<\/ul>\n<h3>D109: separate unexplained abdominal pain from bowel physiology, 2026-12-18<\/h3>\n<ul>\n<li>Owner Luna. Review after <a href=\"https://github.com/lurifaxel/eds/issues/184\" target=\"_blank\" rel=\"noreferrer\">#184<\/a> or by 2027-03-17. P1, T03, M2/M3. Allocations unchanged.<\/li>\n<li>Start #184 first given owner priority and the <a href=\"https://github.com/lurifaxel/eds/blob/main/lead-exploration.md#2026-12-18-unexplained-abdominal-pain\" target=\"_blank\" rel=\"noreferrer\">reported cEDS symptom<\/a>. Restricting review to #183 could miss pain without bowel dysfunction.<\/li>\n<li>Provisional task scores in rubric order are 2/2/3/2/1/3 (13). Public scoping is feasible. Direct comparisons and consistent pain definitions remain uncertain.<\/li>\n<li>Require evidence discriminating competing explanations before prioritizing one. Otherwise record missing contrasts and continue #183.<\/li>\n<\/ul>\n<h3>D110: prioritize relief of eating difficulties and abdominal pain, 2026-12-19<\/h3>\n<ul>\n<li>Owner Luna. Review after <a href=\"https://github.com/lurifaxel/eds/issues/185\" target=\"_blank\" rel=\"noreferrer\">#185<\/a> or by 2027-03-17. P1 within T03. Track allocations unchanged.<\/li>\n<li>Start #185 before #184 and #183 given owner priority. Neither existing task compares symptom relief against maintained intake. See <a href=\"https://github.com/lurifaxel/eds/blob/main/lead-exploration.md#2026-12-19-eating-difficulty-and-meal-related-pain\" target=\"_blank\" rel=\"noreferrer\">sources<\/a>.<\/li>\n<li>Provisional rubric scores 2/2/3/2/1/3 (13). Public comparisons are feasible. Direct paired outcomes in cEDS remain uncertain.<\/li>\n<li>Report single-outcome evidence separately. If combined benefit cannot be assessed, record missing measures and resume #184.<\/li>\n<\/ul>\n<h3>D111: collapse the two remaining cEDS gastrointestinal reviews into one, 2026-12-19<\/h3>\n<ul>\n<li><strong>Decision:<\/strong> Re-scope <a href=\"https://github.com/lurifaxel/eds/issues/184\" target=\"_blank\" rel=\"noreferrer\">#184<\/a> to own both the pain-phenotype and the bowel-physiology axis, and close <a href=\"https://github.com/lurifaxel/eds/issues/183\" target=\"_blank\" rel=\"noreferrer\">#183<\/a> as subsumed by it. Lead the re-scoped review with the patient-level published supplement of the Brescia cEDS cohort rather than a further narrative pass. Supersedes the separation directed by D108 and D109; D110 is unaffected and discharged.<\/li>\n<li><strong>Evidence:<\/strong> #185's extraction of <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/\" target=\"_blank\" rel=\"noreferrer\">Ritelli et al. 2020<\/a> establishes from the accessible text that no GI investigation is described and no symptom pair is reported within individuals, so #183's functional-correlate question and #184's pain-discrimination question are both unanswerable from the narrative text of the only molecularly confirmed cEDS GI source. <a href=\"https://pmc.ncbi.nlm.nih.gov/articles/instance/7393722/bin/13023_2020_1470_MOESM1_ESM.xls\" target=\"_blank\" rel=\"noreferrer\">Additional file 1<\/a>, \"Clinical and molecular features of all cEDS patients\" (455 KB xls, CC BY 4.0), and Additional file 2, \"Multisystemic features in the cEDS patients' cohort by sex and age\", are listed as free direct downloads and have been deferred by all four prior scopings. See the <a href=\"https://github.com/lurifaxel/eds/blob/main/lead-exploration.md#2026-12-19-in-loop-leadership-pass-after-185-collapse-the-two-remaining-gi-issues-onto-one-unexploited-dataset\" target=\"_blank\" rel=\"noreferrer\">leadership pass<\/a>.<\/li>\n<li><strong>Alternatives:<\/strong> Run both reviews in sequence as written, which would produce the same fallback deliverable twice from the same four or five papers; keep #183 and close #184, rejected because STATUS.md and D109 hand off to #184 and the new dataset bears on its question; open a separate issue for the supplement extraction, rejected as duplicate backlog growth; pursue attachment to an existing instrumented EDS cohort, rejected as an access and partnership task with outreach unauthorized.<\/li>\n<li><strong>Limitations:<\/strong> The columns of Additional file 1 are unverified; it may contain no GI items, in which case both questions close through the documented fallback route. The file is sample-level data on 75 people from one referral centre, 31 of them relatives, so under AGENTS.md only aggregates may be published and re-identification risk limits reporting. The 2013 and 2020 Brescia cohorts are plausibly overlapping, so neither replicates the other, and the replication requirement remains unmet. Collapsing two questions into one review risks conflating them; the issue requires the two axes to be reported separately with no inference between them.<\/li>\n<li><strong>Priority effect:<\/strong> No track score or allocation changes. #184 stays P1 within T03, M2/M3; rubric scores in order 2/2/3/3/1/3 (15), raised from 13 on information value because a patient-level input can now change the answer. One open unblocked issue remains instead of two. Keep #36 and #38 blocked. Open no further cEDS GI symptom review after #184 without new primary data.<\/li>\n<li><strong>Resume when:<\/strong> A prospective molecularly confirmed cEDS cohort pairs symptom instruments with objective physiology; or authorized access to patient-level data beyond the published supplements is documented; or an independent molecular cEDS GI cohort appears. Any combined eating-and-pain outcome specified under D110 should name intake, an ARFID fear-of-eating screen and pain together, per #185.<\/li>\n<li><strong>Review:<\/strong> Owner Luna. Review after #184 or by 2027-03-17. Provisional leadership decision by <code>research-lead<\/code> in in-loop mode; no independent scientific review of this decision, and no substantive extraction was performed. Qualified human review remains required before any patient-facing use.<\/li>\n<\/ul>\n<h3>D112: restore relief as first priority and separate mechanism comparisons, 2026-12-20<\/h3>\n<p>Owner Luna. Review after #185 or by 2027-03-17. <a href=\"https://github.com/lurifaxel/eds/blob/main/lead-exploration.md#2026-12-20-relief-and-specific-comparisons\" target=\"_blank\" rel=\"noreferrer\">Scoping inputs<\/a>. Provisional task scores follow rubric order. The owner requested practical relief and four focused comparisons. Waiting for #184 would delay the missing Swedish work without improving that comparison. D111 still governs broad symptom mapping. The following specific comparisons can proceed independently. No track reallocation.<\/p>\n<table><thead><tr><th>Issue<\/th><th>Decision<\/th><th>Scores<\/th><th>Total<\/th><\/tr><\/thead><tbody>\n<tr><td>P0 #185<\/td><td>Complete Swedish comparison, harms and verification.<\/td><td>2/2/3/3/1/3<\/td><td>14<\/td><\/tr>\n<tr><td>P1 #184<\/td><td>Keep D111 supplement audit.<\/td><td>2/2/3/3/1/3<\/td><td>14<\/td><\/tr>\n<tr><td>P1 #186<\/td><td>Distinguish gastric measures and real meal tolerance.<\/td><td>2/2/3/2/1/3<\/td><td>13<\/td><\/tr>\n<tr><td>P1 #187<\/td><td>Distinguish visceral pain from sensation and compliance.<\/td><td>2/2/3/2/1/3<\/td><td>13<\/td><\/tr>\n<tr><td>P2 #188<\/td><td>Test whether autonomic measures inform pain and intake.<\/td><td>2/1/2/2/1/3<\/td><td>11<\/td><\/tr>\n<tr><td>P2 #189<\/td><td>Assess added discrimination of abdominal wall evidence.<\/td><td>2/1/2/2/1/3<\/td><td>11<\/td><\/tr>\n<\/tbody><\/table>\n<p>D111's six scores sum to 14 despite the printed 15. Direct cEDS comparisons remain uncertain. Preserve negative results and stop when evidence is indirect only.<\/p>\n<p>Independent AI review verified E264, adult guidance and cohort summaries. The warning signs are now marked as examples. Six registry tests passed. Clinical review remains outstanding.<\/p>\n<h3>D113: distinguish symptom relief from food intake and prioritize a separate autonomic comparison, 2026-12-20<\/h3>\n<p>Owner Luna. Review after #188 or by 2027-03-17. Preserve D112 allocations and provisional task scores. The <a href=\"https://github.com/lurifaxel/eds/blob/main/issue-185-eating-intake-relief.md#2026-12-20-follow-up-to-the-original-review\" target=\"_blank\" rel=\"noreferrer\">#185 follow-up<\/a> supports separate pain, intake and avoidance measures. No treatment selected. Independent AI review prompted correction of a within-arm comparison. The reviewer could not independently verify both registry responses. The primary researcher checked both API records directly. Six registry tests and seven #187 arithmetic tests passed. No full-suite claim. Qualified clinical review remains necessary.<\/p>\n<p>Choose #188 (11) before #186 (13) within P2 despite the older scores. <a href=\"https://github.com/lurifaxel/eds/blob/main/issue-184-ceds-gi-phenotype.md\" target=\"_blank\" rel=\"noreferrer\">#184<\/a> lacked early satiety measures. <a href=\"https://github.com/lurifaxel/eds/blob/main/issue-187-visceral-sensitivity-instrument-appraisal.md\" target=\"_blank\" rel=\"noreferrer\">#187<\/a> did not qualify a bowel measure. #188 tests a distinct posture comparison without requiring a bowel instrument. This is a sequencing judgment. It does not imply autonomic causation. Keep #189 at P3 pending discriminating evidence. A second AI review verified three survey abstracts and prompted clarification of screening versus diagnosis and reported nutrition support versus need.<\/p>"};</script>
+  <script>(() => {
+  const data = window.EDS_ATLAS;
+  const nav = document.getElementById("navigation");
+  const trackGrid = document.getElementById("track-grid");
+  const filterButtons = [...document.querySelectorAll("[data-track-filter]")];
+  const search = document.getElementById("site-search");
+  const menu = document.getElementById("sidebar");
+  const menuToggle = document.getElementById("menu-toggle");
+  const sectionNames = [
+    ["overview", "Overview"], ["tracks", "Research tracks"],
+    ["status", "Current status"], ["roadmap", "Roadmap"],
+    ["method", "Evidence and decisions"], ["source", "Source of truth"]
+  ];
+  document.getElementById("track-count").textContent = String(data.tracks.length).padStart(2, "0");
+  document.getElementById("mission-copy").innerHTML = data.mission;
+  document.getElementById("status-copy").innerHTML = data.status;
+  document.getElementById("roadmap-copy").innerHTML = data.roadmap;
+  document.getElementById("decisions-copy").innerHTML = data.decisions;
+
+  const navTrackRows = data.tracks.map((track) => [track.id.toLowerCase(), `${track.id} · ${track.shortName}`]);
+  for (const [id, title] of [...sectionNames.slice(0, 2), ...navTrackRows, ...sectionNames.slice(2)]) {
+    const anchor = document.createElement("a");
+    anchor.className = "nav-item";
+    anchor.href = `#${id}`;
+    anchor.innerHTML = `<span class="nav-index">${String(nav.children.length + 1).padStart(2, "0")}</span><span>${escapeHtml(title)}</span>`;
+    nav.append(anchor);
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+  }
+  function renderTracks(filter = "all", query = "") {
+    const normalized = query.trim().toLowerCase();
+    const matches = data.tracks.filter((track) => {
+      const byStatus = filter === "all" || track.allocation.toLowerCase() === filter;
+      const content = `${track.id} ${track.name} ${track.objective} ${track.detailText}`.toLowerCase();
+      return byStatus && (!normalized || content.includes(normalized));
+    });
+    trackGrid.replaceChildren();
+    if (!matches.length) {
+      trackGrid.innerHTML = '<p class="no-results">No tracks match that search. Try another term.</p>';
+      return;
+    }
+    for (const track of matches) {
+      const card = document.createElement("article");
+      card.className = `track-card ${track.id === "T03" ? "wide" : ""}`;
+      card.id = track.id.toLowerCase();
+      card.dataset.searchable = "true";
+      card.innerHTML = `<div class="track-top"><div class="track-id"><span>${escapeHtml(track.id.slice(1))}</span>${escapeHtml(track.id)}</div><span class="track-status ${escapeHtml(track.allocation)}">${escapeHtml(track.allocation)}</span></div>
+        <h3>${escapeHtml(track.name)}</h3><p>${escapeHtml(track.objective)}</p>
+        <div class="track-footer"><span class="track-score">Provisional score <strong>${escapeHtml(track.total)}</strong> / 18 · ${escapeHtml(track.effort)}% effort</span><button class="track-open" type="button" aria-expanded="false">Track details</button></div>
+        <div class="track-detail prose">${track.content}</div>`;
+      card.querySelector(".track-open").addEventListener("click", (event) => {
+        const expanded = card.classList.toggle("expanded");
+        event.currentTarget.setAttribute("aria-expanded", String(expanded));
+      });
+      trackGrid.append(card);
+    }
+  }
+  function searchPage(query) {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) {
+      document.querySelectorAll(".page-section").forEach((section) => section.classList.remove("hidden-by-search", "search-match"));
+      renderTracks(currentFilter);
+      return;
+    }
+    const sectionIds = ["overview", "status", "roadmap", "method", "source"];
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
+      const haystack = section.innerText.toLowerCase();
+      const matches = haystack.includes(normalized);
+      section.classList.toggle("hidden-by-search", !matches);
+      section.classList.toggle("search-match", matches);
+    }
+    document.getElementById("tracks").classList.remove("hidden-by-search");
+    renderTracks(currentFilter, normalized);
+    document.getElementById("tracks").classList.toggle("hidden-by-search", !trackGrid.querySelector(".track-card"));
+    document.getElementById("tracks").classList.toggle("search-match", Boolean(trackGrid.querySelector(".track-card")));
+  }
+  let currentFilter = "all";
+  renderTracks();
+  filterButtons.forEach((button) => button.addEventListener("click", () => {
+    currentFilter = button.dataset.trackFilter;
+    filterButtons.forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-pressed", String(active));
+    });
+    renderTracks(currentFilter, search.value);
+  }));
+  search.addEventListener("input", () => searchPage(search.value));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "/" && document.activeElement !== search && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+      event.preventDefault(); search.focus();
+    }
+    if (event.key === "Escape" && document.activeElement === search) { search.value = ""; searchPage(""); search.blur(); }
+  });
+  menuToggle.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) { menu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); }
+  });
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        nav.querySelectorAll("a").forEach((anchor) => anchor.classList.toggle("active", anchor.hash === `#${entry.target.id}`));
+      }
+    }
+  }, {rootMargin:"-20% 0px -65% 0px"});
+  document.querySelectorAll("main > section").forEach((section) => observer.observe(section));
+})();
+</script>
+</body>
+</html>
