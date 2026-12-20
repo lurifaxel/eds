@@ -1102,3 +1102,5 @@ D111 still governs broad symptom mapping. The following specific comparisons can
 | P2 #189 | Assess added discrimination of abdominal wall evidence. | 2/1/2/2/1/3 | 11 |
 
 D111's six scores sum to 14 despite the printed 15. Direct cEDS comparisons remain uncertain. Preserve negative results and stop when evidence is indirect only.
+
+Independent AI review verified E264, adult guidance and cohort summaries. The warning signs are now marked as examples. Six registry tests passed. Clinical review remains outstanding.

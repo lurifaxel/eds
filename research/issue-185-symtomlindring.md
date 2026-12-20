@@ -18,7 +18,7 @@ Följ smärta före och efter måltider, faktiskt intag, viktutveckling och påv
 Mindre smärta samtidigt som personen äter allt mindre räcker inte för att visa att båda målen nåtts.
 Jämför även biverkningar och behandlingsbörda. Underlaget räcker inte för individuella läkemedelsval.
 
-## När vård behövs
+## Exempel på när vård behövs
 
 [1177 om buksmärta hos vuxna](https://www.1177.se/skane/sjukdomar--besvar/mage-och-tarm/magsack-och-matstrupe/ont-i-magen-hos-vuxna/) hänvisar återkommande eller långvariga besvär till vårdcentral.
 Plötslig svår buksmärta kräver omedelbar bedömning på vårdcentral eller jourmottagning. Sök akutmottagning om de har stängt.
