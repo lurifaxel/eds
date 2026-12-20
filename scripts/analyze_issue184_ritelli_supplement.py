@@ -40,6 +40,9 @@ SUPPRESS_BELOW = 5
 SUPPRESSED = "<5"
 PREVALENCE_SHIFT_BOUND_PCT_POINTS = 5  # coarse stated bound, not the exact maximum
 HEADLINE_PAIR = ("defecatory_dysfunction", "delayed_transit")
+# Threshold for the COL1A1-excluded subset: every table in its candidate set (the ten ways of
+# removing two people from the published 44-person table) meets it, so stating it discloses nothing.
+PAIR_P_THRESHOLD = 1e-4
 EXPECTED_SHA256 = {
     "MOESM1_ESM.xls": "b0583350b9ae73e06f641bf7e1ae857cfec4457f25672302654acaaa42defb3d",
     "MOESM2_ESM.docx": "80cfee3e7cbdc51ea9a6ead8e56cf7d1cf2ad2349b6bfea2d32726f80c8ab967",
@@ -116,6 +119,12 @@ def round_p(p, sf=2):
     n and marginals are published, 1 where they are not (the COL1A1-remainder subset). Full-precision
     Fisher p-values identify a 2x2 table almost uniquely."""
     return None if p is None else float(f"{p:.{sf}g}")
+
+
+def _below(p, threshold):
+    """The threshold if the p-value meets it, else None. A threshold every table in the candidate set
+    meets discloses nothing; a rounded p-value can still single a table out (see col1a1_sensitivity)."""
+    return threshold if p is not None and p < threshold else None
 
 
 def p_publishable(table, n_pair_assessed, published_na, published_nb, both_published):
@@ -420,12 +429,15 @@ def mechanism_split(data):
 
 def col1a1_sensitivity(data):
     """Composition of the COL1A1 subgroup and a sensitivity analysis excluding it. Published: group
-    size, number of families, distinct variant strings, one headline p-value rounded to 1 significant
-    figure (1 s.f. here, since that subset's margins are unpublished), and a coarse stated bound on prevalence shifts. NOT published: the family-size split (a
-    singleton family would make one representative an identifiable person), any p-value table for the
-    remainder subset (its margins are unpublished, so full p-values invert to its marginals and cells),
-    the exact maximum shift (together with whole-cohort numerators it pins COL1A1 feature counts of
-    1-4), and 69-patient counts or prevalences."""
+    size, number of families, distinct variant strings, a threshold statement for the headline pair
+    (p below PAIR_P_THRESHOLD), and a coarse stated bound on prevalence shifts. NOT published: the
+    family-size split (a singleton family would make one representative an identifiable person); any
+    p-value for this subset, at any rounding, because the 44-person subset's table is published and
+    this subset is that table minus its two COL1A1 family representatives, so the candidate set is the
+    ten ways of subtracting 2 from it and a rounded p separates them (third review, 2026-12-20) - the
+    disclosure is by differencing, not by precision, so only a threshold that every candidate meets is
+    safe; the exact maximum shift (with whole-cohort numerators it pins COL1A1 counts of 1-4); and any
+    69-patient count or prevalence."""
     n = len(data["_ids"])
     c1 = [i for i in range(n) if data["_gene"][i] == "COL1A1"]
     rest = [i for i in range(n) if data["_gene"][i] != "COL1A1"]
@@ -449,7 +461,7 @@ def col1a1_sensitivity(data):
             "core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points": bound,
             "one_person_per_family_without_col1a1": {
                 "n": len(uf["_ids"]), "pair": f"{a}|{b}",
-                "fisher_exact_p_rounded_1sf": round_p(fisher_exact_two_sided(*t), 1)}}
+                "fisher_exact_p_below": _below(fisher_exact_two_sided(*t), PAIR_P_THRESHOLD)}}
 
 
 # --------------------------------------------------------------------- docx

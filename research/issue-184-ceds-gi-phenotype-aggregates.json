@@ -863,7 +863,7 @@
     "one_person_per_family_without_col1a1": {
       "n": 42,
       "pair": "defecatory_dysfunction|delayed_transit",
-      "fisher_exact_p_rounded_1sf": 2e-05
+      "fisher_exact_p_below": 0.0001
     }
   },
   "random_representative_sensitivity": {

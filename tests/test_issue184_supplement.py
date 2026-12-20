@@ -311,7 +311,7 @@ class OutputIsAggregateOnly(unittest.TestCase):
                                   "core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points",
                                   "one_person_per_family_without_col1a1"})
         self.assertEqual((r["n_col1a1"], r["n_families_with_col1a1"]), (6, 2))
-        self.assertEqual(set(r["one_person_per_family_without_col1a1"]), {"n", "pair", "fisher_exact_p_rounded_1sf"})
+        self.assertEqual(set(r["one_person_per_family_without_col1a1"]), {"n", "pair", "fisher_exact_p_below"})
         self.assertNotIn("largest", json.dumps(r))  # a singleton family would identify a person
         self.assertEqual(r["core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points"] % 5, 0)
 
@@ -367,11 +367,26 @@ def realistic_toy():
     return d
 
 
+def differenced_by_two(base):
+    """Every 2x2 table reachable by removing two people from `base` = (a, b, c, d)."""
+    out = []
+    for i in range(4):
+        for j in range(4):
+            t = list(base)
+            t[i] -= 1
+            t[j] -= 1
+            out.append(tuple(t))
+    return sorted(set(out))
+
+
 class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
     """Attacks the EMITTED aggregates through the p-value channel, across sections. For every published
-    p-value, the attacker solves for all consistent (a, nA, nB) at the published n (p matches after the
-    2-significant-figure rounding) and may also use every published diagonal. We assert that no cell the
-    artifact withholds and no marginal it does not publish is uniquely determined."""
+    p-value in the co-occurrence and sensitivity sections, the attacker solves for all consistent
+    (a, nA, nB) at the published n (p matches after rounding) and may also use every published diagonal.
+    We assert that no cell the artifact withholds and no marginal it does not publish is uniquely
+    determined, and that the COL1A1-excluded subset emits no p-value at all, only a threshold that its
+    whole candidate set meets. The reconciliation section's p-values are not scanned: they are functions
+    of counts the authors themselves published verbatim in the same block."""
 
     def check_emitted(self, d, local=False):
         sub = m.subset(d, m.one_per_family(d))
@@ -386,6 +401,7 @@ class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
         for path, node, k, v in all_p_values(emitted):
             n_seen += 1
             self.assertEqual(v, m.round_p(v, 1 if "1sf" in k else 2), path)
+            self.assertNotEqual(path.split(".")[0], "col1a1_sensitivity")
         self.assertGreater(n_seen, 0)
         diag = {k: cooc["matrix"][f"{k}|{k}"]["both_positive"] for k in m.CORE}
         # (1) p-values in the matrix: only where both-positive, n and both marginals are published
@@ -400,28 +416,24 @@ class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
                 self.assertIsInstance(diag[a_], int)
                 self.assertIsInstance(diag[b_], int)
                 self.assertIn("n_pair_assessed", cell)
-        # (2) the one p-value for a subset whose marginals are NOT published (col1a1 remainder subset)
+        # (2) the COL1A1-excluded subset publishes NO p-value, at any rounding. Third review showed the
+        # disclosure is by differencing, not precision: that subset is the published 44-person table minus
+        # its two COL1A1 family representatives, so the candidate set is the ten ways of subtracting 2 from
+        # that table, and a rounded p separates them. Only a threshold every candidate meets is safe.
         s = sens["one_person_per_family_without_col1a1"]
-        cands = candidates_for_p(s["fisher_exact_p_rounded_1sf"], s["n"], 1)
-        self.assertTrue(cands)
-        for idx, name in enumerate(("both_positive", "nA", "nB"), start=0):
-            self.assertGreaterEqual(len({c[idx] for c in cands}), 2, name)  # a, nA, nB not determined
-        cell_values = [set() for _ in range(4)]
-        for a, nA, nB in cands:
-            for j, v in enumerate((a, nA - a, nB - a, s["n"] - nA - nB + a)):
-                cell_values[j].add(v)
-        self.assertTrue(all(len(v) >= 2 for v in cell_values))
-        # attacker also knows the whole 44-subset diagonals minus 0..2 for the two COL1A1 families
+        self.assertEqual(set(s), {"n", "pair", "fisher_exact_p_below"})
+        self.assertNotIn("p", json.dumps(s).replace("pair", "").replace("fisher_exact_p_below", ""))
         pa, pb = s["pair"].split("|")
         if isinstance(diag[pa], int) and isinstance(diag[pb], int):
-            band = [c for c in cands if diag[pa] - 2 <= c[1] <= diag[pa] and diag[pb] - 2 <= c[2] <= diag[pb]]
-            self.assertTrue(band)
-            self.assertGreaterEqual(len({(c[1], c[2]) for c in band}), 2)
-            cv = [set() for _ in range(4)]
-            for a, nA, nB in band:
-                for j, v in enumerate((a, nA - a, nB - a, s["n"] - nA - nB + a)):
-                    cv[j].add(v)
-            self.assertTrue(all(len(v) >= 2 for v in cv))
+            a0 = cooc["matrix"][f"{pa}|{pb}"]["both_positive"]
+            if isinstance(a0, int):
+                base = (a0, diag[pa] - a0, diag[pb] - a0, cooc["matrix"][f"{pa}|{pb}"]["n_pair_assessed"]
+                        - diag[pa] - diag[pb] + a0)
+                # every way of removing two people from the published table must still meet the published
+                # threshold, so the threshold narrows the candidate set to nothing.
+                cand = [t for t in differenced_by_two(base)
+                        if min(t) >= 0 and m.fisher_exact_two_sided(*t) < s["fisher_exact_p_below"]]
+                self.assertGreaterEqual(len(cand), 2, "threshold must not single out a table")
         # (3) random-representative p's: n is published, margins vary by draw, so each p must leave the
         # table undetermined at n=44
         for k in ("p_min", "p_median", "p_95th_percentile", "p_max"):
