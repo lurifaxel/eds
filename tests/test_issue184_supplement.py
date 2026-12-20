@@ -54,9 +54,9 @@ class SmallCellRule(unittest.TestCase):
         self.assertEqual(m.disclose_partition([3, 0, 20]), ["<5", 0, "<5"])
 
 
-def attacker_can_recover(published, total):
+def attacker_can_recover_single_partition(published, total):
     """Brute-force recovery attempt: enumerate every allocation consistent with the published
-    cells (hidden small cells in 1..4, complement-suppressed cells >= 5, zeros print as 0) and
+    cells (hidden small cells in 1..4, complement-suppressed cells anywhere in 1..total, zeros print as 0) and
     return True if any hidden cell takes the same value in all of them."""
     hidden = [i for i, v in enumerate(published) if v == m.SUPPRESSED]
     if not hidden:
@@ -79,8 +79,9 @@ def attacker_can_recover(published, total):
     return any(len(s_) == 1 for s_ in seen)
 
 
-class SuppressionResistsRecovery(unittest.TestCase):
-    """The rule must actually withhold what it declares: no hidden cell may be exactly recoverable,
+class SuppressionOfSinglePartitionsResistsRecovery(unittest.TestCase):
+    """Scope: disclose_partition on ONE partition with a known total; it does not run against the
+    emitted JSON, cross sections, or the p-value channel (see PValueChannelDoesNotDiscloseCells). The rule must actually withhold what it declares: no hidden cell may be exactly recoverable,
     given the published total. Small cells are only 1-4 here, so the attacker also knows that
     any value >= 5 must be a complement-suppressed cell, not a small one."""
 
@@ -93,7 +94,7 @@ class SuppressionResistsRecovery(unittest.TestCase):
                 self.assertEqual(o, c)
         if all(o == m.SUPPRESSED for c, o in zip(counts, out) if c > 0):
             return  # every positive cell withheld: only the partition total itself discloses; callers must not publish it
-        self.assertFalse(attacker_can_recover(out, sum(counts)), (counts, out))
+        self.assertFalse(attacker_can_recover_single_partition(out, sum(counts)), (counts, out))
 
     def test_reviewer_cases(self):
         for counts in ([1, 10, 1], [1, 2, 8, 1], [2, 2, 8], [1, 2, 7, 1], [3, 7, 20], [1, 1, 1, 9]):
@@ -107,10 +108,10 @@ class SuppressionResistsRecovery(unittest.TestCase):
                     continue
                 self.check(list(counts))
 
-    def test_recovery_attempt_succeeds_on_the_old_rule(self):
+    def test_single_partition_attacker_recovers_under_the_old_rule(self):
         # the old rule would publish [<5, 10, <5] for [1, 10, 1]; the attacker recovers both
-        self.assertTrue(attacker_can_recover([m.SUPPRESSED, 10, m.SUPPRESSED], 12))
-        self.assertFalse(attacker_can_recover([m.SUPPRESSED, 10, m.SUPPRESSED], 13))
+        self.assertTrue(attacker_can_recover_single_partition([m.SUPPRESSED, 10, m.SUPPRESSED], 12))
+        self.assertFalse(attacker_can_recover_single_partition([m.SUPPRESSED, 10, m.SUPPRESSED], 13))
 
 
 class ExactTest(unittest.TestCase):
@@ -148,7 +149,7 @@ class ExactTest(unittest.TestCase):
         cell = r["matrix"]["reflux|delayed_transit"]
         self.assertEqual(cell["both_positive"], 10)
         self.assertLess(cell["fisher_exact_p"], 1e-6)
-        self.assertEqual(cell["fisher_exact_p_bonferroni"], min(1.0, cell["fisher_exact_p"] * 15))
+        self.assertLessEqual(abs(cell["fisher_exact_p_bonferroni"] - cell["fisher_exact_p"] * 15), 1e-6)
 
     def test_no_p_value_without_flag(self):
         d = toy(44)
@@ -297,7 +298,7 @@ class OutputIsAggregateOnly(unittest.TestCase):
         with self.assertRaises(AssertionError):
             m.mechanism_split(d)
 
-    def test_col1a1_sensitivity_publishes_no_counts_of_the_remainder(self):
+    def test_col1a1_sensitivity_has_only_whitelisted_keys_and_no_family_split(self):
         d = toy(40)
         d["_gene"] = ["COL5A1"] * 34 + ["COL1A1"] * 6
         d["_family"] = list(range(34)) + [100] * 5 + [101]
@@ -305,13 +306,159 @@ class OutputIsAggregateOnly(unittest.TestCase):
         for i in range(0, 40, 2):
             d["reflux"][i] = 1
         r = m.col1a1_sensitivity(d)
-        self.assertEqual((r["n_col1a1"], r["n_families_with_col1a1"], r["largest_col1a1_family"]), (6, 2, 5))
-        self.assertEqual(r["n_distinct_variant_strings_in_col1a1"], 1)
-        self.assertEqual(set(r["one_person_per_family_without_col1a1"]), {"n", "fisher_exact_p_by_pair"})
+        self.assertEqual(set(r), {"n_col1a1", "n_distinct_variant_strings_in_col1a1", "n_families_with_col1a1",
+                                  "n_without_col1a1",
+                                  "core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points",
+                                  "one_person_per_family_without_col1a1"})
+        self.assertEqual((r["n_col1a1"], r["n_families_with_col1a1"]), (6, 2))
+        self.assertEqual(set(r["one_person_per_family_without_col1a1"]), {"n", "pair", "fisher_exact_p_rounded_1sf"})
+        self.assertNotIn("largest", json.dumps(r))  # a singleton family would identify a person
+        self.assertEqual(r["core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points"] % 5, 0)
 
     def test_script_has_no_per_patient_writer(self):
         src = (ROOT / "scripts" / "analyze_issue184_ritelli_supplement.py").read_text()
         self.assertEqual(src.count(".write_text("), 1)  # the single --out aggregate JSON
+
+
+
+def _sig_matches(p_table, published, sf):
+    return p_table is not None and m.round_p(p_table, sf) == published
+
+
+def candidates_for_p(published, n, sf=2):
+    """Every (a, nA, nB) at table total n whose Fisher p rounds to the published value."""
+    out = []
+    for nA in range(1, n):
+        for nB in range(1, n):
+            for a in range(max(0, nA + nB - n), min(nA, nB) + 1):
+                p = m.fisher_exact_two_sided(a, nA - a, nB - a, n - nA - nB + a)
+                if _sig_matches(p, published, sf):
+                    out.append((a, nA, nB))
+    return out
+
+
+def all_p_values(node, path=""):
+    """Yield (path, container, key, value) for every p-value in the emitted JSON, found by key name."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if isinstance(v, (int, float)) and not isinstance(v, bool) and (
+                    k.startswith("fisher_exact_p") or k in ("p_min", "p_median", "p_95th_percentile", "p_max")):
+                yield f"{path}/{k}", node, k, v
+            else:
+                yield from all_p_values(v, f"{path}/{k}")
+
+
+def realistic_toy():
+    """44 families, some two-person; correlated features so several cells are >= 5 and some are small."""
+    import random
+    rng = random.Random(7)
+    d = toy(60)
+    d["_family"] = [i if i < 28 else 28 + (i - 28) // 2 for i in range(60)]
+    d["_gene"] = ["COL5A1"] * 54 + ["COL1A1"] * 6
+    d["_variant"] = ["c.1A>T"] * 54 + ["c.2C>T"] * 6
+    d["_rel"] = ["P"] * 60
+    for i in range(60):
+        base = rng.random() < 0.35
+        for k, pr in (("defecatory_dysfunction", .8), ("delayed_transit", .7), ("reflux", .3)):
+            d[k][i] = 1 if (base and rng.random() < pr) or rng.random() < .08 else 0
+        d["abdominal_pain"][i] = 1 if rng.random() < .1 else 0
+        d["food_intolerance"][i] = 1 if rng.random() < .15 else 0
+        d["dysphagia"][i] = 1 if rng.random() < .07 else 0
+    return d
+
+
+class PValueChannelDoesNotDiscloseCells(unittest.TestCase):
+    """Attacks the EMITTED aggregates through the p-value channel, across sections. For every published
+    p-value, the attacker solves for all consistent (a, nA, nB) at the published n (p matches after the
+    2-significant-figure rounding) and may also use every published diagonal. We assert that no cell the
+    artifact withholds and no marginal it does not publish is uniquely determined."""
+
+    def check_emitted(self, d, local=False):
+        sub = m.subset(d, m.one_per_family(d))
+        cooc = m.cooccurrence(sub, exact_tests=True)
+        sens = m.col1a1_sensitivity(d)
+        rep = m.representative_sensitivity(d, draws=60)
+        emitted = {"cooccurrence_one_person_per_family": cooc, "col1a1_sensitivity": sens,
+                   "random_representative_sensitivity": rep}
+        text = json.dumps(emitted)
+        # no full-precision p anywhere
+        n_seen = 0
+        for path, node, k, v in all_p_values(emitted):
+            n_seen += 1
+            self.assertEqual(v, m.round_p(v, 1 if "1sf" in k else 2), path)
+        self.assertGreater(n_seen, 0)
+        diag = {k: cooc["matrix"][f"{k}|{k}"]["both_positive"] for k in m.CORE}
+        # (1) p-values in the matrix: only where both-positive, n and both marginals are published
+        for pair, cell in cooc["matrix"].items():
+            a_, b_ = pair.split("|")
+            if a_ == b_:
+                continue
+            if cell["both_positive"] == m.SUPPRESSED:
+                self.assertNotIn("fisher_exact_p_bonferroni", cell, pair)
+                self.assertTrue(str(cell["fisher_exact_p"]).startswith("withheld"), pair)
+            else:
+                self.assertIsInstance(diag[a_], int)
+                self.assertIsInstance(diag[b_], int)
+                self.assertIn("n_pair_assessed", cell)
+        # (2) the one p-value for a subset whose marginals are NOT published (col1a1 remainder subset)
+        s = sens["one_person_per_family_without_col1a1"]
+        cands = candidates_for_p(s["fisher_exact_p_rounded_1sf"], s["n"], 1)
+        self.assertTrue(cands)
+        for idx, name in enumerate(("both_positive", "nA", "nB"), start=0):
+            self.assertGreaterEqual(len({c[idx] for c in cands}), 2, name)  # a, nA, nB not determined
+        cell_values = [set() for _ in range(4)]
+        for a, nA, nB in cands:
+            for j, v in enumerate((a, nA - a, nB - a, s["n"] - nA - nB + a)):
+                cell_values[j].add(v)
+        self.assertTrue(all(len(v) >= 2 for v in cell_values))
+        # attacker also knows the whole 44-subset diagonals minus 0..2 for the two COL1A1 families
+        pa, pb = s["pair"].split("|")
+        if isinstance(diag[pa], int) and isinstance(diag[pb], int):
+            band = [c for c in cands if diag[pa] - 2 <= c[1] <= diag[pa] and diag[pb] - 2 <= c[2] <= diag[pb]]
+            self.assertTrue(band)
+            self.assertGreaterEqual(len({(c[1], c[2]) for c in band}), 2)
+            cv = [set() for _ in range(4)]
+            for a, nA, nB in band:
+                for j, v in enumerate((a, nA - a, nB - a, s["n"] - nA - nB + a)):
+                    cv[j].add(v)
+            self.assertTrue(all(len(v) >= 2 for v in cv))
+        # (3) random-representative p's: n is published, margins vary by draw, so each p must leave the
+        # table undetermined at n=44
+        for k in ("p_min", "p_median", "p_95th_percentile", "p_max"):
+            c = candidates_for_p(rep[k], rep["n_per_draw"])
+            self.assertGreaterEqual(len(c), 2, k)
+        return text
+
+    def test_synthetic(self):
+        self.check_emitted(realistic_toy())
+
+    def test_guard_requires_n_and_both_marginals(self):
+        # table whose both-positive cell is large but whose margins differ from the published diagonals
+        self.assertFalse(m.p_publishable((10, 2, 3, 27), 42, 15, 13, True))   # 12 != 15, 13 == 13
+        self.assertFalse(m.p_publishable((10, 5, 3, 24), 41, 15, 13, True))   # n differs from published n
+        self.assertFalse(m.p_publishable((10, 5, 3, 26), 44, 15, 13, False))  # both-positive withheld
+        self.assertTrue(m.p_publishable((10, 5, 3, 26), 44, 15, 13, True))
+
+    def test_unpublished_marginal_subset_has_no_p_table(self):
+        d = realistic_toy()
+        r = m.col1a1_sensitivity(d)
+        self.assertNotIn("fisher_exact_p_by_pair", json.dumps(r))
+
+    @unittest.skipUnless((DATA_DIR / "MOESM1_ESM.xls").exists(), "local supplement not present")
+    def test_local_workbook(self):
+        try:
+            import xlrd  # noqa: F401
+        except ImportError:
+            self.skipTest("xlrd not installed")
+        data = m.patient_matrix(m.load_workbook(DATA_DIR / "MOESM1_ESM.xls"))
+        self.check_emitted(data)
+        # the stated bound must leave every COL1A1 feature count of 0-4 consistent with >= 2 values
+        n = len(data["_ids"])
+        bound = m.col1a1_sensitivity(data)["core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points"]
+        for k in m.CORE:
+            T = sum(v is not None for v in data[k]); npos = sum(v == 1 for v in data[k])
+            ok = [kk for kk in range(0, 7) if abs(100 * npos / T - 100 * (npos - kk) / (69)) <= bound]
+            self.assertGreaterEqual(len([kk for kk in ok if kk <= 4]), 2, k)
 
 
 @unittest.skipUnless((DATA_DIR / "MOESM1_ESM.xls").exists() and (DATA_DIR / "MOESM2_ESM.docx").exists(),

@@ -15,8 +15,13 @@ cell has at least two feasible values. Gene- and variant-class-stratified
 feature tables are NOT produced (they leaked under the earlier rule).
 Individuals are NOT independent (relatives from 44 families), so no p-value is
 computed on the whole cohort; an exact Fisher test is computed only on the
-one-person-per-family subset, and only for pairs whose both-positive count is
-itself published (a p-value would otherwise reveal a withheld count).
+one-person-per-family subset, and only for pairs where the 2x2 table is fully
+determined by published numbers (both-positive count, n and both marginals all
+published); otherwise the p-value would let a reader solve for a withheld count
+or an unpublished marginal. No full-precision p-value is emitted anywhere: every
+published p-value is rounded (round_p: 2 significant figures, 1 where the table margins are unpublished). A Fisher p is a
+function of (a, nA, nB, n), and full-precision values for a table whose margins
+are not published were shown by review to be invertible to a single table.
 
 Usage: python3 -I scripts/analyze_issue184_ritelli_supplement.py [--data DIR] [--out FILE]
 Requires: xlrd (legacy .xls). Standard library otherwise.
@@ -33,6 +38,8 @@ from pathlib import Path
 
 SUPPRESS_BELOW = 5
 SUPPRESSED = "<5"
+PREVALENCE_SHIFT_BOUND_PCT_POINTS = 5  # coarse stated bound, not the exact maximum
+HEADLINE_PAIR = ("defecatory_dysfunction", "delayed_transit")
 EXPECTED_SHA256 = {
     "MOESM1_ESM.xls": "b0583350b9ae73e06f641bf7e1ae857cfec4457f25672302654acaaa42defb3d",
     "MOESM2_ESM.docx": "80cfee3e7cbdc51ea9a6ead8e56cf7d1cf2ad2349b6bfea2d32726f80c8ab967",
@@ -102,6 +109,23 @@ def sha256(path):
 def disclose(n):
     """Apply the small-cell rule to a single count."""
     return SUPPRESSED if 0 < n < SUPPRESS_BELOW else n
+
+
+def round_p(p, sf=2):
+    """Every p-value we emit is rounded (None passes through): 2 significant figures where the table's
+    n and marginals are published, 1 where they are not (the COL1A1-remainder subset). Full-precision
+    Fisher p-values identify a 2x2 table almost uniquely."""
+    return None if p is None else float(f"{p:.{sf}g}")
+
+
+def p_publishable(table, n_pair_assessed, published_na, published_nb, both_published):
+    """A p-value for a 2x2 table may be emitted only if everything it is a function of -
+    the both-positive count a, the table total n and both marginals - is itself published.
+    `table` = (a, b, c, d); the published figures are the pair's assessed n, the two
+    diagonal counts, and whether the both-positive cell is shown (not '<5')."""
+    a, b, c, d = table
+    return (both_published and a + b + c + d == n_pair_assessed
+            and a + b == published_na and a + c == published_nb)
 
 
 def chi2_yates_p(a, b, c, d):
@@ -295,10 +319,10 @@ def cooccurrence(data, keys=CORE, exact_tests=False):
                 pairs = [(x, y) for x, y in zip(data[a], data[b]) if x is not None and y is not None]
                 t = [sum(x == i and y == j for x, y in pairs) for i in (1, 0) for j in (1, 0)]
                 npairs = len(keys) * (len(keys) - 1) // 2
-                if c >= SUPPRESS_BELOW:
+                if p_publishable(t, T, na, nb, c >= SUPPRESS_BELOW):
                     p = fisher_exact_two_sided(*t)
-                    cell["fisher_exact_p"] = p
-                    cell["fisher_exact_p_bonferroni"] = None if p is None else min(1.0, p * npairs)
+                    cell["fisher_exact_p"] = round_p(p)
+                    cell["fisher_exact_p_bonferroni"] = None if p is None else round_p(min(1.0, p * npairs))
                 else:
                     cell["fisher_exact_p"] = "withheld (would reveal a count of 1-4)"
         matrix[f"{a}|{b}"] = cell
@@ -318,7 +342,8 @@ def cooccurrence(data, keys=CORE, exact_tests=False):
             "diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid "
             "for related individuals)" + ("; Fisher exact p is valid only because this subset is one person per "
             "family (mutually unrelated by the authors' Family n\u00b0), is two-sided, unadjusted, and Bonferroni "
-            "uses the number of pairs; it is shown only where the both-positive count is published"
+            "uses the number of pairs; it is shown only where the both-positive count, n and both marginals "
+            "are published too, and is rounded to 2 significant figures"
             if exact_tests else "; no p-value (relatives, 44 families)"),
             "matrix": matrix,
             "n_core_features_per_person": labelled,
@@ -358,8 +383,8 @@ def representative_sensitivity(data, a="defecatory_dysfunction", b="delayed_tran
         ps.append(fisher_exact_two_sided(*t))
     ps.sort()
     return {"pair": f"{a}|{b}", "draws": draws, "seed": seed, "n_per_draw": len(fams),
-            "p_min": ps[0], "p_median": ps[len(ps) // 2], "p_95th_percentile": ps[int(0.95 * len(ps))],
-            "p_max": ps[-1]}
+            "p_min": round_p(ps[0]), "p_median": round_p(ps[len(ps) // 2]),
+            "p_95th_percentile": round_p(ps[int(0.95 * len(ps))]), "p_max": round_p(ps[-1])}
 
 
 def pain_context(data):
@@ -394,33 +419,37 @@ def mechanism_split(data):
 
 
 def col1a1_sensitivity(data):
-    """Composition of the COL1A1 subgroup and a sensitivity analysis excluding it. Published as group
-    composition, p-values and a maximum shift only: prevalences or counts for the 69-patient remainder
-    would, by subtraction from the whole-cohort figures, reveal COL1A1 feature counts of 1-3."""
+    """Composition of the COL1A1 subgroup and a sensitivity analysis excluding it. Published: group
+    size, number of families, distinct variant strings, one headline p-value rounded to 1 significant
+    figure (1 s.f. here, since that subset's margins are unpublished), and a coarse stated bound on prevalence shifts. NOT published: the family-size split (a
+    singleton family would make one representative an identifiable person), any p-value table for the
+    remainder subset (its margins are unpublished, so full p-values invert to its marginals and cells),
+    the exact maximum shift (together with whole-cohort numerators it pins COL1A1 feature counts of
+    1-4), and 69-patient counts or prevalences."""
     n = len(data["_ids"])
     c1 = [i for i in range(n) if data["_gene"][i] == "COL1A1"]
     rest = [i for i in range(n) if data["_gene"][i] != "COL1A1"]
-    fams = {}
-    for i in c1:
-        fams[data["_family"][i]] = fams.get(data["_family"][i], 0) + 1
+    fams = {data["_family"][i] for i in c1}
     shifts = []
     for k in CORE:
         pa = 100 * sum(data[k][i] == 1 for i in range(n)) / sum(v is not None for v in data[k])
         sub = [data[k][i] for i in rest]
         pb = 100 * sum(v == 1 for v in sub) / sum(v is not None for v in sub)
         shifts.append(abs(pa - pb))
+    bound = max(PREVALENCE_SHIFT_BOUND_PCT_POINTS,
+                PREVALENCE_SHIFT_BOUND_PCT_POINTS * math.ceil(max(shifts) / PREVALENCE_SHIFT_BOUND_PCT_POINTS))
     sub = subset(data, rest)
     uf = subset(sub, one_per_family(sub))
+    a, b = HEADLINE_PAIR
+    t = [sum(x == i and y == j for x, y in zip(uf[a], uf[b]) if x is not None and y is not None)
+         for i in (1, 0) for j in (1, 0)]
     return {"n_col1a1": len(c1), "n_distinct_variant_strings_in_col1a1": len({data["_variant"][i] for i in c1}),
-            "n_families_with_col1a1": len(fams), "largest_col1a1_family": max(fams.values()),
+            "n_families_with_col1a1": len(fams),
             "n_without_col1a1": len(rest),
-            "max_abs_change_in_core_feature_pct_points_when_col1a1_excluded": round(max(shifts), 1),
+            "core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points": bound,
             "one_person_per_family_without_col1a1": {
-                "n": len(uf["_ids"]),
-                "fisher_exact_p_by_pair": {
-                    pair: cell["fisher_exact_p"]
-                    for pair, cell in cooccurrence(uf, exact_tests=True)["matrix"].items()
-                    if "fisher_exact_p" in cell}}}
+                "n": len(uf["_ids"]), "pair": f"{a}|{b}",
+                "fisher_exact_p_rounded_1sf": round_p(fisher_exact_two_sided(*t), 1)}}
 
 
 # --------------------------------------------------------------------- docx

@@ -715,7 +715,7 @@
       "delayed_transit",
       "food_intolerance"
     ],
-    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid for related individuals); Fisher exact p is valid only because this subset is one person per family (mutually unrelated by the authors' Family n\u00b0), is two-sided, unadjusted, and Bonferroni uses the number of pairs; it is shown only where the both-positive count is published",
+    "cell_rule": "counts 1-4 withheld as '<5'; diagonal = n positive; expected count is a descriptive ratio, not a test (independence is not valid for related individuals); Fisher exact p is valid only because this subset is one person per family (mutually unrelated by the authors' Family n\u00b0), is two-sided, unadjusted, and Bonferroni uses the number of pairs; it is shown only where the both-positive count, n and both marginals are published too, and is rounded to 2 significant figures",
     "matrix": {
       "abdominal_pain|abdominal_pain": {
         "both_positive": 12,
@@ -731,28 +731,28 @@
         "both_positive": 10,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 5.5,
-        "fisher_exact_p": 0.005110157123770283,
-        "fisher_exact_p_bonferroni": 0.07665235685655425
+        "fisher_exact_p": 0.0051,
+        "fisher_exact_p_bonferroni": 0.077
       },
       "abdominal_pain|defecatory_dysfunction": {
         "both_positive": 8,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 4.1,
-        "fisher_exact_p": 0.01063413413948756,
-        "fisher_exact_p_bonferroni": 0.15951201209231342
+        "fisher_exact_p": 0.011,
+        "fisher_exact_p_bonferroni": 0.16
       },
       "abdominal_pain|delayed_transit": {
         "both_positive": 8,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 3.5,
-        "fisher_exact_p": 0.0020788706465562513,
-        "fisher_exact_p_bonferroni": 0.03118305969834377
+        "fisher_exact_p": 0.0021,
+        "fisher_exact_p_bonferroni": 0.031
       },
       "abdominal_pain|food_intolerance": {
         "both_positive": 5,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 2.5,
-        "fisher_exact_p": 0.0867800881831989,
+        "fisher_exact_p": 0.087,
         "fisher_exact_p_bonferroni": 1.0
       },
       "dysphagia|dysphagia": {
@@ -791,21 +791,21 @@
         "both_positive": 11,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 6.8,
-        "fisher_exact_p": 0.011207991666520933,
-        "fisher_exact_p_bonferroni": 0.168119874997814
+        "fisher_exact_p": 0.011,
+        "fisher_exact_p_bonferroni": 0.17
       },
       "reflux|delayed_transit": {
         "both_positive": 10,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 5.9,
-        "fisher_exact_p": 0.009245464719089222,
-        "fisher_exact_p_bonferroni": 0.13868197078633834
+        "fisher_exact_p": 0.0092,
+        "fisher_exact_p_bonferroni": 0.14
       },
       "reflux|food_intolerance": {
         "both_positive": 6,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 4.1,
-        "fisher_exact_p": 0.2606936532064155,
+        "fisher_exact_p": 0.26,
         "fisher_exact_p_bonferroni": 1.0
       },
       "defecatory_dysfunction|defecatory_dysfunction": {
@@ -816,15 +816,15 @@
         "both_positive": 11,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 4.4,
-        "fisher_exact_p": 1.0931026592657397e-05,
-        "fisher_exact_p_bonferroni": 0.00016396539888986094
+        "fisher_exact_p": 1.1e-05,
+        "fisher_exact_p_bonferroni": 0.00016
       },
       "defecatory_dysfunction|food_intolerance": {
         "both_positive": 6,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 3.1,
-        "fisher_exact_p": 0.04387948416518139,
-        "fisher_exact_p_bonferroni": 0.6581922624777209
+        "fisher_exact_p": 0.044,
+        "fisher_exact_p_bonferroni": 0.66
       },
       "delayed_transit|delayed_transit": {
         "both_positive": 13,
@@ -834,7 +834,7 @@
         "both_positive": 5,
         "n_pair_assessed": 44,
         "expected_both_if_independent": 2.7,
-        "fisher_exact_p": 0.09762240617242558,
+        "fisher_exact_p": 0.098,
         "fisher_exact_p_bonferroni": 1.0
       },
       "food_intolerance|food_intolerance": {
@@ -858,28 +858,12 @@
     "n_col1a1": 6,
     "n_distinct_variant_strings_in_col1a1": 1,
     "n_families_with_col1a1": 2,
-    "largest_col1a1_family": 5,
     "n_without_col1a1": 69,
-    "max_abs_change_in_core_feature_pct_points_when_col1a1_excluded": 1.5,
+    "core_feature_prevalence_change_when_col1a1_excluded_is_at_most_pct_points": 5,
     "one_person_per_family_without_col1a1": {
       "n": 42,
-      "fisher_exact_p_by_pair": {
-        "abdominal_pain|dysphagia": "withheld (would reveal a count of 1-4)",
-        "abdominal_pain|reflux": 0.010363365947448104,
-        "abdominal_pain|defecatory_dysfunction": 0.00162889289220181,
-        "abdominal_pain|delayed_transit": 0.00036939453989971244,
-        "abdominal_pain|food_intolerance": "withheld (would reveal a count of 1-4)",
-        "dysphagia|reflux": "withheld (would reveal a count of 1-4)",
-        "dysphagia|defecatory_dysfunction": "withheld (would reveal a count of 1-4)",
-        "dysphagia|delayed_transit": "withheld (would reveal a count of 1-4)",
-        "dysphagia|food_intolerance": "withheld (would reveal a count of 1-4)",
-        "reflux|defecatory_dysfunction": 0.004203651476116532,
-        "reflux|delayed_transit": 0.005837855744684184,
-        "reflux|food_intolerance": 0.25619016864203,
-        "defecatory_dysfunction|delayed_transit": 1.9260557846980864e-05,
-        "defecatory_dysfunction|food_intolerance": 0.016410505499080595,
-        "delayed_transit|food_intolerance": 0.08254320706182067
-      }
+      "pair": "defecatory_dysfunction|delayed_transit",
+      "fisher_exact_p_rounded_1sf": 2e-05
     }
   },
   "random_representative_sensitivity": {
@@ -887,10 +871,10 @@
     "draws": 2000,
     "seed": 184,
     "n_per_draw": 44,
-    "p_min": 4.31470150444106e-09,
-    "p_median": 6.122004699123871e-06,
-    "p_95th_percentile": 0.000149409483695785,
-    "p_max": 0.0033688024377269594
+    "p_min": 4.3e-09,
+    "p_median": 6.1e-06,
+    "p_95th_percentile": 0.00015,
+    "p_max": 0.0034
   },
   "pain_axis_context": {
     "inguinal_umbilical_incisional_hernia": {
