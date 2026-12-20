@@ -1085,3 +1085,22 @@
 - **Priority effect:** No track score or allocation changes. #184 stays P1 within T03, M2/M3; rubric scores in order 2/2/3/3/1/3 (15), raised from 13 on information value because a patient-level input can now change the answer. One open unblocked issue remains instead of two. Keep #36 and #38 blocked. Open no further cEDS GI symptom review after #184 without new primary data.
 - **Resume when:** A prospective molecularly confirmed cEDS cohort pairs symptom instruments with objective physiology; or authorized access to patient-level data beyond the published supplements is documented; or an independent molecular cEDS GI cohort appears. Any combined eating-and-pain outcome specified under D110 should name intake, an ARFID fear-of-eating screen and pain together, per #185.
 - **Review:** Owner Luna. Review after #184 or by 2027-03-17. Provisional leadership decision by `research-lead` in in-loop mode; no independent scientific review of this decision, and no substantive extraction was performed. Qualified human review remains required before any patient-facing use.
+
+## D112: restore relief as first priority and separate mechanism comparisons, 2026-12-20
+
+Owner Luna. Review after #185 or by 2027-03-17. [Scoping inputs](lead-exploration.md#2026-12-20-relief-and-specific-comparisons). Provisional task scores follow rubric order.
+The owner requested practical relief and four focused comparisons. Waiting for #184 would delay the missing Swedish work without improving that comparison.
+D111 still governs broad symptom mapping. The following specific comparisons can proceed independently. No track reallocation.
+
+| Issue | Decision | Scores | Total |
+|---|---|---|---|
+| P0 #185 | Complete Swedish comparison, harms and verification. | 2/2/3/3/1/3 | 14 |
+| P1 #184 | Keep D111 supplement audit. | 2/2/3/3/1/3 | 14 |
+| P1 #186 | Distinguish gastric measures and real meal tolerance. | 2/2/3/2/1/3 | 13 |
+| P1 #187 | Distinguish visceral pain from sensation and compliance. | 2/2/3/2/1/3 | 13 |
+| P2 #188 | Test whether autonomic measures inform pain and intake. | 2/1/2/2/1/3 | 11 |
+| P2 #189 | Assess added discrimination of abdominal wall evidence. | 2/1/2/2/1/3 | 11 |
+
+D111's six scores sum to 14 despite the printed 15. Direct cEDS comparisons remain uncertain. Preserve negative results and stop when evidence is indirect only.
+
+Independent AI review verified E264, adult guidance and cohort summaries. The warning signs are now marked as examples. Six registry tests passed. Clinical review remains outstanding.
