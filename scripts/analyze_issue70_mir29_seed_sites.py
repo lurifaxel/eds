@@ -213,18 +213,49 @@ def col5_comparison(genes):
     two = genes["COL5A2"]
     observed = one["distinct_site_total_3utr"]
     total = observed + two["distinct_site_total_3utr"]
-    share = one["utr3_length"] / (one["utr3_length"] + two["utr3_length"])
+
+    # Length-only null: a site is equally likely per nucleotide.
+    by_length = one["utr3_length"] / (one["utr3_length"] + two["utr3_length"])
+
+    # Composition-matched null: the site string is four-sixths G+C and the two
+    # UTRs differ sharply in GC content, so the length-only null is biased
+    # toward the GC-richer UTR. Weight by each UTR's own expected occurrences.
+    one_expected = one["expected_3utr"]["6mer"]
+    two_expected = two["expected_3utr"]["6mer"]
+    by_composition = one_expected / (one_expected + two_expected)
+
     return {
         "col5a1_sites": observed,
         "col5a2_sites": two["distinct_site_total_3utr"],
         "total_sites": total,
-        "col5a1_expected_share": round(share, 3),
-        "p_col5a1_at_least_observed": round(binomial_tail(observed, total, share), 3),
+        "col5a1_observed_share": round(observed / total, 3),
+        "gc_fraction_3utr": {
+            "COL5A1": one["gc_fraction_3utr"],
+            "COL5A2": two["gc_fraction_3utr"],
+        },
+        "length_only_null": {
+            "col5a1_expected_share": round(by_length, 3),
+            "p_col5a1_at_least_observed": round(
+                binomial_tail(observed, total, by_length), 3
+            ),
+        },
+        "composition_matched_null": {
+            "col5a1_expected_share": round(by_composition, 3),
+            "p_col5a1_at_least_observed": round(
+                binomial_tail(observed, total, by_composition), 3
+            ),
+        },
+        "preferred_null": "composition_matched_null",
         "interpretation": (
-            "Under a per-nucleotide null the COL5A1 share is not distinguishable "
-            "from chance at any conventional threshold. Reference sequence "
-            "therefore provides no support for the asserted COL5A2-over-COL5A1 "
-            "asymmetry; it does not establish the reverse asymmetry either."
+            "The composition-matched null is the one to read: the site string is "
+            "four-sixths G+C and the COL5A1 3' UTR is markedly GC-richer than the "
+            "COL5A2 3' UTR, so a length-only null is biased in COL5A1's favour. "
+            "Under either null the COL5A1 share is not distinguishable from "
+            "chance; under the composition-matched null the observed share falls "
+            "below expectation. Reference sequence provides no support for the "
+            "asserted COL5A2-over-COL5A1 asymmetry, and no support for the "
+            "reverse asymmetry either: COL5A1's higher raw count is what its "
+            "longer, GC-richer 3' UTR predicts."
         ),
     }
 
@@ -288,6 +319,13 @@ def analyse(records):
             name: expected_occurrences(utr3, motif)
             for name, motif in SITE_CLASSES
         }
+        entry["gc_fraction_3utr"] = round(
+            (utr3.count("G") + utr3.count("C")) / len(utr3), 4
+        )
+        expected_6mer = entry["expected_3utr"]["6mer"]
+        entry["observed_over_expected_3utr"] = (
+            round(len(distinct) / expected_6mer, 2) if expected_6mer else None
+        )
 
         frames = codon_frames(cds, "TGGTGCT")
         entry["cds_7mer_m8_codon_frames"] = {str(k): frames[k] for k in sorted(frames)}

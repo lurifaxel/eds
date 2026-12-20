@@ -102,12 +102,18 @@ class Results(unittest.TestCase):
             self.result = json.load(handle)
 
     def test_output_regenerates_byte_identically(self):
+        """Regenerate into a temp file, so a failing run cannot self-heal.
+
+        An earlier version called main(), which writes the tracked JSON in
+        place: a first failing run would repair the file and the second run
+        would pass. This compares without touching the working tree.
+        """
         with open(OUTPUT, "rb") as handle:
-            before = handle.read()
-        module.main()
-        with open(OUTPUT, "rb") as handle:
-            after = handle.read()
-        self.assertEqual(before, after)
+            committed = handle.read()
+        regenerated = json.dumps(
+            module.analyse(module.read_fasta(FASTA)), indent=2, sort_keys=True
+        ) + "\n"
+        self.assertEqual(committed.decode("utf-8"), regenerated)
 
     def test_every_cds_match_is_an_in_frame_gly_ala_codon_pair(self):
         """The coding-sequence artefact claim: no CDS match is out of frame."""
@@ -176,6 +182,39 @@ class Results(unittest.TestCase):
         ]
         self.assertEqual(observed, expected)
 
+    def test_every_dropped_match_is_strictly_contained_in_a_kept_one(self):
+        """The report and the script docstring claim this; here it is checked.
+
+        The de-overlap rule drops any weaker match sharing a nucleotide with a
+        stronger one, not only one contained in it. For the committed inputs
+        every dropped match is strictly contained, so the rule costs nothing
+        here. If that ever stops being true the counts need revisiting.
+        """
+        records = {fields["gene"]: (fields, seq) for fields, seq in module.read_fasta(FASTA)}
+        for gene in GENES:
+            fields, sequence = records[gene]
+            utr3 = sequence[int(fields["end"]) :]
+            kept = [
+                (site["start"], site["start"] + len(site["site"]))
+                for site in self.result["genes"][gene]["distinct_sites_3utr"]
+            ]
+            kept_starts = {site["start"] for site in self.result["genes"][gene]["distinct_sites_3utr"]}
+            for name, motif in module.SITE_CLASSES:
+                for start in module.find_positions(utr3, motif):
+                    end = start + len(motif)
+                    if start in kept_starts and any(
+                        start == k_start and end == k_end for k_start, k_end in kept
+                    ):
+                        continue
+                    contained = any(
+                        k_start <= start and end <= k_end for k_start, k_end in kept
+                    )
+                    self.assertTrue(
+                        contained,
+                        "%s: %s match at %d is dropped without being contained"
+                        % (gene, name, start),
+                    )
+
     def test_distinct_sites_do_not_overlap(self):
         for gene in GENES:
             entry = self.result["genes"][gene]
@@ -241,7 +280,36 @@ class Results(unittest.TestCase):
         """The comparison the report rests on must carry its own uncertainty."""
         comparison = self.result["col5a1_vs_col5a2"]
         self.assertEqual(comparison["total_sites"], 7)
-        self.assertGreater(comparison["p_col5a1_at_least_observed"], 0.05)
+        for null in ("length_only_null", "composition_matched_null"):
+            self.assertGreater(comparison[null]["p_col5a1_at_least_observed"], 0.05, null)
+
+    def test_the_composition_null_is_the_preferred_one_and_is_less_kind(self):
+        """The site string is GC-rich and the two UTRs differ in GC content.
+
+        A length-only null favours COL5A1. The report must read the
+        composition-matched null, under which the observed share is below
+        expectation, so this pins both the preference and its direction.
+        """
+        comparison = self.result["col5a1_vs_col5a2"]
+        self.assertEqual(comparison["preferred_null"], "composition_matched_null")
+        composition = comparison["composition_matched_null"]["col5a1_expected_share"]
+        length_only = comparison["length_only_null"]["col5a1_expected_share"]
+        self.assertGreater(composition, length_only)
+        self.assertLess(comparison["col5a1_observed_share"], composition)
+        self.assertGreater(
+            self.result["genes"]["COL5A1"]["gc_fraction_3utr"],
+            self.result["genes"]["COL5A2"]["gc_fraction_3utr"],
+        )
+
+    def test_col5a1_is_last_of_five_on_observed_over_expected(self):
+        """The metric the report must not omit: it cuts hardest against COL5A1."""
+        ratio = {
+            gene: self.result["genes"][gene]["observed_over_expected_3utr"]
+            for gene in GENES
+        }
+        order = sorted(GENES, key=lambda gene: ratio[gene], reverse=True)
+        self.assertEqual(order[-1], "COL5A1")
+        self.assertLess(ratio["COL5A1"], ratio["COL5A2"])
 
     def test_col5a1_has_the_most_three_prime_utr_sites(self):
         """The finding the report rests on, asserted so a data change breaks it."""

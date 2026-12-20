@@ -6,11 +6,23 @@
     "of_those_out_of_frame": 0
   },
   "col5a1_vs_col5a2": {
-    "col5a1_expected_share": 0.539,
+    "col5a1_observed_share": 0.714,
     "col5a1_sites": 5,
     "col5a2_sites": 2,
-    "interpretation": "Under a per-nucleotide null the COL5A1 share is not distinguishable from chance at any conventional threshold. Reference sequence therefore provides no support for the asserted COL5A2-over-COL5A1 asymmetry; it does not establish the reverse asymmetry either.",
-    "p_col5a1_at_least_observed": 0.295,
+    "composition_matched_null": {
+      "col5a1_expected_share": 0.784,
+      "p_col5a1_at_least_observed": 0.823
+    },
+    "gc_fraction_3utr": {
+      "COL5A1": 0.487,
+      "COL5A2": 0.3237
+    },
+    "interpretation": "The composition-matched null is the one to read: the site string is four-sixths G+C and the COL5A1 3' UTR is markedly GC-richer than the COL5A2 3' UTR, so a length-only null is biased in COL5A1's favour. Under either null the COL5A1 share is not distinguishable from chance; under the composition-matched null the observed share falls below expectation. Reference sequence provides no support for the asserted COL5A2-over-COL5A1 asymmetry, and no support for the reverse asymmetry either: COL5A1's higher raw count is what its longer, GC-richer 3' UTR predicts.",
+    "length_only_null": {
+      "col5a1_expected_share": 0.539,
+      "p_col5a1_at_least_observed": 0.295
+    },
+    "preferred_null": "composition_matched_null",
     "total_sites": 7
   },
   "environment": {
@@ -61,7 +73,9 @@
         "7mer-m8": 0.071,
         "8mer": 0.017
       },
+      "gc_fraction_3utr": 0.5046,
       "mrna_length": 5914,
+      "observed_over_expected_3utr": 10.91,
       "positions_3utr_7mer_m8": [
         923
       ],
@@ -145,7 +159,9 @@
         "7mer-m8": 0.02,
         "8mer": 0.007
       },
+      "gc_fraction_3utr": 0.3225,
       "mrna_length": 5072,
+      "observed_over_expected_3utr": 50.85,
       "positions_3utr_7mer_m8": [
         520
       ],
@@ -229,7 +245,9 @@
         "7mer-m8": 0.019,
         "8mer": 0.006
       },
+      "gc_fraction_3utr": 0.3189,
       "mrna_length": 5490,
+      "observed_over_expected_3utr": 54.55,
       "positions_3utr_7mer_m8": [
         242,
         682
@@ -324,7 +342,9 @@
         "7mer-m8": 0.162,
         "8mer": 0.038
       },
+      "gc_fraction_3utr": 0.487,
       "mrna_length": 8442,
+      "observed_over_expected_3utr": 8.56,
       "positions_3utr_7mer_m8": [
         1039,
         1079,
@@ -406,7 +426,9 @@
         "7mer-m8": 0.056,
         "8mer": 0.018
       },
+      "gc_fraction_3utr": 0.3237,
       "mrna_length": 6829,
+      "observed_over_expected_3utr": 12.42,
       "positions_3utr_7mer_m8": [
         1190
       ],
@@ -454,7 +476,7 @@
     }
   },
   "input_sha256": {
-    "mir29a-precursor.fasta": "af4dc55067a7bd83311f982429c6b07a805d5e3cc23277c65e9be20671012b21",
+    "mir29a-precursor.fasta": "680c3d10130035c50d1b8078cbcf08398ed75f1cf9f6e409bb294867fb31b558",
     "refseq-mrna.fasta": "3d6160c5ca8e012433f2be34f6b71357bd7c93c556903d121362f2722b45b43f"
   },
   "mirna": {
