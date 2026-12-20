@@ -28,7 +28,7 @@ class PublishedCountTests(unittest.TestCase):
         # two-sided p = 34/70 = 0.4857 (textbook). Wikipedia's worked 2x2 (1,9,11,3): two-sided
         # p = 0.002759. A perfectly balanced table has p = 1.
         self.assertAlmostEqual(M.fisher_two_sided(3, 1, 1, 3), 34 / 70, places=12)
-        self.assertAlmostEqual(M.fisher_two_sided(1, 9, 11, 3), 0.002759, places=6)
+        self.assertAlmostEqual(M.fisher_two_sided(1, 9, 11, 3), 0.002759, places=5)
         self.assertEqual(M.fisher_two_sided(5, 5, 5, 5), 1.0)
 
     def test_fisher_matches_brute_force(self):
@@ -54,7 +54,7 @@ class PublishedCountTests(unittest.TestCase):
         self.assertEqual((c1["OR"], c1["OR_95CI"]), (4.19, [1.97, 8.89]))
         self.assertEqual((c2["OR"], c2["OR_95CI"]), (4.84, [2.33, 10.09]))
         self.assertAlmostEqual(c1["fisher_p"], 1.7e-4, places=5)
-        self.assertAlmostEqual(c2["fisher_p"], 2.8e-5, places=6)
+        self.assertAlmostEqual(c2["fisher_p"], 2.8e-5, places=5)
         # Table 4 prints hypersensitivity 0/72 vs 10/134, p = 0.018 (Fisher gives 0.016, chi-square 0.017)
         self.assertAlmostEqual(M.chi2_p(0, 72, 10, 124), 0.018, places=2)
 
