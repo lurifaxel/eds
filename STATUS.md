@@ -1,16 +1,20 @@
 # Status
 
-Updated 2026-12-19. Research remains exploratory. No treatment recommendation.
+Updated 2026-12-20. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
-Issue [#185](https://github.com/lurifaxel/eds/issues/185) is complete after two rounds of independent review and is merged into main. No controlled or longitudinal EDS study reports meal-related pain and measured intake together, so combined benefit cannot be assessed. Cross-sectional hEDS/HSD data do pair measured intake with a pain item in 425 adults ([Topan 2026](https://doi.org/10.1016/j.clnu.2025.11.022), S490) and in 680 adults (S494): pain did not differ across dietary patterns (p=0.69) and a fear-of-eating ARFID screen predicted restriction, so pain alone does not explain low intake. Under D110 a combined outcome is feasible to instrument, and intake, an ARFID screen and pain should be selected together. These data are hEDS/HSD, not cEDS, with no variant data. Do not hand #183 or #184 an unqualified "absent" finding for intake and pain. The reusable Ritelli 2020 cEDS extraction is in [the report](research/issue-185-eating-intake-relief.md); registry rows S481-S495 (S486 merged into S175) and E252-E263. Six registry tests pass; the full suite was not run because NumPy is absent. No priority, allocation or blocker changed.
+P0 [#185](https://github.com/lurifaxel/eds/issues/185) reopened under D112. Complete the [Swedish comparison](research/issue-185-symtomlindring.md) first. Check harms, missing primary reports and remaining approaches before closure.
+The [earlier review](research/issue-185-eating-intake-relief.md) found no qualifying controlled or longitudinal study pairing meal pain with measured intake in EDS. Its search was limited.
+S496 resolves the earlier PMID uncertainty. Keep pain, actual intake and avoidance separate. Qualified clinical review remains necessary.
 
 Next, take [P1 #184](https://github.com/lurifaxel/eds/issues/184), now re-scoped under D111 to own both the pain-phenotype axis and the bowel-physiology axis that #183 held. [#183](https://github.com/lurifaxel/eds/issues/183) is closed as subsumed; D108 and D109 are superseded on the separation point only. It is the sole unblocked issue.
 
 Lead #184 with the published patient-level supplement of the Brescia cEDS cohort, not another narrative pass: Additional file 1 of [Ritelli 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/), `13023_2020_1470_MOESM1_ESM.xls` (455 KB, CC BY 4.0), with Additional file 2 for the by-sex and by-age denominators. Four prior scopings deferred these files. Decide from them whether GI features co-occur within individuals, what the per-feature denominators are, and whether features distribute across predicted haploinsufficiency and dominant-negative variants. They are sample-level data on 75 people from one centre, 31 of them relatives: store under `data/issue-184-ceds-gi-phenotype/`, keep them out of Git, issue comments, pull requests and CI, and publish aggregates only. If the file carries no GI items, complete through the documented fallback and say so. Report the pain and bowel axes separately and infer neither from the other. The 2013 and 2020 Brescia cohorts are plausibly overlapping, so neither replicates the other. No mechanism established. Laboratory blockers are unchanged.
 
-After #184, open no further cEDS GI symptom review without new primary data: a prospective molecularly confirmed cEDS cohort pairing symptoms with objective physiology, authorized patient-level access beyond the published supplements, or an independent molecular cEDS GI cohort. See the [leadership pass](research/lead-exploration.md#2026-12-19-in-loop-leadership-pass-after-185-collapse-the-two-remaining-gi-issues-onto-one-unexploited-dataset) and [D111](research/decisions.md).
+Avoid further broad cEDS symptom mapping without new primary evidence. D112 adds four distinct comparisons.
+P1 [#186](https://github.com/lurifaxel/eds/issues/186) covers gastric function and [#187](https://github.com/lurifaxel/eds/issues/187) visceral sensitivity.
+P2 [#188](https://github.com/lurifaxel/eds/issues/188) covers autonomic effects and [#189](https://github.com/lurifaxel/eds/issues/189) abdominal wall pain.
 
 Issue [#172](https://github.com/lurifaxel/eds/issues/172) mapped Ghent, Baylor, Penn, and USF capabilities. Independent review is complete. Ghent remains an unsent inquiry draft; no access is confirmed.
 Issue [#173](https://github.com/lurifaxel/eds/issues/173) is complete after independent review. Human studies show functional signals, but no public donor-level, mechanism-linked dataset qualifies for reanalysis. Author-held data availability remains unknown.
