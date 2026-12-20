@@ -12,6 +12,14 @@ Sökningen var begränsad. Det går därför inte att rangordna behandlingarna e
 | Tidig mättnad och viktnedgång | Bedöm orsaken och skilj förmågan att klara ett näringstest från faktiskt intag hemma. | En [placebokontrollerad studie](https://pubmed.ncbi.nlm.nih.gov/26538208/) vid funktionell dyspepsi visade förbättringar i tidig mättnad, vikt och näringstolerans med mirtazapin. Skillnaden i samlade symtom var inte statistiskt säkerställd efter åtta veckor (p = 0,55). Studien gällde inte specifikt EDS. |
 | Smärta eller oro som begränsar måltider | Kartlägg vad personen äter, vad som undviks och när smärtan uppstår. Följ näringsintaget vid kostförändringar. | I en [studie av 425 personer med hEDS/HSD](https://doi.org/10.1016/j.clnu.2025.11.022) hade gruppen med lågt intag störst risk för otillräcklig näring. Studien kan inte visa om ändrad kost lindrar smärta. |
 
+## Vilka fler insatser har studerats?
+
+| Fråga | Resultat | Risker och begränsningar |
+|---|---|---|
+| Kan tidig mättnad och smärta förändras olika? | I en [annan randomiserad studie](https://pmc.ncbi.nlm.nih.gov/articles/PMC11700392/) deltog 120 personer med funktionell dyspepsi. Efter åtta veckor rapporterade forskarna mindre tidig mättnad med mirtazapin som tillägg. De såg ingen effekt på smärta i övre delen av magen. | Åtta i tilläggsgruppen rapporterade dåsighet. Två slutade av det skälet. Studien visar inte att personer med EDS kan äta mer med mindre smärta. |
+| Kan ändrad kost lindra IBS-besvär? | En [journalstudie](https://pubmed.ncbi.nlm.nih.gov/30834032/) omfattade 165 personer med IBS. Symtomen minskade efter kost med mindre fermenterbara kolhydrater (låg FODMAP), både med och utan ledöverrörlighetssyndrom. | Alla följde kosten. Det saknades jämförelse med oförändrad kost. Enligt [AGA:s expertöversikt](https://pubmed.ncbi.nlm.nih.gov/35337654/) passar restriktiva upplägg dåligt vid risk för undernäring. Återintroduktion ingår i metoden. |
+| Finns studier av kostråd eller tarmriktad hypnos? | [CANDI-hEDS2](https://clinicaltrials.gov/study/NCT05148039) anger följsamhet till kostråd som primärt utfall. [Hypnosstudien](https://clinicaltrials.gov/study/NCT06325345) anger IBS-symtom. | Inget av registren redovisade resultat vid kontrollen. Det säger inget om eventuell effekt eller publicering på annat håll. |
+
 ## Vad räknas som förbättring?
 
 Följ smärta före och efter måltider, faktiskt intag, viktutveckling och påverkan på vardagen var för sig.
@@ -27,4 +35,7 @@ Ring 112 vid buksmärta med yrsel, matthet, svimning eller känsla av att vara m
 ## Avgränsning
 
 Riktad kontroll den 20 december 2026 av PubMed-sammanfattningen och 1177 samt tidigare extraktioner S481 och S490.
-S496 identifierar den studie som tidigare saknade identifiering i S495. Fullständig genomgång av biverkningar och övriga behandlingar återstår.
+S496 identifierar den studie som tidigare saknade identifiering i S495. Biverkningsuppgifterna gäller enskilda studier. De utgör ingen fullständig säkerhetsbedömning.
+
+Den riktade sökningen omfattade funktionell dyspepsi, IBS och ledöverrörlighet, kostråd, tarmriktad hypnos samt två registerposter. Se S525–S529 och E284–E286.
+Sökningen var inte systematisk. Underlag för specifik effekt av sväljstöd vid EDS och de två registerstudiernas behandlingsresultat saknas i denna genomgång.
