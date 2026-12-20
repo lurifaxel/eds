@@ -1116,3 +1116,16 @@ Choose #188 (11) before #186 (13) within P2 despite the older scores. [#184](iss
 [#187](issue-187-visceral-sensitivity-instrument-appraisal.md) did not qualify a bowel measure. #188 tests a distinct posture comparison without requiring a bowel instrument.
 This is a sequencing judgment. It does not imply autonomic causation. Keep #189 at P3 pending discriminating evidence.
 A second AI review verified three survey abstracts and prompted clarification of screening versus diagnosis and reported nutrition support versus need.
+
+## D114: first external laboratory outreach sent, 2026-12-20
+
+Owner the primary researcher. Review by 2027-01-20, or on any reply. Earlier entries recording that "no outreach occurred" describe the state before this date and are not amended.
+
+Two inquiries were sent by the primary researcher in their own name on 2026-12-20, both written as feasibility questions and neither requesting materials, transfer or any experiment.
+Ghent University, Professor Fransiska Malfait's connective tissue group: a first inquiry asking whether genotype-characterised fibroblast data or archived strains could in principle be available through an academic collaboration, which donor, variant, control, passage, consent and transfer records accompany them, and which assays the group would consider appropriate today for secreted and assembled collagen V, matrix deposition and fibroblast or tissue function. The address was taken from the group's public institutional page. This closes the open action from [#172](https://github.com/lurifaxel/eds/issues/172) and D-level discussion of an unsent Ghent inquiry.
+University of Brescia, Dr Marco Ritelli and Dr Nicoletta Zoppi: a reminder in the thread opened 2026-12-03, after seventeen days without reply, noting that Additional file 1 of their 2020 Orphanet Journal of Rare Diseases paper was used in [#184](issue-184-ceds-gi-phenotype.md) and offering an explicit way to decline.
+
+Outreach does not lift the access blockers on [#36](https://github.com/lurifaxel/eds/issues/36), [#38](https://github.com/lurifaxel/eds/issues/38) or [#122](https://github.com/lurifaxel/eds/issues/122). Those remain blocked until a reply establishes that a lawful route to genotype-characterised human cells exists. A refusal is a useful answer and would redirect the compensation track toward cell-free and published-data endpoints rather than donor cells.
+No materials were requested, no purchase or transfer was initiated, no data were received, and no experiment was authorised. Correspondence stays out of the repository; only dates, recipients and the nature of each request are recorded here.
+
+A third contact, Dr Svitlana Kurinna at Manchester, replied on 2026-12-05 with a miR-29 miR-CLIP workbook for primary human dermal fibroblasts. Its permitted use has not been agreed, so its values stay in local gitignored storage; see [#70](https://github.com/lurifaxel/eds/issues/70) and [the seed-site analysis](issue-70-mir29-seed-sites.md), which deliberately depends only on public sequence.
