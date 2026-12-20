@@ -156,6 +156,19 @@ class ExactTest(unittest.TestCase):
         self.assertNotIn("fisher_exact_p", r["matrix"]["reflux|delayed_transit"])
 
 
+class RepresentativeSensitivity(unittest.TestCase):
+    def test_seeded_and_ordered(self):
+        d = toy(40)
+        for i in range(0, 40, 4):
+            d["defecatory_dysfunction"][i] = d["delayed_transit"][i] = 1
+        a = m.representative_sensitivity(d, draws=50)
+        b = m.representative_sensitivity(d, draws=50)
+        self.assertEqual(a, b)
+        self.assertLessEqual(a["p_min"], a["p_median"])
+        self.assertLessEqual(a["p_median"], a["p_max"])
+        self.assertEqual(a["n_per_draw"], 20)
+
+
 class Parsing(unittest.TestCase):
     def test_tristate(self):
         self.assertEqual((m.tri("+"), m.tri(" - "), m.tri("NA"), m.tri("")), (1, 0, None, None))

@@ -882,6 +882,16 @@
       }
     }
   },
+  "random_representative_sensitivity": {
+    "pair": "defecatory_dysfunction|delayed_transit",
+    "draws": 2000,
+    "seed": 184,
+    "n_per_draw": 44,
+    "p_min": 4.31470150444106e-09,
+    "p_median": 6.122004699123871e-06,
+    "p_95th_percentile": 0.000149409483695785,
+    "p_max": 0.0033688024377269594
+  },
   "pain_axis_context": {
     "inguinal_umbilical_incisional_hernia": {
       "n_feature_positive": 27,

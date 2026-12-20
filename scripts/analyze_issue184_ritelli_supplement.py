@@ -170,7 +170,9 @@ def fisher_exact_two_sided(a, b, c, d):
 def classify_variant(text):
     """OUR inference from HGVS notation (the authors give no per-patient mechanism).
     null_type: nonsense/frameshift (predicted NMD); structural: missense/in-frame;
-    unresolved: canonical splice, genomic/multi-exon rearrangement, unparsed."""
+    unresolved: canonical splice, genomic/multi-exon rearrangement, unparsed.
+    Caveat: "structural" lumps all missense, including Arg->Cys (e.g. COL1A1 p.(Arg312Cys), an
+    unpaired-cysteine genotype), which is not a glycine substitution; it is not a mechanism label."""
     t = str(text).replace("\xa0", " ")
     parts = t.split("\n")
     c, p = parts[0], " ".join(parts[1:])
@@ -338,6 +340,26 @@ def one_per_family(data):
 
 def subset(data, idx):
     return {k: [v[i] for i in idx] for k, v in data.items()}
+
+
+def representative_sensitivity(data, a="defecatory_dysfunction", b="delayed_transit", draws=2000, seed=184):
+    """Fisher p for one pair across random choices of one person per family (the report's main subset
+    prefers the labelled proband, which is itself a selection). Seeded; reports quantiles only."""
+    import random
+    rng = random.Random(seed)
+    fams = {}
+    for i, f in enumerate(data["_family"]):
+        fams.setdefault(f, []).append(i)
+    ps = []
+    for _ in range(draws):
+        idx = [rng.choice(v) for v in fams.values()]
+        pairs = [(data[a][i], data[b][i]) for i in idx if data[a][i] is not None and data[b][i] is not None]
+        t = [sum(x == i and y == j for x, y in pairs) for i in (1, 0) for j in (1, 0)]
+        ps.append(fisher_exact_two_sided(*t))
+    ps.sort()
+    return {"pair": f"{a}|{b}", "draws": draws, "seed": seed, "n_per_draw": len(fams),
+            "p_min": ps[0], "p_median": ps[len(ps) // 2], "p_95th_percentile": ps[int(0.95 * len(ps))],
+            "p_max": ps[-1]}
 
 
 def pain_context(data):
@@ -513,6 +535,7 @@ def audit(data_dir):
         "cooccurrence": cooccurrence(data),
         "cooccurrence_one_person_per_family": cooccurrence(subset(data, one_per_family(data)), exact_tests=True),
         "col1a1_sensitivity": col1a1_sensitivity(data),
+        "random_representative_sensitivity": representative_sensitivity(data),
         "pain_axis_context": pain_context(data),
         "mechanism": mechanism_split(data),
     }
