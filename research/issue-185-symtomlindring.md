@@ -16,9 +16,15 @@ Sökningen var begränsad. Det går därför inte att rangordna behandlingarna e
 
 | Fråga | Resultat | Risker och begränsningar |
 |---|---|---|
-| Kan tidig mättnad och smärta förändras olika? | I en [annan randomiserad studie](https://pmc.ncbi.nlm.nih.gov/articles/PMC11700392/) deltog 120 personer med funktionell dyspepsi. Efter åtta veckor rapporterade forskarna mindre tidig mättnad med mirtazapin som tillägg. De såg ingen effekt på smärta i övre delen av magen. | Åtta i tilläggsgruppen rapporterade dåsighet. Två slutade av det skälet. Studien visar inte att personer med EDS kan äta mer med mindre smärta. |
+| Kan tidig mättnad och smärta förändras olika? | I en [annan randomiserad studie](https://pmc.ncbi.nlm.nih.gov/articles/PMC11700392/) deltog 120 personer med funktionell dyspepsi. Efter åtta veckor minskade tidig mättnad jämfört med utgångsläget i gruppen som fick mirtazapin som tillägg. Det visar inte att förbättringen översteg kontrollgruppens. Forskarna rapporterade ingen tydlig förbättring av smärta i övre delen av magen. | Åtta i tilläggsgruppen rapporterade dåsighet. Två slutade av det skälet. Studien visar inte att personer med EDS kan äta mer med mindre smärta. |
 | Kan ändrad kost lindra IBS-besvär? | En [journalstudie](https://pubmed.ncbi.nlm.nih.gov/30834032/) omfattade 165 personer med IBS. Symtomen minskade efter kost med mindre fermenterbara kolhydrater (låg FODMAP), både med och utan ledöverrörlighetssyndrom. | Alla följde kosten. Det saknades jämförelse med oförändrad kost. Enligt [AGA:s expertöversikt](https://pubmed.ncbi.nlm.nih.gov/35337654/) passar restriktiva upplägg dåligt vid risk för undernäring. Återintroduktion ingår i metoden. |
 | Finns studier av kostråd eller tarmriktad hypnos? | [CANDI-hEDS2](https://clinicaltrials.gov/study/NCT05148039) anger följsamhet till kostråd som primärt utfall. [Hypnosstudien](https://clinicaltrials.gov/study/NCT06325345) anger IBS-symtom. | Inget av registren redovisade resultat vid kontrollen. Det säger inget om eventuell effekt eller publicering på annat håll. |
+
+## När smärta påverkar viljan att äta
+
+I en [enkät med 680 personer med hEDS/HSD](https://pubmed.ncbi.nlm.nih.gov/37970870/) uppgav 62,3 procent att de regelbundet hoppade över måltider.
+Rädsla för att äta var kopplad till större behov av nutritionsstöd. Enkäten visar inte vad som kom först.
+Ett positivt screeningresultat är ingen diagnos. Frågor om oro behöver komplettera bedömningen av smärta, sväljsvårigheter och faktiskt intag.
 
 ## Vad räknas som förbättring?
 

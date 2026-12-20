@@ -84,3 +84,15 @@ Zeitoun's cross-sectional scores still cannot separate "less pain" from "eating 
 
 - #184 and #183 should reuse the S481 extraction above. Per D110, combined benefit cannot be assessed, so resume #184. Do not state 'absent' for intake-and-pain: use the narrowed finding above. Recheck CANDI-hEDS2 intervention results; confirm AGA full text; read Additional files 1 and 2 of PMC7393722 and check Brescia 2013/2020 overlap (probable) and the 25 vs 26 of 28 count; read S162 Bilaga 6; obtain Baeza-Velasco primaries; Zeitoun dysphagia denominator. Qualified clinical review is required before any patient-facing use. No priority or allocation change.
 - Registry rows: S481-S485, S487-S495 (S486 merged into S175), E252-E263. Test: `python3 -m unittest tests.test_registries` passed (6 tests) after revision. Full suite not run; NumPy is absent so several modules cannot import.
+
+## 2026-12-20 follow-up to the original review
+
+The [Swedish comparison](issue-185-symtomlindring.md) supersedes the earlier uncertainty about PMID 26538208 and extends relief and harms coverage. See E264 and E284–E287.
+Targeted PubMed abstract checks on 2026-12-20 resolved three source identities. No files copied or reuse rights assumed.
+
+- [S492](https://pubmed.ncbi.nlm.nih.gov/33582971/) included 66 women with EDS and 39 healthy controls.
+- [S493](https://pubmed.ncbi.nlm.nih.gov/42165917/) surveyed 121 women with self-reported EDS. Neither survey establishes the direction of eating avoidance.
+- [S494](https://pubmed.ncbi.nlm.nih.gov/37970870/) confirms the meal-skipping percentage and nutrition support association in E287. The abstract does not establish paired measured daily intake and meal-specific pain.
+
+ClinicalTrials.gov API v2 returned hasResults=false for both S528 and S529. This is a registry check only.
+The focused follow-up does not establish combined benefit. Intervention full texts behind secondary summaries, long-term harms and EDS-specific controlled swallowing outcomes remain gaps.
