@@ -9,6 +9,9 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPT = os.path.join(HERE, "scripts", "analyze_issue70_mir29_seed_sites.py")
 OUTPUT = os.path.join(HERE, "research", "issue-70-mir29-seed-sites.json")
 FASTA = os.path.join(HERE, "research", "issue-70-mir29-seed-sites", "refseq-mrna.fasta")
+PRECURSOR = os.path.join(
+    HERE, "research", "issue-70-mir29-seed-sites", "mir29a-precursor.fasta"
+)
 
 spec = importlib.util.spec_from_file_location("issue70_seed_sites", SCRIPT)
 module = importlib.util.module_from_spec(spec)
@@ -29,6 +32,16 @@ class SeedDefinitions(unittest.TestCase):
         self.assertEqual(classes["6mer"], site_7mer_m8[1:])
         self.assertEqual(classes["8mer"], classes["7mer-m8"] + "A")
         self.assertEqual(classes["7mer-A1"], classes["6mer"] + "A")
+
+    def test_mature_sequence_occurs_in_the_committed_precursor(self):
+        """The mature miR-29a-3p sequence must be verifiable against NR_029503.1."""
+        with open(PRECURSOR, encoding="utf-8") as handle:
+            lines = [line.strip() for line in handle if line.strip()]
+        self.assertTrue(lines[0].startswith(">"))
+        self.assertIn("NR_029503.1", lines[0])
+        precursor = "".join(lines[1:])
+        self.assertEqual(set(precursor) <= set("ACGU"), True)
+        self.assertIn(module.MIR29A_3P, precursor)
 
     def test_counting_overlaps(self):
         self.assertEqual(module.count_overlapping("AAAA", "AA"), 3)
@@ -123,6 +136,49 @@ class Results(unittest.TestCase):
             utr3 = sequence[int(fields["end"]) :]
             for position in self.result["genes"][gene]["positions_3utr_7mer_m8"]:
                 self.assertEqual(utr3[position - 1 : position + 6], "TGGTGCT", gene)
+
+    def test_reproduces_the_col5a1_site_map_recorded_for_issue_75(self):
+        """E127 and research/col5a1-mir29-transcript-map.md record five sites.
+
+        That map came from a different code path, against Ensembl and RefSeq.
+        This analysis must land on the same five positions and classes, or one
+        of the two is wrong.
+        """
+        expected = [
+            (553, "6mer"),
+            (1039, "7mer-m8"),
+            (1079, "8mer"),
+            (1413, "8mer"),
+            (1794, "7mer-m8"),
+        ]
+        observed = [
+            (site["start"], site["class"])
+            for site in self.result["genes"]["COL5A1"]["distinct_sites_3utr"]
+        ]
+        self.assertEqual(observed, expected)
+
+    def test_distinct_sites_do_not_overlap(self):
+        for gene in GENES:
+            entry = self.result["genes"][gene]
+            claimed = set()
+            for site in entry["distinct_sites_3utr"]:
+                span = set(range(site["start"], site["start"] + len(site["site"])))
+                self.assertEqual(span & claimed, set(), gene)
+                claimed |= span
+            self.assertEqual(
+                sum(entry["distinct_site_counts_3utr"].values()),
+                entry["distinct_site_total_3utr"],
+                gene,
+            )
+
+    def test_density_does_not_favour_col5a1(self):
+        """Honesty check: COL5A1 leads on count but not on sites per kilobase."""
+        density = {
+            gene: self.result["genes"][gene]["distinct_sites_per_kb_3utr"]
+            for gene in GENES
+        }
+        self.assertNotEqual(max(density, key=density.get), "COL5A1")
+        self.assertGreater(density["COL5A1"], density["COL5A2"])
 
     def test_col5a1_has_the_most_three_prime_utr_sites(self):
         """The finding the report rests on, asserted so a data change breaks it."""

@@ -16,6 +16,31 @@
         "0": 24
       },
       "cds_length": 4395,
+      "distinct_site_counts_3utr": {
+        "6mer": 0,
+        "7mer-A1": 2,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 881
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 923
+        },
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 1056
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 2.141,
       "expected_3utr": {
         "6mer": 0.275,
         "7mer-A1": 0.065,
@@ -34,6 +59,7 @@
         "workbook_ATGGTGCT": 0,
         "workbook_ATGGTGCTA": 0
       },
+      "sites_7mer_m8_or_stronger_3utr": 1,
       "sites_cds": {
         "6mer": 29,
         "7mer-A1": 8,
@@ -65,6 +91,31 @@
         "0": 17
       },
       "cds_length": 4101,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 1,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 420
+        },
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 479
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 520
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 3.597,
       "expected_3utr": {
         "6mer": 0.059,
         "7mer-A1": 0.019,
@@ -83,6 +134,7 @@
         "workbook_ATGGTGCT": 1,
         "workbook_ATGGTGCTA": 1
       },
+      "sites_7mer_m8_or_stronger_3utr": 1,
       "sites_cds": {
         "6mer": 26,
         "7mer-A1": 2,
@@ -114,6 +166,31 @@
         "0": 12
       },
       "cds_length": 4401,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 2
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 242
+        },
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 609
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 682
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 3.086,
       "expected_3utr": {
         "6mer": 0.055,
         "7mer-A1": 0.019,
@@ -133,6 +210,7 @@
         "workbook_ATGGTGCT": 2,
         "workbook_ATGGTGCTA": 2
       },
+      "sites_7mer_m8_or_stronger_3utr": 2,
       "sites_cds": {
         "6mer": 19,
         "7mer-A1": 3,
@@ -162,6 +240,41 @@
       "cds_7mer_m8_all_in_frame_as_gly_ala": null,
       "cds_7mer_m8_codon_frames": {},
       "cds_length": 5517,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 0,
+        "7mer-m8": 2,
+        "8mer": 2
+      },
+      "distinct_site_total_3utr": 5,
+      "distinct_sites_3utr": [
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 553
+        },
+        {
+          "class": "7mer-m8",
+          "site": "TGGTGCT",
+          "start": 1039
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1079
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1413
+        },
+        {
+          "class": "7mer-m8",
+          "site": "TGGTGCT",
+          "start": 1794
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 1.969,
       "expected_3utr": {
         "6mer": 0.584,
         "7mer-A1": 0.138,
@@ -183,6 +296,7 @@
         "workbook_ATGGTGCT": 0,
         "workbook_ATGGTGCTA": 0
       },
+      "sites_7mer_m8_or_stronger_3utr": 4,
       "sites_cds": {
         "6mer": 4,
         "7mer-A1": 1,
@@ -214,6 +328,26 @@
         "0": 3
       },
       "cds_length": 4500,
+      "distinct_site_counts_3utr": {
+        "6mer": 0,
+        "7mer-A1": 1,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 2,
+      "distinct_sites_3utr": [
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 1113
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1190
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 0.921,
       "expected_3utr": {
         "6mer": 0.161,
         "7mer-A1": 0.053,
@@ -232,6 +366,7 @@
         "workbook_ATGGTGCT": 1,
         "workbook_ATGGTGCTA": 1
       },
+      "sites_7mer_m8_or_stronger_3utr": 1,
       "sites_cds": {
         "6mer": 9,
         "7mer-A1": 1,

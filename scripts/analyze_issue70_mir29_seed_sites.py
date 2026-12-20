@@ -121,6 +121,31 @@ def expected_occurrences(sequence, motif):
     return round(probability * windows, 3)
 
 
+def classify_sites(sequence):
+    """Non-overlapping site map, strongest class first.
+
+    The raw per-motif counts double-count: every 8mer is also a 7mer-m8 and a
+    6mer match. This assigns each genomic position to its strongest class and
+    suppresses weaker matches that are fully contained in a stronger one, which
+    is the convention used by research/col5a1-mir29-transcript-map.md for
+    issue #75. Returns a list of (start, class, site) with start 1-based.
+    """
+    order = ["8mer", "7mer-m8", "7mer-A1", "6mer"]
+    motifs = dict(SITE_CLASSES)
+    claimed = set()
+    sites = []
+    for name in order:
+        motif = motifs[name]
+        for start in find_positions(sequence, motif):
+            span = range(start, start + len(motif))
+            if any(position in claimed for position in span):
+                continue
+            claimed.update(span)
+            sites.append({"start": start, "class": name, "site": motif})
+    sites.sort(key=lambda entry: entry["start"])
+    return sites
+
+
 def codon_frames(cds, motif):
     """Where motif occurs in a CDS, the reading frame of its GGTGCT core.
 
@@ -179,6 +204,20 @@ def analyse(records):
             entry["sites_3utr"][name] = count_overlapping(utr3, motif)
             entry["sites_full_mrna"][name] = count_overlapping(sequence, motif)
             entry["sites_cds"][name] = count_overlapping(cds, motif)
+
+        distinct = classify_sites(utr3)
+        entry["distinct_sites_3utr"] = distinct
+        entry["distinct_site_counts_3utr"] = {
+            name: sum(1 for site in distinct if site["class"] == name)
+            for name, _ in SITE_CLASSES
+        }
+        entry["distinct_site_total_3utr"] = len(distinct)
+        entry["distinct_sites_per_kb_3utr"] = round(
+            len(distinct) / (len(utr3) / 1000.0), 3
+        )
+        entry["sites_7mer_m8_or_stronger_3utr"] = sum(
+            1 for site in distinct if site["class"] in ("7mer-m8", "8mer")
+        )
 
         entry["expected_3utr"] = {
             name: expected_occurrences(utr3, motif)
