@@ -1,0 +1,260 @@
+{
+  "within_study": [
+    {
+      "contrast": "Royal London cohort 1 vs controls",
+      "group1": "29/67",
+      "group2": "27/134",
+      "pct1": 43.3,
+      "pct2": 20.1,
+      "fisher_p": 0.00081,
+      "chi2_p": 0.00056,
+      "OR": 3.02,
+      "OR_95CI": [
+        1.59,
+        5.75
+      ]
+    },
+    {
+      "contrast": "Royal London cohort 2 vs the same controls (unadjusted)",
+      "group1": "33/72",
+      "group2": "27/134",
+      "pct1": 45.8,
+      "pct2": 20.1,
+      "fisher_p": 0.00019,
+      "chi2_p": 0.00011,
+      "OR": 3.35,
+      "OR_95CI": [
+        1.79,
+        6.28
+      ]
+    },
+    {
+      "contrast": "Stanford hEDS/HSD vs controls",
+      "group1": "28/72",
+      "group2": "26/72",
+      "pct1": 38.9,
+      "pct2": 36.1,
+      "fisher_p": 0.86,
+      "chi2_p": 0.73,
+      "OR": 1.13,
+      "OR_95CI": [
+        0.57,
+        2.21
+      ]
+    }
+  ],
+  "across_study": [
+    {
+      "contrast": "cases: Royal London cohort 1 vs Stanford",
+      "group1": "29/67",
+      "group2": "28/72",
+      "pct1": 43.3,
+      "pct2": 38.9,
+      "fisher_p": 0.61,
+      "chi2_p": 0.6,
+      "OR": 1.2,
+      "OR_95CI": [
+        0.61,
+        2.36
+      ]
+    },
+    {
+      "contrast": "cases: Royal London cohort 2 vs Stanford",
+      "group1": "33/72",
+      "group2": "28/72",
+      "pct1": 45.8,
+      "pct2": 38.9,
+      "fisher_p": 0.5,
+      "chi2_p": 0.4,
+      "OR": 1.33,
+      "OR_95CI": [
+        0.69,
+        2.58
+      ]
+    },
+    {
+      "contrast": "controls: Royal London vs Stanford",
+      "group1": "27/134",
+      "group2": "26/72",
+      "pct1": 20.1,
+      "pct2": 36.1,
+      "fisher_p": 0.019,
+      "chi2_p": 0.012,
+      "OR": 0.45,
+      "OR_95CI": [
+        0.24,
+        0.85
+      ]
+    }
+  ],
+  "heterogeneity_of_OR_RoyalLondon1_vs_Stanford": {
+    "ratio_of_ORs": 2.69,
+    "z": 2.08,
+    "p_two_sided": 0.038
+  },
+  "stanford_rule_applied_to_Royal_London_data": {
+    "note": "Stanford defines hyposensitivity as '2 abnormal sensory levels' (read here as at least two). Applying that count rule to London's own per-threshold counts; the thresholds themselves remain London's 97.5th centiles. Counts: cases = two + three abnormal thresholds.",
+    "contrasts": [
+      {
+        "contrast": ">=2 abnormal thresholds, cohort 1 vs controls",
+        "group1": "22/67",
+        "group2": "14/134",
+        "pct1": 32.8,
+        "pct2": 10.4,
+        "fisher_p": 0.00017,
+        "chi2_p": 9.5e-05,
+        "OR": 4.19,
+        "OR_95CI": [
+          1.97,
+          8.89
+        ]
+      },
+      {
+        "contrast": ">=2 abnormal thresholds, cohort 2 vs controls",
+        "group1": "26/72",
+        "group2": "14/134",
+        "pct1": 36.1,
+        "pct2": 10.4,
+        "fisher_p": 2.8e-05,
+        "chi2_p": 9e-06,
+        "OR": 4.84,
+        "OR_95CI": [
+          2.33,
+          10.09
+        ]
+      },
+      {
+        "contrast": "exactly two abnormal thresholds, cohort 2 vs controls (Table 4 row)",
+        "group1": "15/72",
+        "group2": "6/134",
+        "pct1": 20.8,
+        "pct2": 4.5,
+        "fisher_p": 0.00044,
+        "chi2_p": 0.00022,
+        "OR": 5.61,
+        "OR_95CI": [
+          2.07,
+          15.21
+        ]
+      },
+      {
+        "contrast": "three abnormal thresholds, cohort 1 vs controls (Table 3 row)",
+        "group1": "16/67",
+        "group2": "8/134",
+        "pct1": 23.9,
+        "pct2": 6.0,
+        "fisher_p": 0.00042,
+        "chi2_p": 0.00022,
+        "OR": 4.94,
+        "OR_95CI": [
+          1.99,
+          12.26
+        ]
+      },
+      {
+        "contrast": "three abnormal thresholds, cohort 2 vs controls (Table 4 row)",
+        "group1": "11/72",
+        "group2": "8/134",
+        "pct1": 15.3,
+        "pct2": 6.0,
+        "fisher_p": 0.041,
+        "chi2_p": 0.028,
+        "OR": 2.84,
+        "OR_95CI": [
+          1.09,
+          7.42
+        ]
+      }
+    ],
+    "control_rate_discordance_with_Stanford_controls": {
+      "London controls under >=1 rule": {
+        "contrast": "controls: London >=1 vs Stanford",
+        "group1": "27/134",
+        "group2": "26/72",
+        "pct1": 20.1,
+        "pct2": 36.1,
+        "fisher_p": 0.019,
+        "chi2_p": 0.012,
+        "OR": 0.45,
+        "OR_95CI": [
+          0.24,
+          0.85
+        ]
+      },
+      "London controls under >=2 rule": {
+        "contrast": "controls: London >=2 vs Stanford",
+        "group1": "14/134",
+        "group2": "26/72",
+        "pct1": 10.4,
+        "pct2": 36.1,
+        "fisher_p": 2.8e-05,
+        "chi2_p": 9e-06,
+        "OR": 0.21,
+        "OR_95CI": [
+          0.1,
+          0.43
+        ]
+      },
+      "ratio Stanford/London control rate, >=1 rule": 1.79,
+      "ratio Stanford/London control rate, >=2 rule": 3.46
+    }
+  },
+  "stanford_rule_heterogeneity_of_OR_RoyalLondon1_ge2_vs_Stanford": {
+    "ratio_of_ORs": 3.72,
+    "z": 2.55,
+    "p_two_sided": 0.011
+  },
+  "cohort_2_rectal_hypersensitivity_Table_4": {
+    "contrast": "hypersensitivity, cohort 2 vs controls (printed p = 0.018)",
+    "group1": "0/72",
+    "group2": "10/134",
+    "pct1": 0.0,
+    "pct2": 7.5,
+    "fisher_p": 0.016,
+    "chi2_p": 0.017,
+    "OR": null,
+    "OR_95CI": null,
+    "note": "a zero cell: odds ratio and Woolf CI undefined"
+  },
+  "delayed_whole_gut_transit_in_Royal_London": [
+    {
+      "contrast": "cohort 1 vs controls (among those with a transit study)",
+      "group1": "18/51",
+      "group2": "35/84",
+      "pct1": 35.3,
+      "pct2": 41.7,
+      "fisher_p": 0.47,
+      "chi2_p": 0.46,
+      "OR": 0.76,
+      "OR_95CI": [
+        0.37,
+        1.57
+      ]
+    },
+    {
+      "contrast": "cohort 2 vs controls (among those with a transit study)",
+      "group1": "20/47",
+      "group2": "35/84",
+      "pct1": 42.6,
+      "pct2": 41.7,
+      "fisher_p": 1.0,
+      "chi2_p": 0.92,
+      "OR": 1.04,
+      "OR_95CI": [
+        0.5,
+        2.14
+      ]
+    }
+  ],
+  "planning_n_per_group_80pct_power_alpha_0.05": {
+    "20.1% vs 43.3% (the Royal London contrast)": 62,
+    "20.1% vs 30%": 300,
+    "36.1% vs 38.9% (the Stanford contrast)": 4692,
+    "note": "normal-approximation planning arithmetic, unrelated individuals assumed; not a result"
+  },
+  "detectable_case_prevalence_80pct_power_control_20.1pct": {
+    "n=19 per group": 0.636,
+    "n=44 per group": 0.48
+  },
+  "delayed_transit_n_per_group_for_35.3_vs_41.7pct": 907
+}
