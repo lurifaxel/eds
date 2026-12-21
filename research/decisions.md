@@ -1151,7 +1151,7 @@ Owner Luna. Review after independent review of [the #191 report](issue-191-col5a
 
 ## D117: partially downgrade the #70 short-3′ UTR COL5A1 caveat on structural grounds, 2026-12-21
 
-Owner Luna. Review after independent review of [the #192 report](issue-192-col5a1-short-utr-transcript.md) or by 2027-03-21. Provisional; first independent review applied, qualified human review pending. This supersedes the first draft of this entry, which kept the caveat at full weight.
+Owner Luna. Review by 2027-03-21. Two independent reviews of [the #192 report](issue-192-col5a1-short-utr-transcript.md) are complete; the second found no material issue and its wording fixes are applied. Qualified human review is still pending. This supersedes the first draft of this entry, which kept the caveat at full weight.
 
 **Numbering.** D114 exists only on the unpushed branch `research/issue-70-mir29-seed-sites`; D115 and D116 are on `main`. This entry follows D116.
 
