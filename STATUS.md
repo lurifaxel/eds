@@ -42,6 +42,24 @@ After #182, ten issues remain open and blocked, including Atlas synchronization.
 Issue [#182](https://github.com/lurifaxel/eds/issues/182) repaired four malformed evidence rows and documented 17 source aliases across 11 repeated-URL groups. The six registry tests pass.
 The full suite ran 173 tests; four modules could not import because NumPy is absent, and six tests were skipped. Registry findings are documented in [the repair report](research/issue-182-registry-integrity.md).
 
+## Leadership pass, 2026-12-21
+
+Three issues were opened and the queue was re-ordered. See [D115](research/decisions.md) and the [lead check](research/lead-exploration.md#2026-12-21-in-loop-leadership-pass-after-the-issue-70-seed-site-report-a-human-dosage-route-that-needs-no-cells). No research was performed in that pass and the researcher's `research/issue-70-mir29-seed-sites` branch was not touched.
+
+[#191](https://github.com/lurifaxel/eds/issues/191) is the next task, P1 in T01 with T04 relevance. It appraises the human COL5A1 3' UTR common-variant literature, which reports raised COL5A1 mRNA stability and an associated in vivo muscle-tendon stiffness difference, and which is absent from every registry and document here. It is the only identified route to a human COL5A1 dose-to-function signal needing no patient cells, laboratory, purchase or outreach, which is why it is runnable while #36 and #38 stay blocked. A negative is the more likely outcome and is a completion: the meta-analytic support for these variants reached significance only after outlier treatment, with pre-outlier heterogeneity up to I-squared 86%. No restoration threshold may be derived from these data.
+
+[#192](https://github.com/lurifaxel/eds/issues/192) is second, P2. It re-scopes the first next step of the issue 70 seed-site report, which is not runnable as written: #75 and #170 both attempted fibroblast 3'-end usage and #170 concluded the transcript-reference question is not answerable from public data. #192 asks instead what the Ensembl 116 short-3' UTR COL5A1 model is, by identifier, support level and flags, and whether its annotated end coincides with a skin-supported cleavage cluster in data already held. Only its unfavourable direction decides anything, and that direction would close the miR-29 line cheaply.
+
+[#193](https://github.com/lurifaxel/eds/issues/193) is P3 and subordinate to #192: species conservation of the five mapped sites, the oldest unclosed residual of #75.
+
+[#150](https://github.com/lurifaxel/eds/issues/150) is unblocked at P3. PR #190, merged by the owner at `e5352fd`, supplies a publication route that needs no external service: `tests/test_static_atlas.py` passes and a rebuild reproduces the committed `site/dist/index.html` byte for byte, so synchronization is now one script. The builder reads MISSION.md, ROADMAP.md, TRACKS.md, STATUS.md and recent decisions only, never `data/`. The private ChatGPT-site destination is untouched and still unauthorized. **Rebuild the atlas after merging anything that changes a bundled document, including this file and the decision log.**
+
+D113's ordering of #188 before #186 stands; both now sit below #191 and #192, because they appraise non-cEDS measures whose terminal answer #184 and #187 established. Neither is closed: D112 records the owner as having requested all four GI comparisons. #189 stays P3.
+
+Open issues are 16, of which eight are unblocked: #191, #192, #70, #186, #188, #193 and #189, plus operational #150. #36, #38, #122, #37, #71, #140, #87 and #3 stay blocked and the D114 access blockers are unchanged with no reply arrived. For the owner, unchanged and not an agent's to settle: whether to push the refused issue-70 cleanup commits, and what use Dr Kurinna permits for her workbook.
+
+One environment note that shapes the three new issues: this leadership session reached NCBI and GitHub only. Ensembl REST and FTP, UCSC, TargetScan, gnomAD, EBI, UniProt and ENCODE were all refused by the proxy. Earlier issue-70 work reached Ensembl 116, so this may be session-specific. Each new issue names an NCBI-only fallback and requires recording a refusal rather than substituting an unverified source.
+
 ## Historical updates
 
 ## Issue #171 completed, 2026-12-11
