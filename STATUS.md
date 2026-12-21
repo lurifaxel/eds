@@ -1,8 +1,10 @@
 # Status
 
-Updated 2026-12-20. Research remains exploratory. No treatment recommendation.
+Updated 2026-12-21. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
+
+Issue [#191](https://github.com/lurifaxel/eds/issues/191) has a provisional [report](research/issue-191-col5a1-utr-dosage-anchor.md) on `research/issue-191-col5a1-utr-dosage-anchor`, not yet independently reviewed or merged. **Result: negative-to-inconclusive. No human COL5A1 dose-to-function anchor exists, and no provisional dose direction should be carried into T01 threshold discussion.** The reporter study uses whole 3′ UTR clones that differ at about seven linked sites. The in vivo stiffness studies split two positive, two null. The three rs12722 injury meta-analyses share a sign but differ on heterogeneity and model, and Pabalan's uniform significance follows post hoc outlier removal (the issue text understated that two pre-outlier rs12722 models were already nominally significant). A UK Biobank plus Kaiser Achilles GWAS and a rotator-cuff GWAS show no COL5A1 locus, and GTEx V10 fine-mapping has no 3′ UTR variant in any COL5A1 credible set. Direction-of-effect confidence is low. Sequence check: rs13946, rs12722 and rs3196378 lie outside every mapped miR-29 site (UTR 83, 267, 733), and the common rs16399 ATCT repeat starts on the last base of the 1079–1086 8mer without removing it in any allele. Nine of the papers were appraised at abstract level because publisher hosts were refused. Rows S530–S545 and E288–E300; D116. **Remaining:** independent critical review (challenge the direction claim and allele labelling), qualified human genetics review, and rs12722 biobank summary statistics if a host opens. D114 and D115 exist only on `research/issue-70-mir29-seed-sites` and `research/lead-2026-12-21`; this branch uses D116.
 
 [Issue #185](https://github.com/lurifaxel/eds/issues/185) now has an expanded [Swedish comparison](research/issue-185-symtomlindring.md) and [source checks](research/issue-185-eating-intake-relief.md#2026-12-20-follow-up-to-the-original-review).
 The bounded review found no controlled EDS evidence of both improved meal pain and adequate daily intake. Revisit for paired outcomes or new intervention results.
