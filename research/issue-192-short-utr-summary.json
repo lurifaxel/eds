@@ -1,0 +1,77 @@
+{
+  "ensembl_release_at_access": 116,
+  "polyasite_scope": {
+    "all_map_to_long_transcripts": true,
+    "max": 134844842,
+    "min": 134842774,
+    "retained_sites": 8
+  },
+  "refseq": {
+    "NM_000093": {
+      "cds": "386..5902",
+      "cds_end_1based": 5902,
+      "cds_start_1based": 386,
+      "length": 8442,
+      "utr3_length": 2540,
+      "version": "NM_000093.5"
+    },
+    "NM_001278074": {
+      "cds": "384..5900",
+      "cds_end_1based": 5900,
+      "cds_start_1based": 384,
+      "length": 8455,
+      "utr3_length": 2555,
+      "version": "NM_001278074.1"
+    },
+    "XM_017014266": {
+      "cds": "386..5533",
+      "cds_end_1based": 5533,
+      "cds_start_1based": 386,
+      "length": 7727,
+      "utr3_length": 2194,
+      "version": "XM_017014266.3"
+    },
+    "XM_054361962": {
+      "cds": "386..5533",
+      "cds_end_1based": 5533,
+      "cds_start_1based": 386,
+      "length": 7727,
+      "utr3_length": 2194,
+      "version": "XM_054361962.1"
+    }
+  },
+  "short_model": {
+    "all_recorded_tags_empty": true,
+    "all_recorded_tsl_none": true,
+    "biotype": "protein_coding",
+    "cdna_length": 3035,
+    "cds_fraction_of_long": 0.448,
+    "cds_length": 2472,
+    "exon_count": 26,
+    "is_canonical": false,
+    "last_exon": {
+      "end": 134769539,
+      "start": 134769255
+    },
+    "last_exon_overlaps_long_exon": false,
+    "long_cds_length": 5517,
+    "long_exon_count": 66,
+    "long_exons_flanking_last_exon": [
+      {
+        "end": 134768463,
+        "start": 134768410
+      },
+      {
+        "end": 134772834,
+        "start": 134772790
+      }
+    ],
+    "preceding_exon_count": 25,
+    "preceding_exons_shared_with_long": 24,
+    "recorded_tags": [],
+    "recorded_tsl": null,
+    "three_prime_end_1based": 134769539,
+    "transcript": "ENST00001122498.1",
+    "utr3_length": 99
+  }
+}
