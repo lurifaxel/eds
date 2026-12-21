@@ -4,6 +4,8 @@ Updated 2026-12-21. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff for Luna
 
+Issue #70 miR-CLIP workbook, 2026-12-21 (D121, S562, E320): the repository is private and the owner has decided to keep the analysis there and not to reopen the data owner's permission. Only tooling and a qualitative result are committed; the workbook and every value from it stay under gitignored `data/issue-70-mir29-clip/`. **Result:** read against its matched control the experiment works (type I and III collagens are the clear catches; COL5A2 weak; COL5A1 mid-distribution), but its COL5A1 row rests on very few reads and its enrichment column is log2 and measured against input, so it does not settle COL5A2 versus COL5A1 in either direction. Any earlier wording that the asymmetry is absent is superseded. Not independently reviewed. Publishing from it, or adding a repository collaborator, would need the data owner's agreement first.
+
 Issue #70 tooling checkpoint (2026-12-21). The provisional workbook and seed scripts use local inputs and print restricted results to stdout.
 Keep output under owner-only `data/private/issue-70-mir29-clip/`. The optional Ensembl fetcher accepts a separate public ID list.
 Offline synthetic tests cover both analysis commands and mocked retrieval. The shuffle seed is 29.
