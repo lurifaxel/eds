@@ -69,11 +69,57 @@ class UtrVariantTests(unittest.TestCase):
         self.assertEqual(m.max_frequency(freqs), 0.35)
         self.assertIsNone(m.max_frequency([]))
 
-    def test_repeat_allele_preserves_8mer(self):
-        pre, post = "AATGGTGCT", "GTTTTAAGG"
+    # UTR 1075-1100 of NM_000093.5; the rs16399 ATCT repeat is UTR 1086-1093 (two reference copies).
+    RS16399_WINDOW = "CTTGTGGTGCTATCTATCTGTTTTAA"
+
+    def _allele(self, copies):
+        w = self.RS16399_WINDOW
+        return w[:11] + "ATCT" * copies + w[19:]
+
+    def test_rs16399_alleles_zero_copy_downgrades_8mer_to_7mer_m8(self):
+        self.assertEqual(self.RS16399_WINDOW[11:19], "ATCTATCT")  # the reference repeat run
+        got = {}
+        for copies in (0, 1, 2, 3):
+            sites = m.find_seed_sites(self._allele(copies))
+            self.assertEqual(len(sites), 1, copies)
+            got[copies] = (sites[0]["type"], sites[0]["utr_start"] + 1074, sites[0]["utr_end"] + 1074, sites[0]["target"])
+        # one, two (reference) and three copies keep the 8mer at UTR 1079-1086
         for copies in (1, 2, 3):
-            sites = m.find_seed_sites(pre + "ATCT" * copies + post)
-            self.assertEqual([s["type"] for s in sites], ["8mer"])
+            self.assertEqual(got[copies], ("8mer", 1079, 1086, "TGGTGCTA"), copies)
+        # zero copies deletes UTR 1086-1093: the A1 position (1086) becomes G, the seed core and m8 survive
+        self.assertEqual(got[0], ("7mer-m8", 1079, 1085, "TGGTGCT"))
+        self.assertEqual(self._allele(0)[10:12], "TG")
+
+    def test_repeat_allele_sites_checks_reference_and_reports_each_allele(self):
+        utr = "AATGGTGCT" + "ATCT" * 2 + "GTTTTAAGG"
+        for copies, expected in ((0, "7mer-m8"), (1, "8mer"), (2, "8mer"), (3, "8mer")):
+            sites = m.repeat_allele_sites(utr, "ATCT", 10, 2, copies)
+            self.assertEqual([s["type"] for s in sites], [expected], copies)
+        with self.assertRaises(ValueError):
+            m.repeat_allele_sites(utr, "ATCT", 10, 3, 1)  # reference does not carry three copies there
+
+    def test_uid_accounting_logs_out_of_bounds_and_unparsed_records(self):
+        gb = "LOCUS TEST\n     CDS             4..9\nORIGIN\n        1 atgaaatagt ggtgctacgg tgctaaaaat ggtgcttt\n//\n"
+        base = m.UTR_GENOMIC_START
+
+        def entry(snp_id, docsum):
+            return {"snp_id": snp_id, "docsum": docsum, "global_mafs": []}
+
+        summaries = {
+            "1": entry(1, f"HGVS=NC_000009.12:g.{base + 2}T>G"),            # inside the 29-nt UTR
+            "2": entry(1, f"HGVS=NC_000009.12:g.{base + 2}T>G"),            # duplicate uid of rs1
+            "3": entry(2, f"HGVS=NC_000009.12:g.{base + 27}_{base + 31}dup"),  # straddles the UTR end
+            "4": entry(3, "no hgvs"),
+        }
+        r = m.analyse(gb, summaries)
+        self.assertEqual(r["utr3_length"], 29)
+        self.assertEqual(r["uid_accounting"], {
+            "uids_returned": 4, "distinct_records_parsed": 1, "duplicate_uids_collapsed": 1,
+            "unparsed": 1, "outside_utr_bounds": 1})
+        self.assertEqual(r["records_outside_utr_bounds"][0]["rs"], "rs2")
+        acc = r["uid_accounting"]
+        self.assertEqual(acc["uids_returned"], acc["distinct_records_parsed"] + acc["duplicate_uids_collapsed"]
+                         + acc["unparsed"] + acc["outside_utr_bounds"])
 
 
 class GtexScriptTests(unittest.TestCase):

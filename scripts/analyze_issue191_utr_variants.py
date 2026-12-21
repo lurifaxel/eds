@@ -39,6 +39,10 @@ NAMED_VARIANTS = {
 
 SEED_6MER = "GGTGCT"  # target-oriented miR-29a/b/c-3p seed match (TargetScan definitions)
 
+# rs16399: ATCT repeat. dbSNP SPDI NC_000009.12:134843386:CTATCTATCT:{CT, CTATCT, CTATCTATCT, CTATCTATCTATCT}
+# = 0, 1, 2 (reference) and 3 copies of ATCT. The reference copies occupy UTR 1086-1093.
+RS16399 = {"unit": "ATCT", "utr_start": 1086, "reference_copies": 2, "alleles": (0, 1, 2, 3)}
+
 
 def parse_genbank(text: str) -> tuple[str, tuple[int, int]]:
     """Return (uppercase sequence, (cds_start, cds_end) 1-based inclusive)."""
@@ -68,6 +72,19 @@ def find_seed_sites(utr: str) -> list[dict]:
             kind, start, end = "6mer", i + 1, i + 6
         sites.append({"type": kind, "utr_start": start, "utr_end": end, "target": utr[start - 1 : end]})
     return sites
+
+
+def repeat_allele_sites(utr: str, unit: str, utr_start: int, reference_copies: int, copies: int) -> list[dict]:
+    """Seed sites of the UTR after replacing the reference repeat run with `copies` copies of `unit`.
+
+    `utr_start` is the 1-based UTR position of the first repeat base. Raises ValueError if the
+    reference sequence does not carry `reference_copies` copies of `unit` there. Site coordinates
+    are in the allele's own coordinates, so sites downstream of the repeat shift by len(unit) per copy.
+    """
+    end = utr_start - 1 + len(unit) * reference_copies
+    if utr[utr_start - 1 : end] != unit * reference_copies:
+        raise ValueError("reference sequence does not carry the stated repeat at that position")
+    return find_seed_sites(utr[: utr_start - 1] + unit * copies + utr[end:])
 
 
 def parse_hgvs_genomic(docsum: str) -> dict | None:
@@ -182,6 +199,7 @@ def analyse(genbank_text: str, summaries: dict) -> dict:
     sites = find_seed_sites(utr)
     records, ref_checks, frame_checks = [], {"checked": 0, "match": 0, "mismatch": []}, {"checked": 0, "match": 0}
     seen: dict = {}
+    outside_bounds, duplicate_uids = [], 0
     for uid, entry in summaries.items():
         parsed = parse_hgvs_genomic(entry.get("docsum", ""))
         if parsed is None:
@@ -189,10 +207,12 @@ def analyse(genbank_text: str, summaries: dict) -> dict:
             continue
         utr_start, utr_end = to_utr(parsed["start"]), to_utr(parsed["end"])
         if not (1 <= utr_start and utr_end <= len(utr)):
+            outside_bounds.append({"rs": f"rs{entry['snp_id']}", "kind": parsed["kind"], "utr_start": utr_start, "utr_end": utr_end, "uid": str(uid)})
             continue
         key = (entry["snp_id"], utr_start, utr_end, parsed["kind"])
         if key in seen:  # dbSNP returns several uids (merged or allele-specific) per current rs
             seen[key]["uids"].append(str(uid))
+            duplicate_uids += 1
             continue
         rec = {"rs": f"rs{entry['snp_id']}", "kind": parsed["kind"], "utr_start": utr_start, "utr_end": utr_end, "uids": [str(uid)]}
         seen[key] = rec
@@ -226,6 +246,16 @@ def analyse(genbank_text: str, summaries: dict) -> dict:
         name: next((r for r in parsed_records if r["rs"] == name or str(number) in r["uids"]), None)
         for name, number in NAMED_VARIANTS.items()
     }
+    unparsed = [r for r in records if r.get("unparsed")]
+    repeat_end = RS16399["utr_start"] - 1 + len(RS16399["unit"]) * RS16399["reference_copies"]
+    has_repeat = utr[RS16399["utr_start"] - 1 : repeat_end] == RS16399["unit"] * RS16399["reference_copies"]
+    rs16399_alleles = None if not has_repeat else {  # None only for toy sequences used in tests
+        f"{copies}_copies_of_{RS16399['unit']}": [
+            {k: site[k] for k in ("type", "utr_start", "utr_end", "target")}
+            for site in repeat_allele_sites(utr, RS16399["unit"], RS16399["utr_start"], RS16399["reference_copies"], copies)
+        ]
+        for copies in RS16399["alleles"]
+    }
     return {
         "refseq": REFSEQ,
         "cds_1based": [cds_start, cds_end],
@@ -235,7 +265,17 @@ def analyse(genbank_text: str, summaries: dict) -> dict:
         "seed_sites": [dict(s, genomic_start=UTR_GENOMIC_START + s["utr_start"] - 1, genomic_end=UTR_GENOMIC_START + s["utr_end"] - 1) for s in sites],
         "dbsnp_records_in_region": len(summaries),
         "records_parsed": len(parsed_records),
-        "records_unparsed": [r for r in records if r.get("unparsed")],
+        "records_unparsed": unparsed,
+        "records_outside_utr_bounds": outside_bounds,
+        "uid_accounting": {
+            "uids_returned": len(summaries),
+            "distinct_records_parsed": len(parsed_records),
+            "duplicate_uids_collapsed": duplicate_uids,
+            "unparsed": len(unparsed),
+            "outside_utr_bounds": len(outside_bounds),
+        },
+        "rs16399_repeat_alleles_seed_sites": rs16399_alleles,
+        "utr3_1075_1100": utr[1074:1100],
         "with_frequency_data": sum(r["max_frequency"] is not None for r in parsed_records),
         "common_ge_1pct": sum((r["max_frequency"] or 0) >= COMMON_THRESHOLD for r in parsed_records),
         "frame_check_vs_dbsnp_c_star": frame_checks,

@@ -360,6 +360,15 @@
   }
  },
  "python": "3.13.18",
+ "records_outside_utr_bounds": [
+  {
+   "kind": "dup",
+   "rs": "rs1209772549",
+   "uid": "1209772549",
+   "utr_end": 2542,
+   "utr_start": 2539
+  }
+ ],
  "records_parsed": 1163,
  "records_unparsed": [
   {
@@ -374,6 +383,136 @@
   "mismatch": []
  },
  "refseq": "NM_000093.5",
+ "rs16399_repeat_alleles_seed_sites": {
+  "0_copies_of_ATCT": [
+   {
+    "target": "GGTGCT",
+    "type": "6mer",
+    "utr_end": 558,
+    "utr_start": 553
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1045,
+    "utr_start": 1039
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1085,
+    "utr_start": 1079
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1412,
+    "utr_start": 1405
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1792,
+    "utr_start": 1786
+   }
+  ],
+  "1_copies_of_ATCT": [
+   {
+    "target": "GGTGCT",
+    "type": "6mer",
+    "utr_end": 558,
+    "utr_start": 553
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1045,
+    "utr_start": 1039
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1086,
+    "utr_start": 1079
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1416,
+    "utr_start": 1409
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1796,
+    "utr_start": 1790
+   }
+  ],
+  "2_copies_of_ATCT": [
+   {
+    "target": "GGTGCT",
+    "type": "6mer",
+    "utr_end": 558,
+    "utr_start": 553
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1045,
+    "utr_start": 1039
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1086,
+    "utr_start": 1079
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1420,
+    "utr_start": 1413
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1800,
+    "utr_start": 1794
+   }
+  ],
+  "3_copies_of_ATCT": [
+   {
+    "target": "GGTGCT",
+    "type": "6mer",
+    "utr_end": 558,
+    "utr_start": 553
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1045,
+    "utr_start": 1039
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1086,
+    "utr_start": 1079
+   },
+   {
+    "target": "TGGTGCTA",
+    "type": "8mer",
+    "utr_end": 1424,
+    "utr_start": 1417
+   },
+   {
+    "target": "TGGTGCT",
+    "type": "7mer-m8",
+    "utr_end": 1804,
+    "utr_start": 1798
+   }
+  ]
+ },
  "seed_sites": [
   {
    "genomic_end": 134842861,
@@ -416,6 +555,14 @@
    "utr_start": 1794
   }
  ],
+ "uid_accounting": {
+  "distinct_records_parsed": 1163,
+  "duplicate_uids_collapsed": 54,
+  "outside_utr_bounds": 1,
+  "uids_returned": 1219,
+  "unparsed": 1
+ },
+ "utr3_1075_1100": "CTTGTGGTGCTATCTATCTGTTTTAA",
  "utr3_length": 2540,
  "utr3_sha256": "aeaacd80fe7b7000a0b44f0fa3627a3632ca9f023004de30774de527ef927145",
  "variants_overlapping_or_adjacent_to_a_site_with_max_frequency_ge_0.1pct": [
