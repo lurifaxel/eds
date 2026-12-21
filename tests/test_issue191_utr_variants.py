@@ -76,5 +76,14 @@ class UtrVariantTests(unittest.TestCase):
             self.assertEqual([s["type"] for s in sites], ["8mer"])
 
 
+class GtexScriptTests(unittest.TestCase):
+    def test_named_positions_agree_with_utr_frame(self):
+        import extract_issue191_gtex_col5a1 as g
+        for genomic, name in g.NAMED.items():
+            expected = {"rs13946": 83, "rs12722": 267, "rs3196378": 733, "rs11103544": 894}[name]
+            self.assertEqual(m.to_utr(genomic), expected)
+        self.assertEqual(g.position("chr9_134842570_C_T_b38"), 134842570)
+
+
 if __name__ == "__main__":
     unittest.main()
