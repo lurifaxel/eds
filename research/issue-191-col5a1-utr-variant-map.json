@@ -1,0 +1,462 @@
+{
+ "all_variants_inside_a_site": [
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site1": "inside"
+   },
+   "rs": "rs1009816574",
+   "utr_end": 553,
+   "utr_start": 553
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site2": "inside"
+   },
+   "rs": "rs1263128705",
+   "utr_end": 1040,
+   "utr_start": 1040
+  },
+  {
+   "kind": "del",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs754634098",
+   "utr_end": 1093,
+   "utr_start": 1049
+  },
+  {
+   "kind": "del",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs1830157622",
+   "utr_end": 1089,
+   "utr_start": 1075
+  },
+  {
+   "kind": "del",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs1564192416",
+   "utr_end": 1087,
+   "utr_start": 1079
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs574753558",
+   "utr_end": 1079,
+   "utr_start": 1079
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs1830158028",
+   "utr_end": 1080,
+   "utr_start": 1080
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs1830158067",
+   "utr_end": 1081,
+   "utr_start": 1081
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs2490957642",
+   "utr_end": 1083,
+   "utr_start": 1083
+  },
+  {
+   "kind": "del",
+   "max_frequency": 0.490175,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs16399",
+   "utr_end": 1093,
+   "utr_start": 1086
+  },
+  {
+   "kind": "dup",
+   "max_frequency": null,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs1048885482",
+   "utr_end": 1090,
+   "utr_start": 1086
+  },
+  {
+   "kind": "dup",
+   "max_frequency": null,
+   "relations": {
+    "site4": "inside"
+   },
+   "rs": "rs1830167907",
+   "utr_end": 1413,
+   "utr_start": 1410
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site5": "inside"
+   },
+   "rs": "rs1410321338",
+   "utr_end": 1798,
+   "utr_start": 1798
+  },
+  {
+   "kind": "snv",
+   "max_frequency": null,
+   "relations": {
+    "site5": "inside"
+   },
+   "rs": "rs1317609902",
+   "utr_end": 1800,
+   "utr_start": 1800
+  }
+ ],
+ "cds_1based": [
+  386,
+  5902
+ ],
+ "common_ge_1pct": 24,
+ "dbsnp_records_in_region": 1219,
+ "frame_check_vs_dbsnp_c_star": {
+  "checked": 1163,
+  "match": 1163
+ },
+ "inputs_sha256": {
+  "NM_000093.5.gb": "0f3fe4c483557dfdb1c2e1e64f6ac61c723efffce0cb9ac8853881b9f79af66e",
+  "dbsnp_region_ids.json": "e65cecc0149c1cb18b0cc71aff3caa87fb3a80b819abb6162b8f239a25735f76",
+  "dbsnp_region_summaries.json": "1207221fd739900d1399c104030529ae08a1bacae7046e80b15389dc3c1ef59f"
+ },
+ "mrna_length": 8442,
+ "named_variants": {
+  "rs11103544": {
+   "frequencies": {
+    "1000Genomes": "C=0.2496/1250",
+    "1000Genomes_30X": "C=0.2509/1607",
+    "ALFA": "C=0.1639/33526",
+    "ALSPAC": "C=0.1515/584",
+    "Estonian": "C=0.1422/637",
+    "GENOME_DK": "C=0.1500/6",
+    "GnomAD_exomes": "C=0.0556/13",
+    "GnomAD_genomes": "C=0.2084/30981",
+    "GoNL": "C=0.1293/129",
+    "HGDP_Stanford": "C=0.2131/444",
+    "HapMap": "C=0.2677/506",
+    "KOREAN": "C=0.2618/767",
+    "Korea4K": "C=0.2549/1843",
+    "NorthernSweden": "C=0.1067/64",
+    "PRJEB36033": "C=0.0000/0",
+    "Qatari": "C=0.1898/41",
+    "SGDP_PRJ": "T=0.4158/84",
+    "Siberian": "T=0.5000/8",
+    "TOMMO": "C=0.3820/29584",
+    "TOPMED": "C=0.2127/56293",
+    "TWINSUK": "C=0.1470/545"
+   },
+   "kind": "snv",
+   "max_frequency": 0.382005,
+   "relations": {},
+   "rs": "rs11103544",
+   "uids": [
+    "56882827",
+    "11556646",
+    "11103544"
+   ],
+   "utr_end": 894,
+   "utr_start": 894
+  },
+  "rs12722": {
+   "frequencies": {
+    "1000Genomes": "T=0.3494/1750",
+    "1000Genomes_30X": "T=0.3481/2229",
+    "ALFA": "T=0.4989/16846",
+    "ALSPAC": "C=0.4494/1732",
+    "Estonian": "C=0.4176/1871",
+    "GENOME_DK": "C=0.3500/14",
+    "GnomAD_genomes": "T=0.4364/65077",
+    "GoNL": "C=0.4249/424",
+    "HapMap": "T=0.2908/89",
+    "KOREAN": "T=0.2137/624",
+    "Korea4K": "T=0.2140/1548",
+    "NorthernSweden": "C=0.3983/239",
+    "PRJEB37584": "T=0.2185/170",
+    "Qatari": "C=0.4259/92",
+    "SGDP_PRJ": "C=0.3179/103",
+    "Siberian": "C=0.4318/19",
+    "TOMMO": "T=0.1701/13177",
+    "TOPMED": "T=0.4115/108932",
+    "TWINSUK": "C=0.4374/1622",
+    "Vietnamese": "T=0.2037/44"
+   },
+   "kind": "snv",
+   "max_frequency": 0.498934,
+   "relations": {},
+   "rs": "rs12722",
+   "uids": [
+    "17182568",
+    "1134104",
+    "12722"
+   ],
+   "utr_end": 267,
+   "utr_start": 267
+  },
+  "rs13946": {
+   "frequencies": {
+    "1000Genomes": "C=0.2486/1245",
+    "1000Genomes_30X": "C=0.2492/1596",
+    "ALFA": "C=0.2577/37616",
+    "ALSPAC": "C=0.2683/1034",
+    "Estonian": "C=0.2763/1238",
+    "GENOME_DK": "C=0.2000/8",
+    "GnomAD_exomes": "C=0.2663/352234",
+    "GnomAD_genomes": "C=0.2413/35981",
+    "GoNL": "C=0.2665/266",
+    "HapMap": "C=0.2241/424",
+    "KOREAN": "C=0.3924/1149",
+    "Korea4K": "C=0.3978/2878",
+    "MGP": "C=0.2472/132",
+    "NorthernSweden": "C=0.2933/176",
+    "Qatari": "C=0.1389/30",
+    "SGDP_PRJ": "C=0.1837/90",
+    "Siberian": "C=0.3462/18",
+    "TOMMO": "C=0.3757/29094",
+    "TOPMED": "C=0.2544/67325",
+    "TWINSUK": "C=0.2697/1000",
+    "Vietnamese": "C=0.3843/83"
+   },
+   "kind": "snv",
+   "max_frequency": 0.3978435,
+   "relations": {},
+   "rs": "rs13946",
+   "uids": [
+    "3196271",
+    "1134072",
+    "13946"
+   ],
+   "utr_end": 83,
+   "utr_start": 83
+  },
+  "rs16399": {
+   "frequencies": {
+    "1000Genomes": "CTAT=0.3938/1972",
+    "1000Genomes_30X": "CTAT=0.3918/2509",
+    "ALFA": "CTATCTATCTATCT=0.0000/0",
+    "ALSPAC": "CTAT=0.3132/1207",
+    "Estonian": "CTAT=0.2913/1305",
+    "GENOME_DK": "CTAT=0.2250/9",
+    "GnomAD_exomes": "CTAT=0.2345/106",
+    "GoNL": "CTAT=0.3136/313",
+    "Korea1K": "-=0.4902/898",
+    "Korea4K": "-=0.4740/3428",
+    "NorthernSweden": "CTAT=0.3133/188",
+    "TOPMED": "CTAT=0.3531/93453",
+    "TWINSUK": "CTAT=0.3034/1125",
+    "Vietnamese": "-=0.3462/72"
+   },
+   "kind": "del",
+   "max_frequency": 0.490175,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs16399",
+   "uids": [
+    "1472202078",
+    "1460390542",
+    "1209794778",
+    "398069052",
+    "376951905",
+    "139471330",
+    "67844351",
+    "61266107",
+    "35095656",
+    "16399"
+   ],
+   "utr_end": 1093,
+   "utr_start": 1086
+  },
+  "rs3196378": {
+   "frequencies": {
+    "1000Genomes": "A=0.3253/1629",
+    "1000Genomes_30X": "A=0.3245/2078",
+    "ALFA": "T=0.0001/4",
+    "ALSPAC": "C=0.4624/1782",
+    "Estonian": "C=0.4298/1921",
+    "GENOME_DK": "C=0.3500/14",
+    "GoNL": "C=0.4399/439",
+    "KOREAN": "A=0.2163/632",
+    "MGP": "C=0.4232/226",
+    "Qatari": "C=0.4491/97",
+    "SGDP_PRJ": "C=0.3185/100",
+    "Siberian": "C=0.4348/20",
+    "TOPMED": "A=0.3948/104501",
+    "TWINSUK": "C=0.4482/1662"
+   },
+   "kind": "snv",
+   "max_frequency": 0.462377,
+   "relations": {},
+   "rs": "rs3196378",
+   "uids": [
+    "3196378"
+   ],
+   "utr_end": 733,
+   "utr_start": 733
+  },
+  "rs71746744": {
+   "frequencies": {
+    "1000Genomes": "-=0.3778/1892",
+    "1000Genomes_30X": "-=0.3904/2500",
+    "ALFA": "AGGGA=0.3634/5896",
+    "ALSPAC": "-=0.3108/1198",
+    "Estonian": "-=0.3143/1376",
+    "GENOME_DK": "-=0.2250/9",
+    "GnomAD_exomes": "-=0.2347/46",
+    "GnomAD_genomes": "-=0.3361/49305",
+    "Korea1K": "AGGG=0.4913/900",
+    "Korea4K": "AGGG=0.4672/3378",
+    "TOMMO": "-=0.4473/34642",
+    "TWINSUK": "-=0.2994/1110"
+   },
+   "kind": "dup",
+   "max_frequency": 0.491266,
+   "relations": {},
+   "rs": "rs10628678",
+   "uids": [
+    "1189262559",
+    "71746744",
+    "57493984",
+    "10628678"
+   ],
+   "utr_end": 873,
+   "utr_start": 870
+  }
+ },
+ "python": "3.13.18",
+ "records_parsed": 1163,
+ "records_unparsed": [
+  {
+   "chrpos": "9:134843170",
+   "rs": "rs886063685",
+   "unparsed": true
+  }
+ ],
+ "reference_base_check_snv": {
+  "checked": 1000,
+  "match": 1000,
+  "mismatch": []
+ },
+ "refseq": "NM_000093.5",
+ "seed_sites": [
+  {
+   "genomic_end": 134842861,
+   "genomic_start": 134842856,
+   "target": "GGTGCT",
+   "type": "6mer",
+   "utr_end": 558,
+   "utr_start": 553
+  },
+  {
+   "genomic_end": 134843348,
+   "genomic_start": 134843342,
+   "target": "TGGTGCT",
+   "type": "7mer-m8",
+   "utr_end": 1045,
+   "utr_start": 1039
+  },
+  {
+   "genomic_end": 134843389,
+   "genomic_start": 134843382,
+   "target": "TGGTGCTA",
+   "type": "8mer",
+   "utr_end": 1086,
+   "utr_start": 1079
+  },
+  {
+   "genomic_end": 134843723,
+   "genomic_start": 134843716,
+   "target": "TGGTGCTA",
+   "type": "8mer",
+   "utr_end": 1420,
+   "utr_start": 1413
+  },
+  {
+   "genomic_end": 134844103,
+   "genomic_start": 134844097,
+   "target": "TGGTGCT",
+   "type": "7mer-m8",
+   "utr_end": 1800,
+   "utr_start": 1794
+  }
+ ],
+ "utr3_length": 2540,
+ "utr3_sha256": "aeaacd80fe7b7000a0b44f0fa3627a3632ca9f023004de30774de527ef927145",
+ "variants_overlapping_or_adjacent_to_a_site_with_max_frequency_ge_0.1pct": [
+  {
+   "frequencies": {
+    "1000Genomes": "CTAT=0.3938/1972",
+    "1000Genomes_30X": "CTAT=0.3918/2509",
+    "ALFA": "CTATCTATCTATCT=0.0000/0",
+    "ALSPAC": "CTAT=0.3132/1207",
+    "Estonian": "CTAT=0.2913/1305",
+    "GENOME_DK": "CTAT=0.2250/9",
+    "GnomAD_exomes": "CTAT=0.2345/106",
+    "GoNL": "CTAT=0.3136/313",
+    "Korea1K": "-=0.4902/898",
+    "Korea4K": "-=0.4740/3428",
+    "NorthernSweden": "CTAT=0.3133/188",
+    "TOPMED": "CTAT=0.3531/93453",
+    "TWINSUK": "CTAT=0.3034/1125",
+    "Vietnamese": "-=0.3462/72"
+   },
+   "kind": "del",
+   "max_frequency": 0.490175,
+   "relations": {
+    "site3": "inside"
+   },
+   "rs": "rs16399",
+   "uids": [
+    "1472202078",
+    "1460390542",
+    "1209794778",
+    "398069052",
+    "376951905",
+    "139471330",
+    "67844351",
+    "61266107",
+    "35095656",
+    "16399"
+   ],
+   "utr_end": 1093,
+   "utr_start": 1086
+  }
+ ],
+ "with_frequency_data": 34
+}
