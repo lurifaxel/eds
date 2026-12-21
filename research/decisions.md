@@ -1148,3 +1148,17 @@ Owner Luna. Review after independent review of [the #191 report](issue-191-col5a
 - **Single missing comparison:** genotype-stratified tendon or skin mechanics with endogenous COL5A1 mRNA or protein from the same tissue and resolved haplotypes, or rs12722 summary statistics from a biobank musculoskeletal GWAS (not reachable in this session).
 - **Limits:** eight papers appraised at abstract level because they are not in PMC and publisher hosts were refused, and the cEDS comparator S407 is a ninth (Beckley 2022, Edmonds 2026 and Lim 2015 were first recorded as unreachable but have open PMC full text and were read in the revision; the count was stated as seven in that revision and missed Brown 2011); no LD, GWAS Catalog, gnomAD or TargetScan data; frequencies from dbSNP aggregates.
 - **Priority effect:** none to track allocations or scores. Next in the queue per D115 is #192.
+
+## D117: record the #192 short-3′ UTR COL5A1 model check as inconclusive, caveat kept, 2026-12-21
+
+Owner Luna. Review after independent review of [the #192 report](issue-192-col5a1-short-utr-transcript.md) or by 2027-03-21. Provisional; no independent review yet and qualified human review pending.
+
+**Numbering.** D114 exists only on the unpushed branch `research/issue-70-mir29-seed-sites`; D115 and D116 are on `main`. This entry follows D116.
+
+- **Decision:** Keep the #70 short-UTR caveat at full weight. Do not downgrade it and do not close the miR-29-site-protection line for COL5A1. Annotation support is not expression, and nothing here is an expression result.
+- **Evidence:** The short model is `ENST00001122498.1` (Ensembl 116 via the committed #75 responses): translated, non-canonical, 26 exons, CDS 2,472 nt (44.8% of the long CDS), 3′ UTR 99 nt, 3′ end chr9:134,769,539, terminal exon inside an intron of the long models. NCBI Gene lists no such transcript and none of four linked RefSeq RNAs has a UTR shorter than 2,194 nt. Registry rows S552–S555 and E311–E314.
+- **Not established:** transcript support level and MANE/basic/CCDS flags (not captured; Ensembl refused, and the recorded lookup fields are empty even for the canonical transcript); whether any PolyASite skin cluster matches the 3′ end (atlas not held; the committed #75 output kept only sites inside the long UTRs, so it is silent, not negative; host refused).
+- **Alternatives considered:** Downgrade — rejected, because the decisive items (support level, 3′-end evidence) are unestablished and absence from RefSeq is weak evidence. Close the line — rejected, no support for skin or fibroblast use. Re-run the dominant-isoform question — excluded by #192.
+- **Change for #70 on merge:** append one identifying clause to its caveat sentence; weight unchanged (see the report).
+- **Resume or revisit when:** Ensembl access allows reading support level and flags, or the PolyASite atlas can be re-supplied for a look-up of chr9:134,769,539. Neither would show expression. #170's resumption triggers are unchanged.
+- **Priority effect:** none to track allocations or scores.
