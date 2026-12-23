@@ -481,3 +481,29 @@ Leadership pass delegated by `research-loop`, on `main` at `8c9b18f` after [#191
 - **Nothing was found beyond the queue, for the fourth consecutive pass.** No cross-track route reaches M1 without human cells. The two items #192 left open — transcript support level and independent 3′-end evidence — were considered as a new issue and rejected: both need Ensembl or the PolyASite atlas, neither is reachable, and D117 already carries them as resume triggers, which costs nothing and grows no backlog. The backlog grew by three issues yesterday and growth is being treated as a real cost; no issue was opened in this pass.
 - **The honest end condition, recorded so the next pass need not re-derive it.** Of the six unblocked issues, #70 is blocked in substance on two owner decisions; #186, #188 and #189 have terminal branches already determined by #184 and #187, whose shared acceptance clause requires a direct controlled cEDS association that the sole molecularly confirmed cEDS GI cohort does not contain; #150 is operational and is discharged for this pass by the atlas rebuild. That leaves #193. **After #193 and its independent review, the correct action is a documented stop rather than another task.** The binding constraint on the whole portfolio remains #36's model and assay access, which is an owner authorisation and not a research problem.
 - **Not re-examined here, deliberately.** D113's ordering of #188 before #186 within P2; the D112 allocations; and #189's P3 demotion. Nothing in #191 or #192 bears on any of them and re-litigating them would be a survey without new evidence.
+
+## 2026-12-23 Leadership pass on the two P1 studies
+
+Codex reviewed the live queue, public sources and [D122](decisions.md#d122-exploratory-portfolio-2026-12-23).
+Both P1 issues were open and unblocked. Select #196 first and retain #195 as backup.
+Review after the first P1 result. These are provisional judgments about the value of scoping.
+
+- **[#196](https://github.com/lurifaxel/eds/issues/196), M3, priority score 3/3.** A peer-reviewed mouse study reports fewer cycles to failure in male Col5a1 heterozygous supraspinatus tendons under the same applied force as wild-type.
+  Compare effective stress and specimen geometry before attributing the difference to damage accumulation.
+  A same-group patellar tendon report offers a second context. Verify cohort overlap, injury status and whether it compares fatigue with peak failure.
+  Separate damage and crack growth from reversible relaxation. Retain the conditional ring-strength endpoint from #179 unless credible incremental discrimination supports a companion measure.
+  Tendon evidence can justify screening a dermal endpoint. Its transfer and measurement repeatability remain unresolved.
+  [Connizzo et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686235/) · [Carlson et al.](https://www.upoj.org/volume-30-june-2020/)
+- **[#195](https://github.com/lurifaxel/eds/issues/195), M2, priority score 2/3 for this pass.** Ritelli includes referred probands and relatives with documented skin findings.
+  Compare family-level eligibility, age at assessment, injury opportunity and ascertainment before interpreting discordance.
+  Separate direct fragility from scarring and compare extensibility using consistent site and threshold.
+  Keep unresolved variant mechanisms separate. Age at assessment cannot substitute for exposure history.
+  Colman reports intrafamilial variability. Check whether comparable paired features and exposures are available before treating it as replication.
+  Advance a replication proposal only after several independent families meet the prespecified checks. Document missing fields if the gate fails.
+  [Ritelli et al.](https://link.springer.com/article/10.1186/s13023-020-01470-0) · [Colman et al.](https://pubmed.ncbi.nlm.nih.gov/34265140/)
+- **Alternatives.** #197 could provide a more direct compensation anchor if tissue-matched collagen V and function are measured in the same model.
+  #198 could inform producer coverage if local deposition and function are mapped together. #199 requires repeated within-person measures and usable injury timing.
+  These P2 paths have less certain inputs. Model and assay access still block #36 and #38.
+  This search supports the existing issues. The provisional scores rank this pass only. Labels, track ratings and validation criteria stay as recorded.
+
+This pass used public source checks. Participant-level data were neither extracted nor persisted.
