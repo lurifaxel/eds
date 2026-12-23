@@ -1,5 +1,13 @@
 # Status
 
+## Issue 196 provisional assessment, 2026-12-23
+
+Repeated-load evidence does not yet meet the prespecified companion-endpoint gate.
+Mouse tendon fatigue findings remain confounded by geometry and lack independent matched replication.
+Retain the conditional #179 strength endpoint; this is not a precise negative.
+See [the assessment](research/issue-196-repeated-load-assessment.md). Independent AI review is complete; expert biomechanics review remains necessary.
+
+
 Updated 2026-12-23. Research remains exploratory. No treatment recommendation.
 
 ## Current handoff
