@@ -44,3 +44,10 @@ The PMC XML endpoint returned metadata only; Europe PMC returned an HTTP 500 res
 A later regression study explicitly reused data from Connizzo et al. and is not independent replication.
 See [Connizzo et al. 2016 regression analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4885754/).
 The independent-replication gate remains open, as do the patellar report, tissue transfer, and direct tear-propagation evidence.
+
+Carlson et al. reported female mouse patellar fatigue after injury and in uninjured controls.
+Their 2020 report describes 60 mice, 1 Hz loading, and stress-based loading limits.
+It reports changes in fatigue properties, but does not establish independent replication of the supraspinatus cycles-to-failure result.
+The authors overlap with Connizzo et al.; the tissues, sex, injury context, and protocols differ.
+The report does not establish incremental discrimination over matched single-pull strength.
+Source: [Carlson et al., 2020, pages 190–192](https://www.upoj.org/wp-content/uploads/v30/UPOJ_v30_2020.pdf#page=202), accessed 2026-12-23.
