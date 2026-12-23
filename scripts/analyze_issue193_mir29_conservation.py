@@ -200,6 +200,178 @@ def species_verdict(record_results):
     return "not_found"
 
 
+# --- Post-hoc secondary analysis (NOT prespecified) -------------------------------------
+# The prespecified gapless 30-nt flank method is insensitive to indels: it fails even for
+# chimpanzee at sites the orthologue plainly carries one base away. This secondary uses a
+# banded affine-gap alignment of the two 3' UTRs to map each human core position. It is
+# labelled post hoc everywhere it is reported and does not replace the primary result.
+MATCH, MISMATCH, GAP_OPEN, GAP_EXT, BAND = 2, -3, -8, -1, 250
+NEG = -10 ** 9
+
+
+def banded_alignment_map(a, b, band=BAND):
+    """Semi-global (free trailing gaps) banded Gotoh alignment of a (human UTR) to b.
+    Returns map[i] = j (0-based index into b) or None for each 0-based position i of a."""
+    a, b = a.upper(), b.upper()
+    n, m = len(a), len(b)
+    rows = []  # per row: (lo, M, X, Y, tbM, tbX, tbY)
+    best = (NEG, None, None, None)
+    for i in range(n + 1):
+        lo, hi = max(0, i - band), min(m, i + band)
+        width = hi - lo + 1 if hi >= lo else 0
+        M, X, Y = [NEG] * width, [NEG] * width, [NEG] * width
+        tM, tX, tY = [0] * width, [0] * width, [0] * width
+        prev = rows[i - 1] if i else None
+        for j in range(lo, hi + 1):
+            k = j - lo
+            if i == 0 and j == 0:
+                M[k] = 0
+                continue
+            if i > 0 and j > 0 and prev is not None:
+                plo = prev[0]
+                kk = j - 1 - plo
+                if 0 <= kk < len(prev[1]):
+                    cands = (prev[1][kk], prev[2][kk], prev[3][kk])
+                    bi = max(range(3), key=lambda t: cands[t])
+                    if cands[bi] > NEG // 2:
+                        M[k] = cands[bi] + (MATCH if a[i - 1] == b[j - 1] else MISMATCH)
+                        tM[k] = bi
+            if i > 0 and prev is not None:  # a[i-1] against a gap
+                kk = j - prev[0]
+                if 0 <= kk < len(prev[1]):
+                    c = (prev[1][kk] + GAP_OPEN, prev[2][kk] + GAP_EXT, prev[3][kk] + GAP_OPEN)
+                    bi = max(range(3), key=lambda t: c[t])
+                    if c[bi] > NEG // 2:
+                        X[k] = c[bi]
+                        tX[k] = bi
+            if j > lo or (j > 0 and k > 0):
+                if k > 0:  # b[j-1] against a gap, same row
+                    c = (M[k - 1] + GAP_OPEN, X[k - 1] + GAP_OPEN, Y[k - 1] + GAP_EXT)
+                    bi = max(range(3), key=lambda t: c[t])
+                    if c[bi] > NEG // 2:
+                        Y[k] = c[bi]
+                        tY[k] = bi
+        rows.append((lo, M, X, Y, tM, tX, tY))
+        for j in range(lo, hi + 1):
+            if i == n or j == m:
+                k = j - lo
+                for st, arr in enumerate((M, X, Y)):
+                    if arr[k] > best[0]:
+                        best = (arr[k], i, j, st)
+    _, i, j, st = best
+    mapping = [None] * n
+    while i > 0 or j > 0:
+        lo, M, X, Y, tM, tX, tY = rows[i]
+        k = j - lo
+        if st == 0:
+            mapping[i - 1] = j - 1
+            st, i, j = tM[k], i - 1, j - 1
+        elif st == 1:
+            st, i = tX[k], i - 1
+        else:
+            st, j = tY[k], j - 1
+    return mapping
+
+
+def core_offset(site_string):
+    return site_string.upper().index(SEED_CORE)
+
+
+def posthoc_site(human_utr, site, ortho_utr, mapping):
+    """Map the 6-nt GGTGCT core of a human site through the alignment."""
+    start0 = site["utr_start_1based"] - 1 + core_offset(human_utr[site["utr_start_1based"] - 1:site["utr_end_1based"]])
+    js = [mapping[start0 + t] for t in range(6)]
+    if any(j is None for j in js):
+        first_gap = start0 + next(t for t, j in enumerate(js) if j is None)
+        # nothing downstream of the first unmapped core base maps: the orthologue UTR ended first
+        tail = all(m is None for m in mapping[first_gap:])
+        return {"category": "orthologue_utr_ends_before_site" if tail else "core_in_alignment_gap", "ortho_core": None}
+    if js != list(range(js[0], js[0] + 6)):
+        return {"category": "core_split_by_gap", "ortho_core": None}
+    core = ortho_utr[js[0]:js[0] + 6].upper()
+    ortho_sites = scan_seed_sites(ortho_utr)
+    at = [o for o in ortho_sites if o["utr_start_1based"] - 1 <= js[0] < o["utr_end_1based"]]
+    out = {"ortho_core": core, "ortho_core_start_1based": js[0] + 1, "offset_ortho_minus_human": js[0] - start0}
+    if core == SEED_CORE:
+        out["category"] = "core_conserved"
+        out["ortho_site_type"] = at[0]["site_type"] if at else "core only"
+        out["class_retained"] = bool(at) and at[0]["site_type"] == site["site_type"]
+    else:
+        out["category"] = "core_changed"
+    return out
+
+
+def baseline_core_identity(human_utr, ortho_utr, mapping, k=6):
+    """Fraction of human k-mer windows whose k aligned bases are contiguous and identical:
+    the background level of UTR conservation against which a site's core is judged."""
+    h, o = human_utr.upper(), ortho_utr.upper()
+    n_ok = n_same = g_ok = g_same = 0
+    target_gc = sum(c in "GC" for c in SEED_CORE)
+    for i in range(len(h) - k + 1):
+        js = mapping[i:i + k]
+        if None in js or js != list(range(js[0], js[0] + k)):
+            continue
+        same = h[i:i + k] == o[js[0]:js[0] + k]
+        n_ok += 1
+        n_same += same
+        if sum(c in "GC" for c in h[i:i + k]) == target_gc:  # same G/C content as the seed core
+            g_ok += 1
+            g_same += same
+    return {"windows_compared": n_ok, "windows_identical": n_same,
+            "fraction_identical": round(n_same / n_ok, 4) if n_ok else None,
+            "gc_matched_windows_compared": g_ok, "gc_matched_windows_identical": g_same,
+            "gc_matched_fraction_identical": round(g_same / g_ok, 4) if g_ok else None}
+
+
+def binomial_tail(k, n, p):
+    from math import comb
+    return sum(comb(n, i) * p ** i * (1 - p) ** (n - i) for i in range(k, n + 1))
+
+
+def site_level_summary(per_site, p):
+    """Core-conservation tallies for one record against the GC-matched background p.
+    `evaluable` excludes sites the orthologue record cannot speak to (its UTR ends first).
+    The conservative test also counts sites in an alignment gap or split by a gap as NOT
+    conserved, which removes the bias from dropping the poorly conserved sites."""
+    cats = [v["category"] for v in per_site.values()]
+    truncated = cats.count("orthologue_utr_ends_before_site")
+    evaluable = len(cats) - truncated
+    conserved = cats.count("core_conserved")
+    changed = cats.count("core_changed")
+    unaligned = evaluable - conserved - changed
+    out = {"sites": len(cats), "orthologue_utr_ends_before_site": truncated, "evaluable": evaluable,
+           "core_conserved": conserved, "core_changed": changed, "core_unaligned_or_split": unaligned,
+           "background_p_gc_matched": p}
+    if evaluable and p is not None:
+        out["p_conserved_given_aligned_only"] = round(binomial_tail(conserved, conserved + changed, p), 4) if conserved + changed else None
+        out["p_conservative_unaligned_counted_as_not_conserved"] = round(binomial_tail(conserved, evaluable, p), 4)
+    return out
+
+
+def run_posthoc(human_utr, sites, species_summary, data):
+    out, cache = [], {}
+    for sp in species_summary:
+        entry = {"organism": sp["organism"], "tier": sp["tier"], "records": []}
+        for r in sp["records"]:
+            if r.get("status") != "parsed":
+                continue
+            utr = parse_species_record((data / f"{r['accession']}.gb").read_text())["utr3"]
+            key = r["utr3_sha256"]
+            if key not in cache:
+                mp = banded_alignment_map(human_utr, utr)
+                cache[key] = (mp, baseline_core_identity(human_utr, utr, mp))
+            mp, base = cache[key]
+            entry["records"].append({
+                "accession": r["accession"], "utr3_length": len(utr), "utr3_sha256": key,
+                "baseline_6mer_identity": base,
+                "site_level_summary": site_level_summary(
+                    {f"{h['site_type']}@{h['utr_start_1based']}": posthoc_site(human_utr, h, utr, mp) for h in sites},
+                    base["gc_matched_fraction_identical"]),
+                "per_site": {f"{h['site_type']}@{h['utr_start_1based']}": posthoc_site(human_utr, h, utr, mp) for h in sites}})
+        out.append(entry)
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", required=True)
@@ -207,6 +379,7 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--out")
     parser.add_argument("--null-n", type=int, default=100)
+    parser.add_argument("--posthoc", action="store_true", help="add the labelled post-hoc banded-alignment secondary")
     args = parser.parse_args()
     data = Path(args.data_dir)
     data.mkdir(parents=True, exist_ok=True)
@@ -286,6 +459,12 @@ def main():
                              "ortho_site_type": c.get("ortho_site_type"), "offset": c.get("offset_ortho_minus_human")}
                             for r, c in zip(parsed, cats)]}
     summary["per_site_per_species"] = per_site
+    if args.posthoc:
+        summary["posthoc_banded_alignment"] = {
+            "label": "POST HOC, not prespecified; secondary to the primary flank method",
+            "scoring": {"match": MATCH, "mismatch": MISMATCH, "gap_open": GAP_OPEN, "gap_extend": GAP_EXT, "band": BAND,
+                        "ends": "free trailing gaps"},
+            "species": run_posthoc(human_utr, sites, summary["species"], data)}
     if args.out:
         Path(args.out).write_text(json.dumps(summary, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({k: {s: v["verdict"] for s, v in d.items()} for k, d in per_site.items()}, indent=1))
