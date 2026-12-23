@@ -27,3 +27,20 @@ A precise negative requires adequate sensitivity for a prespecified effect, whic
 - Carlson et al., patellar tendon conference report: https://www.upoj.org/volume-30-june-2020/
 
 Verify the full sources, study independence, and access conditions before drawing conclusions.
+
+## Provisional source extraction
+
+Connizzo et al. studied male mouse supraspinatus tendons, including Col5a1 heterozygotes and wild-type controls.
+Twenty additional specimens per group underwent fatigue testing at 1 Hz.
+Both groups used 0.75–2.75 N; the conditional null group used a different force range and is not directly comparable.
+The authors reported approximately 40% fewer cycles to failure in heterozygotes.
+They reported smaller cross-sectional area in heterozygotes, with no detected difference in maximum load or maximum stress.
+The comparison therefore motivates further study but does not isolate a material fatigue effect from geometry.
+Static and fatigue tests used different specimens, limiting individual-level incremental comparisons.
+The authors' proposed fibril-sliding failure mechanism remains an interpretation, not a directly demonstrated tear pathway.
+Source: [Connizzo et al. 2016](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686235/), accessed through indexed public full text on 2026-12-23.
+The PMC XML endpoint returned metadata only; Europe PMC returned an HTTP 500 response.
+
+A later regression study explicitly reused data from Connizzo et al. and is not independent replication.
+See [Connizzo et al. 2016 regression analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC4885754/).
+The independent-replication gate remains open, as do the patellar report, tissue transfer, and direct tear-propagation evidence.
