@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Issue #193: presence of the five human COL5A1 3' UTR miR-29 sites in orthologous
-RefSeq mRNA 3' UTRs (orthologue presence, not positional alignment).
+RefSeq mRNA 3' UTRs (prespecified orthologue presence; labelled post-hoc co-optimal alignment secondary).
 
 Reuses parse_genbank_transcript and scan_seed_sites from analyze_col5a1_mir29_sites.py.
 Orthology is asserted by gene symbol and organism only.
@@ -419,7 +419,7 @@ def main():
     parser.add_argument("--fetch", action="store_true")
     parser.add_argument("--out")
     parser.add_argument("--null-n", type=int, default=100)
-    parser.add_argument("--posthoc", action="store_true", help="add the labelled post-hoc banded-alignment secondary")
+    parser.add_argument("--posthoc", action="store_true", help="add the labelled post-hoc unbanded co-optimal alignment secondary")
     args = parser.parse_args()
     data = Path(args.data_dir)
     data.mkdir(parents=True, exist_ok=True)
@@ -500,7 +500,7 @@ def main():
                             for r, c in zip(parsed, cats)]}
     summary["per_site_per_species"] = per_site
     if args.posthoc:
-        summary["posthoc_banded_alignment"] = {
+        summary["posthoc_cooptimal_alignment"] = {
             "label": "POST HOC, not prespecified; secondary to the primary flank method",
             "scoring": {"match": MATCH, "mismatch": MISMATCH, "gap_open": GAP_OPEN, "gap_extend": GAP_EXT,
                         "band": "none (unbanded)", "ends": "free trailing gaps",

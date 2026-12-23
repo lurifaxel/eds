@@ -4426,7 +4426,7 @@
    }
   }
  },
- "posthoc_banded_alignment": {
+ "posthoc_cooptimal_alignment": {
   "label": "POST HOC, not prespecified; secondary to the primary flank method",
   "scoring": {
    "match": 2,

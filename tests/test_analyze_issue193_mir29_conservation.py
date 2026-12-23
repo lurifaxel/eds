@@ -200,6 +200,13 @@ class CooptimalAlignmentTests(unittest.TestCase):
         self.assertEqual((out["category"], out["deficit"]), ("core_conserved", 0))
         self.assertTrue(out["class_retained_at_any_placement"])
 
+    def test_masked_deficit_is_computed_on_the_masked_sequence(self):
+        # with the core masked the human side scores 0 on those bases, so the masked deficit differs
+        # from the unmasked one; here 505 versus 515 (pinned by direct computation)
+        ortho = self.h.replace("TGGTGCTA", "TGCTGCCA") + "GGTGCT" + rand_seq(60, 51)
+        out = self.run_pair(ortho)
+        self.assertGreater(out["masked_deficit"], out["deficit"])
+
     def test_a_core_changed_in_the_orthologue_is_not_conserved(self):
         out = self.run_pair(self.h.replace("TGGTGCTA", "TGCTGCCA"))
         self.assertEqual(out["category"], "no_core_in_orthologue_utr")
@@ -231,6 +238,17 @@ class BackgroundTests(unittest.TestCase):
         out = c.analyse_pair(s, [], s)["background_6mer_cooptimal"]
         self.assertEqual(out["all"]["fraction"], 1.0)
         self.assertEqual(out["all"]["windows"], len(s) - 5)
+
+    def test_background_counts_only_cooptimal_placements_not_any_identical_6mer(self):
+        human = rand_seq(100, 9) + "AAAAAA" + rand_seq(44, 10) + "CCCCCC" + rand_seq(50, 11)
+        ortho = human[:100] + "TTTTTT" + human[106:144] + "AAAAAA" + human[150:]
+        out = c.analyse_pair(human, [], ortho)["background_6mer_cooptimal"]["all"]
+        # 22 of the 201 windows overlap a mutated block; the AAAAAA window exists in the orthologue, at the
+        # wrong place, and must not be counted
+        self.assertEqual((out["windows"], out["cooptimal_identical"]), (201, 179))
+
+    def test_pinned_prespecified_parameters(self):
+        self.assertEqual((c.FLANK, c.MIN_IDENTITY, c.KEEP_PREFIXES, c.SEED_CORE), (15, 0.8, ("NM_", "XM_"), "GGTGCT"))
 
     def test_background_of_unrelated_sequences_is_low(self):
         out = c.analyse_pair(rand_seq(300, 3), [], rand_seq(300, 4))["background_6mer_cooptimal"]
