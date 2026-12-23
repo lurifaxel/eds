@@ -17,6 +17,8 @@ See the [priority assessment](research/prioritization.md), [track registry](regi
 
 ## T01: Functional collagen V restoration
 
+Test whether benefit extends beyond producer cells ([#198](https://github.com/lurifaxel/eds/issues/198), H1) and identify longitudinal endpoints for established dysfunction ([#199](https://github.com/lurifaxel/eds/issues/199), H12). See [D122](research/decisions.md#d122-exploratory-portfolio-2026-12-23).
+
 - **Objective and scope:** Increase correctly assembled, secreted, and deposited type V collagen in COL5A1 haploinsufficiency, including through productive maturation or preservation rather than transcription alone. Characterize fibrils and matrix function.
 - **Evidence:** Human cEDS fibroblast work and mouse models support type V collagen's role in matrix organization. See E6 and E7 in [the evidence registry](registries/evidence.csv). E5 illustrates a relevant counterexample.
 - **Hypothesis:** Increasing functional collagen V improves fibril organization. **Alternative:** More RNA or protein fails to assemble, deposit, or restore function.
@@ -48,6 +50,8 @@ See the [priority assessment](research/prioritization.md), [track registry](regi
 - **Decisions:** Advance only with robust controls, reproducibility, and a plausible functional assay. Suspend if data or contrasts are inadequate. Discontinue a specific approach after replicated failure to outperform controls.
 
 ## T03: Downstream biological compensation
+
+Assess family discordance ([#195](https://github.com/lurifaxel/eds/issues/195)), repeated-load damage ([#196](https://github.com/lurifaxel/eds/issues/196)) and preserved tissue function despite local deficiency ([#197](https://github.com/lurifaxel/eds/issues/197)) under H3. See [D122](research/decisions.md#d122-exploratory-portfolio-2026-12-23).
 
 - **Objective and scope:** Test whether matrix architecture, cell state, or wound and tissue function can improve without correcting the causal variant or increasing endogenous functional collagen V.
 - **Evidence:** The human volar-fibroblast/scaffold review in [#171](research/issue-171-volar-fibroblast-scaffold-comparison.md) supports cell-source and scaffold-associated remodeling signals in healthy skin (E239). It does not establish injury protection or cEDS benefit. Clinical scaffold allocation and endpoint-specific contrasts remain unclear. A conditional Col5a1 mouse wound study reported responses to distinct interventions (E4, E47). A related-group 2025 renal study found worse kidney injury after fibroblast-specific conditional Col5a1 loss and cilengitide-associated improvement in adenine-injury function and fibrosis (E162); this is a cross-organ extension, not independent replication or cEDS validation. Matrix-defective EDS fibroblast findings raise a survival concern (E46). The [matrix-supplementation review](research/matrix-compensation-assessment.md) found cell-level fibronectin reorganization, but no demonstrated functional rescue through collagen III or fibronectin supplementation (E57–E63). Independent AI review found no material errors. Qualified specialist review remains pending. The two-donor, non-cEDS FAK inhibitor RNA comparison (#145; E201) provides mechanistic context only and does not support a treatment lead. The GSE293186 ECEV audit (#158; E221) found descriptively lower COL5A1/2 RNA alongside other matrix transcripts in primary dermal fibroblasts, with uncertain replicate independence. The study also reported increased collagen I deposition, but did not model cEDS or measure collagen V protein.

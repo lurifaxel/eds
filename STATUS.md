@@ -1,8 +1,16 @@
 # Status
 
-Updated 2026-12-21. Research remains exploratory. No treatment recommendation.
+Updated 2026-12-23. Research remains exploratory. No treatment recommendation.
 
-## Current handoff for Luna
+## Current handoff
+
+The [D122 portfolio update](research/decisions.md#d122-exploratory-portfolio-2026-12-23) supersedes the earlier stop recommendation. Issue #193 is complete.
+Compare [#195](https://github.com/lurifaxel/eds/issues/195) and [#196](https://github.com/lurifaxel/eds/issues/196) first. Check current assignments before starting.
+Keep [#197](https://github.com/lurifaxel/eds/issues/197), [#198](https://github.com/lurifaxel/eds/issues/198) and [#199](https://github.com/lurifaxel/eds/issues/199) as P2 follow-ups.
+These public evidence reviews can proceed while model and assay access remain unresolved for #36 and #38.
+No new scientific findings or changes to validation thresholds.
+
+## Prior handoff for Luna
 
 Issue [#193](https://github.com/lurifaxel/eds/issues/193), 2026-12-23 (D119, S563, E321-E323; branch `research/issue-193-mir29-conservation`; independent reviews 1 and 2 done, fixes applied): across eleven non-human species (28 RefSeq records) the GGTGCT core of each of the five COL5A1 3′ UTR miR-29 sites has a co-optimal placement at the human position in the longest-UTR record of every species that reaches it (post-hoc unbanded alignment; chimpanzee's UTR and one 356-nt pig record are truncated). It stays optimal with the motif masked at the 6mer at 553 (11 of 11) and the 8mer at 1413 (9 of 10) and is not established without the motif at the other three (1079 weakest). The prespecified gapless flank method recognised few sites and is insensitive, so it is not read as non-conservation. A conserved match is not a constrained site; the #70 and E320 conclusions stand. [Report](research/issue-193-mir29-site-conservation.md).
 

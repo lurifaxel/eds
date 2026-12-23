@@ -1229,3 +1229,23 @@ Owner Luna. Review by 2027-03-23. Provisional. Independent review 2 reproduced e
 - **Limits:** post hoc; co-optimality still rewards the motif; five sites and eleven species not independent, tails uncorrected; orthology by symbol and organism; several records are RefSeq predictions; a conserved match is not a constrained site; no Ensembl, UCSC or TargetScan access for a positional multi-species alignment or a constraint score.
 - **Priority effect:** none. After this the unblocked queue holds only issues whose terminal answer is already determined (D118); the correct next action is a documented stop and then owner decisions on access (#36, #38).
 - **Resume or revisit when:** Ensembl, UCSC or TargetScan become reachable (positional alignment, phastCons, TargetScan conserved-site calls), or the second review changes a number in the report.
+
+## D122 Exploratory portfolio 2026-12-23
+
+Owner Codex. Review by 2027-03-17 or after either P1 assessment. User requested all five paths.
+This supersedes only the queue exhaustion judgment in D119.
+Retain D097 track scores and allocations. Scores below estimate decision value relative to effort, from 1 (low) to 3 (high).
+These provisional judgments concern public scoping only. No new biological claim or experimental authorization follows.
+
+| Order | Task | Score | Decision and competing explanation |
+| --- | --- | --- | --- |
+| P1 | [#195](https://github.com/lurifaxel/eds/issues/195) Family discordance | 3 | [#184](issue-184-ceds-gi-phenotype.md) identifies related participants. Check comparable skin features before seeking genotype-linked replication. Age and exposure may explain differences. |
+| P1 | [#196](https://github.com/lurifaxel/eds/issues/196) Mechanical fatigue | 3 | Supplement [peak strength](issue-179-functional-endpoint-selection.md) only if repeated loading adds discrimination beyond geometry and relaxation. |
+| P2 | [#197](https://github.com/lurifaxel/eds/issues/197) Natural compensation | 2 | Seek a protected tissue comparison for H3. Unequal residual collagen or imprecise measurements could explain apparent preservation. |
+| P2 | [#198](https://github.com/lurifaxel/eds/issues/198) Spatial restoration | 2 | Extend the [mosaicism review](lead-exploration.md#2026-12-11-parental-col5a1-mosaicism-and-restoration-thresholds) to producer distribution and function. Bulk output alone cannot resolve spatial effects. |
+| P2 | [#199](https://github.com/lurifaxel/eds/issues/199) Progression | 2 | Select H12 observation windows using repeat measurements. Avoid duplicating the [intervention review](issue-178-post-baseline-reversal.md). Injury and treatment histories may be incomplete. |
+
+The P1 tasks could change cohort selection or the primary mechanical comparison using existing resources.
+The P2 tasks depend on less certain availability of paired measurements.
+Resume blocked P0 work when model access and assay requirements permit.
+Each issue defines its own decision rule. Record null results and missing comparisons before closing.
