@@ -64,3 +64,12 @@ The current evidence does not establish a precise negative for cyclic loading or
 Reassess with independently replicated, geometry-aware matched fatigue and failure data in a relevant tissue.
 Independent scientific review confirmed the force ranges and confounding, and identified the preconditioned comparator limitation.
 Expert biomechanics review remains necessary before experimental use.
+
+## Search and review
+
+On 2026-12-23, searches combined COL5A1, haploinsufficiency, fatigue, tendon, skin, and tear propagation.
+They identified Connizzo, Carlson, and a regression paper that reuses Connizzo data.
+This bounded search found no directly comparable skin tear-propagation study; it does not exclude unpublished evidence.
+The indexed sources were read without copying full text. Their reuse licenses were not verified.
+Sources S564–S566 and evidence E324 record provenance and limitations.
+An independent AI reviewer checked the key results and corrections. Qualified biomechanics review remains outstanding.
