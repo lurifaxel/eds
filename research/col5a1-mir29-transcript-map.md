@@ -85,7 +85,7 @@ The corrected human COL5A1 3′ UTR reporter study reported miR-29b-responsive, 
 
 The probe-dependent fibroblast CLIP study used an introduced miR-29-family probe. Its accessible article and supplement do not provide the fibroblast gene list or mapped binding regions. COL5A1 and COL5A2 membership therefore remains unresolved. The awaited data in #70 could establish whether either gene appeared in the probe-dependent target list. They could clarify enrichment relative to controls. Mapped regions could show overlaps with annotated transcripts or candidate canonical sites. The experiment cannot establish endogenous miRNA occupancy or cEDS-specific regulation. It used an introduced probe in healthy neonatal fibroblasts. Existing keratinocyte and fibroblast expression contrasts do not establish site occupancy or functional collagen rescue.
 
-Conservation was not independently calculated in this investigation. The canonical sites reported here should not be described as conserved. TargetScan's release-8 prediction page was blocked by its bot challenge during this session, so no release-specific TargetScan prediction or conservation score is claimed.
+Conservation was not independently calculated in this investigation. The canonical sites reported here should not be described as conserved on the strength of this investigation; a later, post-hoc cross-species analysis is in [issue-193-mir29-site-conservation.md](issue-193-mir29-site-conservation.md) (#193, D119). TargetScan's release-8 prediction page was blocked by its bot challenge during this session, so no release-specific TargetScan prediction or conservation score is claimed.
 
 ## Uncertainty and decision criteria
 
