@@ -507,3 +507,12 @@ Review after the first P1 result. These are provisional judgments about the valu
   This search supports the existing issues. The provisional scores rank this pass only. Labels, track ratings and validation criteria stay as recorded.
 
 This pass used public source checks. Participant-level data were neither extracted nor persisted.
+
+## 2026-12-23 Leadership after #196
+
+A delegated leadership pass recommends [#195](https://github.com/lurifaxel/eds/issues/195) next.
+It is the remaining unblocked P1. The #197–199 P2 alternatives have uncertain access to comparable measurements.
+The leader verified the live queue but its origin fetch failed on DNS. Its permission request was interrupted.
+The researcher recorded this recommendation after independently fetching and integrating #196 as c1d89ef.
+The recommendation does not establish that Ritelli data satisfy the exposure or genotype requirements.
+Avoid patient-level disclosures and assess differencing risks before reporting any aggregate.
