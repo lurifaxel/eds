@@ -1,6 +1,6 @@
 # Issue 196: repeated-load damage assessment
 
-Status: provisional protocol, 2026-12-23. No outcome extraction is complete.
+Status: provisional assessment, 2026-12-23. Source extraction and independent review are ongoing.
 
 ## Decision and scope
 
@@ -51,3 +51,16 @@ It reports changes in fatigue properties, but does not establish independent rep
 The authors overlap with Connizzo et al.; the tissues, sex, injury context, and protocols differ.
 The report does not establish incremental discrimination over matched single-pull strength.
 Source: [Carlson et al., 2020, pages 190–192](https://www.upoj.org/wp-content/uploads/v30/UPOJ_v30_2020.pdf#page=202), accessed 2026-12-23.
+
+Independent review identified an important comparator limitation: the ramp-to-failure followed preconditioning, relaxation, and frequency sweeps.
+It is not a pristine single-pull test. Animals were 120-day-old males.
+Reported fatigue cycles were 5,336 ± 2,849 for controls and 3,117 ± 2,068 for heterozygotes, as mean ± SD.
+These are separate specimens from the preconditioned failure tests.
+
+## Provisional decision
+
+Retain #179's conditional ring-strength endpoint. The prespecified companion-endpoint gate is not met.
+The current evidence does not establish a precise negative for cyclic loading or a tear-propagation endpoint.
+Reassess with independently replicated, geometry-aware matched fatigue and failure data in a relevant tissue.
+Independent scientific review confirmed the force ranges and confounding, and identified the preconditioned comparator limitation.
+Expert biomechanics review remains necessary before experimental use.
