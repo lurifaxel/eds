@@ -1,0 +1,499 @@
+{
+  "cds_artefact_summary": {
+    "7mer_m8_matches_in_cds_across_genes": 56,
+    "note": "A TGGTGCT match inside a collagen CDS spells Gly-Ala when its GGTGCT core starts a codon. Collagen triple-helical domains are Gly-X-Y repeats, so these matches track codon usage, not miR-29 targeting, and must not be counted as seed sites.",
+    "of_those_in_frame_as_gly_ala": 56,
+    "of_those_out_of_frame": 0
+  },
+  "col5a1_vs_col5a2": {
+    "col5a1_observed_share": 0.714,
+    "col5a1_sites": 5,
+    "col5a2_sites": 2,
+    "composition_matched_null": {
+      "col5a1_expected_share": 0.784,
+      "p_col5a1_at_least_observed": 0.823
+    },
+    "gc_fraction_3utr": {
+      "COL5A1": 0.487,
+      "COL5A2": 0.3237
+    },
+    "interpretation": "The composition-matched null is the one to read: the site string is four-sixths G+C and the COL5A1 3' UTR is markedly GC-richer than the COL5A2 3' UTR, so a length-only null is biased in COL5A1's favour. Under either null the COL5A1 share is not distinguishable from chance; under the composition-matched null the observed share falls below expectation. Reference sequence provides no support for the asserted COL5A2-over-COL5A1 asymmetry, and no support for the reverse asymmetry either: COL5A1's higher raw count is what its longer, GC-richer 3' UTR predicts.",
+    "length_only_null": {
+      "col5a1_expected_share": 0.539,
+      "p_col5a1_at_least_observed": 0.295
+    },
+    "preferred_null": "composition_matched_null",
+    "total_sites": 7
+  },
+  "environment": {
+    "command": "python3 scripts/analyze_issue70_mir29_seed_sites.py",
+    "modules": "standard library only",
+    "python": "3.13.18"
+  },
+  "genes": {
+    "COL1A1": {
+      "accession": "NM_000088.4",
+      "cds": [
+        119,
+        4513
+      ],
+      "cds_7mer_m8_all_in_frame_as_gly_ala": true,
+      "cds_7mer_m8_codon_frames": {
+        "0": 24
+      },
+      "cds_length": 4395,
+      "distinct_site_counts_3utr": {
+        "6mer": 0,
+        "7mer-A1": 2,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 881
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 923
+        },
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 1056
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 2.141,
+      "expected_3utr": {
+        "6mer": 0.275,
+        "7mer-A1": 0.065,
+        "7mer-m8": 0.071,
+        "8mer": 0.017
+      },
+      "gc_fraction_3utr": 0.5046,
+      "mrna_length": 5914,
+      "observed_over_expected_3utr": 10.91,
+      "positions_3utr_7mer_m8": [
+        923
+      ],
+      "positions_5utr_7mer_m8": [],
+      "sites_3utr": {
+        "6mer": 3,
+        "7mer-A1": 3,
+        "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_7mer_m8_or_stronger_3utr": 1,
+      "sites_cds": {
+        "6mer": 29,
+        "7mer-A1": 8,
+        "7mer-m8": 24,
+        "8mer": 8,
+        "workbook_ATGGTGCT": 3,
+        "workbook_ATGGTGCTA": 2
+      },
+      "sites_full_mrna": {
+        "6mer": 32,
+        "7mer-A1": 11,
+        "7mer-m8": 25,
+        "8mer": 9,
+        "workbook_ATGGTGCT": 3,
+        "workbook_ATGGTGCTA": 2
+      },
+      "stop_codon": "TAA",
+      "utr3_length": 1401,
+      "utr5_length": 118
+    },
+    "COL1A2": {
+      "accession": "NM_000089.4",
+      "cds": [
+        138,
+        4238
+      ],
+      "cds_7mer_m8_all_in_frame_as_gly_ala": true,
+      "cds_7mer_m8_codon_frames": {
+        "0": 17
+      },
+      "cds_length": 4101,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 1,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 420
+        },
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 479
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 520
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 3.597,
+      "expected_3utr": {
+        "6mer": 0.059,
+        "7mer-A1": 0.019,
+        "7mer-m8": 0.02,
+        "8mer": 0.007
+      },
+      "gc_fraction_3utr": 0.3225,
+      "mrna_length": 5072,
+      "observed_over_expected_3utr": 50.85,
+      "positions_3utr_7mer_m8": [
+        520
+      ],
+      "positions_5utr_7mer_m8": [],
+      "sites_3utr": {
+        "6mer": 3,
+        "7mer-A1": 2,
+        "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_7mer_m8_or_stronger_3utr": 1,
+      "sites_cds": {
+        "6mer": 26,
+        "7mer-A1": 2,
+        "7mer-m8": 17,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 2,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_full_mrna": {
+        "6mer": 29,
+        "7mer-A1": 4,
+        "7mer-m8": 18,
+        "8mer": 2,
+        "workbook_ATGGTGCT": 3,
+        "workbook_ATGGTGCTA": 1
+      },
+      "stop_codon": "TAA",
+      "utr3_length": 834,
+      "utr5_length": 137
+    },
+    "COL3A1": {
+      "accession": "NM_000090.4",
+      "cds": [
+        118,
+        4518
+      ],
+      "cds_7mer_m8_all_in_frame_as_gly_ala": true,
+      "cds_7mer_m8_codon_frames": {
+        "0": 12
+      },
+      "cds_length": 4401,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 2
+      },
+      "distinct_site_total_3utr": 3,
+      "distinct_sites_3utr": [
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 242
+        },
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 609
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 682
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 3.086,
+      "expected_3utr": {
+        "6mer": 0.055,
+        "7mer-A1": 0.019,
+        "7mer-m8": 0.019,
+        "8mer": 0.006
+      },
+      "gc_fraction_3utr": 0.3189,
+      "mrna_length": 5490,
+      "observed_over_expected_3utr": 54.55,
+      "positions_3utr_7mer_m8": [
+        242,
+        682
+      ],
+      "positions_5utr_7mer_m8": [
+        50
+      ],
+      "sites_3utr": {
+        "6mer": 3,
+        "7mer-A1": 2,
+        "7mer-m8": 2,
+        "8mer": 2,
+        "workbook_ATGGTGCT": 2,
+        "workbook_ATGGTGCTA": 2
+      },
+      "sites_5utr": {
+        "6mer": 2,
+        "7mer-A1": 1,
+        "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
+      },
+      "sites_7mer_m8_or_stronger_3utr": 2,
+      "sites_cds": {
+        "6mer": 19,
+        "7mer-A1": 3,
+        "7mer-m8": 12,
+        "8mer": 2,
+        "workbook_ATGGTGCT": 2,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_full_mrna": {
+        "6mer": 24,
+        "7mer-A1": 6,
+        "7mer-m8": 15,
+        "8mer": 5,
+        "workbook_ATGGTGCT": 5,
+        "workbook_ATGGTGCTA": 3
+      },
+      "stop_codon": "TAA",
+      "utr3_length": 972,
+      "utr5_length": 117
+    },
+    "COL5A1": {
+      "accession": "NM_000093.5",
+      "cds": [
+        386,
+        5902
+      ],
+      "cds_7mer_m8_all_in_frame_as_gly_ala": null,
+      "cds_7mer_m8_codon_frames": {},
+      "cds_length": 5517,
+      "distinct_site_counts_3utr": {
+        "6mer": 1,
+        "7mer-A1": 0,
+        "7mer-m8": 2,
+        "8mer": 2
+      },
+      "distinct_site_total_3utr": 5,
+      "distinct_sites_3utr": [
+        {
+          "class": "6mer",
+          "site": "GGTGCT",
+          "start": 553
+        },
+        {
+          "class": "7mer-m8",
+          "site": "TGGTGCT",
+          "start": 1039
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1079
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1413
+        },
+        {
+          "class": "7mer-m8",
+          "site": "TGGTGCT",
+          "start": 1794
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 1.969,
+      "expected_3utr": {
+        "6mer": 0.584,
+        "7mer-A1": 0.138,
+        "7mer-m8": 0.162,
+        "8mer": 0.038
+      },
+      "gc_fraction_3utr": 0.487,
+      "mrna_length": 8442,
+      "observed_over_expected_3utr": 8.56,
+      "positions_3utr_7mer_m8": [
+        1039,
+        1079,
+        1413,
+        1794
+      ],
+      "positions_5utr_7mer_m8": [],
+      "sites_3utr": {
+        "6mer": 5,
+        "7mer-A1": 2,
+        "7mer-m8": 4,
+        "8mer": 2,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_5utr": {
+        "6mer": 0,
+        "7mer-A1": 0,
+        "7mer-m8": 0,
+        "8mer": 0,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_7mer_m8_or_stronger_3utr": 4,
+      "sites_cds": {
+        "6mer": 4,
+        "7mer-A1": 1,
+        "7mer-m8": 0,
+        "8mer": 0,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_full_mrna": {
+        "6mer": 9,
+        "7mer-A1": 3,
+        "7mer-m8": 4,
+        "8mer": 2,
+        "workbook_ATGGTGCT": 0,
+        "workbook_ATGGTGCTA": 0
+      },
+      "stop_codon": "TAG",
+      "utr3_length": 2540,
+      "utr5_length": 385
+    },
+    "COL5A2": {
+      "accession": "NM_000393.5",
+      "cds": [
+        158,
+        4657
+      ],
+      "cds_7mer_m8_all_in_frame_as_gly_ala": true,
+      "cds_7mer_m8_codon_frames": {
+        "0": 3
+      },
+      "cds_length": 4500,
+      "distinct_site_counts_3utr": {
+        "6mer": 0,
+        "7mer-A1": 1,
+        "7mer-m8": 0,
+        "8mer": 1
+      },
+      "distinct_site_total_3utr": 2,
+      "distinct_sites_3utr": [
+        {
+          "class": "7mer-A1",
+          "site": "GGTGCTA",
+          "start": 1113
+        },
+        {
+          "class": "8mer",
+          "site": "TGGTGCTA",
+          "start": 1190
+        }
+      ],
+      "distinct_sites_per_kb_3utr": 0.921,
+      "expected_3utr": {
+        "6mer": 0.161,
+        "7mer-A1": 0.053,
+        "7mer-m8": 0.056,
+        "8mer": 0.018
+      },
+      "gc_fraction_3utr": 0.3237,
+      "mrna_length": 6829,
+      "observed_over_expected_3utr": 12.42,
+      "positions_3utr_7mer_m8": [
+        1190
+      ],
+      "positions_5utr_7mer_m8": [
+        18,
+        58,
+        91
+      ],
+      "sites_3utr": {
+        "6mer": 2,
+        "7mer-A1": 2,
+        "7mer-m8": 1,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
+      },
+      "sites_5utr": {
+        "6mer": 3,
+        "7mer-A1": 1,
+        "7mer-m8": 3,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 1
+      },
+      "sites_7mer_m8_or_stronger_3utr": 1,
+      "sites_cds": {
+        "6mer": 9,
+        "7mer-A1": 1,
+        "7mer-m8": 3,
+        "8mer": 1,
+        "workbook_ATGGTGCT": 1,
+        "workbook_ATGGTGCTA": 0
+      },
+      "sites_full_mrna": {
+        "6mer": 14,
+        "7mer-A1": 4,
+        "7mer-m8": 7,
+        "8mer": 3,
+        "workbook_ATGGTGCT": 3,
+        "workbook_ATGGTGCTA": 2
+      },
+      "stop_codon": "TAA",
+      "utr3_length": 2172,
+      "utr5_length": 157
+    }
+  },
+  "input_sha256": {
+    "mir29a-precursor.fasta": "680c3d10130035c50d1b8078cbcf08398ed75f1cf9f6e409bb294867fb31b558",
+    "refseq-mrna.fasta": "3d6160c5ca8e012433f2be34f6b71357bd7c93c556903d121362f2722b45b43f"
+  },
+  "mirna": {
+    "name": "hsa-miR-29a-3p",
+    "seed_nt_2_8": "AGCACCA",
+    "sequence": "UAGCACCAUCUGAAAUCGGUUA"
+  },
+  "non_standard_strings_from_workbook": {
+    "workbook_ATGGTGCT": "ATGGTGCT",
+    "workbook_ATGGTGCTA": "ATGGTGCTA"
+  },
+  "question": "How many canonical miR-29 seed matches does each collagen 3' UTR contain, and are transcript-wide matches a coding-sequence artefact?",
+  "site_classes": {
+    "6mer": "GGTGCT",
+    "7mer-A1": "GGTGCTA",
+    "7mer-m8": "TGGTGCT",
+    "8mer": "TGGTGCTA"
+  },
+  "source": "NCBI RefSeq mRNA records, retrieved 2026-12-20 via E-utilities efetch; sequences and CDS coordinates committed in research/issue-70-mir29-seed-sites/refseq-mrna.fasta"
+}
