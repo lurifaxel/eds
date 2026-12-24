@@ -1,5 +1,12 @@
 # Status
 
+## Issue 198 spatial rescue assessment, 2026-12-24
+
+The assessed studies do not establish functional rescue beyond minority producer-cell regions.
+Retain bulk assembled collagen V and mechanism-appropriate function in the #36 plan; spatial coverage remains exploratory.
+See [the assessment](research/issue-198-spatial-rescue.md). Independent AI review is complete; expert review remains necessary.
+
+
 ## Issue 199 longitudinal assessment, 2026-12-24
 
 The assessed sources do not establish an injury-linked functional progression window.
