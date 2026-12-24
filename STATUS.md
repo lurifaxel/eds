@@ -1,5 +1,13 @@
 # Status
 
+## Issue 199 longitudinal assessment, 2026-12-24
+
+The assessed sources do not establish an injury-linked functional progression window.
+Repeat clinical visits and mixed EDS symptom surveys do not distinguish progression from stable dysfunction.
+This is missing evidence, not proof of stability or irreversibility.
+See [the assessment](research/issue-199-longitudinal-function.md). Independent AI review is complete; specialist review remains necessary.
+
+
 ## Issue 197 preserved function assessment, 2026-12-24
 
 The available tissue comparisons do not meet the local-depletion and functional-equivalence gates.

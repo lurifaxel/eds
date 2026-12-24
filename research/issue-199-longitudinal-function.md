@@ -1,6 +1,6 @@
 # Issue 199: progression and persistent dysfunction
 
-Status: provisional assessment, 2026-12-24. Independent review is pending.
+Status: provisional assessment, 2026-12-24. Independent AI review is complete; expert review remains necessary.
 
 ## Decision and competing explanations
 
@@ -52,9 +52,11 @@ No participant-level results or derived counts are disclosed here.
 
 ## Provisional decision and review
 
-No observation window meets the prespecified injury-linked functional progression gate.
+No observation window in the assessed sources meets the prespecified injury-linked functional progression gate.
 This is missing evidence, not proof of stable dysfunction or lack of reversibility.
 A change larger than measurement error alone does not establish clinical importance, persistence, injury causation, or reversibility.
 A future study needs a defined functional endpoint and injury, repeated post-injury observations, and a pre-injury reference or appropriate comparator.
 It also needs a clinically meaningful threshold and prespecified handling of treatment, exposure, and attrition.
 Independent AI review verified the source descriptions and highlighted these limitations. Qualified specialist review remains necessary.
+
+Sources S499, S413 and S570 and evidence E327 record provenance and limitations. The search was bounded, not systematic.
