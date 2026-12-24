@@ -28,7 +28,8 @@ Use public sources only. Require independent critical review and expert review b
 
 ## Provisional source assessment
 
-[Ritelli et al. 2020](https://link.springer.com/article/10.1186/s13023-020-01470-0) reports repeat clinical evaluations in a subset of a molecularly characterized cEDS cohort.
+[Ritelli et al. 2020](https://link.springer.com/article/10.1186/s13023-020-01470-0) reports repeat clinical evaluations in a clinically labeled cEDS cohort with molecularly characterized families.
+This does not establish a causal variant and mechanism for every individual.
 The authors describe an approximate 2–5-year follow-up and a 2–7-year observation range.
 They report Beighton-score changes and scar appearance changes, but these do not establish injury-linked functional progression.
 The repeat-visit sheet includes visit ages, clinical criteria, and Beighton scores.
@@ -44,5 +45,16 @@ The paper notes that EDS-specific minimum clinically important differences were 
 
 The [2025 NEEDS symposium abstract](https://www.ehlers-danlos.com/wp-content/uploads/2025/09/2025-Symposium-Book-v4.pdf#page=29) describes a retrospective molecularly confirmed cEDS cohort.
 Its adult-versus-child comparisons do not establish within-person change or a post-injury observation window.
+It also describes retrospective reports that skin splitting diminished in some adults.
+These recall-based observations do not establish validated functional recovery.
 Source content was accessed 2026-12-24. Reuse terms for Schubart and the abstract have not been verified.
 No participant-level results or derived counts are disclosed here.
+
+## Provisional decision and review
+
+No observation window meets the prespecified injury-linked functional progression gate.
+This is missing evidence, not proof of stable dysfunction or lack of reversibility.
+A change larger than measurement error alone does not establish clinical importance, persistence, injury causation, or reversibility.
+A future study needs a defined functional endpoint and injury, repeated post-injury observations, and a pre-injury reference or appropriate comparator.
+It also needs a clinically meaningful threshold and prespecified handling of treatment, exposure, and attrition.
+Independent AI review verified the source descriptions and highlighted these limitations. Qualified specialist review remains necessary.
