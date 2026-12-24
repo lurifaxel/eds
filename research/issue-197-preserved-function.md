@@ -25,3 +25,19 @@ A nominally preserved proxy does not establish protection or a compensatory mech
 - [PMC4419209](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/), verify whether observations overlap.
 
 Use public sources only. Require independent critical review and expert review before experimental use.
+
+## Provisional source extraction
+
+[Connizzo et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25876927/) compared four tissues in a tendon-and-ligament-targeted Col5a1 null model.
+This conditional biallelic deletion is not the constitutive heterozygous haploinsufficiency model.
+The authors reported reduced maximum load and stiffness in all four tissues.
+They detected reduced modulus in ACL and supraspinatus, but not in FDL or Achilles.
+A nonsignificant difference in modulus does not establish equivalence or preserved whole-tissue function.
+
+[Sun et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/) studied the same targeted model and shares authors with Connizzo.
+It reports absent detected collagen V in FDL and ACL at developmental time points using tissue-local assays.
+FDL stiffness decreased despite no detected modulus difference; ACL stiffness and modulus decreased.
+The paper reports P60 FDL mechanics and earlier protein measurements. Same-age tissue-matched depletion is not yet established here.
+The different tissues, ages, structural measures, and model limit a direct protective-compensation inference.
+Independent replication and confidence intervals within the prespecified equivalence margin remain unverified.
+Sources were accessed through public indexed text on 2026-12-24; reuse licenses have not yet been verified.
