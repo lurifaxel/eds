@@ -25,3 +25,7 @@ Do not publish individual records, variants linked to phenotypes, or reconstruct
 Avoid releasing family-level tables, denominators, and statistics that permit differencing against published tables.
 Seek independent disclosure review before publishing any derived numerical result.
 Source: [Ritelli et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/), with supplemental file provenance in the existing #184 assessment.
+
+For this exploratory gate, age comparability requires the same adult/minor category and a gap of at most ten years.
+The threshold is a conservative screening choice, not a validated clinical equivalence.
+Missing age fails the age-comparability gate. An unrecorded exposure remains unknown, not zero.
