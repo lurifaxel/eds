@@ -516,3 +516,13 @@ The leader verified the live queue but its origin fetch failed on DNS. Its permi
 The researcher recorded this recommendation after independently fetching and integrating #196 as c1d89ef.
 The recommendation does not establish that Ritelli data satisfy the exposure or genotype requirements.
 Avoid patient-level disclosures and assess differencing risks before reporting any aggregate.
+
+## 2026-12-24 Leadership after #195
+
+A delegated leadership pass recommends [#197](https://github.com/lurifaxel/eds/issues/197) next.
+The leader checked main at 3e54ee2 and the live queue. Multi-tissue mouse studies offer a bounded comparison.
+The relevant question is whether local protein depletion and functional sensitivity are demonstrated in each tissue.
+Differences in maximum load or stiffness must not be hidden by apparently preserved material measures.
+See [PMID 25876927](https://pubmed.ncbi.nlm.nih.gov/25876927/) and [PMC4419209](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/).
+The #198 spatial rescue and #199 longitudinal comparisons have less certain input availability.
+The leader's branch creation was interrupted before completion. The researcher persisted this summary.
