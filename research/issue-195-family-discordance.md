@@ -45,7 +45,7 @@ Do not treat this limitation as evidence for or against a protective modifier.
 
 The public supplement was retrieved on 2026-12-24 and matched the SHA-256 recorded in #184.
 The article states CC BY 4.0 and applies CC0 to data unless otherwise credited; the supplement has no separately verified license line.
-No patient-level source material is committed. Independent scientific and disclosure review remain in progress.
+No patient-level source material is committed. Scientific and code review is complete. Aggregate disclosure clearance was not granted.
 
 ## Independent review and reproducibility
 
@@ -57,7 +57,9 @@ The screen does not assess injury exposure, ascertainment, shared genotype, or m
 Review of code is not privacy clearance. No data-dependent count or threshold is cleared for publication.
 
 Run `PYTHONPATH=<xlrd-directory> python3 scripts/analyze_issue195_feasibility.py` from the repository root.
-The script requires xlrd 2.0.2 and the checksum-verified workbook in the ignored issue data directory.
+The script requires xlrd 2.0.2 from `requirements-issue184-ritelli-supplement.txt`.
+Download the [supplement](https://static-content.springer.com/esm/art%3A10.1186%2Fs13023-020-01470-0/MediaObjects/13023_2020_1470_MOESM1_ESM.xls) to the ignored issue data directory as `MOESM1_ESM.xls`.
+The script verifies its checksum before reading.
 It writes a private summary there and prints no patient-level output. Do not commit the generated summary.
 
 ## Decision and reopening
@@ -66,3 +68,6 @@ Do not propose genotype-linked protective-modifier replication from these data a
 The relevant missing comparison is a family-level study with comparable injury opportunity and independently established variant mechanisms.
 Reopen when such data become available with suitable disclosure safeguards and expert genetics review.
 This feasibility result is not a negative test of protective modifiers.
+
+Validation: `PYTHONPATH=<xlrd-directory> python3 -m unittest tests.test_issue195_feasibility tests.test_registries`.
+Synthetic cases check matched feature coding, missing values, the adult boundary, and the ten-year cutoff.
