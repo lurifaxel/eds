@@ -1,6 +1,6 @@
 # Issue 199: progression and persistent dysfunction
 
-Status: prospective protocol, 2026-12-24. No issue-specific outcomes have been extracted.
+Status: provisional assessment, 2026-12-24. Independent review is pending.
 
 ## Decision and competing explanations
 
@@ -25,3 +25,24 @@ Do not publish individual records, small family results, or reconstructable coun
 Review any derived aggregates for cross-release differencing before publication.
 Starting source: [Ritelli et al. 2020](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/).
 Use public sources only. Require independent critical review and expert review before experimental use.
+
+## Provisional source assessment
+
+[Ritelli et al. 2020](https://link.springer.com/article/10.1186/s13023-020-01470-0) reports repeat clinical evaluations in a subset of a molecularly characterized cEDS cohort.
+The authors describe an approximate 2–5-year follow-up and a 2–7-year observation range.
+They report Beighton-score changes and scar appearance changes, but these do not establish injury-linked functional progression.
+The repeat-visit sheet includes visit ages, clinical criteria, and Beighton scores.
+Its headers contain no structured injury-timing, treatment, or measurement-error fields; free text was not exhaustively audited.
+The cohort includes different genes and mechanisms. Do not equate its historical clinical label with COL5A1 haploinsufficiency.
+The source workbook was copied into ignored issue storage and matched the checksum recorded in #184.
+The article is CC BY 4.0; it states CC0 applies to data unless otherwise credited. Supplement-specific licensing was not separately verified.
+
+[Schubart et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC10433231/) reports repeated symptom and function questionnaires in a mixed EDS cohort.
+Its median follow-up was 11.6 years, with substantial loss to follow-up and unmeasured treatment changes.
+Mixed-subtype patient-reported changes are not genotype-specific tissue mechanics or an injury-linked progression endpoint.
+The paper notes that EDS-specific minimum clinically important differences were not established for the pain scale.
+
+The [2025 NEEDS symposium abstract](https://www.ehlers-danlos.com/wp-content/uploads/2025/09/2025-Symposium-Book-v4.pdf#page=29) describes a retrospective molecularly confirmed cEDS cohort.
+Its adult-versus-child comparisons do not establish within-person change or a post-injury observation window.
+Source content was accessed 2026-12-24. Reuse terms for Schubart and the abstract have not been verified.
+No participant-level results or derived counts are disclosed here.
