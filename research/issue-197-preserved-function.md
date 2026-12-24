@@ -1,6 +1,6 @@
 # Issue 197: preserved function despite collagen V deficiency
 
-Status: provisional assessment, 2026-12-24. Independent review is pending.
+Status: provisional assessment, 2026-12-24. Independent AI review is complete; expert review remains necessary.
 
 ## Decision and alternatives
 
@@ -58,3 +58,13 @@ Independent review found Achilles modulus point estimates below the prespecified
 The FDL midsubstance estimate lies within the margin, but no equivalence confidence interval was reported.
 Different significance results across tissues do not establish a tissue-by-genotype interaction.
 Sun's local protein assays are qualitative and precede the P60 FDL mechanics; they do not quantify same-age depletion uncertainty.
+
+## Decision and search limits
+
+The prespecified local-depletion and equivalence gates are not met by these comparisons.
+Do not nominate a naturally protected tissue or infer a compensation mechanism from the available results.
+This is an evidence gap, not a precise negative. Reopen for same-age local protein measurements and matched functional equivalence data.
+A bounded search on 2026-12-24 used collagen V, COL5A1, tissue, tendon, haploinsufficiency and mechanical function.
+It does not exclude other or unpublished models. Expert biomechanics and collagen biology review are required before experimental use.
+
+Sources S567–S569 and evidence E326 record provenance and limitations. The #196 source is S564.

@@ -1,5 +1,13 @@
 # Status
 
+## Issue 197 preserved function assessment, 2026-12-24
+
+The available tissue comparisons do not meet the local-depletion and functional-equivalence gates.
+A conditional null model differs from haploinsufficiency; related studies share specimens.
+No naturally protected tissue is nominated. This is an evidence gap, not a precise negative.
+See [the assessment](research/issue-197-preserved-function.md). Independent AI review is complete; expert review remains necessary.
+
+
 ## Issue 195 feasibility assessment, 2026-12-24
 
 The Ritelli family comparison cannot establish the prespecified exposure and variant-mechanism gates.
