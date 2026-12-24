@@ -1,6 +1,6 @@
 # Issue 197: preserved function despite collagen V deficiency
 
-Status: prospective protocol, 2026-12-24. No outcomes have been extracted for this issue.
+Status: provisional assessment, 2026-12-24. Independent review is pending.
 
 ## Decision and alternatives
 
@@ -41,3 +41,11 @@ The paper reports P60 FDL mechanics and earlier protein measurements. Same-age t
 The different tissues, ages, structural measures, and model limit a direct protective-compensation inference.
 Independent replication and confidence intervals within the prespecified equivalence margin remain unverified.
 Sources were accessed through public indexed text on 2026-12-24; reuse licenses have not yet been verified.
+
+[Wenstrup et al. 2011](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/) reports a heterozygous Col5a1 FDL comparison.
+Stiffness was reduced, while maximum load, stress and modulus did not differ significantly.
+Those results do not demonstrate whole-tissue preservation or equivalence.
+The report supports collagen XI involvement during development, but does not establish a compensatory functional mechanism.
+A separate [heterozygous supraspinatus study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686235/) reports a fatigue difference.
+Its equal-force design and smaller heterozygous area complicate interpretation, as assessed in #196.
+Comparisons across these reports require matched age, tissue-specific protein, loading, and uncertainty before a compensation claim.
