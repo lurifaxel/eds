@@ -1,6 +1,6 @@
 # Issue 198: spatial rescue beyond producer cells
 
-Status: prospective protocol, 2026-12-24. No issue-specific outcomes have been extracted.
+Status: provisional assessment, 2026-12-24. Independent review is pending.
 
 ## Decision and competing explanations
 
@@ -27,3 +27,21 @@ A bulk wound outcome or a pericellular localization alone cannot establish rescu
 - [Haploinsufficient mouse meniscus](https://pmc.ncbi.nlm.nih.gov/articles/PMC11230444/).
 
 Use public sources only. Require independent critical review and expert review before experimental use.
+
+## Provisional source assessment
+
+[Kelly-Scumpia et al. 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC11389543/) used an inducible, fibroblast-targeted biallelic Col5a1 deletion in mouse wounds.
+Wild-type fibroblast transfer was associated with improved wound closure and total collagen content versus deficient controls.
+The report does not establish a minority producer fraction or distance-resolved collagen V deposition and function.
+Total collagen and wound closure do not prove assembled collagen V rescue beyond donor cells.
+This injury-time conditional null model is not constitutive COL5A1 haploinsufficiency.
+
+[Smith et al. 2014](https://pubmed.ncbi.nlm.nih.gov/23954412/) found collagen V preferentially at mouse tenocyte surfaces during tendon development and culture.
+This localization does not demonstrate nonlocal rescue or a producer-fraction threshold.
+
+[Wang et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12407281/) is the peer-reviewed publication of the listed 2024 preprint.
+It reports altered pericellular matrix mechanics and cell strain responses in Col5a1 heterozygous mouse meniscus.
+The study provides a local function precedent, not a mapped minority-producer rescue comparison.
+Its cellular strain measurements and model are not whole-tissue disease modification.
+The meniscus and developmental or cultured cell contexts differ from adult skin restoration.
+Sources were accessed on 2026-12-24. Reuse terms require separate verification.
