@@ -526,3 +526,25 @@ Differences in maximum load or stiffness must not be hidden by apparently preser
 See [PMID 25876927](https://pubmed.ncbi.nlm.nih.gov/25876927/) and [PMC4419209](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/).
 The #198 spatial rescue and #199 longitudinal comparisons have less certain input availability.
 The leader's branch creation was interrupted before completion. The researcher persisted this summary.
+
+## 2026-12-24 Leadership pass after #197
+
+Codex checked the live queue and main at `b71f15d`.
+The [#197 assessment](issue-197-preserved-function.md) yielded no tissue meeting local depletion and functional preservation gates.
+Select #199 next and retain #198 as backup. Reassess after #199 or if model access changes.
+The scores below are provisional assessments of decision value relative to effort.
+
+- **[#199](https://github.com/lurifaxel/eds/issues/199), M2/M6, score 3/3.** Ritelli reports repeat assessments after approximately two to five years.
+  Audit whether the report resolves repeat endpoints, injury timing, changes in care and measurement precision.
+  The published NEEDS skin abstract compares age groups retrospectively. Injury recall and age-group comparisons cannot establish within-person functional change.
+  Favorable evidence could inform an observation window. Otherwise record the exact missing longitudinal comparison and keep the window unspecified.
+  [Ritelli et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC7393722/) · [NEEDS cutaneous report](https://academic.oup.com/bjd/article/193/Supplement_1/ljaf085.517/8162231)
+- **[#198](https://github.com/lurifaxel/eds/issues/198), M3/M4, score 2/3.** A conditional mouse skin wound study reports improved closure after wild-type fibroblast transfer.
+  Its accessible results provide wound-level outcomes. Verify whether any study maps producer fraction, assembled collagen V and function beyond producer regions.
+  That comparison could change the spatial measurements proposed for #36.
+  Distinguish acute repair from established-defect rescue and account for alternative donor-cell effects.
+  [Primary mouse study](https://pubmed.ncbi.nlm.nih.gov/39262784/) · [Tendon localization study](https://pubmed.ncbi.nlm.nih.gov/23954412/)
+- **Other alternatives.** Model and assay access still block #36 and #38. The prior gastrointestinal work documents the missing controlled evidence for three older issues.
+  Recent #195–#197 results provide specific reopening criteria. Pursue #199 within the existing queue before opening a related question.
+
+The pass used public source checks and recorded no participant-level data.
