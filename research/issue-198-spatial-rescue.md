@@ -47,7 +47,9 @@ The meniscus and developmental or cultured cell contexts differ from adult skin 
 Sources were accessed on 2026-12-24. Reuse terms require separate verification.
 
 [Sun et al. 2025](https://www.nature.com/articles/s41536-025-00430-1) provides a counterpoint from mouse cardiac injury.
-Targeted Col5a1 deletion in a macrophage lineage was associated with disorganized scar collagen and adverse remodeling.
-The authors suggest later fibroblast collagen did not compensate for early macrophage loss.
+Targeted Col5a1 deletion in a macrophage lineage was associated with disorganized scar collagen.
+Echocardiographic remodeling and function differences were reported as trends, not statistically significant findings.
+The authors interpret later fibroblast collagen as insufficient to compensate for early macrophage loss.
+This was not a timed fibroblast rescue intervention.
 The timing and cell lineage differ from partial adult dermal restoration, and producer fraction and rescue distance were not established.
 The cardiac comparison does not establish a universal requirement for early collagen V or a skin treatment threshold.
