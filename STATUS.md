@@ -1,5 +1,17 @@
 # Status
 
+## Portfolio handoff, 2026-12-24
+
+Issues #195–#199 are reviewed, merged and closed with specific reopening criteria.
+The bounded leadership reassessment found no stronger worthwhile unblocked scientific investigation.
+Model and assay access remain blocked in #36 and #38. The controlled cEDS comparisons for #186, #188 and #189 remain absent.
+Resume #195 with comparable injury exposure and verified shared mechanism, with disclosure safeguards.
+Resume #196 with independent, geometry-aware fatigue and failure or crack-growth comparisons.
+See [the leadership reassessment](research/lead-exploration.md#2026-12-24-leadership-reassessment-after-198) for remaining triggers.
+The static atlas rebuild was reproducible; #150 remains open pending the owner’s decision on publication scope.
+Independent AI review does not replace qualified expert review. No outreach, spending, or experiments were performed in this session.
+
+
 ## Issue 198 spatial rescue assessment, 2026-12-24
 
 The assessed studies do not establish functional rescue beyond minority producer-cell regions.
