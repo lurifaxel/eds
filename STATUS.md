@@ -1,5 +1,12 @@
 # Status
 
+## Issue 195 feasibility assessment, 2026-12-24
+
+The Ritelli family comparison cannot establish the prespecified exposure and variant-mechanism gates.
+No data-dependent family counts or thresholds are disclosed. Independent AI review is complete; expert genetics review remains necessary.
+See [the assessment](research/issue-195-family-discordance.md). Reopen for comparable exposure and verified mechanisms with disclosure safeguards.
+
+
 ## Issue 196 provisional assessment, 2026-12-23
 
 Repeated-load evidence does not yet meet the prespecified companion-endpoint gate.

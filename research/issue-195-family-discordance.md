@@ -46,3 +46,23 @@ Do not treat this limitation as evidence for or against a protective modifier.
 The public supplement was retrieved on 2026-12-24 and matched the SHA-256 recorded in #184.
 The article states CC BY 4.0 and applies CC0 to data unless otherwise credited; the supplement has no separately verified license line.
 No patient-level source material is committed. Independent scientific and disclosure review remain in progress.
+
+## Independent review and reproducibility
+
+An independent AI reviewer checked the schema, source checksum, local screening code, and saved summary.
+The screen accepts matching positive or matching negative extensibility codes. It does not isolate hyperextensible relatives.
+The reviewer confirmed the family pairing and age rule, and found no blank family identifiers or invalid numeric ages.
+Nonnumeric or missing ages are excluded from age screening; potentially informative textual ages may be missed.
+The screen does not assess injury exposure, ascertainment, shared genotype, or mechanism.
+Review of code is not privacy clearance. No data-dependent count or threshold is cleared for publication.
+
+Run `PYTHONPATH=<xlrd-directory> python3 scripts/analyze_issue195_feasibility.py` from the repository root.
+The script requires xlrd 2.0.2 and the checksum-verified workbook in the ignored issue data directory.
+It writes a private summary there and prints no patient-level output. Do not commit the generated summary.
+
+## Decision and reopening
+
+Do not propose genotype-linked protective-modifier replication from these data alone.
+The relevant missing comparison is a family-level study with comparable injury opportunity and independently established variant mechanisms.
+Reopen when such data become available with suitable disclosure safeguards and expert genetics review.
+This feasibility result is not a negative test of protective modifiers.
