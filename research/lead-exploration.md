@@ -568,3 +568,30 @@ Reassess after #198 or when model access changes.
   #150 is operational. The search did not identify a stronger unblocked decision or justify a new issue.
 
 This pass used public source checks and recorded no participant-level data.
+
+## 2026-12-24 Leadership reassessment after #198
+
+Codex verified main at `8337e9b` and refreshed the live queue.
+All five D122 investigations are complete. No stronger unblocked scientific task emerged from this bounded reassessment.
+Review when a listed dependency changes or at the next portfolio review. Keep #150 available for authorized Atlas maintenance.
+
+- [#195](issue-195-family-discordance.md) established which public Ritelli fields support feasibility screening.
+  Comparable injury opportunity and independently verified shared variant mechanism remain required.
+  Resume with both and suitable disclosure safeguards. The genetic review and retrospective NEEDS reports do not supply that comparison.
+  [COL5A1 review](https://pubmed.ncbi.nlm.nih.gov/43122513/) · [NEEDS cutaneous report](https://academic.oup.com/bjd/article/193/Supplement_1/ljaf085.517/8162231)
+- [#196](issue-196-repeated-load-assessment.md) found a fatigue signal in mouse tendon. Geometry and independent matched replication remain open.
+  Resume with independently replicated, geometry-aware fatigue and peak failure or crack growth measurements in a relevant tissue.
+  Retain #179's conditional strength endpoint pending evidence for additional discrimination.
+- [#197](issue-197-preserved-function.md), [#198](issue-198-spatial-rescue.md) and [#199](issue-199-longitudinal-function.md) define distinct reopening criteria.
+  Seek local depletion paired with adequately precise functional preservation, mapped producer coverage and function, or repeated injury-linked function, respectively.
+  The registered mouse bone study reports no detected differences in its measures. Its public abstract does not establish local collagen V depletion.
+  [Bone study](https://pubmed.ncbi.nlm.nih.gov/42436635/)
+- The strongest routes still depend on #36 and #38 model and assay access, #122 cell-free prerequisites, or #37 variant-specific source material.
+  A conference report from a Col5a1 heterozygous mouse dorsal-root-ganglion study describes discordant RNA and protein signals.
+  No genotype-matched public accession for that comparison or evidence of functional restoration was verified.
+  Consider the lead again with data that can resolve a predefined tissue or protein question. The published background atlas uses different comparisons.
+  [Conference report](https://www.nature.com/articles/s41431-024-01734-4) · [Dorsal-root-ganglion atlas](https://www.frontiersin.org/journals/molecular-neuroscience/articles/10.3389/fnmol.2023.1232447/full)
+- The GI issues #186, #188 and #189 still lack the controlled cEDS evidence specified in their prior reassessment.
+  Eight other scientific issues carry Blocked labels. No new issue or duplicate survey is justified.
+
+The pass used public source checks and recorded no participant-level data.
