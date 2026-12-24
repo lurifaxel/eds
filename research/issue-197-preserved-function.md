@@ -30,11 +30,15 @@ Use public sources only. Require independent critical review and expert review b
 
 [Connizzo et al. 2015](https://pubmed.ncbi.nlm.nih.gov/25876927/) compared four tissues in a tendon-and-ligament-targeted Col5a1 null model.
 This conditional biallelic deletion is not the constitutive heterozygous haploinsufficiency model.
-The authors reported reduced maximum load and stiffness in all four tissues.
+The abstract reports reduced maximum load and stiffness in all four tissues.
+The results and Figure 2 instead exclude FDL from the significant maximum-load reduction.
+Table 2 reports a 19% FDL decrease without a significance marker.
+Stiffness was reduced across all four tissues. This discrepancy limits the maximum-load claim.
 They detected reduced modulus in ACL and supraspinatus, but not in FDL or Achilles.
 A nonsignificant difference in modulus does not establish equivalence or preserved whole-tissue function.
 
-[Sun et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/) studied the same targeted model and shares authors with Connizzo.
+[Sun et al. 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209/) studied the same targeted model.
+Connizzo reports that its FDL and ACL specimens were also used by Sun. These are not independent replications.
 It reports absent detected collagen V in FDL and ACL at developmental time points using tissue-local assays.
 FDL stiffness decreased despite no detected modulus difference; ACL stiffness and modulus decreased.
 The paper reports P60 FDL mechanics and earlier protein measurements. Same-age tissue-matched depletion is not yet established here.
@@ -49,3 +53,8 @@ The report supports collagen XI involvement during development, but does not est
 A separate [heterozygous supraspinatus study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4686235/) reports a fatigue difference.
 Its equal-force design and smaller heterozygous area complicate interpretation, as assessed in #196.
 Comparisons across these reports require matched age, tissue-specific protein, loading, and uncertainty before a compensation claim.
+
+Independent review found Achilles modulus point estimates below the prespecified equivalence range in both locations.
+The FDL midsubstance estimate lies within the margin, but no equivalence confidence interval was reported.
+Different significance results across tissues do not establish a tissue-by-genotype interaction.
+Sun's local protein assays are qualitative and precede the P60 FDL mechanics; they do not quantify same-age depletion uncertainty.
