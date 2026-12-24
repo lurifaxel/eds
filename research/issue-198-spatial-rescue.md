@@ -1,6 +1,6 @@
 # Issue 198: spatial rescue beyond producer cells
 
-Status: provisional assessment, 2026-12-24. Independent review is pending.
+Status: provisional assessment, 2026-12-24. Independent AI review is complete; expert review remains necessary.
 
 ## Decision and competing explanations
 
@@ -53,3 +53,17 @@ The authors interpret later fibroblast collagen as insufficient to compensate fo
 This was not a timed fibroblast rescue intervention.
 The timing and cell lineage differ from partial adult dermal restoration, and producer fraction and rescue distance were not established.
 The cardiac comparison does not establish a universal requirement for early collagen V or a skin treatment threshold.
+
+## Decision and limits
+
+The assessed studies do not meet the prespecified nonlocal-rescue gate.
+Retain bulk assembled collagen V and mechanism-appropriate function in the #36 plan.
+Spatial coverage remains exploratory until producer identity, deposition, distance, and function can be linked in a deficient model.
+This finding does not prove that nonlocal rescue is impossible or require collagen V restoration for independent compensation.
+Reopen when a mapped producer-fraction comparison with matched deficient controls and local function becomes available.
+
+A bounded search on 2026-12-24 covered collagen V, mosaicism, fibroblast transfer, pericellular matrix, and mixed-cell rescue.
+The search and independent review did not exhaust all supplements or establish that no unpublished evidence exists.
+Qualified matrix biology and biomechanics review is required before experimental use.
+
+Sources S5, S321, S428 and S571 and evidence E328 record provenance and limitations.
