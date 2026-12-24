@@ -548,3 +548,23 @@ The scores below are provisional assessments of decision value relative to effor
   Recent #195–#197 results provide specific reopening criteria. Pursue #199 within the existing queue before opening a related question.
 
 The pass used public source checks and recorded no participant-level data.
+
+## 2026-12-24 Leadership pass after #199
+
+Codex verified main at `a16fdcc` and refreshed the live queue.
+[#199](issue-199-longitudinal-function.md) identified no observation window supported by injury-linked repeated functional measures.
+Select [#198](https://github.com/lurifaxel/eds/issues/198), M3/M4, with a provisional decision-value score of 2/3.
+Reassess after #198 or when model access changes.
+
+- Wild-type fibroblast transfer improved acute wound closure in a conditional mouse model. The reported aggregate outcomes leave the producer distribution and spatial reach unresolved.
+  Tendon experiments identify focal pericellular collagen V. Col5a1 heterozygous mouse meniscus data tie pericellular structure to local mechanics.
+  Screen whether these or related sources jointly map producer identity and coverage, assembled deposition, and function at distance.
+  Evidence of benefit beyond producers could justify adding spatial coverage to the #36 measurement plan.
+  If that comparison is unavailable, retain the current plan and record the missing evidence.
+  [Mouse wound study](https://pubmed.ncbi.nlm.nih.gov/39262784/) · [Tendon localization study](https://pubmed.ncbi.nlm.nih.gov/23954412/) · [Meniscus study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11230444/)
+- Earlier parental mosaicism work concerns variant fractions. #178 concerns reversal after baseline impairment. Neither settles the spatial endpoint.
+  Treat early matrix development, acute injury repair and established dysfunction as separate contexts.
+- #36 and #38 remain blocked by model and assay access. The earlier gastrointestinal reviews identify the missing controlled evidence for #186, #188 and #189.
+  #150 is operational. The search did not identify a stronger unblocked decision or justify a new issue.
+
+This pass used public source checks and recorded no participant-level data.
