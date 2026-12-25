@@ -1415,3 +1415,50 @@ Owner prioritizes practical relief. Start with controlled comparisons before exp
 | P1 #212 | 2/2/2/2/1/3 | 12 | Test transfer across organs and injury models. |
 
 Direct cEDS comparisons may be absent. Preserve negative results and distinguish indirect evidence from demonstrated benefit.
+
+## D126 The gene-wide pseudoexon scan is run in two stages, and ranks real exons better than activatable ones, 2026-12-25
+
+**Why.** [#205](https://github.com/lurifaxel/eds/issues/205) acted on `#203`'s recommendation of a
+gene-wide intronic scan of COL5A1. `#203` had also recorded why it was not run: about 600,000
+substitutions at five model passes each. Measured in this container, that is roughly 55 hours, so the
+scan was split into a stage that is exhaustive and cheap and a stage that is expensive and targeted.
+
+**What was done.** All 203,120 positions of the gene were scored for reference acceptor and donor
+probability in 41 windowed passes, in 51 seconds, because SpliceAI scores a whole window in one pass.
+Intronic positions were paired with the best downstream donor at pseudoexon spacing. Then 4,005
+substitutions across five windows were saturation-scanned, reusing the stored reference after
+checking that it agrees with a reference recomputed inside the variant window to 4.1e-08.
+
+**What it showed, including where it fell short.** The prespecified calibration — where the one
+experimentally confirmed pseudoexon's own sites rank in the reference distribution — came out at the
+**99.76th and 99.77th percentiles**. The issue had fixed two readings in advance, above the 99.9th
+and below the 99th, and **the result fell between them**. The criteria were incomplete, and that is
+recorded rather than settled by choosing the flattering reading. On its face the map enriches the
+true sites several hundred-fold over a random intronic position while leaving 390 better-looking
+pairs ahead of the real one (E350).
+
+The ranking does something else well, which was not prespecified at all: **six of its top 50 pairs
+overlap an exon annotated on some COL5A1 transcript, and rank 3 is an exact match to
+`ENST00000371820`'s exon 64**, the alternative exon the GTEx junction work found independently
+(E351). Given no annotation information, the sequence model surfaces exons that are genuinely used.
+Together those two results say the map measures *site quality* rather than *activatability* — it
+finds unannotated real exons better than it finds latent ones, which is a coherent reason for the
+confirmed pseudoexon ranking only 391st and not an excuse for it.
+
+Saturation inside a window works as hoped: the known pathogenic variant ranks **first of all 303
+substitutions** in its own 101 bases, with the donor gain at the site the minigene assay demonstrated
+(E352). Three unreported substitutions in those same 101 bases also exceed 0.5, which is the warning
+that travels with the result.
+
+**The decision.** Rank intervals cheaply, then spend model passes only where the geometry is already
+half-built. Full saturation stays the real answer, needs no new data access, and is about 55 hours
+away; the cache makes it resumable in chunks rather than feasible in one sitting. Whether to spend
+that time is an owner call and is not taken here.
+
+**What is not decided and must not be read into this.** Two of the 32 substitutions scoring above 0.5
+exist in gnomAD, each as one heterozygous allele (E353). Those are predictions with a population
+observation attached. Neither has been connected to any phenotype in anyone, no individual is
+identifiable from aggregate allele counts, and no clinical inference follows. No oligonucleotide is
+designed and none should be ordered on the strength of a prediction. The selected windows were chosen
+for already carrying strong latent sites, so the proportion of substitutions above any threshold here
+is enriched by construction and is not a rate for the gene or the genome.

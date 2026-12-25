@@ -1,0 +1,222 @@
+# Issue 205 — A gene-wide pseudoexon scan of COL5A1
+
+**Issue:** [#205](https://github.com/lurifaxel/eds/issues/205). **Date:** 2026-12-25.
+**Status:** provisional. Independent review pending. Qualified genetics review pending.
+
+## Question
+
+`#203` showed that SpliceAI recovers the one COL5A1 pseudoexon with experimental support —
+NM_000093.5:c.1774-95C>T, which a minigene assay showed inserts a 139-bp pseudoexon from intron 15 —
+and argued that a gene-wide intronic scan was therefore defensible. It also recorded why it was not
+run: roughly 600,000 possible substitutions at five model passes each. Measured here, that is about
+55 hours of CPU.
+
+This issue asks what can be learned for about an hour instead, and states before looking what would
+count as an answer.
+
+## Method
+
+**Throughput, measured first.** Five models, batch of 32, 10,101-nt window, four CPUs: **0.33 to
+0.39 s per variant**. Full saturation is out of reach. But SpliceAI scores every position of a
+window in a single pass, so the *reference* landscape is cheap in a way the variant landscape is not.
+
+**Stage 1, exhaustive.** All 203,120 positions of chr9:134,641,724-134,844,843 were scored with full
+10 kb context, in 41 windowed passes, in 51 seconds. The sequence came from Ensembl as
+chr9:134,636,724-134,849,843 — the gene plus exactly 5 kb of flank each side, so that every gene
+position has real context rather than padding — SHA-256
+`b229a1b532b97bb2130f2f82df69210dbe6dd0547a036fc12f204e832a5aae66`, no ambiguous bases.
+
+Positions were split into intronic and exonic by MANE `ENST00000371817`: **194,678 intronic**, 8,442
+exonic. Note that "intronic" here means intronic *with respect to MANE*, so an exon used only by
+another transcript counts as intronic. That is deliberate — such an exon is a pseudoexon from MANE's
+point of view — and it matters for reading the candidate list below.
+
+**Pairing.** A pseudoexon needs an acceptor and, 50 to 250 bases downstream, a donor. Each intronic
+position was paired with the best intronic donor in that range and the pair ranked by the product of
+the two reference scores.
+
+**Stage 2, targeted.** All three substitutions at every position of five chosen windows were scored,
+**4,005 variants in total**, against the stage-1 reference. Reusing the stored reference halves the
+work, and the reuse is checked rather than assumed: the first batch of every run recomputes the
+reference inside the variant window and compares. Agreement was **4.1e-08**, which is what it should
+be, since a SpliceAI score depends only on the 5,000 bases either side of its position.
+
+## Result
+
+### The technical control reproduced exactly
+
+The two authentic splice sites `#203` used as internal positive controls returned bit-identical
+values: acceptor **0.9969072341918945** at chr9:134,754,273 and donor **0.9948114156723022** at
+chr9:134,754,326, scored here inside 5 kb gene chunks rather than a variant window. The scan fails
+closed: it refuses to report anything if these drift by more than 0.01.
+
+### The calibration landed between the two readings the issue prespecified
+
+The known pseudoexon's own sites score **0.00296** (acceptor) and **0.00708** (donor) in the
+reference, reproduced exactly. Against the intronic background those are the **99.76th and 99.77th
+percentiles**.
+
+The issue fixed two readings in advance: above the 99.9th percentile for both would make the
+reference map a usable prior; below the 99th for either would make it useless. The result is in
+neither band, and **the prespecification was incomplete** — that is a flaw in the criteria, recorded
+rather than resolved by picking whichever reading flatters the method.
+
+What the number means on its face: the true sites sit in the top quarter-percent of intronic
+positions, roughly 400-fold enriched over a position drawn at random, but about 470 intronic
+positions score higher on each axis, and **390 acceptor-donor pairs in the gene have a higher
+product than the real one**. So the reference map is a real but weak prior: useful for ranking, not
+for producing a short list. The pairing also chose the wrong partner for the true acceptor,
+preferring a donor at chr9:134,754,155 over the real one at 134,754,176, 21 bases away.
+
+| intronic reference distribution | acceptor | donor |
+|---|---|---|
+| median | 6.0e-08 | 9.2e-08 |
+| 99th percentile | 1.4e-04 | 1.7e-04 |
+| 99.9th percentile | 0.0163 | 0.0340 |
+| maximum | 0.694 | 0.760 |
+| positions above 0.1 | 49 | 85 |
+| positions above 0.5 | 3 | 2 |
+
+### The top-ranked candidates include real exons, which is the scan's own validation
+
+Of the top 50 ranked pairs, **six overlap an exon annotated on some COL5A1 transcript** by 20 bases
+or more, out of 82 distinct annotated exons across the gene's 10 transcripts. One is an **exact
+match**:
+
+- **Rank 3, chr9:134,830,108-134,830,176, 69 bases.** This is `ENST00000371820`'s exon 64 — the
+  second member of the mutually exclusive exon-64 pair that the GTEx dose-anchor work identified
+  independently, from junction data rather than from sequence. A real, protein-coding, MANE-absent
+  exon, recovered at rank 3 of 194,678 intronic positions.
+- Ranks 17, 49 and 50 overlap exons carried by four protein-coding transcripts each but not by MANE.
+- Ranks 15 and 18 overlap a long `protein_coding_CDS_not_defined` exon.
+
+That the ranking surfaces exons which are genuinely used, without being told anything about
+annotation, is the strongest evidence here that it is measuring something real. It also explains why
+the known pseudoexon ranks only 391st without explaining it away: a pseudoexon that needs a
+substitution to work is, by definition, *not* a good site in the reference. The map ranks real exons
+first and latent ones lower, which is the behaviour one would want, and it means the map is better
+at finding unannotated real exons than at finding activatable ones.
+
+### The known pathogenic variant ranks first in its own region
+
+All 303 substitutions in chr9:134,754,120-134,754,220 were scored. The variant the minigene assay
+tested, **chr9:134,754,178 C>T, ranks first**, with a donor gain of **+0.868** at 134,754,176 — the
+site the experiment demonstrated.
+
+| rank | substitution | gain | new site |
+|---|---|---|---|
+| **1** | **134,754,178 C>T** (the reported variant) | **donor +0.868** | 134,754,176 |
+| 2 | 134,754,126 A>G | donor +0.725 | 134,754,125 |
+| 3 | 134,754,155 T>G | donor +0.708 | 134,754,155 |
+| 4 | 134,754,158 T>A | donor +0.557 | 134,754,155 |
+
+This is the sharpest calibration the available evidence allows, and it was prespecified as reportable
+whatever it showed. It also carries its own warning: **three other substitutions in the same 101
+bases score above 0.5**, and none of them has been reported in anyone. A high score is not a
+pathogenic variant.
+
+### Four novel windows, and single bases that would complete them
+
+The top novel candidates were saturated. In each, one or more single substitutions push a latent site
+past SpliceAI's 0.8 threshold:
+
+| candidate | interval | length | in frame | strongest substitution | gain |
+|---|---|---|---|---|---|
+| 1 | chr9:134,801,084-134,801,314 | 231 | yes | 134,801,183 C>G | donor **+0.850** |
+| | | | | 134,801,083 G>A | acceptor +0.792 |
+| 2 | chr9:134,747,178-134,747,406 | 229 | no | 134,747,257 G>T | donor **+0.968** |
+| 4 | chr9:134,689,164-134,689,291 | 128 | no | 134,689,159 G>T | acceptor +0.583 |
+| 5 | chr9:134,811,688-134,811,933 | 246 | yes | 134,811,846 A>T | donor **+0.947** |
+| | | | | 134,811,686 A>G | acceptor **+0.905** |
+
+Candidate 5 is the most striking: separate single substitutions would create an acceptor at +0.905
+and a donor at +0.947, at either end of a 246-base in-frame interval.
+
+Across all 4,005 variants scored, **8 exceed a gain of 0.8 (0.2%), 32 exceed 0.5 (0.8%) and 88
+exceed 0.2 (2.2%)**. These windows were chosen for already carrying strong latent sites, so that
+rate is enriched by construction and is **not** a gene-wide or genome-wide rate.
+
+### Two of the predicted activators exist in people, as singletons
+
+All 32 substitutions with a gain above 0.5 were looked up in gnomAD v4.1 genomes (76,215 genomes,
+aggregate counts only). **Two are observed, both as single heterozygous alleles:**
+
+| variant | predicted effect | gnomAD v4.1 genomes |
+|---|---|---|
+| chr9:134,801,083 G>A | acceptor gain +0.792 at 134,801,085 | AC 1 / AN 152,252, PASS |
+| chr9:134,747,229 G>A | acceptor gain +0.612 at 134,747,231 | AC 1 / AN 152,158, PASS |
+
+The other 30 are absent, **including the known pathogenic variant**, which is the control one would
+want: a variant that causes disease in a reported family is not in a population reference.
+
+A prediction plus a singleton is a hypothesis and nothing more. Neither of these variants has been
+connected to any phenotype, in anyone, by anything in this repository.
+
+## Interpretation
+
+- **The reference map is a weak prior for activatable pseudoexons and a good detector of real
+  unannotated exons.** Those are different jobs, and the scan is better at the second. The
+  experimentally confirmed pseudoexon sits at the 99.76th percentile with 390 better-looking pairs
+  ahead of it, while a genuinely used alternative exon ranks third.
+- **Saturation inside a chosen window works well.** The known variant ranks first of 303 in its own
+  region, and the method finds plausible single-base activators elsewhere at the same strength.
+- **The combination is the useful product**, not either half: rank candidate intervals cheaply, then
+  spend model passes only where the geometry is already half-built.
+- **Full saturation remains the real answer and is 55 hours away.** The cache makes it resumable
+  rather than feasible in one sitting; nothing here needs new data access, only time.
+
+## What this does not establish
+
+- **A prediction is not splicing.** No variant scored here has been shown to alter splicing in any
+  cell, let alone in a person.
+- **No variant here is implicated in disease.** The two gnomAD singletons are predictions with a
+  population observation attached, not findings about those individuals, who are not identifiable
+  from aggregate counts and are not the subject of this work. No clinical inference follows and none
+  should be drawn.
+- **No false-positive rate is available.** One experimentally confirmed pseudoexon gives none, as
+  `#203` already recorded. The two negative controls here — the authentic sites — test the pipeline,
+  not the hypothesis.
+- **The prespecified criteria did not cover the result**, as recorded above. The 99.76th percentile
+  falls between the two readings fixed in advance.
+- **MANE is the only reference frame for "intronic"**, so several candidates are exons of other
+  transcripts rather than pseudoexons, and the candidate list must be read with that in mind.
+- **Plus strand only, GRCh38 only, one predictor only.** COL5A1 is on the plus strand, so no reverse
+  complement was needed, but no second predictor was run and no conservation or branchpoint evidence
+  was brought to bear.
+- **A 50-to-250-base length window and a 20-base annotation-overlap threshold are conventions.**
+  Neither was tuned, but neither is derived from anything either.
+
+## Reproduction
+
+```
+python3 scripts/scan_col5a1_pseudoexon_sites.py \
+    --fasta data/issue-205-pseudoexon-scan/col5a1_gene_window.fa \
+    --window-start 134636724 --gene-start 134641724 --gene-end 134844843 \
+    --transcript ENST00000371817 \
+    --npy-out data/issue-205-pseudoexon-scan/reference_scores.npz \
+    --json-out data/issue-205-pseudoexon-scan/reference_scan.json
+
+python3 scripts/saturate_col5a1_candidate_windows.py \
+    --fasta data/issue-205-pseudoexon-scan/col5a1_gene_window.fa \
+    --window-start 134636724 --from 134754120 --to 134754220 \
+    --cache data/issue-205-pseudoexon-scan/saturation_known.jsonl \
+    --reference-scores data/issue-205-pseudoexon-scan/reference_scores.npz \
+    --budget 304 --json-out data/issue-205-pseudoexon-scan/saturation_known.json
+```
+
+The four candidate windows use the same command with `--from`/`--to` of 134801034-134801364,
+134747128-134747456, 134689114-134689341 and 134811638-134811983, a shared cache, and `--budget`
+large enough to finish each. A run stops at its budget and the next resumes from the cache, which is
+how the scan fits inside a time limit.
+
+Inputs are gitignored: the 213 kb FASTA, a 1.6 MB compressed score array, 4,005 cached variant
+records, and the annotated-exon set. The gnomAD lookup streams the public chromosome 9 genomes VCF by
+tabix index; it takes a few minutes and downloads nothing to keep.
+
+Offline tests: `tests/test_issue205_pseudoexon_scan.py` (23) and
+`tests/test_issue205_saturation.py` (16). No test loads a model or touches the network.
+
+## Independent review
+
+Not yet reviewed. The calibration result in particular — a percentile that fell outside both
+prespecified bands — should be checked by someone who did not write the criteria.
