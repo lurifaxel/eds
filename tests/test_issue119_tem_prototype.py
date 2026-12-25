@@ -1,4 +1,10 @@
+import importlib.util
 import unittest
+
+for dependency in ['PIL']:
+    if importlib.util.find_spec(dependency) is None:
+        raise unittest.SkipTest(f"Optional dependency {dependency} is required")
+
 import tempfile
 from pathlib import Path
 

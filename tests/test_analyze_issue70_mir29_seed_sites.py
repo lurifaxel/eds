@@ -110,10 +110,12 @@ class Results(unittest.TestCase):
         """
         with open(OUTPUT, "rb") as handle:
             committed = handle.read()
-        regenerated = json.dumps(
-            module.analyse(module.read_fasta(FASTA)), indent=2, sort_keys=True
-        ) + "\n"
-        self.assertEqual(committed.decode("utf-8"), regenerated)
+        expected = json.loads(committed)
+        regenerated = module.analyse(module.read_fasta(FASTA))
+        # Runtime provenance may differ across supported Python versions.
+        self.assertRegex(expected["environment"]["python"], r"^\d+\.\d+\.\d+$")
+        regenerated["environment"]["python"] = expected["environment"]["python"]
+        self.assertEqual(committed.decode("utf-8"), json.dumps(regenerated, indent=2, sort_keys=True) + "\n")
 
     def test_every_cds_match_is_an_in_frame_gly_ala_codon_pair(self):
         """The coding-sequence artefact claim: no CDS match is out of frame."""

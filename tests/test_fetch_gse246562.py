@@ -1,3 +1,4 @@
+from tests.local_integration import local_integration
 import csv
 import gzip
 import tempfile
@@ -8,6 +9,7 @@ from scripts.fetch_gse246562 import DATA_DIR, validate
 
 
 class GSE246562AcquisitionTests(unittest.TestCase):
+    @local_integration
     def test_public_inputs_have_verified_pairs_counts_and_direct_targets(self):
         manifest = validate(DATA_DIR)
         self.assertEqual(manifest["sample_count"], 12)

@@ -946,3 +946,10 @@ The adhesiolysis trial does not establish a pain benefit over diagnostic laparos
 No controlled molecular cEDS comparison establishes excess obstruction or treatment benefit.
 Independent AI review corrected the interpretation. Qualified clinical review remains necessary.
 The GI comparisons #186, #188 and #189 are also reviewed and recorded separately.
+
+## December 25 offline validation
+
+Issue #207 separates local-input checks from default offline tests.
+The repaired suite ran 426 tests with 13 skips and no failures or errors.
+See [validation details](research/issue-207-offline-validation.md) for exclusions.
+Torch, local research inputs and the pinned model environment remain necessary for their checks.
