@@ -14,8 +14,12 @@ different locus, because chromosome 9 carries data at both coordinates.
 
 Usage:
     python3 scripts/query_panukb_region.py --manifest <phenotype_manifest.tsv.bgz> \
-        --phenotypes icd10:M75 icd10:K40 --chrom 9 --start 134842304 --end 134844843 \
+        --phenotypes icd10:M75 icd10:K40 --chrom 9 --start 137734150 --end 137736689 \
         --json-out data/issue-202-biobank/region_results.json
+
+The interval in that example is the COL5A1 3' UTR **on GRCh37**, which is the assembly
+these files use. Its GRCh38 equivalent, 9:134,842,304-134,844,843, returns an unrelated
+locus without error and must not be used here.
 """
 
 from __future__ import annotations
