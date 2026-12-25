@@ -159,30 +159,47 @@ def analyse(
     annotated_exon_starts = {exon["start"] for exon in exons}
     rejoins_annotated_exon = down_exon_start in annotated_exon_starts
 
-    # Prefer a transcript, any transcript of the gene, whose exon ends exactly at the donor.
-    # Only if none does is the donor treated as an extension of the nearest reference exon.
+    # The donor must be placed on an annotated structure before anything can be translated.
+    # Three cases, in order of how much they are actually known:
+    #   1. it is the exon end of this transcript, or of another protein-coding transcript of
+    #      the gene (a mutually exclusive exon pair looks like this);
+    #   2. it lies *inside* an annotated exon, an alternative donor, so the coding offset runs
+    #      through the partial exon and nothing upstream of the cassette is inserted;
+    #   3. it lies in an intron of every annotated transcript, in which case the upstream exon
+    #      boundary is unknown and the path is left unresolved. Treating the genomic stretch
+    #      back to the previous exon end as inserted would assume the intron between them is
+    #      retained, which produces no junction and so cannot be what junction data show.
     anchor_transcript: str | None = None
+    anchor_kind = "none"
     coding_before: int | None = None
     if up_exon_end in annotated_exon_ends:
         anchor_transcript = transcript
+        anchor_kind = "exon_end"
         coding_before = cds_offset_at_exon_end(exons, cds_start, cds_end, up_exon_end)
     elif gene_id:
         siblings = [t for t in sibling_transcripts(gene_id) if t != transcript]
         anchor_transcript, coding_before = donor_anchor(siblings, up_exon_end)
+        if anchor_transcript is not None:
+            anchor_kind = "exon_end_of_sibling"
+
+    if anchor_transcript is None:
+        containing = next(
+            (
+                exon
+                for exon in exons
+                if exon["start"] <= up_exon_end <= exon["end"]
+            ),
+            None,
+        )
+        if containing is not None:
+            anchor_transcript = transcript
+            anchor_kind = "inside_annotated_exon"
+            # Coding bases through the exon, truncated at the donor.
+            coding_before = coding_bases_before(
+                exons, cds_start, cds_end, up_exon_end + 1
+            )
 
     pieces: list[tuple[str, int, int]] = []
-    if anchor_transcript is None:
-        prior_ends = [end for end in annotated_exon_ends if end <= up_exon_end]
-        last_annotated_end = max(prior_ends) if prior_ends else None
-        coding_before = (
-            cds_offset_at_exon_end(exons, cds_start, cds_end, last_annotated_end)
-            if last_annotated_end is not None
-            else None
-        )
-        if last_annotated_end is not None and up_exon_end > last_annotated_end:
-            pieces.append(("upstream_exon_extension", last_annotated_end + 1, up_exon_end))
-    else:
-        last_annotated_end = up_exon_end
     pieces.append(("cassette_exon", cassette_start, cassette_end))
 
     inserted = ""
@@ -192,7 +209,11 @@ def analyse(
         inserted += sequence
         piece_report.append({"name": name, "start": start, "end": end, "length": len(sequence)})
 
-    in_frame_start = coding_before is not None and coding_before % 3 == 0
+    in_frame_start = (
+        anchor_transcript is not None
+        and coding_before is not None
+        and coding_before % 3 == 0
+    )
     protein = translate(inserted) if in_frame_start else None
     stop_index = protein.find("*") if protein else -1
 
@@ -306,8 +327,15 @@ def analyse(
         "splice_site_check": anchors,
         "rejoins_annotated_exon": rejoins_annotated_exon,
         "donor_anchor_transcript": anchor_transcript,
-        "donor_is_annotated_exon_end": anchor_transcript is not None,
-        "last_annotated_exon_end_before_donor": last_annotated_end,
+        "donor_anchor_kind": anchor_kind,
+        "donor_is_annotated_exon_end": anchor_kind in ("exon_end", "exon_end_of_sibling"),
+        "donor_unresolved_reason": (
+            None
+            if anchor_transcript is not None
+            else "the donor lies in an intron of every annotated transcript of the gene, so "
+            "the upstream exon boundary, and with it the coding offset the path arrives "
+            "with, is unknown"
+        ),
         "coding_bases_before_insertion": coding_before,
         "insertion_starts_at_codon_boundary": in_frame_start,
         "inserted_pieces": piece_report,

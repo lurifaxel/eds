@@ -149,8 +149,16 @@ An earlier version of this report read the same coordinates as a 132-base *exten
 giving a 282-base insertion. That reading requires retaining the 63-nucleotide intron between the two
 exon-64 variants, which produces no junction and so cannot be what junction data show. It is recorded here
 because the analysis script originally anchored on MANE alone and manufactured the extension by
-construction; it now searches every protein-coding transcript of the gene for the donor, and a test covers
-both branches.
+construction. The extension branch has since been removed outright. The script now places the donor on an
+annotated structure before it translates anything: on the exon end of this transcript or of any
+protein-coding sibling, or, failing that, inside an annotated exon as an alternative donor, in which case
+the coding offset runs through the partial exon and nothing upstream of the cassette is inserted. A donor
+that falls in an intron of every annotated transcript is reported unresolved rather than reconstructed,
+because the only way to bridge it is to assume the intervening intron is retained — which, again, produces
+no junction. Reaching back to the previous exon end would also translate intronic bases and could call a
+path unproductive on a stop the spliced transcript never sees. Tests cover all four outcomes. The COL5A1
+junction reported here is unaffected: the donor is the sibling's exon end, the insertion is 150 bases, and
+the first stop is at codon 4.
 
 The cassette exon is **partly annotated**, not novel: chr9:134,832,742–134,832,876 is ENSE00001950555,
 exon 4 of the retained-intron transcript `ENST00000465877`, so 135 of its 150 bases and its acceptor are

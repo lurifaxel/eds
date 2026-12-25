@@ -78,6 +78,19 @@ SKIPPED_EXON = {
     "Translation": {"start": 100, "end": 420},
 }
 
+# A transcript carrying an exon that *contains* position 158, so a donor there is an
+# alternative donor inside an annotated exon rather than an intronic one. The exon's coding
+# bases up to 158 continue the frame; the intron between 109 and 149 is spliced out normally
+# and must not be inserted.
+ALT_DONOR_EXON = {
+    "Exon": [
+        {"start": 100, "end": 108},
+        {"start": 150, "end": 161},
+        {"start": 400, "end": 420},
+    ],
+    "Translation": {"start": 100, "end": 420},
+}
+
 GENE = {
     "Transcript": [
         {"id": "ENSTTEST", "biotype": "protein_coding"},
@@ -128,6 +141,8 @@ class FrameTests(unittest.TestCase):
                 return INTERNAL_EXON
             if "ENSTSKIP" in path:
                 return SKIPPED_EXON
+            if "ENSTALT" in path:
+                return ALT_DONOR_EXON
             if "ENSG" in path:
                 return GENE
             return TRANSCRIPT
@@ -179,24 +194,62 @@ class FrameTests(unittest.TestCase):
         self.assertEqual(result["inserted_length"], 31)
         self.assertEqual(result["coding_bases_before_insertion"], 9)
 
-    def test_a_donor_matching_no_transcript_falls_back_to_an_extension(self):
-        result = self._run(canonical_overrides([(160, 200), (230, 400)]), upstream=(160, 200), gene_id="ENSG0TEST")
+    def test_a_donor_in_an_intron_of_every_transcript_is_left_unresolved(self):
+        # 160 is in an intron of TRANSCRIPT and of both siblings. Reaching back to the last
+        # annotated exon end and calling the stretch between them inserted would assume the
+        # intron is retained, and a retained intron produces no junction at all.
+        result = self._run(
+            canonical_overrides([(160, 200), (230, 400)]), upstream=(160, 200), gene_id="ENSG0TEST"
+        )
         self.assertIsNone(result["donor_anchor_transcript"])
+        self.assertEqual(result["donor_anchor_kind"], "none")
         self.assertFalse(result["donor_is_annotated_exon_end"])
-        self.assertEqual(result["inserted_pieces"][0]["name"], "upstream_exon_extension")
+        self.assertIn("intron", result["donor_unresolved_reason"])
+        self.assertIsNone(result["productive"])
+
+    def test_an_unresolved_donor_inserts_no_manufactured_exon_extension(self):
+        result = self._run(
+            canonical_overrides([(160, 200), (230, 400)]), upstream=(160, 200), gene_id="ENSG0TEST"
+        )
+        self.assertEqual([p["name"] for p in result["inserted_pieces"]], ["cassette_exon"])
+        self.assertFalse(result["insertion_starts_at_codon_boundary"])
+        self.assertIsNone(result["translated_insertion"])
+
+    def test_a_donor_inside_an_annotated_exon_uses_the_partial_exon_offset(self):
+        # Exons 100-108 and 150-161, donor at 158: nine coding bases in the first exon and
+        # nine through the second (150..158), so eighteen, a codon boundary. The intron
+        # between them is spliced, not inserted.
+        result = self._run(
+            canonical_overrides([(108, 150), (158, 200), (230, 400)]),
+            upstream=(158, 200),
+            transcript="ENSTALT",
+        )
+        self.assertEqual(result["donor_anchor_kind"], "inside_annotated_exon")
+        self.assertEqual(result["coding_bases_before_insertion"], 18)
+        self.assertEqual([p["name"] for p in result["inserted_pieces"]], ["cassette_exon"])
+        self.assertTrue(result["insertion_starts_at_codon_boundary"])
+        self.assertIsNone(result["donor_unresolved_reason"])
+
+    def test_a_donor_inside_an_exon_does_not_translate_the_intervening_intron(self):
+        # The reproduction Codex gave: a stop-free cassette whose path preserves the frame.
+        # Reading the intron back to the previous exon end would translate intronic bases and
+        # could call the path unproductive on a stop that the spliced transcript never sees.
+        overrides = canonical_overrides([(108, 150), (158, 200), (230, 400)])
+        overrides.update({110: "T", 111: "A", 112: "A"})  # an intronic stop, if read
+        result = self._run(overrides, upstream=(158, 200), transcript="ENSTALT")
+        self.assertIsNone(result["first_stop_codon_in_insertion"])
+        self.assertNotIn("upstream_exon_extension", [p["name"] for p in result["inserted_pieces"]])
 
     def test_without_a_gene_id_no_sibling_lookup_is_attempted(self):
         self._run(canonical_overrides([(150, 200), (230, 400)]))
         self.assertFalse(any("ENSG" in path for path in self.requested))
 
-    def test_the_insertion_spans_the_exon_extension_and_the_cassette(self):
+    def test_only_the_cassette_is_ever_inserted(self):
+        # Whatever the donor turns out to sit on, the only genomic stretch the path is known
+        # to add is the cassette itself. 200..230 is 31 bases.
         result = self._run(canonical_overrides([(150, 200), (230, 400)]))
-        names = [piece["name"] for piece in result["inserted_pieces"]]
-        self.assertEqual(names, ["upstream_exon_extension", "cassette_exon"])
-        # 109..150 is the extension (42 bases) and 200..230 the cassette (31 bases).
-        self.assertEqual(result["inserted_pieces"][0]["length"], 42)
-        self.assertEqual(result["inserted_pieces"][1]["length"], 31)
-        self.assertEqual(result["inserted_length"], 73)
+        self.assertEqual([p["name"] for p in result["inserted_pieces"]], ["cassette_exon"])
+        self.assertEqual(result["inserted_length"], 31)
 
     def test_no_extension_is_reported_when_the_donor_is_an_annotated_exon_end(self):
         result = self._run(canonical_overrides([(108, 200), (230, 400)]), upstream=(108, 200))
