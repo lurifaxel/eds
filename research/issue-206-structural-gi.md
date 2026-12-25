@@ -28,7 +28,7 @@ For a future controlled comparison, record symptom severity, actual intake, obje
 
 ## Provenance
 
-Public sources checked on 2026-12-25. Primary trial and cohort abstracts were checked through Europe PMC. The long-term trial abstract and NIDDK guidance were also checked on publisher and agency pages. Search was bounded to the issue leads and adhesion trials. Full patient-level data were not obtained. Article reuse terms vary. This report paraphrases findings and links sources. Independent review remains pending.
+Public sources checked on 2026-12-25. Primary trial and cohort abstracts were checked through Europe PMC. The long-term trial abstract and NIDDK guidance were also checked on publisher and agency pages. Search was bounded to the issue leads and adhesion trials. Full patient-level data were not obtained. Article reuse terms vary. This report paraphrases findings and links sources. Independent AI review is recorded below.
 
 ## Registry and review
 
