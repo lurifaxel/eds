@@ -185,6 +185,46 @@ def analyse(
     protein = translate(inserted) if in_frame_start else None
     stop_index = protein.find("*") if protein else -1
 
+    # An insertion whose length is not a multiple of three shifts every codon downstream of
+    # it, so the absence of a stop *inside* the insertion says nothing: the first stop may
+    # be the codon that straddles the junction, or anything after it in the shifted frame.
+    # Translating the insertion alone would then report a productive path that is not one.
+    # Read on into the downstream exon until a stop appears or the exon runs out.
+    frame_shift = len(inserted) % 3
+    downstream_report: dict | None = None
+    if in_frame_start and stop_index < 0:
+        downstream_exon_end = next(
+            (
+                exon["end"]
+                for exon in sorted(exons, key=lambda e: e["start"])
+                if exon["start"] == down_exon_start
+            ),
+            None,
+        )
+        if downstream_exon_end is None:
+            downstream_report = {
+                "resolved": False,
+                "reason": (
+                    "the downstream junction does not land on an annotated exon of this "
+                    "transcript, so the frame it returns to is unknown"
+                ),
+            }
+        else:
+            downstream = fetch_sequence(chrom, down_exon_start, downstream_exon_end)
+            joined = translate(inserted + downstream)
+            joined_stop = joined.find("*")
+            downstream_report = {
+                "resolved": True,
+                "frame_shift_caused_by_insertion": frame_shift,
+                "downstream_exon": [down_exon_start, downstream_exon_end],
+                "first_stop_codon_in_joined_sequence": (
+                    joined_stop + 1 if joined_stop >= 0 else None
+                ),
+                "stop_found_downstream_of_the_insertion": joined_stop >= 0,
+            }
+            if joined_stop >= 0:
+                stop_index = joined_stop
+
     return {
         "transcript": transcript,
         "assembly": "GRCh38",
@@ -203,8 +243,27 @@ def analyse(
         "inserted_length": len(inserted),
         "inserted_length_is_multiple_of_three": len(inserted) % 3 == 0,
         "translated_insertion": protein,
-        "first_stop_codon_in_insertion": (stop_index + 1) if stop_index >= 0 else None,
-        "productive": bool(protein) and stop_index < 0,
+        "insertion_shifts_the_downstream_frame": bool(frame_shift),
+        "downstream_frame_check": downstream_report,
+        "first_stop_codon_in_insertion": (
+            (stop_index + 1)
+            if stop_index >= 0 and stop_index < len(protein or "")
+            else None
+        ),
+        "first_stop_codon_in_reconstructed_path": (stop_index + 1) if stop_index >= 0 else None,
+        # ``productive`` is three-valued. None means not resolved: either the insertion does
+        # not start on a codon boundary, or no stop was found but the downstream frame could
+        # not be read. A path is only called productive once the reconstructed sequence,
+        # junction-spanning codon included, has been translated without a stop.
+        "productive": (
+            None
+            if not protein
+            or (
+                stop_index < 0
+                and (downstream_report is None or not downstream_report.get("resolved"))
+            )
+            else stop_index < 0
+        ),
     }
 
 

@@ -316,6 +316,17 @@ Ensembl and dbSNP fetches. Ten material findings were returned and **all ten are
 10. The "576 significant pairs" figure could not be verified from the retained files; its provenance is
     now stated in the Reproduction section.
 
+An automated reviewer (Codex, on commit `511acdc`) returned two further findings, both applied.
+It made the same point as finding 2 above about the ±10% bound, independently, which is some
+corroboration that the error was real and not a reviewer's misreading. Its second finding is a
+genuine hole in the analysis script that this gene's numbers do not expose: for an insertion
+whose length is not a multiple of three, translating the insertion alone can report a
+productive path while the first stop is the codon straddling the downstream junction. The
+script now reads on into the downstream exon before calling a path productive, and returns
+`productive: null` when it cannot resolve the downstream frame at all. COL5A1's insertion is
+150 bases, so its result is unchanged, but the function could have given a wrong answer on
+another gene.
+
 Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
 it implies about who the GTEx estimates are weighted towards; the distinction between the European case
 counts and the all-ancestry meta-analysis odds ratios; the largest aFC in the gene being in vagina, not

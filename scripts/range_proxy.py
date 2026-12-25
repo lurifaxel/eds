@@ -8,6 +8,15 @@ accepts range requests on localhost and forwards them upstream with urllib, whic
 does honour the proxy settings, so only the byte ranges the reader asks for are
 transferred.
 
+**A HEAD is forwarded as a HEAD.** An indexed-file reader usually begins with a HEAD to learn
+the file's size. Forwarding that as a GET would download the whole file — for a whole-genome
+bigWig, gigabytes — before a single range read, which is what this shim exists to avoid. The
+upstream method mirrors the client's, and ``Content-Length`` is taken from the upstream
+response rather than measured from a body that is never read.
+
+Response bodies are streamed in chunks rather than buffered, so a large range does not have to
+fit in memory.
+
 Usage:
     python3 scripts/range_proxy.py --url https://host/path/file.bw --port 8099
 then open http://127.0.0.1:8099/file in the reader.
@@ -19,6 +28,8 @@ import argparse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+CHUNK = 1 << 20  # stream the body a megabyte at a time rather than buffering it whole
+
 
 def make_handler(url: str):
     class Handler(BaseHTTPRequestHandler):
@@ -29,19 +40,27 @@ def make_handler(url: str):
             rng = self.headers.get("Range")
             if rng:
                 headers["Range"] = rng
-            req = urllib.request.Request(url, headers=headers, method="GET")
+            # Mirror the client's method upstream. A HEAD must not become a GET, or a
+            # metadata request downloads the entire remote file.
+            method = "GET" if body else "HEAD"
+            req = urllib.request.Request(url, headers=headers, method=method)
             try:
                 with urllib.request.urlopen(req, timeout=120) as resp:
-                    payload = resp.read() if body or not rng else resp.read()
                     self.send_response(resp.status)
                     for key in ("Content-Type", "Content-Range", "Accept-Ranges"):
                         value = resp.headers.get(key)
                         if value:
                             self.send_header(key, value)
-                    self.send_header("Content-Length", str(len(payload)))
+                    length = resp.headers.get("Content-Length")
+                    if length:
+                        self.send_header("Content-Length", length)
                     self.end_headers()
                     if body:
-                        self.wfile.write(payload)
+                        while True:
+                            chunk = resp.read(CHUNK)
+                            if not chunk:
+                                break
+                            self.wfile.write(chunk)
             except Exception as exc:  # pragma: no cover - network failure path
                 self.send_error(502, str(exc))
 

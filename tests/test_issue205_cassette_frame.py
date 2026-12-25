@@ -171,12 +171,47 @@ class FrameTests(unittest.TestCase):
         self.assertFalse(result["productive"])
 
     def test_an_insertion_with_no_stop_and_a_clean_frame_is_called_productive(self):
-        overrides = canonical_overrides([(108, 200), (230, 401)])
-        result = self._run(overrides, upstream=(108, 200), downstream=(230, 401))
-        # The filler base A gives codons AAA (Lys) and GCA/AAG around the overrides, none
-        # of which is a stop, so this path is productive.
+        # The cassette 200..232 is 33 bases, a multiple of three, so the downstream frame is
+        # unshifted. The filler base A gives AAA (Lys) codons, with no stop anywhere.
+        overrides = canonical_overrides([(108, 200), (232, 400)])
+        result = self._run(overrides, upstream=(108, 200), downstream=(232, 400))
+        self.assertEqual(result["inserted_length"] % 3, 0)
         self.assertIsNone(result["first_stop_codon_in_insertion"])
+        self.assertTrue(result["downstream_frame_check"]["resolved"])
         self.assertTrue(result["productive"])
+
+    def test_a_stop_straddling_the_junction_is_found_and_the_path_is_not_productive(self):
+        # Codex finding: a 31-base cassette with no internal stop shifts the downstream frame
+        # by one, and the codon straddling the junction can be a stop. Translating the
+        # insertion alone would call this productive. Cassette 200..230 ends ...A A T and the
+        # downstream exon opens A A, giving T-A-A across the boundary.
+        overrides = canonical_overrides([(108, 200), (230, 400)])
+        overrides[230] = "T"
+        result = self._run(overrides, upstream=(108, 200), downstream=(230, 400))
+        self.assertEqual(result["inserted_length"] % 3, 1)
+        self.assertTrue(result["insertion_shifts_the_downstream_frame"])
+        self.assertIsNone(result["first_stop_codon_in_insertion"])
+        self.assertTrue(result["downstream_frame_check"]["stop_found_downstream_of_the_insertion"])
+        # 30 A bases give ten AAA codons; codon 11 is T plus the downstream exon's opening AA.
+        self.assertEqual(result["first_stop_codon_in_reconstructed_path"], 11)
+        self.assertFalse(result["productive"])
+
+    def test_productivity_is_unresolved_when_the_downstream_frame_cannot_be_read(self):
+        # The downstream junction lands on no annotated exon, so the frame it returns to is
+        # unknown. This must be null, not False and not True.
+        result = self._run(
+            canonical_overrides([(108, 200), (230, 405)]), upstream=(108, 200), downstream=(230, 405)
+        )
+        self.assertIsNone(result["first_stop_codon_in_insertion"])
+        self.assertFalse(result["downstream_frame_check"]["resolved"])
+        self.assertIsNone(result["productive"])
+
+    def test_productivity_is_unresolved_when_the_insertion_is_off_the_codon_boundary(self):
+        result = self._run(
+            canonical_overrides([(151, 200), (230, 400)]), upstream=(151, 200), gene_id="ENSG0TEST"
+        )
+        self.assertFalse(result["insertion_starts_at_codon_boundary"])
+        self.assertIsNone(result["productive"])
 
     def test_the_coding_offset_before_the_insertion_is_a_codon_boundary(self):
         result = self._run(canonical_overrides([(108, 200), (230, 400)]), upstream=(108, 200))
@@ -194,7 +229,7 @@ class FrameTests(unittest.TestCase):
         self.assertFalse(result["insertion_starts_at_codon_boundary"])
         self.assertIsNone(result["translated_insertion"])
         self.assertIsNone(result["first_stop_codon_in_insertion"])
-        self.assertFalse(result["productive"])
+        self.assertIsNone(result["productive"])
 
     def test_a_downstream_junction_off_an_annotated_exon_is_flagged(self):
         result = self._run(canonical_overrides([(108, 200), (230, 405)]), upstream=(108, 200), downstream=(230, 405))
