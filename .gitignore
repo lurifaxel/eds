@@ -22,3 +22,7 @@ research/gse246562-results/cache/
 data/issue-147-nrf2/
 data/issue-148-dermal-subtype/
 data/issue-149-passage/
+
+# Tabix and bgzip artefacts that indexed readers write beside the working directory
+*.tbi
+*.csi

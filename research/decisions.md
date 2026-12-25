@@ -1249,3 +1249,133 @@ The P1 tasks could change cohort selection or the primary mechanical comparison 
 The P2 tasks depend on less certain availability of paired measurements.
 Resume blocked P0 work when model access and assay requirements permit.
 Each issue defines its own decision rule. Record null results and missing comparisons before closing.
+
+## D123 Cloud-mirror data access reopens four computational routes, 2026-12-25
+
+Owner Claude (project thread), at the repository owner's instruction to pursue all potentially fruitful computational work. Review after independent review of #200–#203, or by 2027-03-25.
+This supersedes the environment judgments in D118 and in the leadership passes of 2026-12-21 and 2026-12-24, which treated gnomAD, UCSC, Ensembl and the biobank hosts as refused and therefore treated phyloP, phastCons and biobank summary statistics as unavailable. It does not supersede any scientific conclusion.
+
+**The finding behind the decision.** The refusals recorded in those passes are specific to the browser and portal hosts. The release data are served from public cloud mirrors that this session's network allows: gnomAD v4.1 constraint and sites VCFs on Google Cloud Storage and S3, Pan-UK Biobank summary statistics with tabix indices on S3, GTEx bulk files on Google Cloud Storage. `hgdownload.soe.ucsc.edu` and `rest.ensembl.org` were added to this environment's allowed hosts on 2026-12-25 with the owner's approval, which reopened the conservation tracks and the Ensembl API. The standing instruction to record a refusal rather than substitute an unverified source is unchanged; what changed is that an officially equivalent source exists for several hosts previously recorded as closed.
+
+**Issues opened and worked, each with criteria prespecified before the result was known.**
+
+| Issue | Question | Result | Status |
+| --- | --- | --- | --- |
+| [#200](https://github.com/lurifaxel/eds/issues/200) | Does population data support penetrant COL5A1 haploinsufficiency? | Extreme constraint; truncating single-nucleotide carrier frequency 1 in 45,572, concordant with cEDS prevalence; comparator genes behave as their known biology predicts | [Report](issue-200-col5a1-constraint-carriers.md) |
+| [#201](https://github.com/lurifaxel/eds/issues/201) | Are the five miR-29 sites constrained? | Four of five strongly conserved at base resolution, three of them with the conservation localised to the match; human variation uninformative at available sample size | [Report](issue-201-mir29-site-constraint.md) |
+| [#202](https://github.com/lurifaxel/eds/issues/202) | Any 3′ UTR effect at biobank scale? | Null across seven soft-tissue phenotypes, 158 tests, intervals near zero | [Report](issue-202-utr-biobank-association.md) |
+| [#203](https://github.com/lurifaxel/eds/issues/203) | Do predictors recover the confirmed pseudoexon? | Yes: an internal exon of exactly the reported 139-base length, whose predicted acceptor is the only one yielding the reported protein change | [Report](issue-203-spliceai-pseudoexon-calibration.md) |
+
+**What follows for the portfolio.** The T01 dose premise survived the test that could have falsified it, so restoration work is not demoted. The T04 miR-29 route gains sequence-side support for site quality while losing the common-variant dosage route entirely. A gene-wide intronic pseudoexon scan becomes defensible and is the one unblocked computational task of real value left; it needs compute, not access.
+
+**Alternatives considered and rejected.** Refreshing the GEO dataset search — rejected because the 2026-12-02 screen already captured every EDS series and nothing relevant has been deposited since October 2026. Further orthologue-based conservation work — rejected as superseded by base-resolution scores. Further cEDS gastrointestinal symptom review — rejected under D111. Protein structure prediction for COL5A1 variants — rejected as off-mechanism for a dosage defect. Resuming [#87](https://github.com/lurifaxel/eds/issues/87) — rejected because no biological decision depends on decoder reconstruction quality.
+
+**Unchanged.** Model and assay access still block [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38), and that remains an owner authorisation, not a research problem. No outreach, spending or experiment was performed or is authorised. Track scores and allocations from D097 stand.
+
+## D124 — The GTEx dose route is closed and the splicing route is opened, 2026-12-25
+
+**Decision.** Stop pursuing a human expression-dose anchor for COL5A1 through eQTL data, and redirect the
+dose question to splicing.
+
+**Why.** the GTEx dose-anchor plan asked whether GTEx v10 and Pan-UK Biobank
+together supply the dose-to-phenotype anchor that D-level work under
+[#191](https://github.com/lurifaxel/eds/issues/191) found missing. The answer for expression is no, with numbers
+attached (E336). COL5A1 fails eGene significance in cultured fibroblasts, sun-exposed skin and
+non-sun-exposed skin, and the largest common-variant point estimate anywhere in dermal tissue is a
+1.14-fold change, a seventh of the halving that haploinsufficiency represents. The honest form of the
+finding is that **no graded dermal dose variant was found**, not that one is excluded: the 95% bounds are
+much looser than the point estimates and the fibroblast interval reaches 0.82, about a third of the step.
+Either way there is no significant dermal variant to carry into a phenotype test, which is what the anchor
+required, so no amount of further biobank work on common expression variants can anchor the dose curve. This is not a power problem: COL5A2 is an eGene in the same fibroblast
+samples at q = 4.4 × 10⁻²⁰, and fibroblasts are the third-highest COL5A1-expressing tissue in GTEx.
+
+**What replaces it.** The same gene is a significant sGene in 18 of 48 tissues, including fibroblasts and
+both skin tissues (E337), and one variant dominates: rs7871741 is the sole member of a credible set at
+`pip ≥ 0.95` in fourteen tissues and suppresses an unproductive splicing path carrying an in-frame stop at
+its fourth codon (E338). Reconstructing that path needs care: its donor is the exon-64 end of
+ENST00000371820, the second member of COL5A1's mutually exclusive exon-64 pair, so the path is an exon
+swap and the insertion is the 150-base cassette alone. The first version of this work read it as a
+132-base extension of MANE exon 64, which would require intron retention and therefore no junction; the
+correction came from independent review and the unproductive conclusion survives both readings. A variant that moves transcript between a productive and an unproductive
+isoform is a dose variant in principle, and is invisible to eQTL analysis by construction because the
+locus's total output does not change. It is not an anchor yet, because intron-excision ratios are not
+percent-spliced-in.
+
+**The follow-up this authorises, with its access dependency stated.** Compute the **pooled**
+percent-spliced-in for the cassette exon from GTEx's open per-sample junction read counts
+(`bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz`). That converts a ratio effect
+into a transcript fraction and says how much transcript the unproductive path diverts. It is fully
+computational and needs no outside access.
+
+**The pooled measurement has since been run, and it weakens the route without closing it.** The
+unproductive path carries a median of 0.6% of surviving spliced reads at this region in cultured
+fibroblasts, the tissue with by far the deepest coverage and the one that matters for cEDS, and 1.3% to
+3.9% in skin, artery, nerve and adipose (E340).
+
+An automated reviewer then pointed out what that number is and is not, and the correction is recorded
+here rather than quietly applied. The path's first stop codon is its fourth, so the isoform is a
+nonsense-mediated decay substrate, and an NMD substrate is under-represented in RNA-seq in proportion to
+how fast it is destroyed. The share therefore measures surviving RNA, which makes it a **floor** on the
+fraction of transcript diverted into the path rather than a ceiling on it — the point Kovalak and
+colleagues demonstrate directly by sequencing pre-translational mRNPs, finding that for many known
+AS-NMD targets the decay-linked pathway predominates while RNA-seq shows little of it (S594). The first
+version of this entry called the route "closed on the measurement". That overstated what junction counts
+can carry, and the claim is withdrawn.
+
+**What the measurement does settle is the size of the decay ratio the question now turns on.** For the
+diverted flux to reach a halving, the unproductive isoform would have to decay roughly 180-fold faster
+than the productive one in fibroblasts, 75-fold in sun-exposed skin and 25-fold in tibial nerve; for it
+to reach 20%, about 45-fold, 19-fold and 6-fold. The fibroblast figures are far beyond reported NMD
+efficiencies, so **a halving in the tissue that matters for cEDS looks unlikely**; a diversion of a few
+tens of percent in nerve, artery or adipose is not excluded by anything measured here.
+
+**So the decision is that steady-state RNA-seq is the wrong instrument, not that the route is shut.**
+The expression handle is closed. The splicing handle is undecided, and deciding it needs flux rather
+than abundance: exon-junction-complex RIPiT-Seq, or RNA-seq under NMD inhibition, in a fibroblast or
+skin model. Neither exists for this gene in open data as far as this work has looked. The dbGaP
+question below is affected only indirectly: genotype-stratified GTEx would still measure abundance, so
+it would sharpen whether rs7871741 drives the inclusion at all, but it would not measure the diversion.
+
+**Stratifying that by rs7871741 genotype is a different matter and is not authorised as executable
+here.** GTEx publishes no genotypes in the open bucket; individual-level genotypes are controlled-access
+through dbGaP and would need an application by the owner. The first version of this decision claimed the
+whole follow-up needed no outside access, which was wrong, and an automated reviewer caught it. The
+genotype-stratified step is therefore recorded as **blocked on an owner decision about dbGaP access**,
+alongside the model and assay access that already block #36 and #38, not as unblocked computational work.
+A mixture model over the per-sample distribution could infer genotype groups from allele frequency alone,
+but an inference is not an anchor and that route is not recommended.
+
+**What this changes for the portfolio.** The T01 dose premise is unchanged — nothing here weakens it — but
+the route to quantifying it has moved from expression to splicing. The gene-wide intronic scan argued for
+in [#203](https://github.com/lurifaxel/eds/issues/203) gains a second class of target: not only variants
+that create splice sites, which SpliceAI finds, but variants inside weak existing exons, which it does
+not. SpliceAI predicted nothing at all for rs7871741 (largest delta 0.0038) while fourteen tissues of
+junction data single it out, which is a calibrated statement about where that predictor is blind and
+should bound how the scan's negatives are read. Those fourteen tissues are not fourteen replications,
+since GTEx tissues share donors.
+
+**Independent review applied.** One AI reviewer returned ten material findings on the first version of
+this work, all applied: three wrong confidence intervals, a point-estimate claim presented as a bound, the
+wrong structural reading of the cassette path, a cassette exon described as unannotated when 135 of its
+150 bases are annotated, a misnamed residue, a tissue count of seven that should be six, an incompletely
+applied expression-floor criterion, cross-tissue agreement presented as replication, a tenfold error in one
+allele frequency, and an unverifiable comparator figure. Three weak tests were replaced, one of them
+circular. The reviewer independently confirmed every count, q-value, effect size, median TPM, odds ratio,
+the coordinate lift by two routes and the junction convention. The volume of correction is itself a reason
+to treat the splicing half as provisional.
+
+**Process exception recorded.** AGENTS.md requires an issue with prespecified criteria before substantive
+investigation. The criteria for that plan were written after the first three eGenes tables had been read, and
+the splicing half of the work was not covered by them at all. Both facts are stated in the report and in
+E338's status field rather than smoothed over. Separately, **the issue could not be filed**: three attempts
+to open it on GitHub were refused by the session's automated policy classifier, so the plan is preserved
+verbatim in the report's appendix. That is a gap in the repository's issue trail, not in its record.
+
+**Alternatives considered and rejected.** Using the lymphoblastoid eQTL (allelic fold change ×0.33, the
+largest in the gene) as the dose handle — rejected under the prespecified expression-floor criterion,
+because COL5A1 sits at 5.6 TPM in that transformed cell line. Using the brain credible sets — rejected
+under the prespecified tissue-relevance criterion, and they sit below 3 TPM as well. Reading rs7871741's
+biobank null as evidence about cEDS — rejected, because it was tested in a general population and at 2.1%
+allele frequency, which excludes only a large effect on coded hospital diagnoses. Treating SpliceAI's
+silence as evidence against the sQTL — rejected, because the same run reproduces its internal positive
+control at 0.986 and the model is known not to learn splicing-enhancer grammar.
