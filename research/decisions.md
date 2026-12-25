@@ -1249,3 +1249,25 @@ The P1 tasks could change cohort selection or the primary mechanical comparison 
 The P2 tasks depend on less certain availability of paired measurements.
 Resume blocked P0 work when model access and assay requirements permit.
 Each issue defines its own decision rule. Record null results and missing comparisons before closing.
+
+## D123 Cloud-mirror data access reopens four computational routes, 2026-12-25
+
+Owner Claude (project thread), at the repository owner's instruction to pursue all potentially fruitful computational work. Review after independent review of #200–#203, or by 2027-03-25.
+This supersedes the environment judgments in D118 and in the leadership passes of 2026-12-21 and 2026-12-24, which treated gnomAD, UCSC, Ensembl and the biobank hosts as refused and therefore treated phyloP, phastCons and biobank summary statistics as unavailable. It does not supersede any scientific conclusion.
+
+**The finding behind the decision.** The refusals recorded in those passes are specific to the browser and portal hosts. The release data are served from public cloud mirrors that this session's network allows: gnomAD v4.1 constraint and sites VCFs on Google Cloud Storage and S3, Pan-UK Biobank summary statistics with tabix indices on S3, GTEx bulk files on Google Cloud Storage. `hgdownload.soe.ucsc.edu` and `rest.ensembl.org` were added to this environment's allowed hosts on 2026-12-25 with the owner's approval, which reopened the conservation tracks and the Ensembl API. The standing instruction to record a refusal rather than substitute an unverified source is unchanged; what changed is that an officially equivalent source exists for several hosts previously recorded as closed.
+
+**Issues opened and worked, each with criteria prespecified before the result was known.**
+
+| Issue | Question | Result | Status |
+| --- | --- | --- | --- |
+| [#200](https://github.com/lurifaxel/eds/issues/200) | Does population data support penetrant COL5A1 haploinsufficiency? | Extreme constraint; truncating single-nucleotide carrier frequency 1 in 45,572, concordant with cEDS prevalence; comparator genes behave as their known biology predicts | [Report](issue-200-col5a1-constraint-carriers.md) |
+| [#201](https://github.com/lurifaxel/eds/issues/201) | Are the five miR-29 sites constrained? | Four of five strongly conserved at base resolution; human variation uninformative at available sample size | [Report](issue-201-mir29-site-constraint.md) |
+| [#202](https://github.com/lurifaxel/eds/issues/202) | Any 3′ UTR effect at biobank scale? | Null across seven soft-tissue phenotypes, 158 tests, intervals near zero | [Report](issue-202-utr-biobank-association.md) |
+| [#203](https://github.com/lurifaxel/eds/issues/203) | Do predictors recover the confirmed pseudoexon? | Yes, both boundaries and the exact 139-bp length | [Report](issue-203-spliceai-pseudoexon-calibration.md) |
+
+**What follows for the portfolio.** The T01 dose premise survived the test that could have falsified it, so restoration work is not demoted. The T04 miR-29 route gains sequence-side support for site quality while losing the common-variant dosage route entirely. A gene-wide intronic pseudoexon scan becomes defensible and is the one unblocked computational task of real value left; it needs compute, not access.
+
+**Alternatives considered and rejected.** Refreshing the GEO dataset search — rejected because the 2026-12-02 screen already captured every EDS series and nothing relevant has been deposited since October 2026. Further orthologue-based conservation work — rejected as superseded by base-resolution scores. Further cEDS gastrointestinal symptom review — rejected under D111. Protein structure prediction for COL5A1 variants — rejected as off-mechanism for a dosage defect. Resuming [#87](https://github.com/lurifaxel/eds/issues/87) — rejected because no biological decision depends on decoder reconstruction quality.
+
+**Unchanged.** Model and assay access still block [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38), and that remains an owner authorisation, not a research problem. No outreach, spending or experiment was performed or is authorised. Track scores and allocations from D097 stand.
