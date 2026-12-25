@@ -937,3 +937,12 @@ See the [report](research/issue-159-gse251807-secretome-fractions.md). Inputs re
 
 Opened [P2 #157](https://github.com/lurifaxel/eds/issues/157) after finding a preliminary conference report that did not confirm three integrin changes in cEDS dermal fibroblasts.
 The report leaves donor counts and estimates unresolved. Next, compare study methods and look for a fuller report. Laboratory blockers and candidate priorities remain unchanged.
+
+## December 25 structural GI review
+
+Issue #206 has a reviewed [public evidence appraisal](research/issue-206-structural-gi.md).
+Anatomical concordance and impaired passage matter for obstruction. Structural pain can occur without obstruction.
+The adhesiolysis trial does not establish a pain benefit over diagnostic laparoscopy.
+No controlled molecular cEDS comparison establishes excess obstruction or treatment benefit.
+Independent AI review corrected the interpretation. Qualified clinical review remains necessary.
+The GI comparisons #186, #188 and #189 are also reviewed and recorded separately.

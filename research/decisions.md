@@ -1387,3 +1387,10 @@ Provisional effort allocation is symptom relief and GI 30%, lab access 25%, gene
 This allocation protects practical relief work while retaining model access and allele-aware research. It reflects the owner’s cycle priorities and unresolved access constraints. It does not estimate treatment efficacy.
 
 Review after PR #204 and the GI comparisons. Reassess if model access or independent functional evidence changes. No outreach, spending, experiments or Atlas publication are authorized.
+
+## Structural GI evidence, December 25
+
+Keep #206 descriptive. A visible adhesion alone does not establish symptom causality.
+The controlled pain trial does not show added benefit from adhesiolysis.
+Reassess with site-concordant functional evidence and controlled intake or pain outcomes.
+Do not infer a cEDS-specific surgical benefit from these studies.
