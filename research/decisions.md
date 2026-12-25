@@ -1394,3 +1394,9 @@ Keep #206 descriptive. A visible adhesion alone does not establish symptom causa
 The controlled pain trial does not show added benefit from adhesiolysis.
 Reassess with site-concordant functional evidence and controlled intake or pain outcomes.
 Do not infer a cEDS-specific surgical benefit from these studies.
+
+## Offline validation boundaries, December 25
+
+Keep local-input and optional model checks explicit. Missing inputs do not establish analysis validity.
+The default suite checks available synthetic and committed artifacts.
+Reassess skipped integration checks when their documented inputs and environments are available.

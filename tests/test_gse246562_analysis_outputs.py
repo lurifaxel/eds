@@ -1,3 +1,4 @@
+from tests.local_integration import local_integration
 import csv
 import unittest
 from pathlib import Path
@@ -33,6 +34,7 @@ class GSE246562AnalysisOutputTests(unittest.TestCase):
             for gene in expected:
                 self.assertEqual(sum(row["symbol"] == gene for row in donor_rows), 3)
 
+    @local_integration
     def test_cache_contains_one_fit_and_contrast_per_population(self):
         cache = RESULTS / "cache"
         self.assertGreaterEqual(len(list(cache.glob("model-normal-*.rds"))), 1)

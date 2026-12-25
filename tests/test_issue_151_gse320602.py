@@ -136,6 +136,28 @@ for (i in seq_len(nrow(summary))) {
             self.assertIn("under ignored data/", result.stderr)
             self.assertFalse(output.exists())
 
+    def test_refuses_relative_and_symlink_paths_into_repository(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            temp = Path(temporary)
+            matrix = temp / "counts.txt.gz"
+            self.write_fixture(matrix)
+            link = temp / "repo-tests"
+            link.symlink_to(ROOT / "tests", target_is_directory=True)
+            outputs = [
+                "tests/issue151-relative-private-output",
+                str(link / ".." / "issue151-linked-private-output"),
+            ]
+            for output in outputs:
+                with self.subTest(output=output):
+                    result = subprocess.run(
+                        [R_SCRIPT, str(SCRIPT), str(matrix), output, "-"],
+                        cwd=ROOT, capture_output=True, text=True, check=False,
+                    )
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("under ignored data/", result.stderr)
+            self.assertFalse((ROOT / outputs[0]).exists())
+            self.assertFalse((ROOT / "issue151-linked-private-output").exists())
+
     def test_allows_outputs_only_under_gitignored_data(self):
         with tempfile.TemporaryDirectory() as temporary:
             matrix = Path(temporary) / "counts.txt.gz"

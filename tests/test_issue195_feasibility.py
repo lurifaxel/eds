@@ -1,4 +1,10 @@
+import importlib.util
 import unittest
+
+for dependency in ['xlrd']:
+    if importlib.util.find_spec(dependency) is None:
+        raise unittest.SkipTest(f"Optional dependency {dependency} is required")
+
 
 from scripts.analyze_issue195_feasibility import comparable, discordant
 

@@ -73,6 +73,12 @@ python3 scripts/fetch_geo.py
 python3 -m unittest discover -s tests -v
 ```
 
+The offline suite also covers optional analysis environments.
+Install the relevant pinned requirements in a separate environment for each analysis.
+Local integration checks require research inputs and caches.
+Set `EDS_RUN_LOCAL_INTEGRATION=1` to include the gated checks.
+See [offline validation](research/issue-207-offline-validation.md) for exclusions and prerequisites.
+
 The script downloads GEO series and sample records into ignored `data/geo/` and records URLs, retrieval times, sizes, and SHA-256 hashes. Files use content hashes in their names. A failed refresh preserves the previous manifest and referenced files. Sample records can contain expression tables. Downloads may change upstream. Compare their hashes with [the recorded run](research/geo-acquisition-2026-12-02.json).
 
 No cEDS expression-signature analysis or drug ranking has been performed. The TGF-β summary is an adjacent fibroblast perturbation analysis only. See [the protocol](research/analysis-protocol.md) for gates before analysis. No repository-wide license has been selected.

@@ -7,13 +7,24 @@ if (length(args) < 2L || length(args) > 3L) {
   stop("Usage: analyze_gse320602_tissue_origin.R COUNTS.txt.gz OUTPUT_DIR [EXPECTED_SHA256|-]", call. = FALSE)
 }
 
+canonical_path <- function(path) {
+  if (file.exists(path) || dir.exists(path)) return(normalizePath(path, mustWork = TRUE))
+  parent <- dirname(path)
+  if (identical(parent, path)) stop("Cannot resolve output path.", call. = FALSE)
+  resolved_parent <- canonical_path(parent)
+  leaf <- basename(path)
+  if (leaf == ".") return(resolved_parent)
+  if (leaf == "..") return(dirname(resolved_parent))
+  file.path(resolved_parent, leaf)
+}
+
 input_path <- normalizePath(args[[1]], mustWork = TRUE)
-output_dir <- normalizePath(args[[2]], mustWork = FALSE)
+output_dir <- canonical_path(args[[2]])
 script_arg <- grep("^--file=", commandArgs(), value = TRUE)
 script_path <- normalizePath(sub("^--file=", "", script_arg[[1]]), mustWork = TRUE)
 repo_root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
-output_abs <- normalizePath(output_dir, mustWork = FALSE)
-data_root <- normalizePath(file.path(repo_root, "data"), mustWork = TRUE)
+output_abs <- output_dir
+data_root <- canonical_path(file.path(repo_root, "data"))
 inside_repo <- identical(output_abs, repo_root) || startsWith(output_abs, paste0(repo_root, .Platform$file.sep))
 inside_data <- identical(output_abs, data_root) || startsWith(output_abs, paste0(data_root, .Platform$file.sep))
 if (inside_repo && !inside_data) {
@@ -31,6 +42,9 @@ if (inside_data) {
   }
 }
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+if (!identical(normalizePath(output_dir, mustWork = TRUE), output_abs)) {
+  stop("Output path changed during directory creation.", call. = FALSE)
+}
 
 required <- c(
   COL5A1 = "ENSG00000130635_COL5A1",
