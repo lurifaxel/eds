@@ -162,8 +162,51 @@ connected to any phenotype, in anyone, by anything in this repository.
   region, and the method finds plausible single-base activators elsewhere at the same strength.
 - **The combination is the useful product**, not either half: rank candidate intervals cheaply, then
   spend model passes only where the geometry is already half-built.
-- **Full saturation remains the real answer and is 55 hours away.** The cache makes it resumable
-  rather than feasible in one sitting; nothing here needs new data access, only time.
+- **Full saturation remains the real answer, and is now set up to run.** `#205` was extended to
+  build the driver for it rather than only to estimate it. See the next section.
+
+## The full scan: set up, measured, and not finished here
+
+The targeted stage leaves the obvious question open, and the reference map's own calibration says
+why it cannot be dodged: **the confirmed pseudoexon's sites score 0.0030 and 0.0071, while only 394
+positions in the whole gene exceed 0.05.** Any shortlist built from latent score would have missed
+the one case known to be real. Prioritising cannot substitute for saturating.
+
+**Throughput was measured at every batch size**, five models, 10,101-nt window, four CPUs:
+
+| batch | seconds per variant | hours for the gene |
+|---|---|---|
+| 32 | 0.441 | 73 |
+| 64 | 0.358 | 60 |
+| **96** | **0.318** | **53** |
+
+`scripts/run_full_col5a1_saturation.py` walks the gene in 2,000-position blocks, one shard cache per
+block, and stops cleanly when a time budget runs out; re-running continues from the cache, on this
+machine or another. `--report-only` prints progress without scoring anything. Planning intronic
+positions only against MANE gives **584,034 variants**.
+
+Running it end to end found two faults that estimating never would have:
+
+- **The gene's first and last 50 bases could not be scored at all.** A variant needs 5,000 bases of
+  context either side *plus* the 50-base report radius, so a sequence fetched with 5,000-base flanks
+  cannot saturate the edges of what it covers. The run died on the gene's first position. The fix is
+  a sequence fetched with flanks of 5,050 (SHA-256
+  `1e6e2c52e3bac1df57d01d2a2b436be4bb6d5e976e6f9f4ef7adb15daf6d61dd`, verified to contain the
+  original window as its inner slice), and the driver now states and excludes any position its
+  sequence cannot support rather than failing part-way.
+- **The stored-reference reuse could silently slice out of range.** The stored scan begins at the
+  gene's first position, so a variant near that edge asks it for scores it never computed. The
+  reference is now recomputed for any batch the stored array cannot cover, instead of comparing a
+  delta against the wrong positions.
+
+With those fixed the driver runs clean: **1,344 variants scored, 0 positions excluded, stored
+reference agreeing with recomputation to 3.73e-09, about 51.5 hours remaining.**
+
+**What did not happen: the scan was not finished.** This container cannot hold a 53-hour job — a
+background command here is stopped shortly after each reply, and the container is reclaimed when the
+session goes idle — so the cache holds 0.2% of the gene. Finishing it needs a machine that can run
+unattended for a couple of days; the script, the cache format and the inputs are all that requires.
+Whether to spend that time is an owner decision and is not taken here.
 
 ## What this does not establish
 

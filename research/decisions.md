@@ -1462,3 +1462,23 @@ identifiable from aggregate allele counts, and no clinical inference follows. No
 designed and none should be ordered on the strength of a prediction. The selected windows were chosen
 for already carrying strong latent sites, so the proportion of substitutions above any threshold here
 is enriched by construction and is not a rate for the gene or the genome.
+
+**Addendum, same day: the full scan is set up rather than estimated.** The targeted stage was
+extended with `scripts/run_full_col5a1_saturation.py`, which walks the gene in 2,000-position blocks
+with one shard cache each and stops cleanly on a time budget, so the scan resumes rather than
+restarts — on this machine or another. Throughput was measured at every batch size (0.441, 0.358 and
+0.318 s per variant at batches of 32, 64 and 96), giving **53 hours** for the gene's 584,034 intronic
+variants.
+
+Running it end to end earned its keep immediately by exposing two faults that estimating would not
+have: the gene's first and last 50 bases could not be scored at all, because a variant needs 5,000
+bases of context plus the 50-base report radius and the sequence had been fetched with flanks of
+exactly 5,000; and the stored-reference reuse could slice out of range at that same edge, which would
+have compared deltas against the wrong positions rather than failing loudly. Both are fixed, the
+second by recomputing the reference for any batch the stored array cannot cover.
+
+**The scan is not finished and was not left looking as though it were.** This container cannot hold a
+53-hour job, so the cache holds 0.2% of the gene. Finishing needs a machine that can run unattended
+for about two days. That is an owner decision, and prioritising is not a substitute for it: the
+confirmed pseudoexon's own sites score 0.0030 and 0.0071 while only 394 positions in the gene exceed
+0.05, so any shortlist built from latent score would have missed the one case known to be real.
