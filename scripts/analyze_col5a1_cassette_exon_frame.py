@@ -224,15 +224,23 @@ def analyse(
             joined = translate(inserted + downstream)
             joined_stop = joined.find("*")
             # A stop as the final codon of a path that reaches the annotated CDS end is the
-            # transcript's own termination codon, not a premature one.
+            # transcript's own termination codon, not a premature one — but only if the frame
+            # is unshifted. In a shifted frame that codon is not the native stop, whatever it
+            # reads as.
             normal_termination = (
-                joined_stop >= 0 and reached_cds_end and joined_stop == len(joined) - 1
+                joined_stop >= 0
+                and frame_shift == 0
+                and reached_cds_end
+                and joined_stop == len(joined) - 1
             )
             premature_stop = joined_stop >= 0 and not normal_termination
-            # With the frame unshifted, or once the annotated CDS end has been reached, a
-            # stop-free read settles the question. With the frame shifted and the CDS end
-            # not yet reached, the first stop may lie in an exon this script did not read.
-            settled = premature_stop or frame_shift == 0 or reached_cds_end
+            # Only an unshifted frame is settled by a stop-free read. A shifted frame that
+            # finds no stop is unresolved either way: if the annotated CDS end was reached, the
+            # shift has destroyed the native termination codon and translation continues into
+            # the 3' UTR, which is not read here; if it was not reached, the first stop lies in
+            # an exon that was not read. Neither is a productive path, and neither is a
+            # premature stop this script has seen.
+            settled = premature_stop or frame_shift == 0
             downstream_report = {
                 "resolved": settled,
                 "frame_shift_caused_by_insertion": frame_shift,
@@ -251,8 +259,11 @@ def analyse(
             }
             if not settled:
                 downstream_report["reason"] = (
-                    "the insertion shifts the frame and no stop appears before the end of "
-                    "the downstream exon, so the first stop lies in an exon not read here"
+                    "the insertion shifts the frame and reads through the annotated "
+                    "termination codon into the 3' UTR, which is not read here"
+                    if reached_cds_end
+                    else "the insertion shifts the frame and no stop appears before the end "
+                    "of the downstream exon, so the first stop lies in an exon not read here"
                 )
             if premature_stop:
                 stop_index = joined_stop

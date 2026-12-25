@@ -332,7 +332,13 @@ downstream read translated the whole downstream exon, so a terminal exon's own t
 at the annotated CDS end would be scored as a premature stop and an intact path called
 unproductive. The read is now clipped to the annotated CDS end, a final stop that reaches it is
 reported as normal termination, and a shifted frame with no stop before the end of the exon read
-returns `productive: null` rather than a guess. COL5A1's result is again unchanged.
+returns `productive: null` rather than a guess. A fourth finding, on `8a21d27`, closed the
+remaining hole in the same place: reaching the annotated CDS end does not settle a shifted
+frame either, because the shift destroys the native termination codon and translation runs on
+into the 3' UTR. Only an unshifted frame is now settled by a stop-free read. COL5A1's result is
+unchanged through all four rounds: the stop is at codon 4, inside the insertion, so the
+downstream check is never reached for this gene. The corrections are to a utility that would
+otherwise mislead on the next gene it is pointed at.
 
 Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
 it implies about who the GTEx estimates are weighted towards; the distinction between the European case

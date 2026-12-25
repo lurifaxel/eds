@@ -252,6 +252,23 @@ class FrameTests(unittest.TestCase):
         self.assertFalse(check["ends_at_the_annotated_termination_codon"])
         self.assertFalse(result["productive"])
 
+    def test_a_shifted_frame_that_destroys_the_native_stop_is_unresolved_not_productive(self):
+        # Codex finding: reaching the annotated CDS end does not settle a shifted frame. A
+        # 31-base cassette shifts by one, so the native TAA at 418-420 is no longer read as a
+        # codon and translation runs on into the 3' UTR, which this script does not read.
+        overrides = canonical_overrides([(108, 200), (230, 400)])
+        overrides.update({418: "T", 419: "A", 420: "A"})
+        result = self._run(
+            overrides, upstream=(108, 200), downstream=(230, 400), transcript="ENSTUTR"
+        )
+        check = result["downstream_frame_check"]
+        self.assertEqual(check["frame_shift_caused_by_insertion"], 1)
+        self.assertTrue(check["reached_annotated_cds_end"])
+        self.assertFalse(check["ends_at_the_annotated_termination_codon"])
+        self.assertFalse(check["resolved"])
+        self.assertIn("3' UTR", check["reason"])
+        self.assertIsNone(result["productive"])
+
     def test_a_shifted_frame_with_no_stop_in_the_exon_read_is_unresolved(self):
         # 31 bases shift the frame, and with no stop before this internal exon ends the first
         # stop lies in an exon this script did not read. That must be null, not productive.
