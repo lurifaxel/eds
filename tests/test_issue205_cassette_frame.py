@@ -66,6 +66,18 @@ INTERNAL_EXON = {
     "Translation": {"start": 100, "end": 650},
 }
 
+# A transcript with a small coding exon between the donor and the acceptor, so a path that
+# jumps straight from the donor to the acceptor *skips* four coding bases. Insertion length
+# alone would then give the wrong frame.
+SKIPPED_EXON = {
+    "Exon": [
+        {"start": 100, "end": 108},
+        {"start": 300, "end": 303},   # four coding bases the path omits
+        {"start": 400, "end": 450},
+    ],
+    "Translation": {"start": 100, "end": 420},
+}
+
 GENE = {
     "Transcript": [
         {"id": "ENSTTEST", "biotype": "protein_coding"},
@@ -114,6 +126,8 @@ class FrameTests(unittest.TestCase):
                 return TERMINAL_UTR
             if "ENSTMID" in path:
                 return INTERNAL_EXON
+            if "ENSTSKIP" in path:
+                return SKIPPED_EXON
             if "ENSG" in path:
                 return GENE
             return TRANSCRIPT
@@ -215,7 +229,7 @@ class FrameTests(unittest.TestCase):
         overrides[230] = "T"
         result = self._run(overrides, upstream=(108, 200), downstream=(230, 400))
         self.assertEqual(result["inserted_length"] % 3, 1)
-        self.assertTrue(result["insertion_shifts_the_downstream_frame"])
+        self.assertTrue(result["path_shifts_the_downstream_frame"])
         self.assertIsNone(result["first_stop_codon_in_insertion"])
         self.assertTrue(result["downstream_frame_check"]["stop_found_downstream_of_the_insertion"])
         # 30 A bases give ten AAA codons; codon 11 is T plus the downstream exon's opening AA.
@@ -252,6 +266,51 @@ class FrameTests(unittest.TestCase):
         self.assertFalse(check["ends_at_the_annotated_termination_codon"])
         self.assertFalse(result["productive"])
 
+    def test_coding_bases_the_path_skips_shift_the_frame_as_inserted_ones_do(self):
+        # Codex finding: a stop-free 33-base cassette looks frame-neutral on length alone, but
+        # the path jumps over an annotated four-base coding exon, so the remaining coding
+        # sequence is shifted by one and the native stop is destroyed. Must not be productive.
+        overrides = canonical_overrides([(108, 200), (232, 400)])
+        overrides.update({418: "T", 419: "A", 420: "A"})
+        result = self._run(
+            overrides, upstream=(108, 200), downstream=(232, 400), transcript="ENSTSKIP"
+        )
+        self.assertEqual(result["inserted_length"] % 3, 0)
+        self.assertEqual(result["annotated_coding_bases_skipped_by_the_path"], 4)
+        self.assertTrue(result["path_shifts_the_downstream_frame"])
+        check = result["downstream_frame_check"]
+        self.assertEqual(check["frame_shift_at_the_downstream_acceptor"], 2)
+        self.assertEqual(check["annotated_coding_offset_at_acceptor"], 13)
+        self.assertEqual(check["reconstructed_coding_offset_at_acceptor"], 42)
+        # Read in the shifted frame the native TAA lands as a stop at codon 18. It is not the
+        # transcript's own termination codon, because the frame differs, so it counts as
+        # premature and the path is not productive.
+        self.assertTrue(check["stop_found_downstream_of_the_insertion"])
+        self.assertFalse(check["ends_at_the_annotated_termination_codon"])
+        self.assertFalse(result["productive"])
+
+    def test_a_skip_induced_shift_with_no_stop_at_all_is_unresolved(self):
+        # Same skipped exon, but nothing downstream reads as a stop in the shifted frame, so
+        # the real termination is somewhere this script did not read.
+        result = self._run(
+            canonical_overrides([(108, 200), (232, 400)]),
+            upstream=(108, 200),
+            downstream=(232, 400),
+            transcript="ENSTSKIP",
+        )
+        check = result["downstream_frame_check"]
+        self.assertEqual(check["frame_shift_at_the_downstream_acceptor"], 2)
+        self.assertFalse(check["stop_found_downstream_of_the_insertion"])
+        self.assertFalse(check["resolved"])
+        self.assertIsNone(result["productive"])
+
+    def test_a_path_that_skips_nothing_reports_no_skipped_bases(self):
+        result = self._run(
+            canonical_overrides([(108, 200), (232, 400)]), upstream=(108, 200), downstream=(232, 400)
+        )
+        self.assertEqual(result["annotated_coding_bases_skipped_by_the_path"], 0)
+        self.assertFalse(result["path_shifts_the_downstream_frame"])
+
     def test_a_shifted_frame_that_destroys_the_native_stop_is_unresolved_not_productive(self):
         # Codex finding: reaching the annotated CDS end does not settle a shifted frame. A
         # 31-base cassette shifts by one, so the native TAA at 418-420 is no longer read as a
@@ -262,7 +321,7 @@ class FrameTests(unittest.TestCase):
             overrides, upstream=(108, 200), downstream=(230, 400), transcript="ENSTUTR"
         )
         check = result["downstream_frame_check"]
-        self.assertEqual(check["frame_shift_caused_by_insertion"], 1)
+        self.assertEqual(check["frame_shift_at_the_downstream_acceptor"], 1)
         self.assertTrue(check["reached_annotated_cds_end"])
         self.assertFalse(check["ends_at_the_annotated_termination_codon"])
         self.assertFalse(check["resolved"])
@@ -278,7 +337,7 @@ class FrameTests(unittest.TestCase):
         )
         check = result["downstream_frame_check"]
         self.assertFalse(check["reached_annotated_cds_end"])
-        self.assertEqual(check["frame_shift_caused_by_insertion"], 1)
+        self.assertEqual(check["frame_shift_at_the_downstream_acceptor"], 1)
         self.assertFalse(check["stop_found_downstream_of_the_insertion"])
         self.assertFalse(check["resolved"])
         self.assertIn("not read here", check["reason"])

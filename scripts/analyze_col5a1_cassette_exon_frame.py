@@ -76,6 +76,17 @@ def cds_offset_at_exon_end(exons: list[dict], cds_start: int, cds_end: int, posi
     return None
 
 
+def coding_bases_before(exons: list[dict], cds_start: int, cds_end: int, position: int) -> int:
+    """Coding bases of the transcript lying strictly before ``position`` on the plus strand."""
+    total = 0
+    for exon in sorted(exons, key=lambda e: e["start"]):
+        coding_start = max(exon["start"], cds_start)
+        coding_end = min(exon["end"], cds_end, position - 1)
+        if coding_end >= coding_start:
+            total += coding_end - coding_start + 1
+    return total
+
+
 def sibling_transcripts(gene_id: str) -> list[str]:
     """Protein-coding transcripts of the gene, so a mutually exclusive exon is not missed."""
     record = fetch_json(f"/lookup/id/{gene_id}?expand=1;content-type=application/json")
@@ -185,12 +196,26 @@ def analyse(
     protein = translate(inserted) if in_frame_start else None
     stop_index = protein.find("*") if protein else -1
 
-    # An insertion whose length is not a multiple of three shifts every codon downstream of
-    # it, so the absence of a stop *inside* the insertion says nothing: the first stop may
-    # be the codon that straddles the junction, or anything after it in the shifted frame.
-    # Translating the insertion alone would then report a productive path that is not one.
-    # Read on into the downstream exon until a stop appears or the exon runs out.
-    frame_shift = len(inserted) % 3
+    # Whether the path preserves the downstream reading frame is decided by comparing the
+    # coding offset the reconstructed path arrives at the downstream acceptor with the offset
+    # the reference transcript has there. Insertion length alone is not enough: a path may
+    # also *skip* or replace annotated coding exons between the donor and the acceptor, and
+    # skipped bases shift the frame exactly as inserted ones do. Taking the difference covers
+    # insertions, extensions, exon swaps and skips in one expression.
+    annotated_offset_at_acceptor = coding_bases_before(
+        exons, cds_start, cds_end, down_exon_start
+    )
+    reconstructed_offset_at_acceptor = (coding_before or 0) + len(inserted)
+    skipped_coding_bases = (
+        annotated_offset_at_acceptor - (coding_before or 0) if coding_before is not None else None
+    )
+    frame_shift = (
+        reconstructed_offset_at_acceptor - annotated_offset_at_acceptor
+    ) % 3
+
+    # A shifted frame means the absence of a stop *inside* the insertion says nothing: the
+    # first stop may be the codon that straddles the junction, or anything after it. Read on
+    # into the downstream exon's coding sequence before calling any path productive.
     downstream_report: dict | None = None
     if in_frame_start and stop_index < 0:
         downstream_exon_end = next(
@@ -243,7 +268,10 @@ def analyse(
             settled = premature_stop or frame_shift == 0
             downstream_report = {
                 "resolved": settled,
-                "frame_shift_caused_by_insertion": frame_shift,
+                "frame_shift_at_the_downstream_acceptor": frame_shift,
+                "annotated_coding_offset_at_acceptor": annotated_offset_at_acceptor,
+                "reconstructed_coding_offset_at_acceptor": reconstructed_offset_at_acceptor,
+                "annotated_coding_bases_skipped_by_the_path": skipped_coding_bases,
                 "downstream_exon": [down_exon_start, downstream_exon_end],
                 "downstream_coding_read": (
                     [down_exon_start, downstream_coding_end]
@@ -286,7 +314,8 @@ def analyse(
         "inserted_length": len(inserted),
         "inserted_length_is_multiple_of_three": len(inserted) % 3 == 0,
         "translated_insertion": protein,
-        "insertion_shifts_the_downstream_frame": bool(frame_shift),
+        "path_shifts_the_downstream_frame": bool(frame_shift),
+        "annotated_coding_bases_skipped_by_the_path": skipped_coding_bases,
         "downstream_frame_check": downstream_report,
         "first_stop_codon_in_insertion": (
             (stop_index + 1)

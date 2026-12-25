@@ -337,8 +337,16 @@ remaining hole in the same place: reaching the annotated CDS end does not settle
 frame either, because the shift destroys the native termination codon and translation runs on
 into the 3' UTR. Only an unshifted frame is now settled by a stop-free read. COL5A1's result is
 unchanged through all four rounds: the stop is at codon 4, inside the insertion, so the
-downstream check is never reached for this gene. The corrections are to a utility that would
-otherwise mislead on the next gene it is pointed at.
+downstream check is never reached for this gene. A fifth finding then generalised all of them: the frame at the
+downstream acceptor is not determined by insertion length, because a path may also *skip*
+annotated coding exons, and skipped bases shift the frame exactly as inserted ones do. The
+script now computes the shift by comparing the coding offset the reconstructed path arrives at
+the acceptor with the offset the reference transcript has there, which covers insertions,
+extensions, exon swaps and skips in one expression instead of a list of patched cases.
+
+COL5A1's path skips nothing — MANE has no exon between the donor and exon 65 — so its numbers
+are the same through all five rounds. The corrections are to a utility that would otherwise
+mislead on the next gene it is pointed at, not to anything this report concludes.
 
 Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
 it implies about who the GTEx estimates are weighted towards; the distinction between the European case
