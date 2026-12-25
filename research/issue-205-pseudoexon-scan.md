@@ -202,6 +202,18 @@ Running it end to end found two faults that estimating never would have:
 With those fixed the driver runs clean: **1,344 variants scored, 0 positions excluded, stored
 reference agreeing with recomputation to 3.73e-09, about 51.5 hours remaining.**
 
+**Running it on Modal: about 30 minutes and about $6.** The driver already cuts the gene into 102
+independent blocks with one cache shard each, and nothing in a block depends on another, so one
+container per block turns 52 serial hours into roughly half an hour of wall time.
+`scripts/modal_full_saturation.py` maps the blocks over containers and commits each shard to a
+volume. At Modal's published Functions rates — $0.0000131 per physical core-second and $0.00000222
+per GiB-second, read 2026-12-25 — the whole scan is **$4.87 of CPU and $1.65 of memory, about
+$6.52**, or roughly $11 if the measured throughput came from four physical cores rather than two.
+Modal's Starter plan includes $30 of compute a month, so the scan should fall inside it. **That file
+has not been run**: this container cannot reach modal.com, so its API calls are written from Modal's
+documented interface and are unverified. The arithmetic and the block plan are tested offline; the
+decorators are what to expect to debug.
+
 **What did not happen: the scan was not finished.** This container cannot hold a 53-hour job — a
 background command here is stopped shortly after each reply, and the container is reclaimed when the
 session goes idle — so the cache holds 0.2% of the gene. Finishing it needs a machine that can run
