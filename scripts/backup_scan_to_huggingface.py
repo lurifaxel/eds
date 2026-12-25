@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Back the COL5A1 saturation scan up to a Hugging Face dataset repository.
+
+Why this exists. The scan's outputs live in two places that both expire: a Modal
+volume, and whichever laptop ran `modal volume get`. Reproducing them costs about
+55 CPU-hours. They are also too large for Git and sit under the gitignored `data/`
+directory by project convention, so the repository holds the code that made them
+and not the results themselves. A dataset repository is the durable copy.
+
+What it will and will not upload. Only an explicit set of files, all of them
+derived from public sources (Ensembl sequence, ClinVar records, SpliceAI output).
+Anything under `data/private/`, and any path outside the named scan directory, is
+refused rather than skipped, so a mistyped directory fails loudly instead of
+quietly publishing something it should not. Nothing sample-level, restricted or
+patient-identifying belongs in this scan's outputs, and the refusal exists so that
+a future change to the directory cannot make that false without anyone noticing.
+
+Run it from the machine that holds the files:
+
+    pip install huggingface_hub
+    huggingface-cli login            # or export HF_TOKEN=...
+    python3 scripts/backup_scan_to_huggingface.py --repo <owner>/<name> --dry-run
+    python3 scripts/backup_scan_to_huggingface.py --repo <owner>/<name>
+
+`--dry-run` lists exactly what would go and computes the manifest without
+contacting Hugging Face at all.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+
+# The scan's own outputs, named rather than globbed where there is one of them.
+BLOCK_PATTERN = "block_*.jsonl"
+NAMED_INPUTS = (
+    "clinvar_col5a1.jsonl",
+    "all_annotated_exons.json",
+    "clinvar_crossref.json",
+)
+SEQUENCE_PATTERN = "*.fa"
+REFUSED_PARTS = ("private",)
+
+
+class Refused(Exception):
+    """Raised instead of skipping, so a wrong directory fails loudly."""
+
+
+def refuse_restricted(paths, scan_dir: Path) -> None:
+    """Refuse anything private, or anything reaching outside the scan directory.
+
+    Skipping would be worse than failing: a backup that silently drops a file is
+    indistinguishable from one that never saw it, and a backup that silently
+    includes a private file has already published it by the time anyone looks.
+    """
+    root = scan_dir.resolve()
+    for path in paths:
+        resolved = Path(path).resolve()
+        if not resolved.is_relative_to(root):
+            raise Refused(f"{resolved} is outside {root}")
+        if any(part in REFUSED_PARTS for part in resolved.parts):
+            raise Refused(f"{resolved} is under a private directory")
+
+
+def collect_files(scan_dir: Path) -> list[Path]:
+    """Every file to upload, in a stable order."""
+    scan_dir = Path(scan_dir)
+    found: list[Path] = sorted(scan_dir.glob(BLOCK_PATTERN))
+    for name in NAMED_INPUTS:
+        candidate = scan_dir / name
+        if candidate.is_file():
+            found.append(candidate)
+    for sub in (scan_dir, scan_dir / "inputs"):
+        if sub.is_dir():
+            found.extend(sorted(sub.glob(SEQUENCE_PATTERN)))
+    deduped: list[Path] = []
+    seen = set()
+    for path in found:
+        key = path.resolve()
+        if key not in seen:
+            seen.add(key)
+            deduped.append(path)
+    refuse_restricted(deduped, scan_dir)
+    return deduped
+
+
+def sha256_of(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def manifest_lines(files: list[Path], scan_dir: Path) -> list[str]:
+    """`sha256  relative/path` lines, the format `sha256sum -c` reads."""
+    lines = []
+    for path in files:
+        relative = Path(path).resolve().relative_to(Path(scan_dir).resolve())
+        lines.append(f"{sha256_of(path)}  {relative.as_posix()}")
+    return lines
+
+
+def total_bytes(files: list[Path]) -> int:
+    return sum(Path(p).stat().st_size for p in files)
+
+
+def dataset_card(repo: str, files: list[Path], size: int) -> str:
+    """The README a dataset repository needs, stating provenance and limits."""
+    blocks = sum(1 for p in files if Path(p).name.startswith("block_"))
+    return f"""---
+license: cc-by-4.0
+tags:
+- genomics
+- splicing
+- spliceai
+- col5a1
+- ehlers-danlos
+---
+
+# COL5A1 saturation splice-prediction scan
+
+Every possible single-base substitution in the intronic sequence of human COL5A1
+(chr9:134,641,724-134,844,843, GRCh38), scored with SpliceAI 1.3.1 — **584,034
+variants** in {blocks} blocks, {size / 1e6:.0f} MB. Produced for the open research
+repository [lurifaxel/eds](https://github.com/lurifaxel/eds), issue 205.
+
+## What is here
+
+| file | what it is |
+|---|---|
+| `block_<position>.jsonl` | one record per variant: `position`, `ref`, `alt`, acceptor/donor gain and loss, and the position of any gained site |
+| `clinvar_col5a1.jsonl` | ClinVar single-substitution records for COL5A1, from NCBI eutils |
+| `all_annotated_exons.json` | exon intervals for all ten Ensembl transcripts of ENSG00000130635 |
+| `clinvar_crossref.json` | the join of the two, with group counts and false-positive rates |
+| `*.fa` | the Ensembl reference window everything was scored against |
+| `MANIFEST.sha256` | checksums; verify with `sha256sum -c MANIFEST.sha256` |
+
+## Provenance
+
+Reference sequence from Ensembl REST (GRCh38). Variant classifications from
+ClinVar. Scores from the five released SpliceAI models, averaged, with 5,000
+bases of real context each side of every scored position — no padding. Computed
+on Modal, 2026-12-25. The code that produced every file is in the repository
+above; nothing here was edited by hand.
+
+## Known-answer check
+
+The scan reproduces the one COL5A1 pseudoexon with experimental support
+(NM_000093.5:c.1774-95C>T, chr9:134,754,178 C>T) at a donor gain of **0.868**, and
+a ClinVar *Likely pathogenic* variant 791 bases deep (chr9:134,821,306 G>A) at
+**0.696**.
+
+## Limitations
+
+These are **predictions, not measurements**. No variant in this dataset has been
+shown to alter splicing in any cell. One gene, one predictor, GRCh38, plus strand.
+The specificity figure reported in the repository rests on ClinVar benign labels,
+many of which come from population frequency rather than from a splicing assay, so
+it is favourable to the predictor by an unknown margin.
+
+Nothing here is a clinical finding or a variant interpretation, and nothing here
+should be used to inform the care of any person.
+"""
+
+
+def stage(files: list[Path], scan_dir: Path, staging: Path) -> Path:
+    """Copy the chosen files into a clean directory, with the manifest and card."""
+    staging = Path(staging)
+    if staging.exists():
+        shutil.rmtree(staging)
+    staging.mkdir(parents=True)
+    root = Path(scan_dir).resolve()
+    for path in files:
+        relative = Path(path).resolve().relative_to(root)
+        target = staging / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, target)
+    return staging
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", required=True,
+                        help="Hugging Face dataset repo, as <owner>/<name>")
+    parser.add_argument("--scan-dir", default="data/issue-205-pseudoexon-scan/volume",
+                        help="directory holding the block files and inputs")
+    parser.add_argument("--staging", default="data/issue-205-pseudoexon-scan/hf-staging")
+    parser.add_argument("--private", action="store_true",
+                        help="create the dataset repo private rather than public")
+    parser.add_argument("--dry-run", action="store_true",
+                        help="list and checksum everything, contact nothing")
+    args = parser.parse_args()
+
+    scan_dir = Path(args.scan_dir)
+    if not scan_dir.is_dir():
+        print(f"no such directory: {scan_dir}", file=sys.stderr)
+        return 2
+
+    files = collect_files(scan_dir)
+    if not files:
+        print(f"nothing to upload in {scan_dir}", file=sys.stderr)
+        return 2
+    size = total_bytes(files)
+    blocks = sum(1 for p in files if p.name.startswith("block_"))
+    print(f"{len(files)} files, {blocks} score blocks, {size / 1e6:.1f} MB")
+    for path in files:
+        if not path.name.startswith("block_"):
+            print(f"  {path}")
+    print(f"  {blocks} x block_*.jsonl")
+
+    print("checksumming...")
+    lines = manifest_lines(files, scan_dir)
+
+    staging = stage(files, scan_dir, args.staging)
+    (staging / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
+    (staging / "README.md").write_text(dataset_card(args.repo, files, size))
+
+    if args.dry_run:
+        print(f"dry run: staged in {staging}, nothing uploaded")
+        print(json.dumps({"files": len(files), "blocks": blocks, "bytes": size}, indent=2))
+        return 0
+
+    token = os.environ.get("HF_TOKEN")
+    try:
+        from huggingface_hub import HfApi
+    except ImportError:
+        print("pip install huggingface_hub", file=sys.stderr)
+        return 2
+
+    api = HfApi(token=token)
+    api.create_repo(args.repo, repo_type="dataset", private=args.private,
+                    exist_ok=True)
+    api.upload_folder(folder_path=str(staging), repo_id=args.repo,
+                      repo_type="dataset",
+                      commit_message="COL5A1 saturation splice-prediction scan")
+
+    # Verify by listing what actually landed, rather than trusting the upload.
+    remote = set(api.list_repo_files(args.repo, repo_type="dataset"))
+    expected = {p.relative_to(staging).as_posix()
+                for p in staging.rglob("*") if p.is_file()}
+    missing = sorted(expected - remote)
+    print(json.dumps({"uploaded": len(expected), "missing_after_upload": missing},
+                     indent=2))
+    print(f"https://huggingface.co/datasets/{args.repo}")
+    return 1 if missing else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
