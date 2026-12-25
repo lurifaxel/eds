@@ -373,6 +373,15 @@ nulls.
   multiplier; the per-tissue ratios reported alongside the shares say only what it would have to be for
   the diversion to reach a given size. Measuring the flux requires pre-translational mRNP sequencing or
   NMD inhibition, neither of which exists for this gene in open data.
+- **That flux measurement was scoped and is not currently reachable from here.** Three targeted GEO
+  queries were run through the NCBI eutils endpoint on 2026-12-25: UPF1 knockdown in fibroblasts
+  (0 series), NMD inhibition in skin or keratinocyte models (2 series, both unrelated — neurons and
+  lung-fibroblast coronavirus infection), and NMD-pathway terms crossed with fibroblast, dermal,
+  mesenchymal, smooth-muscle or endothelial cells (22 series, whose titles show the matches to be
+  incidental keyword hits, none an NMD-inhibition experiment). A search for exon-junction-complex
+  RIPiT series returns 34, none of them in a connective-tissue cell type. Separately, GEO
+  supplementary files are served from a host this session's network settings do not allow, so even a
+  suitable series could not be downloaded here without that host being added.
 - **A fine-mapped sQTL is not a causal variant.** SuSiE assigns responsibility within a locus for the
   measured molecular trait. A credible set of one means no other genotyped variant explains the data as
   well; it does not exclude an ungenotyped one, and it says nothing about anything downstream.
