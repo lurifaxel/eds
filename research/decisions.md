@@ -1279,18 +1279,24 @@ dose question to splicing.
 
 **Why.** [#205](https://github.com/lurifaxel/eds/issues/205) asked whether GTEx v10 and Pan-UK Biobank
 together supply the dose-to-phenotype anchor that D-level work under
-[#191](https://github.com/lurifaxel/eds/issues/191) found missing. The answer for expression is no, with a
-number attached (E336). COL5A1 fails eGene significance in cultured fibroblasts, sun-exposed skin and
-non-sun-exposed skin, and the strongest fibroblast cis-eQTL bounds the per-allele effect to a fold change
-of 0.82 to 1.10. Haploinsufficiency is a halving. The common-variant handle is a fifth to a tenth of the
-size of the step it would have to calibrate, so no amount of further biobank work on common expression
-variants can anchor the dose curve. This is not a power problem: COL5A2 is an eGene in the same fibroblast
+[#191](https://github.com/lurifaxel/eds/issues/191) found missing. The answer for expression is no, with numbers
+attached (E336). COL5A1 fails eGene significance in cultured fibroblasts, sun-exposed skin and
+non-sun-exposed skin, and the largest common-variant point estimate anywhere in dermal tissue is a
+1.14-fold change, a seventh of the halving that haploinsufficiency represents. The honest form of the
+finding is that **no graded dermal dose variant was found**, not that one is excluded: the 95% bounds are
+much looser than the point estimates and the fibroblast interval reaches 0.82, about a third of the step.
+Either way there is no significant dermal variant to carry into a phenotype test, which is what the anchor
+required, so no amount of further biobank work on common expression variants can anchor the dose curve. This is not a power problem: COL5A2 is an eGene in the same fibroblast
 samples at q = 4.4 × 10⁻²⁰, and fibroblasts are the third-highest COL5A1-expressing tissue in GTEx.
 
 **What replaces it.** The same gene is a significant sGene in 18 of 48 tissues, including fibroblasts and
 both skin tissues (E337), and one variant dominates: rs7871741 is the sole member of a credible set at
 `pip ≥ 0.95` in fourteen tissues and suppresses an unproductive splicing path carrying an in-frame stop at
-its thirteenth codon (E338). A variant that moves transcript between a productive and an unproductive
+its fourth codon (E338). Reconstructing that path needs care: its donor is the exon-64 end of
+ENST00000371820, the second member of COL5A1's mutually exclusive exon-64 pair, so the path is an exon
+swap and the insertion is the 150-base cassette alone. The first version of this work read it as a
+132-base extension of MANE exon 64, which would require intron retention and therefore no junction; the
+correction came from independent review and the unproductive conclusion survives both readings. A variant that moves transcript between a productive and an unproductive
 isoform is a dose variant in principle, and is invisible to eQTL analysis by construction because the
 locus's total output does not change. It is not an anchor yet, because intron-excision ratios are not
 percent-spliced-in.
@@ -1306,7 +1312,18 @@ in [#203](https://github.com/lurifaxel/eds/issues/203) gains a second class of t
 that create splice sites, which SpliceAI finds, but variants inside weak existing exons, which it does
 not. SpliceAI predicted nothing at all for rs7871741 (largest delta 0.0038) while fourteen tissues of
 junction data single it out, which is a calibrated statement about where that predictor is blind and
-should bound how the scan's negatives are read.
+should bound how the scan's negatives are read. Those fourteen tissues are not fourteen replications,
+since GTEx tissues share donors.
+
+**Independent review applied.** One AI reviewer returned ten material findings on the first version of
+this work, all applied: three wrong confidence intervals, a point-estimate claim presented as a bound, the
+wrong structural reading of the cassette path, a cassette exon described as unannotated when 135 of its
+150 bases are annotated, a misnamed residue, a tissue count of seven that should be six, an incompletely
+applied expression-floor criterion, cross-tissue agreement presented as replication, a tenfold error in one
+allele frequency, and an unverifiable comparator figure. Three weak tests were replaced, one of them
+circular. The reviewer independently confirmed every count, q-value, effect size, median TPM, odds ratio,
+the coordinate lift by two routes and the junction convention. The volume of correction is itself a reason
+to treat the splicing half as provisional.
 
 **Process exception recorded.** AGENTS.md requires an issue with prespecified criteria before substantive
 investigation. The criteria for #205 were written after the first three eGenes tables had been read, and

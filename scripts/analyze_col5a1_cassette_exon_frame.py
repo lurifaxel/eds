@@ -14,7 +14,9 @@ An insertion with an early stop makes the path unproductive: transcripts taking 
 premature-termination substrates rather than protein. Which allele favours that path is
 read from the sign of the sQTL slope, not from this script.
 
-The assembly is GRCh38 throughout, matching GTEx v10 and the MANE transcript.
+The assembly is GRCh38 throughout, matching GTEx v10 and the MANE transcript. Plus-strand genes
+only: exon offsets are summed in ascending coordinate order and sequence is not
+reverse-complemented, so a minus-strand gene would give a wrong frame without an error.
 
 Usage:
     python3 scripts/analyze_col5a1_cassette_exon_frame.py \\
@@ -74,6 +76,37 @@ def cds_offset_at_exon_end(exons: list[dict], cds_start: int, cds_end: int, posi
     return None
 
 
+def sibling_transcripts(gene_id: str) -> list[str]:
+    """Protein-coding transcripts of the gene, so a mutually exclusive exon is not missed."""
+    record = fetch_json(f"/lookup/id/{gene_id}?expand=1;content-type=application/json")
+    return [
+        transcript["id"]
+        for transcript in record.get("Transcript", [])
+        if transcript.get("biotype") == "protein_coding"
+    ]
+
+
+def donor_anchor(transcript_ids: list[str], donor_position: int):
+    """Find a transcript whose exon ends exactly at ``donor_position``.
+
+    Returns ``(transcript_id, coding_bases_through_that_exon)`` for the first match, or
+    ``(None, None)``. A match means the alternative path leaves the coding sequence at an
+    annotated boundary, so nothing upstream of the cassette is inserted.
+    """
+    for transcript_id in transcript_ids:
+        record = fetch_json(f"/lookup/id/{transcript_id}?expand=1;content-type=application/json")
+        if donor_position not in {exon["end"] for exon in record["Exon"]}:
+            continue
+        offset = cds_offset_at_exon_end(
+            record["Exon"],
+            record["Translation"]["start"],
+            record["Translation"]["end"],
+            donor_position,
+        )
+        return transcript_id, offset
+    return None, None
+
+
 def check_splice_dinucleotides(chrom: str, upstream_exon_end: int, downstream_exon_start: int) -> dict:
     """Confirm the regtools coordinate convention by reading the intron's own boundaries."""
     donor = fetch_sequence(chrom, upstream_exon_end + 1, upstream_exon_end + 2)
@@ -96,6 +129,7 @@ def analyse(
     chrom: str,
     upstream: tuple[int, int],
     downstream: tuple[int, int],
+    gene_id: str | None = None,
 ) -> dict:
     record = fetch_json(f"/lookup/id/{transcript}?expand=1;content-type=application/json")
     exons = record["Exon"]
@@ -112,23 +146,32 @@ def analyse(
 
     annotated_exon_ends = {exon["end"] for exon in exons}
     annotated_exon_starts = {exon["start"] for exon in exons}
-
-    # The downstream junction must land on an annotated exon for the path to rejoin MANE.
     rejoins_annotated_exon = down_exon_start in annotated_exon_starts
 
-    # Everything between the last annotated exon end at or before the upstream donor and
-    # the cassette's own end is inserted relative to MANE.
-    prior_ends = [end for end in annotated_exon_ends if end <= up_exon_end]
-    last_annotated_end = max(prior_ends) if prior_ends else None
-    coding_before = (
-        cds_offset_at_exon_end(exons, cds_start, cds_end, last_annotated_end)
-        if last_annotated_end is not None
-        else None
-    )
+    # Prefer a transcript, any transcript of the gene, whose exon ends exactly at the donor.
+    # Only if none does is the donor treated as an extension of the nearest reference exon.
+    anchor_transcript: str | None = None
+    coding_before: int | None = None
+    if up_exon_end in annotated_exon_ends:
+        anchor_transcript = transcript
+        coding_before = cds_offset_at_exon_end(exons, cds_start, cds_end, up_exon_end)
+    elif gene_id:
+        siblings = [t for t in sibling_transcripts(gene_id) if t != transcript]
+        anchor_transcript, coding_before = donor_anchor(siblings, up_exon_end)
 
-    pieces = []
-    if last_annotated_end is not None and up_exon_end > last_annotated_end:
-        pieces.append(("upstream_exon_extension", last_annotated_end + 1, up_exon_end))
+    pieces: list[tuple[str, int, int]] = []
+    if anchor_transcript is None:
+        prior_ends = [end for end in annotated_exon_ends if end <= up_exon_end]
+        last_annotated_end = max(prior_ends) if prior_ends else None
+        coding_before = (
+            cds_offset_at_exon_end(exons, cds_start, cds_end, last_annotated_end)
+            if last_annotated_end is not None
+            else None
+        )
+        if last_annotated_end is not None and up_exon_end > last_annotated_end:
+            pieces.append(("upstream_exon_extension", last_annotated_end + 1, up_exon_end))
+    else:
+        last_annotated_end = up_exon_end
     pieces.append(("cassette_exon", cassette_start, cassette_end))
 
     inserted = ""
@@ -151,6 +194,8 @@ def analyse(
         ),
         "splice_site_check": anchors,
         "rejoins_annotated_exon": rejoins_annotated_exon,
+        "donor_anchor_transcript": anchor_transcript,
+        "donor_is_annotated_exon_end": anchor_transcript is not None,
         "last_annotated_exon_end_before_donor": last_annotated_end,
         "coding_bases_before_insertion": coding_before,
         "insertion_starts_at_codon_boundary": in_frame_start,
@@ -166,6 +211,12 @@ def analyse(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--transcript", default="ENST00000371817")
+    parser.add_argument(
+        "--gene",
+        default="ENSG00000130635",
+        help="gene whose other protein-coding transcripts may supply the donor anchor; "
+        "pass an empty string to anchor on --transcript alone",
+    )
     parser.add_argument("--chrom", default="9")
     parser.add_argument("--upstream-junction", required=True, help="start:end, GRCh38")
     parser.add_argument("--downstream-junction", required=True, help="start:end, GRCh38")
@@ -177,6 +228,7 @@ def main(argv: list[str] | None = None) -> int:
         args.chrom,
         parse_junction(args.upstream_junction),
         parse_junction(args.downstream_junction),
+        gene_id=args.gene or None,
     )
     text = json.dumps(result, indent=2)
     if args.json_out:

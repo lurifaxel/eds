@@ -50,36 +50,52 @@ pair at all.
 | Tissue | Median TPM | eGene q | Top-variant aFC (log2) | Fold change |
 |---|---:|---:|---:|---|
 | Cells — cultured fibroblasts | 188.7 | 0.140 | −0.078 ± 0.107 | ×0.95 (95% CI ×0.82–×1.10) |
-| Skin — sun exposed | 16.9 | 0.094 | +0.184 ± 0.120 | ×1.14 (×0.86–×1.49) |
-| Skin — not sun exposed | 16.1 | 0.146 | −0.125 ± 0.319 | ×0.92 (×0.47–×1.78) |
+| Skin — sun exposed | 16.9 | 0.094 | +0.184 ± 0.120 | ×1.14 (×0.97–×1.34) |
+| Skin — not sun exposed | 16.1 | 0.146 | −0.125 ± 0.319 | ×0.92 (×0.59–×1.42) |
 
 Cultured fibroblasts are the **third-highest COL5A1-expressing tissue in GTEx** at 188.7 TPM, behind only
 endocervix and uterus, so this is not a detection floor. Nor is it a sample-size floor: in the same
 fibroblast data, COL5A2 is an eGene at `qval = 4.4 × 10⁻²⁰` with 576 significant pairs, and COL1A2 at
 `qval = 0.041`. The absence is specific to COL5A1.
 
-The fourteen tissues where COL5A1 *is* an eGene are mostly tissues where it is barely expressed. Seven of
-them are brain regions at a median below 3 TPM. Applying criterion 6, which was fixed in advance:
+The fourteen tissues where COL5A1 *is* an eGene are mostly tissues where it is barely expressed. Eight of
+them sit below 3 TPM — seven brain regions and skeletal muscle — so criterion 6, which was fixed in
+advance, applies to eight of the fourteen. Reading them in turn:
 
-- **Nerve — tibial**, 66.8 TPM, is the one well-expressed connective-tissue-bearing tissue with a
-  significant eGene, and its effect is small and in the *upward* direction: aFC +0.152 ± 0.069, that is
-  ×1.11 with a 95% interval of ×0.96 to ×1.28, for rs13294483.
-- **Cells — EBV-transformed lymphocytes** carries the largest aFC in the whole gene, −1.615 ± 0.324,
+- **Nerve — tibial**, 66.8 TPM, is the best-powered connective-tissue-bearing tissue with a significant
+  eGene, and its effect is small and in the *upward* direction: aFC +0.152 ± 0.069, that is ×1.11 with a
+  95% interval of ×1.01 to ×1.22, for rs13294483. The interval excludes 1, consistent with
+  q = 4.2 × 10⁻⁷; it is a real effect of about a tenth.
+- **Three further well-expressed tissues** reach eGene significance and are listed here for completeness
+  rather than selected: oesophageal gastro-oesophageal junction, 79.8 TPM, q = 0.017, ×1.02
+  (×0.88–×1.19); lung, 45.0 TPM, q = 0.0087, ×0.74 (×0.38–×1.45) on a variant at 1.2% minor-allele
+  frequency; and skeletal muscle, which is on criterion 1's tissue list, q = 0.011, ×0.71 (×0.53–×0.94)
+  — but at 2.3 TPM, so criterion 6 applies to it as it does to the brain regions.
+- **Cells — EBV-transformed lymphocytes** carries the largest aFC among the significant eGenes, −1.615 ± 0.324,
   ×0.33, for rs74400012 — and it is the only credible set in the eQTL fine-mapping that reaches
   `pip ≥ 0.5` on a single variant (`pip = 0.98`, credible set of one). At 5.58 TPM this is a fold change
   on a near-floor denominator in a transformed cell line, which is exactly the case criterion 6 was
   written to catch. It is reported and not carried forward.
-- **Colon — sigmoid** at 108.8 TPM has aFC +0.657 but a standard error of 0.387 on a variant at
-  minor-allele frequency 0.4%, so it bounds nothing.
+- **Colon — sigmoid** at 108.8 TPM has aFC +0.657, ×1.58 (×0.93–×2.67), but on a variant carried by ten
+  donors at 1.2% minor-allele frequency, so it bounds nothing.
 
 **Criterion 1 is not met.** No connective-tissue-bearing tissue has a COL5A1 eQTL credible set with a lead
 variant at `pip ≥ 0.5`. Nerve tibial, the only such tissue with any credible set, leads at `pip = 0.170`
 within a set of eleven variants. The remaining `pip ≥ 0.5` sets are in brain and in lymphoblastoid cells.
 
-**This answers the question that was asked, in the negative.** The widest common-variant expression range
-available anywhere in GTEx dermal tissue is roughly ±10% at the 95% bound. Haploinsufficiency is a 50%
-step. The common-variant handle is about a fifth to a tenth of the size of the thing it would have to
-calibrate, so **GTEx cannot supply the anchor `#191` asked for, and the gap stays open.**
+**This answers the question that was asked, in the negative — but the honest version of the answer is
+about point estimates, not about bounds.** The largest common-variant *point estimate* anywhere in GTEx
+dermal tissue is ×1.14, a seventh of the halving that haploinsufficiency represents, and in fibroblasts it
+is ×0.95. The 95% *bounds* are looser and do not exclude much: the fibroblast lower bound is ×0.82, about
+a third of the haploinsufficiency step, and the non-sun-exposed skin interval runs ×0.59 to ×1.42, which
+excludes almost nothing — it rests on a variant carried by 24 donors.
+
+So two things are true at once and only the first supports the conclusion. **No common variant in GTEx
+dermal tissue is estimated to move COL5A1 expression by anything like the haploinsufficiency step, and
+none reaches significance there at all** — which means there is no variant to carry into a phenotype test
+as a graded dose, which is what the anchor required. But these data do not *exclude* a common dermal
+variant of, say, a third of that step; they have not found one. **GTEx cannot supply the anchor `#191`
+asked for, and the gap stays open.**
 
 ### COL5A1's common-variant regulation is at the level of splicing
 
@@ -89,7 +105,10 @@ tissues**, and this time the list includes the tissues that matter: cultured fib
 visceral adipose, tibial nerve, oesophageal muscle, atrial appendage, thyroid and colon.
 
 One variant dominates. **rs7871741, chr9:134,832,803 A>G (GRCh38)**, is the single member of a credible
-set with `pip ≥ 0.95` in **14 tissues**, and in seven of them it is the top sQTL variant for the gene:
+set with `pip ≥ 0.95` in **14 tissues**, and in **six** of those it is also the gene-level top sQTL
+variant. (It is the top variant in a seventh, adrenal gland, which is not a significant sGene and is left
+out of the count. It is *not* the top variant in skin, where the lead is rs61566377 at a different
+intron.) The six:
 
 | Tissue | Median TPM | sGene q | Slope per G allele | In-sample AF |
 |---|---:|---:|---:|---:|
@@ -99,32 +118,63 @@ set with `pip ≥ 0.95` in **14 tissues**, and in seven of them it is the top sQ
 | Adipose — subcutaneous | 33.5 | 1.5 × 10⁻⁵ | −0.623 ± 0.077 | 0.086 |
 | Spleen | 22.3 | 7.4 × 10⁻³ | −1.070 ± 0.145 | 0.092 |
 | Thyroid | 16.4 | 0.049 | −0.540 ± 0.094 | 0.079 |
-| Skin — not sun exposed | 16.1 | — (lead is another variant) | credible set `pip = 0.984` | 0.081 |
+
+Skin — not sun exposed is the fourteenth credible-set tissue most relevant here. COL5A1 is a significant
+sGene there (q = 0.028) on a different lead variant, rs61566377, and rs7871741 holds a separate credible
+set of one at `pip = 0.984` with in-sample allele frequency 0.081.
 
 Credible sets of size one at `pip ≈ 1` mean the data single out this variant rather than a linkage block.
-Across 48 tissues no other variant leads in more than two.
+Of the 18 tissues with any COL5A1 splice-QTL credible set, no other variant appears in more than two.
 
 ### What rs7871741 does to the transcript
 
 The variant is **deep intronic on the MANE transcript**: `ENST00000371817.8:c.5137-2168A>G`, in intron 64
-of 65. It is exonic only in a retained-intron transcript. Yet the two junctions it controls,
-chr9:134,830,176→134,832,742 and chr9:134,832,891→134,834,971, describe a splicing path that is not in
-the MANE transcript at all: an extension of exon 64 by 132 bases, then an unannotated 150-base cassette
-exon, then a rejoin at the annotated start of exon 65. Both implied introns are canonical `GT…AG`.
-rs7871741 sits at base 62 of the cassette exon.
+of 65. The two junctions it controls, chr9:134,830,176→134,832,742 and chr9:134,832,891→134,834,971, are
+both canonical `GT…AG` and describe a splicing path that MANE does not take. Reconstructing that path
+requires care, because COL5A1 carries a **mutually exclusive exon-64 pair** and the first reading of these
+coordinates is the wrong one.
 
-Relative to MANE, that path inserts 282 bases after coding base 5,136, which is an exact codon boundary —
-consistent with the HGVS `c.5137-2168`. The insertion is a multiple of three, but **it carries an in-frame
-stop at its thirteenth codon**:
+- MANE `ENST00000371817` uses exon 64 at chr9:134,829,976–134,830,044.
+- `ENST00000371820`, a second full-length protein-coding transcript of the same 1,838 residues, uses exon
+  64 at chr9:134,830,108–134,830,176 — also 69 bases, **ending exactly at the upstream junction's donor**.
+- GTEx's own phenotype list for this gene contains junctions into *both* (`134825904:134829976` and
+  `134825904:134830108`), so both exons are used and quantified.
+
+So the upstream donor is an annotated exon end — of the sibling transcript, not of MANE. The path is
+exon 63 → **alternative exon 64** → the cassette exon at chr9:134,832,742–134,832,891 → the annotated
+start of exon 65. Because the two exon-64 variants are both 69 bases, the swap is length- and
+frame-neutral, and **the insertion relative to either transcript is the 150-base cassette alone.**
+
+An earlier version of this report read the same coordinates as a 132-base *extension* of MANE exon 64,
+giving a 282-base insertion. That reading requires retaining the 63-nucleotide intron between the two
+exon-64 variants, which produces no junction and so cannot be what junction data show. It is recorded here
+because the analysis script originally anchored on MANE alone and manufactured the extension by
+construction; it now searches every protein-coding transcript of the gene for the donor, and a test covers
+both branches.
+
+The cassette exon is **partly annotated**, not novel: chr9:134,832,742–134,832,876 is ENSE00001950555,
+exon 4 of the retained-intron transcript `ENST00000465877`, so 135 of its 150 bases and its acceptor are
+annotated, and only the donor 15 bases further 3′ is not. That is the same exon in which VEP places
+rs7871741 as `n.510A>G`. rs7871741 sits at base 62 of it.
+
+The insertion begins after coding base 5,136, an exact codon boundary — consistent with the HGVS
+`c.5137-2168` — and is a multiple of three. But **it carries an in-frame stop at its fourth codon**,
+`GTT TGC CCG TAA`:
 
 ```
-VRWPLASLRLSL*TRPSRILQSKMARWPKEQPSTWYSQYKRGSLVCP*GSRGCV*KRG…
+V C P * G S R G C V * K R G V R R * P W D C S V F P R P W E G P G P R P A A H F G L F L V A S V E K
 ```
 
-So the alternative path is **unproductive**: transcripts taking it terminate twelve residues past
-Gly1712 and are premature-termination substrates, not protein. The slope is negative on both of the
-path's junctions in every tissue where it is the lead, so **the G allele reduces use of the unproductive
-path**, and the common A allele promotes it.
+So the alternative path is **unproductive**: transcripts taking it terminate three residues past Leu1712
+and are premature-termination substrates, not protein. (The preceding residue is Leu, not Gly; the
+nearest glycine is p.1710.) This conclusion held under the wrong structural reading too — that one
+terminated at codon 13 — so it does not depend on which exon 64 is used, and the corrected reading makes
+it stronger, not weaker.
+
+The slope is negative in every tissue where rs7871741 leads, for whichever of the path's two junctions
+leads there (the aorta row reports the upstream junction, the other five the downstream one; the per-gene
+table carries only one row per tissue, so both junctions are never seen side by side). **The G allele
+therefore reduces use of the unproductive path**, and the common A allele promotes it.
 
 ### SpliceAI does not see it, and the contrast is informative
 
@@ -136,12 +186,20 @@ authentic exon 65 acceptor scores 0.986 in both reference and variant — so the
 The cassette exon's own splice sites score very low in the reference: acceptor 0.0052 at 134,832,742 and
 donor 0.0052 at 134,832,891. SpliceAI barely recognises this exon exists.
 
-Two readings are consistent with that, and this analysis does not separate them. Either rs7871741 acts
-through an exonic splicing enhancer or silencer, a class SpliceAI is known to handle poorly because it
-learns splice-site definition rather than regulatory-element binding; or the LeafCutter signal reflects
-something other than a cis change in splice-site choice. The first is the more economical reading given
-that the variant sits inside the regulated exon and that the effect replicates across fourteen tissues
-with a credible set of one, but it is a reading, not a demonstration.
+Several readings are consistent with that and this analysis separates none of them. An exonic splicing
+enhancer or silencer is one; a change in RNA secondary structure around a weakly defined exon is another;
+an effect on a branchpoint or polypyrimidine tract is a third. What they have in common is that SpliceAI
+scores splice-site definition from sequence and is not trained to score regulatory-element binding, so a
+near-zero delta is uninformative about them. That characterisation is a statement about the model's
+objective, not a cited benchmark: no published evaluation of SpliceAI on exonic splicing regulators is
+registered in this repository's sources, and one should be before the claim is leaned on.
+
+The exonic-regulator reading is the most economical given that the variant sits inside the regulated exon
+and that fourteen tissues agree on a credible set of one. **Fourteen tissues is not fourteen independent
+replications**, though: GTEx tissues come from a largely overlapping donor set, so this is one donor set
+measured fourteen times. One unreported detail cuts in the report's favour and is recorded for balance —
+the largest acceptor loss anywhere in the scored window, 0.0033, falls exactly on the cassette acceptor at
+134,832,742, which is direction-consistent with the sQTL at a magnitude far too small to call.
 
 ### The biobank test is a clean null, at low power
 
@@ -149,7 +207,11 @@ In Pan-UK Biobank at the lifted GRCh37 position 9:137,724,649 — verified again
 previous-assembly position, independently of the Ensembl assembly mapper — rs7871741 is present, not
 flagged low confidence, and returns in 7 of the 13 prespecified traits:
 
-| Trait | EUR cases | AF in EUR controls | OR (95% CI) | p |
+Case counts and allele frequencies below are European-ancestry; **the odds ratios and p-values are the
+all-ancestry meta-analysis estimates**, which is what Pan-UKB's `beta_meta` and `se_meta` carry. The
+European-only p-values are similar and no closer to significance: N81 0.035, I83 0.069, M75 0.063.
+
+| Trait | EUR cases | AF in EUR controls | OR (95% CI), meta | p, meta |
 |---|---:|---:|---|---:|
 | K40 inguinal hernia | 18,291 | 2.11% | 0.987 (0.915–1.066) | 0.74 |
 | N81 female genital prolapse | 13,114 | 2.11% | 1.107 (1.012–1.211) | 0.027 |
@@ -163,15 +225,24 @@ Nothing reaches the Bonferroni threshold of 0.0071 over the seven tests returned
 is nominally positive at p = 0.027 and does not survive correction.
 
 **The frequency is the limit here, and it is a severe one.** The allele is at 2.1% in UK Biobank
-Europeans, against 8–9% in GTEx and 23–27% in East Asian and Japanese reference panels. Six of thirteen
-prespecified traits returned no rows at all and are missing data, not nulls.
+Europeans and 2.4% in 1000 Genomes Europeans, against 25.9% in East Asians and **51% in Africans**. GTEx's
+in-sample 8–9% is not a population frequency: it is what that cohort's roughly 85% European and 13%
+African composition predicts (0.85 × 0.024 + 0.13 × 0.51 ≈ 0.086), which also means **the GTEx splice-QTL
+estimates are driven disproportionately by the African-ancestry donors**. Two consequences follow. The
+molecular effect may not be equally estimated across ancestries, and a far better-powered phenotype test
+exists in any African-ancestry biobank — which this repository cannot reach but which is the obvious place
+to repeat this. Six of thirteen prespecified traits returned no rows at all and are missing data, not
+nulls.
 
 ## Interpretation
 
-- **The dose anchor does not exist in GTEx, and this closes that route rather than advancing it.** Common
-  cis-regulatory variation moves COL5A1 expression by at most about a tenth of the haploinsufficiency
-  step in the tissues cEDS affects, and by nothing detectable at all in fibroblasts. `#191`'s finding
-  stands, now with a number attached to it. No further eQTL-based attempt on this gene is worth running.
+- **The dose anchor does not exist in GTEx, and this closes that route rather than advancing it.** No
+  common variant reaches significance for COL5A1 expression in fibroblasts or either skin tissue, and the
+  largest point estimate anywhere in dermal tissue is a seventh of the haploinsufficiency step. There is
+  therefore no graded dermal dose variant to carry into a phenotype test, which is what the anchor
+  required. The 95% bounds are looser than the point estimates and do not exclude a common dermal effect
+  of roughly a third of that step; they have simply not found one. `#191`'s finding stands, now with
+  numbers attached. No further eQTL-based attempt on this gene is worth running.
 - **The interesting regulation is splicing, and that reframes rather than closes the question.** A common
   variant that shifts COL5A1 between a productive and an unproductive isoform is, in principle, a dose
   variant — it changes how much functional transcript is made without changing the locus's total output,
@@ -179,9 +250,10 @@ prespecified traits returned no rows at all and are missing data, not nulls.
   these files give the effect on a normalised intron-excision ratio, not a percent-spliced-in, so the
   fraction of transcript diverted is unknown.
 - **The `#203` pseudoexon result now has company.** That issue established that COL5A1 has at least one
-  intronic position where a single base creates an exon; this one shows that COL5A1 carries unannotated
-  exons that are used across fourteen normal tissues and are under common-variant control. The gene's
-  intronic sequence is doing more than the annotation suggests, which strengthens the case for the
+  intronic position where a single base creates an exon; this one shows that COL5A1 carries exons absent
+  from MANE — one of them annotated only on a retained-intron transcript, and used here with an
+  unannotated donor — that are spliced in across fourteen normal tissues and are under common-variant
+  control. The gene's intronic sequence is doing more than MANE suggests, which strengthens the case for the
   gene-wide intronic scan `#203` argued for and supplies it with a second class of target: not only
   variants that create splice sites, which SpliceAI finds, but variants inside weak existing exons, which
   it does not.
@@ -200,6 +272,12 @@ prespecified traits returned no rows at all and are missing data, not nulls.
   well; it does not exclude an ungenotyped one, and it says nothing about anything downstream.
 - **Bulk tissue is not fibroblasts.** Every GTEx estimate here is over mixed cell composition. The skin
   samples in particular are mostly keratinocyte, not dermal fibroblast.
+- **Agreement across fourteen tissues is not fourteen replications.** GTEx tissues come from a largely
+  overlapping set of post-mortem donors, so the cross-tissue consistency is one donor set measured
+  fourteen times. It argues that the signal is not a single tissue's artefact; it does not multiply the
+  evidence.
+- **The sQTL effect sizes are weighted towards African-ancestry donors** by the allele's frequency
+  distribution, and no per-ancestry breakdown of the molecular effect was obtained.
 - **The biobank null is weak.** At 2.1% allele frequency and ICD-10 hospital-coded phenotypes, with no
   skin elasticity, Beighton score or histology, these intervals do not exclude an effect that matters
   clinically. They exclude a large effect on coded hospital diagnoses in a healthy-volunteer cohort.
@@ -207,13 +285,50 @@ prespecified traits returned no rows at all and are missing data, not nulls.
   COL5A1 pathogenic-variant carriers, and this repository holds no cohort in which that test could be run.
 - **The direction is not a benefit claim.** That the G allele reduces an unproductive isoform does not
   make it protective; no phenotype moved, and the effect on total functional protein was not measured.
-- One assembly, one predictor, one release, one ancestry group for the phenotype test.
+- One assembly, one predictor, one release. The phenotype estimates are all-ancestry meta-analyses,
+  not a single ancestry group, but European-ancestry donors dominate UK Biobank and the allele is rarest
+  in exactly that group.
 
 ## Independent review
 
-Not yet obtained. This report is provisional until an independent reviewer has re-run the harvest, checked
-the junction convention and the reading-frame arithmetic against Ensembl, and re-derived the GRCh37 lift.
-Qualified genetics review remains necessary and is not replaced by AI review.
+One independent AI reviewer (Opus 5, 2026-12-25) re-derived every number from the raw files and from fresh
+Ensembl and dbSNP fetches. Ten material findings were returned and **all ten are applied here**:
+
+1. Three of the four fold-change intervals in the expression table were computed with the wrong
+   multiplier and were too wide; the tibial-nerve correction changes a qualitative statement, because the
+   correct interval ×1.01–×1.22 excludes 1.
+2. The claim of "±10% at the 95% bound" described point estimates, not bounds, and the "fifth to a tenth"
+   framing was a point-estimate statement presented as a bound. Rewritten throughout, here and in D124,
+   STATUS.md, TRACKS.md and E336.
+3. **The structural reading of the cassette path was wrong.** The reviewer found `ENST00000371820`, a
+   second full-length protein-coding transcript whose exon 64 ends exactly at the junction's donor, making
+   the path an exon swap rather than a 132-base extension, and the insertion 150 bases rather than 282
+   with its first stop at codon 4 rather than 13. The analysis script had forced the wrong reading by
+   consulting only MANE; it now searches every protein-coding transcript of the gene. The conclusion that
+   the path is unproductive survives both readings.
+4. The cassette exon is not unannotated: 135 of its 150 bases are ENSE00001950555 of `ENST00000465877`.
+5. Residue 1712 is leucine, not glycine.
+6. rs7871741 is the top sQTL variant in six significant-sGene tissues, not seven, and not in skin.
+7. Criterion 6 had been applied to three tissues rather than all eight below 3 TPM, and three
+   well-expressed eGene tissues were omitted from the discussion.
+8. Cross-tissue agreement was presented as replication; GTEx tissues share donors.
+9. Colon sigmoid's minor-allele frequency is 1.2%, not 0.4%.
+10. The "576 significant pairs" figure could not be verified from the retained files; its provenance is
+    now stated in the Reproduction section.
+
+Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
+it implies about who the GTEx estimates are weighted towards; the distinction between the European case
+counts and the all-ancestry meta-analysis odds ratios; the largest aFC in the gene being in vagina, not
+lymphocytes; the 18-tissue rather than 48-tissue scope of the credible-set comparison; and the fact that
+the per-gene table carries one junction per tissue. Three tests the reviewer judged weak have been
+replaced, including one that was circular — it built its synthetic genome using the very convention it
+claimed to test — and four previously uncovered code paths now have tests.
+
+The reviewer independently confirmed: all 14-of-50 and 18-of-48 counts; the 14 credible-set tissues; every
+q-value, aFC, slope and allele frequency against the raw files; all seven odds ratios and p-values; every
+median TPM; the GRCh37 lift by two routes; the junction convention, including that the alternative reading
+fails on the dinucleotides; all four SpliceAI figures and the window checksum. Qualified genetics review
+remains necessary and is not replaced by AI review.
 
 ## Reproduction
 
@@ -254,6 +369,31 @@ python3 scripts/query_panukb_region.py \
   --json-out data/issue-205-gtex/panukb_rs7871741.json
 ```
 
+The expression half, and the provenance of the COL5A2 comparator:
+
+```
+python3 scripts/fetch_gtex_qtl_for_gene.py \
+  --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_eQTL.tar \
+  --gene ENSG00000130635 --member-filter eGenes \
+  --out data/issue-205-gtex/egenes_col5a1.tsv
+
+python3 scripts/fetch_gtex_qtl_for_gene.py \
+  --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/susie-qtl/GTEx_v10_SuSiE_eQTL.tar \
+  --gene ENSG00000130635 --member-filter SuSiE_summary \
+  --out data/issue-205-gtex/susie_eqtl_col5a1.tsv
+
+curl -s https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz \
+  -o data/issue-205-gtex/gene_median_tpm.gct.gz
+```
+
+**The "576 significant pairs" figure for COL5A2 in fibroblasts** comes from
+`Cells_Cultured_fibroblasts.v10.eQTLs.signif_pairs.parquet` inside the same eQTL archive (S587), counted
+by `gene_id`. That file was deleted locally to free disk after the count was taken, so it is not
+reproducible from the retained files; re-extract the member from S587 to check it.
+
+Input sizes, as served on 2026-12-25: SuSiE sQTL 168,570,880 bytes; single-tissue sQTL 1,960,018,416;
+single-tissue eQTL 2,561,047,718; median TPM 8,846,936.
+
 Data: GTEx v10 (S585, S586, S587, S588), Pan-UKB (S577), Ensembl REST (S589), dbSNP (S590). SpliceAI window SHA-256
 `5f55d1602d3c85eb62bcb24cc6bb825833882f3dc9dbf24eb110dafdd81d1290`. Software: Python 3.13.18,
 pyarrow, TensorFlow 2.22.1 (CPU), Keras 3.16.0, spliceai 1.3.1 (S579).
@@ -286,8 +426,13 @@ itself was refused.
 > 6. **Expression floor.** Any aFC from a tissue where COL5A1 median TPM is low is reported with that TPM
 >    beside it, because fold change on a near-zero denominator is unstable.
 
-Every criterion was applied as written. Criterion 1 came out negative, criterion 4 therefore governs the
+Criteria 1 to 5 were applied as written. Criterion 1 came out negative, criterion 4 therefore governs the
 expression half of this report, and criteria 5 and 6 excluded the lymphoblastoid and brain credible sets
-from the phenotype test. The splicing half of the report was not covered by these criteria at all: it was
+from the phenotype test. **Criterion 6 was applied incompletely in the first version of this report**: it
+was reported for three tissues and not for skeletal muscle or four of the seven brain regions, and three
+well-expressed eGene tissues — oesophageal gastro-oesophageal junction, lung and skeletal muscle — were
+omitted from the discussion entirely. Two of those three would have supported the conclusion and one
+(skeletal muscle, on criterion 1's own tissue list) would not, so the omission was not systematically
+self-serving, but it was an omission. All fourteen are now accounted for. The splicing half of the report was not covered by these criteria at all: it was
 not anticipated when they were written, and is reported here as an unplanned finding, which is the weaker
 epistemic status of the two halves.

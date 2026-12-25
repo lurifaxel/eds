@@ -24,6 +24,36 @@ TRANSCRIPT = {
     "Translation": {"start": 100, "end": 420},
 }
 
+# A sibling protein-coding transcript whose first exon ends at 150 instead of 108, the same
+# length, as COL5A1's mutually exclusive exon-64 pair does. A donor at 150 is therefore an
+# annotated exon end of the gene even though it is not one of TRANSCRIPT's.
+SIBLING = {
+    "Exon": [
+        {"start": 142, "end": 150},
+        {"start": 400, "end": 420},
+    ],
+    "Translation": {"start": 142, "end": 420},
+}
+
+# A third transcript whose first exon ends at 151, giving 10 coding bases: an anchor that is
+# *not* on a codon boundary, so the insertion cannot be translated in a defined frame.
+OFF_FRAME_SIBLING = {
+    "Exon": [
+        {"start": 142, "end": 151},
+        {"start": 400, "end": 420},
+    ],
+    "Translation": {"start": 142, "end": 420},
+}
+
+GENE = {
+    "Transcript": [
+        {"id": "ENSTTEST", "biotype": "protein_coding"},
+        {"id": "ENSTSIB", "biotype": "protein_coding"},
+        {"id": "ENSTOFF", "biotype": "protein_coding"},
+        {"id": "ENSTRI", "biotype": "retained_intron"},
+    ]
+}
+
 
 class FakeGenome:
     """Returns a fixed base for every position, with named overrides."""
@@ -51,27 +81,73 @@ class FrameTests(unittest.TestCase):
     def setUp(self):
         self._json = frame.fetch_json
         self._seq = frame.fetch_sequence
-        frame.fetch_json = lambda path: TRANSCRIPT
+        self.requested: list[str] = []
+
+        def fake_json(path: str):
+            self.requested.append(path)
+            if "ENSTSIB" in path:
+                return SIBLING
+            if "ENSTOFF" in path:
+                return OFF_FRAME_SIBLING
+            if "ENSG" in path:
+                return GENE
+            return TRANSCRIPT
+
+        frame.fetch_json = fake_json
         self.addCleanup(self._restore)
 
     def _restore(self):
         frame.fetch_json = self._json
         frame.fetch_sequence = self._seq
 
-    def _run(self, overrides, upstream=(150, 200), downstream=(230, 400)):
+    def _run(self, overrides, upstream=(150, 200), downstream=(230, 400), gene_id=None):
         frame.fetch_sequence = FakeGenome(overrides)
-        return frame.analyse("ENSTTEST", "9", upstream, downstream)
+        return frame.analyse("ENSTTEST", "9", upstream, downstream, gene_id=gene_id)
 
-    def test_the_junction_convention_is_checked_not_assumed(self):
+    def test_the_reported_intron_is_offset_by_one_from_the_junction_numbers(self):
+        result = self._run(canonical_overrides([(150, 200), (230, 400)]))
+        self.assertEqual(result["splice_site_check"]["upstream"]["intron"], [151, 199])
+        self.assertEqual(result["splice_site_check"]["downstream"]["intron"], [231, 399])
+
+    def test_the_convention_is_discriminating_and_the_other_reading_fails_on_it(self):
+        # Build a genome in which GT..AG sits where the *other* convention would put it,
+        # that is at the junction numbers themselves rather than one base inside. The
+        # script must then report its own convention as non-canonical, which is how the
+        # check can tell the two readings apart on real sequence.
+        overrides = {150: "G", 151: "T", 199: "A", 200: "G"}
+        result = self._run(overrides)
+        self.assertFalse(result["splice_site_check"]["upstream"]["canonical"])
+        self.assertEqual(result["splice_site_check"]["upstream"]["donor_dinucleotide"], "TA")
+
+    def test_a_canonical_genome_under_this_convention_passes_the_check(self):
         result = self._run(canonical_overrides([(150, 200), (230, 400)]))
         self.assertTrue(result["splice_site_check"]["upstream"]["canonical"])
         self.assertTrue(result["splice_site_check"]["downstream"]["canonical"])
-        self.assertEqual(result["splice_site_check"]["upstream"]["intron"], [151, 199])
 
     def test_a_non_canonical_junction_is_reported_rather_than_hidden(self):
         result = self._run({})  # every base is A, so neither GT nor AG is present
         self.assertFalse(result["splice_site_check"]["upstream"]["canonical"])
         self.assertEqual(result["splice_site_check"]["upstream"]["donor_dinucleotide"], "AA")
+
+    def test_a_sibling_transcript_ending_at_the_donor_removes_the_false_extension(self):
+        # This is the COL5A1 case: the donor is not a MANE exon end but is the exon end of
+        # another protein-coding transcript, so nothing upstream of the cassette is inserted.
+        result = self._run(canonical_overrides([(150, 200), (230, 400)]), gene_id="ENSG0TEST")
+        self.assertEqual(result["donor_anchor_transcript"], "ENSTSIB")
+        self.assertTrue(result["donor_is_annotated_exon_end"])
+        self.assertEqual([p["name"] for p in result["inserted_pieces"]], ["cassette_exon"])
+        self.assertEqual(result["inserted_length"], 31)
+        self.assertEqual(result["coding_bases_before_insertion"], 9)
+
+    def test_a_donor_matching_no_transcript_falls_back_to_an_extension(self):
+        result = self._run(canonical_overrides([(160, 200), (230, 400)]), upstream=(160, 200), gene_id="ENSG0TEST")
+        self.assertIsNone(result["donor_anchor_transcript"])
+        self.assertFalse(result["donor_is_annotated_exon_end"])
+        self.assertEqual(result["inserted_pieces"][0]["name"], "upstream_exon_extension")
+
+    def test_without_a_gene_id_no_sibling_lookup_is_attempted(self):
+        self._run(canonical_overrides([(150, 200), (230, 400)]))
+        self.assertFalse(any("ENSG" in path for path in self.requested))
 
     def test_the_insertion_spans_the_exon_extension_and_the_cassette(self):
         result = self._run(canonical_overrides([(150, 200), (230, 400)]))
@@ -106,6 +182,19 @@ class FrameTests(unittest.TestCase):
         result = self._run(canonical_overrides([(108, 200), (230, 400)]), upstream=(108, 200))
         self.assertEqual(result["coding_bases_before_insertion"], 9)
         self.assertTrue(result["insertion_starts_at_codon_boundary"])
+
+    def test_an_insertion_off_the_codon_boundary_is_not_translated_or_called_productive(self):
+        # Donor at 151 leaves 10 coding bases, so the insertion starts mid-codon and no
+        # reading frame can be asserted. This must not collapse silently into "unproductive".
+        result = self._run(
+            canonical_overrides([(151, 200), (230, 400)]), upstream=(151, 200), gene_id="ENSG0TEST"
+        )
+        self.assertEqual(result["donor_anchor_transcript"], "ENSTOFF")
+        self.assertEqual(result["coding_bases_before_insertion"], 10)
+        self.assertFalse(result["insertion_starts_at_codon_boundary"])
+        self.assertIsNone(result["translated_insertion"])
+        self.assertIsNone(result["first_stop_codon_in_insertion"])
+        self.assertFalse(result["productive"])
 
     def test_a_downstream_junction_off_an_annotated_exon_is_flagged(self):
         result = self._run(canonical_overrides([(108, 200), (230, 405)]), upstream=(108, 200), downstream=(230, 405))

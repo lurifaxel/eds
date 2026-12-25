@@ -32,7 +32,11 @@ def load(path: str) -> list[dict]:
 
 
 def leads_per_tissue(rows: list[dict]) -> dict[str, dict]:
-    """Highest-PIP row for each tissue, or for each tissue-and-phenotype when phenotypes differ."""
+    """Highest-PIP row for each tissue.
+
+    Keyed on tissue alone, so a tissue with credible sets for several phenotypes contributes
+    only its single best row here. Use ``tissues_per_variant`` for breadth across phenotypes.
+    """
     best: dict[str, dict] = {}
     for row in rows:
         key = row["tissue"]

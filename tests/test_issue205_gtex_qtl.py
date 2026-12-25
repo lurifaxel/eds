@@ -115,9 +115,27 @@ class ParquetMemberTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0][1], "chr9_134832803_A_G_b38")
 
-    def test_every_value_is_returned_as_a_string_so_the_table_stays_flat(self):
+    def test_a_float_column_keeps_its_value_when_flattened_to_text(self):
+        # The table is written as TSV, so numbers must survive the round trip rather than
+        # being truncated or reformatted; 0.98 must still read back as 0.98.
         _, rows = harvester.rows_from_parquet(self._blob(), GENE)
-        self.assertTrue(all(isinstance(value, str) for value in rows[0]))
+        self.assertEqual(float(rows[0][2]), 0.98)
+
+    def test_a_gene_id_appearing_in_another_column_is_still_matched_on_the_id_column_only(self):
+        import pyarrow as pa
+        import pyarrow.parquet as pq
+
+        table = pa.table(
+            {
+                "phenotype_id": [f"clu_1_+:{OTHER}.9"],
+                "variant_id": [f"chr9_1_A_G_b38_{GENE}"],
+                "pip": [0.5],
+            }
+        )
+        sink = io.BytesIO()
+        pq.write_table(table, sink)
+        _, rows = harvester.rows_from_parquet(sink.getvalue(), GENE)
+        self.assertEqual(rows, [])
 
 
 class HarvestTests(unittest.TestCase):
@@ -254,13 +272,28 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(first["variant_id"], "chr9_134832803_A_G_b38")
         self.assertEqual(first["n_tissues"], 2)
 
-    def test_main_writes_valid_json(self):
+    def test_main_writes_the_same_summary_it_prints(self):
         out = os.path.join(self.tmp.name, "summary.json")
         self.assertEqual(
             summariser.main(["--table", self.path, "--pip-threshold", "0.5", "--json-out", out]),
             0,
         )
-        self.assertEqual(json.load(open(out))["pip_threshold"], 0.5)
+        with open(out) as handle:
+            written = json.load(handle)
+        self.assertEqual(written, summariser.summarise(self.rows, 0.5))
+        self.assertEqual(
+            written["variants_by_tissue_breadth"][0]["variant_id"],
+            "chr9_134832803_A_G_b38",
+        )
+        self.assertEqual(written["tissues_with_any_credible_set"], 3)
+
+    def test_the_text_filter_matches_anywhere_in_the_line_and_this_is_documented(self):
+        # rows_from_text uses a bare substring test, so a gene id appearing in any column of
+        # another gene's row is kept. Harmless for Ensembl ids, which are unique strings, but
+        # the behaviour is pinned here so a future change to the filter is a deliberate one.
+        blob = gzip.compress(f"gene_id\tnote\n{OTHER}.9\tcompare with {GENE}\n".encode())
+        _, rows = harvester.rows_from_text(blob, GENE, gzipped=True)
+        self.assertEqual(len(rows), 1)
 
 
 if __name__ == "__main__":
