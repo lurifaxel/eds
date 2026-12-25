@@ -122,6 +122,7 @@ def find_sites(utr: str) -> list[dict]:
 def read_pass_snvs(path: str, chrom_positions: set[int]) -> dict[int, float]:
     """Return {position: allele frequency} for PASS SNVs inside the given positions."""
     out: dict[int, float] = {}
+    counts: dict[int, tuple[int, int]] = {}
     with open(path) as handle:
         for line in handle:
             if line.startswith("#"):
@@ -146,6 +147,9 @@ def read_pass_snvs(path: str, chrom_positions: set[int]) -> dict[int, float]:
             if ac <= 0 or an <= 0:
                 continue
             out[pos] = out.get(pos, 0.0) + ac / an
+            prev = counts.get(pos, (0, an))
+            counts[pos] = (prev[0] + ac, an)
+    read_pass_snvs.last_counts = counts
     return out
 
 
@@ -171,7 +175,11 @@ def window_null(
     length: int,
     gc: int,
     exclude: set[int],
+    cpg_free: bool = False,
 ) -> dict:
+    """Matched-window null. GC count is a composition match, not a mutability match:
+    CpG dinucleotides mutate about an order of magnitude faster, so `cpg_free` restricts
+    the null to windows without CpG, which is what the five miR-29 sites are."""
     counts = []
     for start in range(0, len(utr) - length + 1):
         idx = range(start, start + length)
@@ -179,6 +187,8 @@ def window_null(
             continue
         window = utr[start : start + length]
         if gc_count(window) != gc:
+            continue
+        if cpg_free and "CG" in window:
             continue
         counts.append(sum(1 for i in idx if i in variant_by_index))
     if not counts:
@@ -253,11 +263,25 @@ def conservation_for_sites(
         while i < len(utr) and scores.get(positions[i], -99) > threshold:
             right += 1
             i += 1
+        def flank_mean(lo: int, hi: int) -> float | None:
+            picked = [
+                scores[positions[i]]
+                for i in range(lo, hi + 1)
+                if 0 <= i < len(positions) and positions[i] in scores
+            ]
+            return statistics.fmean(picked) if picked else None
+
         out["sites"].append(
             {
                 "site": site["utr_start_1based"],
                 "class": site["class"],
                 "scored": len(vals),
+                # A flanking-window mean is more robust than a contiguous run above a
+                # threshold, which a single-base dip inside or beside a site breaks.
+                "flank_mean_20_upstream": flank_mean(start0 - 20, start0 - 1),
+                "flank_mean_20_downstream": flank_mean(
+                    start0 + site["length"], start0 + site["length"] + 19
+                ),
                 "site_bases_above_threshold": bases_over,
                 "threshold": threshold,
                 "flank_above_threshold_upstream": left,
@@ -336,12 +360,10 @@ def main(argv: list[str] | None = None) -> int:
         for i in idx:
             if 1 <= i < len(utr) - 1:
                 expected += contexts.get(utr[i - 1 : i + 2], 0.0)
-        null = window_null(
-            utr,
-            variant_by_index,
-            site["length"],
-            gc_count(site["sequence"]),
-            exclude=site_indices,
+        gc = gc_count(site["sequence"])
+        null = window_null(utr, variant_by_index, site["length"], gc, site_indices)
+        null_cpg_free = window_null(
+            utr, variant_by_index, site["length"], gc, site_indices, cpg_free=True
         )
         results.append(
             {
@@ -354,11 +376,19 @@ def main(argv: list[str] | None = None) -> int:
                 ),
                 "expected_variant_positions_context_model": expected,
                 "matched_window_null": null,
+                "matched_window_null_cpg_free": null_cpg_free,
+                "contains_cpg": "CG" in site["sequence"],
                 "variants": [
                     {
                         "utr_position_1based": i + 1,
                         "genomic_position": positions[i],
                         "allele_frequency": variant_by_index[i],
+                        "allele_count": getattr(read_pass_snvs, "last_counts", {}).get(
+                            positions[i], (None, None)
+                        )[0],
+                        "allele_number": getattr(read_pass_snvs, "last_counts", {}).get(
+                            positions[i], (None, None)
+                        )[1],
                     }
                     for i in observed
                 ],
@@ -394,7 +424,7 @@ def main(argv: list[str] | None = None) -> int:
         {
             k: v
             for k, v in site.items()
-            if k not in ("variants", "matched_window_null")
+            if k not in ("variants", "matched_window_null", "matched_window_null_cpg_free")
         }
         | {"null_mean": site["matched_window_null"].get("mean_variants")}
         for site in results

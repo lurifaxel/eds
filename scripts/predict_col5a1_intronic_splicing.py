@@ -89,6 +89,14 @@ def main(argv: list[str] | None = None) -> int:
         "--report-start", type=int, help="1-based genomic start of the reported interval"
     )
     parser.add_argument("--report-end", type=int)
+    parser.add_argument(
+        "--positions",
+        nargs="*",
+        type=int,
+        default=[],
+        help="genomic positions to report absolute reference and variant scores for, "
+        "including authentic splice sites used as internal positive controls",
+    )
     parser.add_argument("--json-out")
     args = parser.parse_args(argv)
 
@@ -139,7 +147,23 @@ def main(argv: list[str] | None = None) -> int:
             "max_alt_donor": float(alt_don[mask].max()),
             "argmax_alt_acceptor": int(positions[mask][alt_acc[mask].argmax()]),
             "argmax_alt_donor": int(positions[mask][alt_don[mask].argmax()]),
+            "note": "the interval is padded by five bases on each side, so an argmax "
+            "may fall just outside the interval named here",
         }
+
+    index_of = {int(p): i for i, p in enumerate(positions)}
+    absolute = {}
+    for wanted in args.positions:
+        if wanted in index_of:
+            i = index_of[wanted]
+            absolute[str(wanted)] = {
+                "ref_acceptor": float(ref_acc[i]),
+                "alt_acceptor": float(alt_acc[i]),
+                "ref_donor": float(ref_don[i]),
+                "alt_donor": float(alt_don[i]),
+            }
+        else:
+            absolute[str(wanted)] = "outside the scored window"
 
     summary = {
         "variant": {
@@ -156,6 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         "top_acceptor_changes": top(d_acc, "acceptor"),
         "top_donor_changes": top(d_don, "donor"),
         "reported_pseudoexon_window": report_window,
+        "absolute_scores_at_named_positions": absolute,
         "model": "SpliceAI 1.3.1, mean of the five released models",
     }
     if args.json_out:

@@ -1262,9 +1262,9 @@ This supersedes the environment judgments in D118 and in the leadership passes o
 | Issue | Question | Result | Status |
 | --- | --- | --- | --- |
 | [#200](https://github.com/lurifaxel/eds/issues/200) | Does population data support penetrant COL5A1 haploinsufficiency? | Extreme constraint; truncating single-nucleotide carrier frequency 1 in 45,572, concordant with cEDS prevalence; comparator genes behave as their known biology predicts | [Report](issue-200-col5a1-constraint-carriers.md) |
-| [#201](https://github.com/lurifaxel/eds/issues/201) | Are the five miR-29 sites constrained? | Four of five strongly conserved at base resolution; human variation uninformative at available sample size | [Report](issue-201-mir29-site-constraint.md) |
+| [#201](https://github.com/lurifaxel/eds/issues/201) | Are the five miR-29 sites constrained? | Four of five strongly conserved at base resolution, three of them with the conservation localised to the match; human variation uninformative at available sample size | [Report](issue-201-mir29-site-constraint.md) |
 | [#202](https://github.com/lurifaxel/eds/issues/202) | Any 3′ UTR effect at biobank scale? | Null across seven soft-tissue phenotypes, 158 tests, intervals near zero | [Report](issue-202-utr-biobank-association.md) |
-| [#203](https://github.com/lurifaxel/eds/issues/203) | Do predictors recover the confirmed pseudoexon? | Yes, both boundaries and the exact 139-bp length | [Report](issue-203-spliceai-pseudoexon-calibration.md) |
+| [#203](https://github.com/lurifaxel/eds/issues/203) | Do predictors recover the confirmed pseudoexon? | Yes: an internal exon of exactly the reported 139-base length, whose predicted acceptor is the only one yielding the reported protein change | [Report](issue-203-spliceai-pseudoexon-calibration.md) |
 
 **What follows for the portfolio.** The T01 dose premise survived the test that could have falsified it, so restoration work is not demoted. The T04 miR-29 route gains sequence-side support for site quality while losing the common-variant dosage route entirely. A gene-wide intronic pseudoexon scan becomes defensible and is the one unblocked computational task of real value left; it needs compute, not access.
 

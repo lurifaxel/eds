@@ -88,13 +88,31 @@ class VariantReadingTest(unittest.TestCase):
 
 
 class NullModelTest(unittest.TestCase):
-    def test_matched_window_null_respects_gc_and_exclusions(self):
+    def test_matched_window_null_counts_and_excludes(self):
+        # Windows of length four with four G or C bases: starts 0..4 inclusive.
         utr = "GGGGCCCCAAAATTTT"
-        variants = {0: 0.1, 9: 0.1}
-        null = sites.window_null(utr, variants, length=4, gc=4, exclude={0, 1, 2, 3})
-        # Every window of length four with four G or C bases, other than the excluded one.
-        self.assertGreater(null["windows"], 0)
-        self.assertNotIn("GGGG", [utr[0:4]][1:])  # excluded window is not counted twice
+        variants = {1: 0.1, 6: 0.1}
+        unexcluded = sites.window_null(utr, variants, length=4, gc=4, exclude=set())
+        self.assertEqual(unexcluded["windows"], 5)
+        # Variant at index 1 falls in windows 0 and 1; index 6 in windows 3, 4 and 5,
+        # of which 3 and 4 are GC-matched. Counts: 1, 1, 0, 1, 1.
+        self.assertAlmostEqual(unexcluded["mean_variants"], 0.8)
+        self.assertAlmostEqual(unexcluded["windows_with_zero_variants_fraction"], 0.2)
+
+        excluded = sites.window_null(utr, variants, length=4, gc=4, exclude={0, 1, 2, 3})
+        # Excluding positions 0-3 removes every window that overlaps them: starts 0-3.
+        self.assertEqual(excluded["windows"], 1)
+        self.assertAlmostEqual(excluded["mean_variants"], 1.0)
+
+    def test_cpg_free_null_drops_windows_containing_cpg(self):
+        utr = "GCGCGCGCGGCCGGCC"
+        variants: dict[int, float] = {}
+        allw = sites.window_null(utr, variants, length=4, gc=4, exclude=set())
+        cpg_free = sites.window_null(
+            utr, variants, length=4, gc=4, exclude=set(), cpg_free=True
+        )
+        self.assertGreater(allw["windows"], cpg_free["windows"])
+        self.assertGreater(cpg_free["windows"], 0)
 
     def test_context_expectation_is_a_per_base_probability(self):
         utr = "ACGTACGTACGT"
