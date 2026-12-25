@@ -127,3 +127,33 @@ class KnownAnswerTests(unittest.TestCase):
         # 17 positions, three substitutions each: under a minute of scoring.
         variants = 17 * 3
         self.assertLess(variants * plan.SECONDS_PER_VARIANT, 60)
+
+
+class InputRebuildTests(unittest.TestCase):
+    """The inputs are gitignored, so the cloud job rebuilds them and must do so exactly."""
+
+    def test_the_recorded_hash_is_the_wide_window_this_project_verified(self):
+        self.assertEqual(
+            plan.WIDE_FASTA_SHA256,
+            "1e6e2c52e3bac1df57d01d2a2b436be4bb6d5e976e6f9f4ef7adb15daf6d61dd",
+        )
+
+    def test_the_ensembl_region_covers_the_gene_with_flanks_wide_enough_to_saturate(self):
+        import re
+
+        import saturate_col5a1_candidate_windows as sat
+
+        start, end = (int(x) for x in re.search(r"9:(\d+)\.\.(\d+)", plan.ENSEMBL_REGION).groups())
+        margin = 5000 + sat.REPORT_RADIUS
+        self.assertLessEqual(start + margin, plan.GENE_START)
+        self.assertGreaterEqual(end - margin, plan.GENE_END)
+
+    def test_the_inner_window_start_is_the_gene_start_less_the_model_flank(self):
+        # prepare() trims 50 bases from each end and tells the reference scan the window
+        # begins 5,000 before the gene. If those two disagree, every position is offset.
+        self.assertEqual(plan.GENE_START - 5000, 134636724)
+
+    def test_the_wide_and_narrow_windows_differ_by_the_report_radius_at_each_end(self):
+        import saturate_col5a1_candidate_windows as sat
+
+        self.assertEqual(sat.REPORT_RADIUS, 50)

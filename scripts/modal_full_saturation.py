@@ -51,6 +51,17 @@ KNOWN_VARIANT = 134754178
 KNOWN_DONOR_POSITION = 134754176
 KNOWN_DONOR_GAIN = 0.868
 
+# The inputs are gitignored, as this repository requires of raw data, so a fresh checkout does
+# not have them. Rather than ask whoever runs this to reproduce a 51-second TensorFlow job
+# locally, the first Modal function rebuilds them in the volume from their public source and
+# checks the sequence against the hash this project recorded.
+ENSEMBL_REGION = (
+    "https://rest.ensembl.org/sequence/region/human/9:134636674..134849893:1"
+    "?coord_system_version=GRCh38"
+)
+WIDE_FASTA_SHA256 = "1e6e2c52e3bac1df57d01d2a2b436be4bb6d5e976e6f9f4ef7adb15daf6d61dd"
+INPUTS = "/cache/inputs"
+
 GENE_START = 134641724
 GENE_END = 134844843
 WINDOW_START = 134636674  # the wide fetch, with 5,050-base flanks
@@ -134,8 +145,8 @@ def _modal_app():
     image = (
         modal.Image.debian_slim(python_version="3.11")
         .pip_install("tensorflow-cpu==2.22.1", "spliceai==1.3.1", "numpy")
+        .pip_install("requests")
         .add_local_dir(os.path.join(REPO, "scripts"), remote_path="/work/scripts")
-        .add_local_dir(os.path.join(REPO, DATA), remote_path="/work/inputs")
     )
     app = modal.App("col5a1-saturation", image=image)
     volume = modal.Volume.from_name("col5a1-saturation", create_if_missing=True)
@@ -151,6 +162,72 @@ _RUNNING_UNDER_MODAL = (
 )
 if _RUNNING_UNDER_MODAL:
     modal, app, volume = _modal_app()
+
+    @app.function(cpu=CORES, memory=MEMORY_GIB * 1024, timeout=60 * 30,
+                  volumes={"/cache": volume})
+    def prepare() -> dict:
+        """Build the scan's inputs in the volume, once, from their public source.
+
+        Fetches the gene window with 5,050-base flanks from Ensembl, checks it against the
+        SHA-256 this project recorded — a silently different reference would invalidate every
+        score downstream — and runs the 41-pass reference scan over all 203,120 gene
+        positions. Idempotent: if both files are already in the volume it does nothing.
+        """
+        import hashlib
+        import os as _os
+        import sys as _sys
+
+        _sys.path.insert(0, "/work/scripts")
+
+        _os.makedirs(INPUTS, exist_ok=True)
+        volume.reload()
+        fasta = f"{INPUTS}/col5a1_gene_window_wide.fa"
+        scores = f"{INPUTS}/reference_scores.npz"
+        if _os.path.exists(fasta) and _os.path.exists(scores):
+            return {"prepared": True, "reused": True}
+
+        if not _os.path.exists(fasta):
+            import requests
+
+            response = requests.get(
+                ENSEMBL_REGION, headers={"Content-Type": "text/x-fasta"}, timeout=300
+            )
+            response.raise_for_status()
+            text = response.text
+            sequence = "".join(
+                line.strip() for line in text.splitlines() if not line.startswith(">")
+            ).upper()
+            digest = hashlib.sha256(sequence.encode()).hexdigest()
+            if digest != WIDE_FASTA_SHA256:
+                raise RuntimeError(
+                    f"the fetched sequence hashes to {digest}, not the recorded "
+                    f"{WIDE_FASTA_SHA256}; every score would be against a different "
+                    "reference, so nothing is written"
+                )
+            with open(fasta, "w") as handle:
+                handle.write(text)
+            volume.commit()
+
+        import scan_col5a1_pseudoexon_sites as scan
+
+        # The reference scan covers the gene itself; the fasta carries 5,050-base flanks, so
+        # the scan is pointed at the inner window the earlier run used.
+        narrow = f"{INPUTS}/col5a1_gene_window.fa"
+        sequence = scan.read_fasta(fasta)
+        with open(narrow, "w") as handle:
+            handle.write(">inner\n" + sequence[50:-50] + "\n")
+        scan.main(
+            [
+                "--fasta", narrow,
+                "--window-start", str(GENE_START - 5000),
+                "--gene-start", str(GENE_START),
+                "--gene-end", str(GENE_END),
+                "--npy-out", scores,
+                "--json-out", f"{INPUTS}/reference_scan.json",
+            ]
+        )
+        volume.commit()
+        return {"prepared": True, "reused": False}
 
     @app.function(
         cpu=CORES,
@@ -176,7 +253,7 @@ if _RUNNING_UNDER_MODAL:
 
         shard = f"/cache/block_{first}.jsonl"
         volume.reload()  # pick up a previous attempt's work before deciding what is left
-        seq = sat.read_fasta("/work/inputs/col5a1_gene_window_wide.fa")
+        seq = sat.read_fasta(f"{INPUTS}/col5a1_gene_window_wide.fa")
         planned = block_plan_size(seq, WINDOW_START, first, last)
         cached = len(sat.load_cache(shard))
         if block_is_done(cached, planned):
@@ -186,12 +263,12 @@ if _RUNNING_UNDER_MODAL:
         for budget in slice_budgets(planned, cached):
             sat.main(
                 [
-                    "--fasta", "/work/inputs/col5a1_gene_window_wide.fa",
+                    "--fasta", f"{INPUTS}/col5a1_gene_window_wide.fa",
                     "--window-start", str(WINDOW_START),
                     "--from", str(first),
                     "--to", str(last),
                     "--cache", shard,
-                    "--reference-scores", "/work/inputs/reference_scores.npz",
+                    "--reference-scores", f"{INPUTS}/reference_scores.npz",
                     "--budget", str(budget),
                 ]
             )
@@ -221,11 +298,11 @@ if _RUNNING_UNDER_MODAL:
         out = "/tmp/verify.json"
         sat.main(
             [
-                "--fasta", "/work/inputs/col5a1_gene_window_wide.fa",
+                "--fasta", f"{INPUTS}/col5a1_gene_window_wide.fa",
                 "--window-start", str(WINDOW_START),
                 "--from", str(KNOWN_VARIANT - 8), "--to", str(KNOWN_VARIANT + 8),
                 "--cache", "/tmp/verify.jsonl",
-                "--reference-scores", "/work/inputs/reference_scores.npz",
+                "--reference-scores", f"{INPUTS}/reference_scores.npz",
                 "--budget", "100", "--json-out", out,
             ]
         )
@@ -263,6 +340,7 @@ if _RUNNING_UNDER_MODAL:
         if progress:
             print(status.remote())
             return
+        print(prepare.remote())
         if check:
             result = verify.remote()
             print(result)
