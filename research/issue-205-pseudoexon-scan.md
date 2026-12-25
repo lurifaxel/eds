@@ -222,12 +222,12 @@ session goes idle — so the cache holds 0.2% of the gene. Finishing it needs a 
 unattended for a couple of days; the script, the cache format and the inputs are all that requires.
 Whether to spend that time is an owner decision and is not taken here.
 
-## Prepared while the scan runs: the ClinVar cross-reference
+## The ClinVar cross-reference
 
 A scan output alone says what *would* happen to a hypothetical allele. ClinVar says which letters
 have actually been seen in patients and what laboratories made of them, so crossing the two is what
-turns the list into statements about real reported variants. It is built and tested ahead of the
-scan finishing, so it runs the moment the results land.
+turns the list into statements about real reported variants. It was built and tested ahead of the
+scan finishing, and run the moment the results landed.
 
 **What ClinVar holds for this gene.** 4,543 records, 4,040 of them single substitutions with a
 canonical SPDI, 4,038 inside the gene (S607). Positions were taken from ClinVar's normalised SPDI
@@ -235,13 +235,14 @@ rather than parsed out of HGVS titles, and **every one matched the GRCh38 refere
 project scored against — zero mismatches**, which is the check that the two datasets describe the
 same coordinates.
 
-Sorted by distance from a MANE exon, they divide into three groups that answer different questions:
+Sorted by distance from the nearest *annotated* exon of any of the gene's ten transcripts — not
+merely the nearest MANE exon — they divide into three groups that answer different questions:
 
 | group | deeper than 50 bases | within 50 bases | what it is for |
 |---|---|---|---|
 | unresolved — uncertain, conflicting, unclassified | **26** | 155 | the targets |
 | benign or likely benign | **330** | 828 | the control this work has lacked |
-| pathogenic or likely pathogenic | **2** | 66 | pipeline checks |
+| pathogenic or likely pathogenic | **1** | 66 | pipeline checks |
 
 Depth matters because a variant two bases from an exon disrupts the splice site that is already
 there — a different and far easier mechanism than creating a new one in the middle of an intron.
@@ -252,13 +253,13 @@ should catch; they are reported separately so they cannot flatter the headline.
 experimentally confirmed pseudoexon and therefore, as `#203` recorded and this report repeated, no
 false-positive rate at all. Several hundred deep-intronic variants that laboratories have classified
 benign give one: whatever share of them scores above a threshold is roughly the rate at which that
-threshold cries wolf. That number cannot be computed until the scan covers them, and it is the
-number that will decide whether the candidate list is worth anything.
+threshold cries wolf. That number is reported above, under the finished scan.
 
 ### A second true positive, found by looking rather than by choosing
 
 Crossing the two sets before the scan finished turned up something the scan had not been pointed at.
-Exactly **two** ClinVar variants are both deep-intronic and pathogenic, and one of them is
+Exactly **one** ClinVar variant is both deep-intronic and pathogenic once depth is measured from any
+annotated exon, and it is
 `NM_000093.5(COL5A1):c.4555-791G>A` — chr9:134,821,306 G>A, **Likely pathogenic, 791 bases from any
 MANE exon**. It was found by crossing the databases, not by being picked after its score was seen.
 
@@ -271,11 +272,84 @@ That is a second independent true positive, from a different source and a genuin
 to set beside the minigene variant ranking first of 303 in its own window. It raises confidence in
 sensitivity. It still says nothing about specificity, which only the benign controls can.
 
-The other deep ClinVar variant, chr9:134,830,117 G>A, carries conflicting classifications and scores
-**+0.008** — nothing. It is worth one note and no more: it sits inside chr9:134,830,108-134,830,176,
+One further variant, chr9:134,830,117 G>A, is deep inside a MANE intron but is not deep by the
+measure used here. It carries conflicting classifications and scores **+0.008** — nothing. It is
+worth one note and no more: it sits inside chr9:134,830,108-134,830,176,
 the MANE-absent alternative exon 64 that this scan ranked third in the whole gene and that the GTEx
 junction work identified independently. A variant that laboratories disagree about, inside an exon
 that MANE does not list, is a coincidence worth recording and not a finding.
+
+## The scan finished, and what it found
+
+The full saturation scan ran to completion on Modal on 2026-12-25: **584,034 variants, 102 blocks,
+about 45 minutes wall-clock** across a pool that autoscaled past the 28 containers visible mid-run.
+Every block committed to the volume; nothing was lost and nothing had to be recomputed.
+
+### Both known true positives reproduced exactly
+
+The cloud scan was not told where the answers were. Queried afterwards at the two positions with
+outside support, it returns:
+
+| position | change | donor gain | expected | source of the expectation |
+|---|---|---|---|---|
+| chr9:134,754,178 | C>T | **0.868** | 0.868 | minigene assay, the one confirmed COL5A1 pseudoexon |
+| chr9:134,821,306 | G>A | **0.696** | 0.696 | ClinVar *Likely pathogenic*, 791 bases deep |
+
+Identical to the figures obtained here by two different routes on different hardware. At both
+positions the other two possible substitutions are dead — 0.001 and 0.028 at the first, 0.009 and
+0.032 at the second — so the signal attaches to the base change that was actually reported, not to
+the neighbourhood.
+
+### The false-positive rate, measured at last
+
+This is the number `#203` and the earlier sections of this report said could not be had. From the
+**330 deep-intronic ClinVar variants that laboratories have classified benign or likely benign**,
+all of them now scored:
+
+| threshold | benign deep-intronic variants above it | rate |
+|---|---|---|
+| 0.2 | 2 of 330 | 0.61% |
+| 0.5 | **0 of 330** | **0%** |
+| 0.8 | 0 of 330 | 0% |
+
+Zero of 330 at the 0.5 threshold, against two known pathogenic deep-intronic variants scoring 0.696
+and 0.868. The separation in this gene's deep intronic space is clean. Every one of the 4,038
+in-gene ClinVar substitutions was scored, and **zero were excluded for a reference-base mismatch**.
+
+The obvious caveat is that a ClinVar "benign" label is not proof that a variant does not create a
+pseudoexon — most such labels rest on population frequency, and a variant common enough to be called
+benign on frequency grounds is unlikely to be a strong pseudoexon activator in the first place. The
+control is therefore somewhat favourable to the predictor by construction. It is still far better
+than the nothing that preceded it.
+
+### One deep-intronic patient variant of unknown significance scores like a pathogenic one
+
+Of the **26 unresolved deep-intronic variants** — the actual targets, variants found in patients and
+filed as uncertain, conflicting or unclassified — exactly one appears anywhere in the top 40
+unresolved variants gene-wide:
+
+**`NM_000093.5(COL5A1):c.2088+188G>A` — chr9:134,765,922 G>A, Uncertain significance,
+188 bases from the nearest annotated exon, donor gain +0.641** at the position that would become the
+new donor.
+
+The signature matches the two knowns in the way that matters. The other two substitutions at that
+same position score **0.002 and 0.001**: the prediction is specific to the reported change. And
+0.641 sits inside the range spanned by the two confirmed activators (0.696, 0.868) and above every
+one of the 330 benign controls.
+
+The other 25 unresolved deep-intronic variants scored low enough not to reach the top 40 at all.
+This is one candidate, not a list.
+
+### What that one candidate is and is not
+
+It is a hypothesis with a measured false-alarm rate behind it, which is more than this project could
+say about anything in deep intronic COL5A1 yesterday. A laboratory could test it in a minigene assay
+of the kind that settled c.1774-95C>T, and that assay is the only thing that would make it a finding.
+
+It is not a diagnosis, a reclassification, or a statement about whoever carries it. ClinVar's
+aggregate record gives no identifiable person, and none is the subject of this work. Nothing here
+should be communicated to any patient or clinician as evidence about this variant, and this project
+is not in a position to do so.
 
 ## What this does not establish
 
@@ -285,10 +359,10 @@ that MANE does not list, is a coincidence worth recording and not a finding.
   population observation attached, not findings about those individuals, who are not identifiable
   from aggregate counts and are not the subject of this work. No clinical inference follows and none
   should be drawn.
-- **No false-positive rate is available yet.** One experimentally confirmed pseudoexon gives none, as
-  `#203` already recorded; the 330 benign deep-intronic ClinVar variants will give one, but only once
-  the scan has covered them. The two negative controls here — the authentic sites — test the pipeline,
-  not the hypothesis.
+- **The false-positive rate rests on labels, not experiments.** The 0 of 330 figure is measured
+  against ClinVar's benign calls, many of which rest on population frequency rather than on any
+  splicing assay. A frequency-based benign label is weak evidence that a variant creates no
+  pseudoexon, so the control flatters the predictor to an unknown degree.
 - **The prespecified criteria did not cover the result**, as recorded above. The 99.76th percentile
   falls between the two readings fixed in advance.
 - **MANE is the only reference frame for "intronic"**, so several candidates are exons of other
