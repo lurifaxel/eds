@@ -1249,3 +1249,12 @@ The P1 tasks could change cohort selection or the primary mechanical comparison 
 The P2 tasks depend on less certain availability of paired measurements.
 Resume blocked P0 work when model access and assay requirements permit.
 Each issue defines its own decision rule. Record null results and missing comparisons before closing.
+
+
+## December 25 cycle effort allocation
+
+Provisional effort allocation is symptom relief and GI 30%, lab access 25%, genetics and RNA 25%, tissue compensation 15%, infrastructure 5%.
+
+This allocation protects practical relief work while retaining model access and allele-aware research. It reflects the owner’s cycle priorities and unresolved access constraints. It does not estimate treatment efficacy.
+
+Review after PR #204 and the GI comparisons. Reassess if model access or independent functional evidence changes. No outreach, spending, experiments or Atlas publication are authorized.
