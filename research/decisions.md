@@ -1307,15 +1307,34 @@ percent-spliced-in for the cassette exon from GTEx's open per-sample junction re
 into a transcript fraction and says how much transcript the unproductive path diverts. It is fully
 computational and needs no outside access.
 
-**The pooled measurement has since been run, and it closes the route rather than advancing it.** The
-unproductive path carries a median of 0.6% of spliced reads at this region in cultured fibroblasts, the
-tissue with by far the deepest coverage and the one that matters for cEDS, and 1.3% to 3.9% in skin,
-artery, nerve and adipose (E340). Abolishing or doubling that moves functional transcript by a few
-percent against a halving, so **the splicing handle is no closer to the dose step than the expression
-handle was**. The hopeful reading recorded above, that rs7871741 is in principle a dose variant worth
-pursuing as an anchor, is weakened by its own follow-up: a genotype-stratified version would be
-measuring a swing within a few percent of transcript. That changes the dbGaP question below from a
-promising next step into a low-yield one, and it is recorded here rather than left implied.
+**The pooled measurement has since been run, and it weakens the route without closing it.** The
+unproductive path carries a median of 0.6% of surviving spliced reads at this region in cultured
+fibroblasts, the tissue with by far the deepest coverage and the one that matters for cEDS, and 1.3% to
+3.9% in skin, artery, nerve and adipose (E340).
+
+An automated reviewer then pointed out what that number is and is not, and the correction is recorded
+here rather than quietly applied. The path's first stop codon is its fourth, so the isoform is a
+nonsense-mediated decay substrate, and an NMD substrate is under-represented in RNA-seq in proportion to
+how fast it is destroyed. The share therefore measures surviving RNA, which makes it a **floor** on the
+fraction of transcript diverted into the path rather than a ceiling on it — the point Kovalak and
+colleagues demonstrate directly by sequencing pre-translational mRNPs, finding that for many known
+AS-NMD targets the decay-linked pathway predominates while RNA-seq shows little of it (S594). The first
+version of this entry called the route "closed on the measurement". That overstated what junction counts
+can carry, and the claim is withdrawn.
+
+**What the measurement does settle is the size of the decay ratio the question now turns on.** For the
+diverted flux to reach a halving, the unproductive isoform would have to decay roughly 180-fold faster
+than the productive one in fibroblasts, 75-fold in sun-exposed skin and 25-fold in tibial nerve; for it
+to reach 20%, about 45-fold, 19-fold and 6-fold. The fibroblast figures are far beyond reported NMD
+efficiencies, so **a halving in the tissue that matters for cEDS looks unlikely**; a diversion of a few
+tens of percent in nerve, artery or adipose is not excluded by anything measured here.
+
+**So the decision is that steady-state RNA-seq is the wrong instrument, not that the route is shut.**
+The expression handle is closed. The splicing handle is undecided, and deciding it needs flux rather
+than abundance: exon-junction-complex RIPiT-Seq, or RNA-seq under NMD inhibition, in a fibroblast or
+skin model. Neither exists for this gene in open data as far as this work has looked. The dbGaP
+question below is affected only indirectly: genotype-stratified GTEx would still measure abundance, so
+it would sharpen whether rs7871741 drives the inclusion at all, but it would not measure the diversion.
 
 **Stratifying that by rs7871741 genotype is a different matter and is not authorised as executable
 here.** GTEx publishes no genotypes in the open bucket; individual-level genotypes are controlled-access

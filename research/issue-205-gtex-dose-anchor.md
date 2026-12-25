@@ -236,18 +236,37 @@ the deepest coverage over the region, a median of 556 spliced reads against 49 t
 the lowest inclusion share of any well-sampled tissue: a median of 0.6%, with exactly one sample out
 of 652 above 5%.
 
-**What this does to the dose argument.** If the unproductive path carries around 1% of COL5A1
-transcript in fibroblasts and a few percent in skin and artery, then even a variant that abolished
-or doubled its use would move functional transcript by a few percent. Haploinsufficiency is a
-halving. **So the splicing handle is too small to be the dose anchor either**, by roughly the same
-order of magnitude as the expression handle it was supposed to replace, and the earlier reading in
-this report — that rs7871741 "is, in principle, a dose variant" worth pursuing as an anchor — is
-substantially weakened by its own follow-up measurement. The genotype-stratified version could
-still be run under dbGaP access, but it would now be testing a swing within a few percent of
-transcript, not a candidate halving.
+**These are steady-state shares, and the path they describe is an NMD substrate.** The structural
+section puts the first stop at codon 4 of the reconstructed path, which makes the isoform a textbook
+nonsense-mediated decay target, and NMD substrates are under-represented in RNA-seq in proportion to
+how fast they are destroyed. So 0.6% is how much of the *surviving* RNA takes the unproductive path,
+not how much newly made transcript was diverted into it. Kovalak and colleagues make exactly this
+point and measure the gap directly, by sequencing post-splicing, pre-translational mRNPs: the flux
+through known AS-NMD pathways is substantially higher than RNA-seq captures, and for many known
+targets the decay-linked pathway in fact predominates (S594). An automated reviewer raised this, and
+it is right.
 
-Two caveats, and both work against the measurement rather than for it, so the few-percent figure is
-if anything an over-estimate of the functional diversion:
+**So the measurement is a floor on the diverted flux, not a ceiling.** What it does settle is how
+much differential decay would have to be hiding for the flux to matter. With steady-state abundances
+`u` and `p`, synthesis rates `U` and `P` and decay rates `d_u` and `d_p`, steady state gives
+`share / (1 - share) = (U / P) · (d_p / d_u)`, so a flux fraction `F` requires
+`r = d_u / d_p` equal to `[F / (1 - F)] / [share / (1 - share)]`. Reaching a halving of functional
+transcript would require the unproductive isoform to decay roughly **25-fold** faster than the
+productive one in tibial nerve, **75-fold** in sun-exposed skin and **180-fold** in cultured
+fibroblasts; reaching a 20% diversion requires about 6-fold, 19-fold and 45-fold. The script reports
+these per tissue. They are not measurements — they state what the steady-state number cannot settle
+on its own.
+
+**What that leaves.** A halving looks unlikely: the fibroblast ratio it would need is far beyond
+reported NMD efficiencies, which are usually single-digit to low-double-digit fold. A diversion of a
+few percent to a few tens of percent in nerve, artery, adipose and spleen is **not** excluded by
+anything measured here. The earlier reading — that rs7871741 "is, in principle, a dose variant" worth
+pursuing as an anchor — is therefore weakened in fibroblasts, where it matters most for cEDS, and
+left open elsewhere. The honest statement is that **steady-state RNA-seq cannot close this question
+in either direction**, and the previous version of this section, which called the route "closed on
+the measurement", overstated what the junction counts can carry.
+
+Three caveats. The first two work against the measurement, the third, above, works for it:
 
 - **The entry junction is shared.** chr9:134,830,177–134,832,741 is annotated on the retained-intron
   transcript ENST00000465877, so some reads on it belong to that transcript rather than to a path
@@ -257,6 +276,9 @@ if anything an over-estimate of the functional diversion:
   is therefore one-sided: it counts transcripts entering the cassette and assumes they leave it. The
   absence is consistent with the donor being unannotated, which is what the structural section found;
   it is not evidence the junction is unused.
+- **Nonsense-mediated decay works the other way.** As above, the isoform is destroyed faster than the
+  productive one by an unknown factor, which deflates the share. The net direction of the three is
+  therefore not known, which is why no figure here is offered as a bound in either direction.
 
 One observation that is suggestive and is deliberately not pressed: the spread across samples is
 wide, with individual samples reaching 19% to 34% in six tissues. rs7871741 is at roughly 8% in
@@ -309,12 +331,16 @@ nulls.
 - **The interesting regulation is splicing, but it is also too small to be the anchor.** A common
   variant that shifts COL5A1 between a productive and an unproductive isoform is in principle a dose
   variant, invisible to eQTL analysis by construction because the locus's total output does not change.
-  That was the hopeful reading, and the follow-up measurement undercuts it: the unproductive path
-  carries a median 0.6% of spliced reads in cultured fibroblasts and 1.3% to 3.9% in skin, artery, nerve
-  and adipose. Abolishing or doubling that moves functional transcript by a few percent, against a
-  halving. **Neither the expression handle nor the splicing handle is within an order of magnitude of
-  the dose step they would have to calibrate.** The route is closed on the measurement, not merely on
-  access.
+  That was the hopeful reading, and the follow-up measurement weakens it without closing it: the
+  unproductive path carries a median 0.6% of *surviving* spliced reads in cultured fibroblasts and
+  1.3% to 3.9% in skin, artery, nerve and adipose. Because the path's first stop is at codon 4, the
+  isoform is an NMD substrate, and a steady-state share is a floor on diverted flux rather than a
+  ceiling. A halving would need the unproductive isoform to decay about 180-fold faster than the
+  productive one in fibroblasts, which is far beyond reported NMD efficiencies; a diversion of a few
+  tens of percent in nerve, artery or adipose would need only about 6-fold, and is not excluded.
+  **So the expression handle is closed and the splicing handle is undecided, and steady-state
+  RNA-seq is the wrong instrument to decide it with.** Settling it needs flux, not abundance:
+  exon-junction-complex RIPiT-Seq, or RNA-seq under NMD inhibition, in a fibroblast or skin model.
 - **The `#203` pseudoexon result now has company.** That issue established that COL5A1 has at least one
   intronic position where a single base creates an exon; this one shows that COL5A1 carries exons absent
   from MANE — one of them annotated only on a retained-intron transcript, and used here with an
@@ -341,6 +367,12 @@ nulls.
 - **No isoform was measured.** The unproductive path is inferred from junction-ratio statistics and a
   reading-frame computation on the reference sequence, not from reads spanning it in a genotyped sample.
   Nonsense-mediated decay of that isoform is assumed from its stop position, not shown.
+- **No splicing flux was measured, only steady-state abundance.** The inclusion shares count surviving
+  RNA. Because the unproductive isoform is an NMD substrate, the share is a floor on the fraction of
+  transcript diverted into it, with an unknown multiplier between the two. Nothing here bounds that
+  multiplier; the per-tissue ratios reported alongside the shares say only what it would have to be for
+  the diversion to reach a given size. Measuring the flux requires pre-translational mRNP sequencing or
+  NMD inhibition, neither of which exists for this gene in open data.
 - **A fine-mapped sQTL is not a causal variant.** SuSiE assigns responsibility within a locus for the
   measured molecular trait. A credible set of one means no other genotyped variant explains the data as
   well; it does not exclude an ungenotyped one, and it says nothing about anything downstream.

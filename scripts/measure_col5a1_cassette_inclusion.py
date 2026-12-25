@@ -95,6 +95,35 @@ def per_sample_shares(
     return by_tissue
 
 
+# Flux targets to report a required differential-decay ratio for. A steady-state share says
+# how much of the *surviving* RNA takes the unproductive path, not how much transcript was
+# diverted into it, because an isoform with a stop at codon 4 is an NMD substrate and NMD
+# substrates are under-represented in RNA-seq in proportion to how fast they are destroyed.
+FLUX_TARGETS = (0.05, 0.10, 0.20, 0.50)
+
+
+def required_differential_decay(share: float, flux: float) -> float | None:
+    """Fold-faster decay of the unproductive isoform implied by a steady-state share.
+
+    With steady-state abundances u and p, decay rates d_u and d_p and synthesis rates U and
+    P, steady state gives u = U / d_u and p = P / d_p, so
+
+        share / (1 - share) = (U / P) * (d_p / d_u)
+
+    and therefore the synthesis-level flux fraction F satisfies
+
+        F / (1 - F) = r * share / (1 - share),   r = d_u / d_p.
+
+    Inverting that gives the ratio r that the observed share would have to hide for the
+    diverted flux to be `flux`. r = 1 is equal decay, where the share is the flux. Returns
+    None where the question is undefined (a share of zero carries no information about flux,
+    and a flux of 1 would need an infinite ratio).
+    """
+    if not 0.0 < share < 1.0 or not 0.0 < flux < 1.0:
+        return None
+    return (flux / (1.0 - flux)) / (share / (1.0 - share))
+
+
 def summarise(by_tissue: dict[str, list[tuple[float, int]]]) -> dict:
     report = {}
     for tissue, observations in by_tissue.items():
@@ -107,6 +136,19 @@ def summarise(by_tissue: dict[str, list[tuple[float, int]]]) -> dict:
             "max_inclusion_share": round(max(shares), 5),
             "samples_above_5_percent": sum(1 for share in shares if share > 0.05),
             "median_spliced_reads_over_region": int(statistics.median(reads)),
+            # What the median share would have to be hiding for the *flux* into the
+            # unproductive path to reach each target. These are not measurements; they state
+            # what the steady-state number cannot settle on its own.
+            "differential_decay_required_for_flux": {
+                f"{int(target * 100)}_percent": (
+                    None
+                    if (ratio := required_differential_decay(
+                        statistics.median(shares), target
+                    )) is None
+                    else round(ratio, 1)
+                )
+                for target in FLUX_TARGETS
+            },
         }
     return dict(
         sorted(report.items(), key=lambda item: -item[1]["median_inclusion_share"])

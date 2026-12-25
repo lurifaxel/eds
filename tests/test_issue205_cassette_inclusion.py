@@ -176,3 +176,44 @@ class InclusionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DifferentialDecayTests(unittest.TestCase):
+    """The steady-state share is not the flux if the two isoforms decay at different rates."""
+
+    def test_equal_decay_means_the_share_is_the_flux(self):
+        self.assertAlmostEqual(inclusion.required_differential_decay(0.2, 0.2), 1.0)
+
+    def test_reaching_a_halving_from_a_small_share_needs_a_large_ratio(self):
+        # 0.56% in fibroblasts: odds 0.00563, so a 50% flux needs about 178-fold faster decay.
+        ratio = inclusion.required_differential_decay(0.0056, 0.5)
+        self.assertAlmostEqual(ratio, 177.6, places=1)
+
+    def test_a_larger_share_needs_a_smaller_ratio_for_the_same_flux(self):
+        small = inclusion.required_differential_decay(0.0056, 0.2)
+        large = inclusion.required_differential_decay(0.039, 0.2)
+        self.assertGreater(small, large)
+        self.assertAlmostEqual(large, 6.2, places=1)
+
+    def test_the_ratio_rises_with_the_flux_target(self):
+        ratios = [inclusion.required_differential_decay(0.01, t) for t in inclusion.FLUX_TARGETS]
+        self.assertEqual(ratios, sorted(ratios))
+
+    def test_a_share_of_zero_or_one_carries_no_information_about_flux(self):
+        self.assertIsNone(inclusion.required_differential_decay(0.0, 0.5))
+        self.assertIsNone(inclusion.required_differential_decay(1.0, 0.5))
+
+    def test_an_impossible_flux_target_is_refused_rather_than_infinite(self):
+        self.assertIsNone(inclusion.required_differential_decay(0.01, 1.0))
+        self.assertIsNone(inclusion.required_differential_decay(0.01, 0.0))
+
+    def test_the_summary_reports_the_required_ratios_per_tissue(self):
+        summary = inclusion.summarise({"Nerve": [(0.039, 500), (0.039, 500)]})
+        required = summary["Nerve"]["differential_decay_required_for_flux"]
+        self.assertEqual(sorted(required), ["10_percent", "20_percent", "50_percent", "5_percent"])
+        self.assertAlmostEqual(required["50_percent"], 24.6, places=1)
+
+    def test_a_tissue_whose_median_share_is_zero_reports_no_ratios(self):
+        summary = inclusion.summarise({"Blood": [(0.0, 400), (0.0, 400)]})
+        required = summary["Blood"]["differential_decay_required_for_flux"]
+        self.assertTrue(all(value is None for value in required.values()))
