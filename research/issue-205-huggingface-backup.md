@@ -45,7 +45,7 @@ python3 scripts/backup_scan_to_huggingface.py \
   --scan-dir data/issue-205-pseudoexon-scan/volume
 ```
 
-Add `--private` to create the dataset repository private. The ClinVar inputs are
+Every eds dataset shares one repo, one subfolder per issue (`--path-in-repo`, default `issue-205-pseudoexon-scan`). Add `--private` to create the dataset repository private. The ClinVar inputs are
 not in the Modal volume, so copy them alongside the blocks first if they were
 fetched elsewhere:
 

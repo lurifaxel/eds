@@ -191,6 +191,9 @@ def main() -> int:
     parser.add_argument("--scan-dir", default="data/issue-205-pseudoexon-scan/volume",
                         help="directory holding the block files and inputs")
     parser.add_argument("--staging", default="data/issue-205-pseudoexon-scan/hf-staging")
+    parser.add_argument("--path-in-repo", default="issue-205-pseudoexon-scan",
+                        help="subfolder inside the dataset repo, so every eds dataset can "
+                             "share one repo: one subfolder per issue")
     parser.add_argument("--private", action="store_true",
                         help="create the dataset repo private rather than public")
     parser.add_argument("--dry-run", action="store_true",
@@ -236,13 +239,15 @@ def main() -> int:
     api = HfApi(token=token)
     api.create_repo(args.repo, repo_type="dataset", private=args.private,
                     exist_ok=True)
+    prefix = args.path_in_repo.strip("/")
     api.upload_folder(folder_path=str(staging), repo_id=args.repo,
-                      repo_type="dataset",
+                      repo_type="dataset", path_in_repo=prefix,
                       commit_message="COL5A1 saturation splice-prediction scan")
 
     # Verify by listing what actually landed, rather than trusting the upload.
     remote = set(api.list_repo_files(args.repo, repo_type="dataset"))
-    expected = {p.relative_to(staging).as_posix()
+    expected = {f"{prefix}/{p.relative_to(staging).as_posix()}" if prefix
+                else p.relative_to(staging).as_posix()
                 for p in staging.rglob("*") if p.is_file()}
     missing = sorted(expected - remote)
     print(json.dumps({"uploaded": len(expected), "missing_after_upload": missing},
