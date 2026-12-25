@@ -595,3 +595,10 @@ Review when a listed dependency changes or at the next portfolio review. Keep #1
   Eight other scientific issues carry Blocked labels. No new issue or duplicate survey is justified.
 
 The pass used public source checks and recorded no participant-level data.
+
+## 2026-12-25 Symptom relief and structural follow-up
+
+Public scoping only. Abstract links checked December 25. No data copied or reuse rights assumed.
+Extend #185 with [dyspepsia](https://pubmed.ncbi.nlm.nih.gov/22813445/) versus [BESST](https://pubmed.ncbi.nlm.nih.gov/37052334/) and the separate [nutrition trial](https://pubmed.ncbi.nlm.nih.gov/24419482/).
+Extend #206 with comparable surgical exposure and [duodenal compression](https://pubmed.ncbi.nlm.nih.gov/34611011/). Separate incidental anatomy from passage impairment.
+Compare [scar size](https://pubmed.ncbi.nlm.nih.gov/32621799/) with [matrix organization](https://pubmed.ncbi.nlm.nih.gov/41022798/). Cardiac studies alone cannot answer the digestive question.

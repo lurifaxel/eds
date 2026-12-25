@@ -1400,3 +1400,18 @@ Do not infer a cEDS-specific surgical benefit from these studies.
 Keep local-input and optional model checks explicit. Missing inputs do not establish analysis validity.
 The default suite checks available synthetic and committed artifacts.
 Reassess skipped integration checks when their documented inputs and environments are available.
+
+## D125 Symptom relief and repair comparisons, 2026-12-25
+
+Owner Luna. Review after #208 or by 2027-03-17. Preserve December 25 allocation. [Scoping inputs](lead-exploration.md#2026-12-25-symptom-relief-and-structural-follow-up).
+Owner prioritizes practical relief. Start with controlled comparisons before expanding #205 predictions. Scores are provisional in rubric order.
+
+| Task | Scores | Total | Decision |
+|---|---|---|---|
+| P0 #208 | 2/2/3/3/1/3 | 14 | Distinguish symptom-specific relief and harms. |
+| P1 #209 | 2/2/3/3/1/3 | 14 | Check actual intake alongside symptom change. |
+| P1 #210 | 2/1/2/3/1/3 | 12 | Require comparable exposure before inferring excess scarring. |
+| P1 #211 | 2/2/2/2/1/3 | 12 | Separate compression from incidental anatomy. |
+| P1 #212 | 2/2/2/2/1/3 | 12 | Test transfer across organs and injury models. |
+
+Direct cEDS comparisons may be absent. Preserve negative results and distinguish indirect evidence from demonstrated benefit.
