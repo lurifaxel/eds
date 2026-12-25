@@ -210,19 +210,51 @@ def analyse(
                 ),
             }
         else:
-            downstream = fetch_sequence(chrom, down_exon_start, downstream_exon_end)
+            # Read only the *coding* part of the downstream exon. A terminal exon runs on
+            # into the 3' UTR, and its native termination codon sits at the annotated CDS
+            # end: translating past that point finds the transcript's normal stop and would
+            # mislabel an otherwise intact path as unproductive.
+            downstream_coding_end = min(downstream_exon_end, cds_end)
+            reached_cds_end = downstream_coding_end == cds_end
+            downstream = (
+                fetch_sequence(chrom, down_exon_start, downstream_coding_end)
+                if downstream_coding_end >= down_exon_start
+                else ""
+            )
             joined = translate(inserted + downstream)
             joined_stop = joined.find("*")
+            # A stop as the final codon of a path that reaches the annotated CDS end is the
+            # transcript's own termination codon, not a premature one.
+            normal_termination = (
+                joined_stop >= 0 and reached_cds_end and joined_stop == len(joined) - 1
+            )
+            premature_stop = joined_stop >= 0 and not normal_termination
+            # With the frame unshifted, or once the annotated CDS end has been reached, a
+            # stop-free read settles the question. With the frame shifted and the CDS end
+            # not yet reached, the first stop may lie in an exon this script did not read.
+            settled = premature_stop or frame_shift == 0 or reached_cds_end
             downstream_report = {
-                "resolved": True,
+                "resolved": settled,
                 "frame_shift_caused_by_insertion": frame_shift,
                 "downstream_exon": [down_exon_start, downstream_exon_end],
+                "downstream_coding_read": (
+                    [down_exon_start, downstream_coding_end]
+                    if downstream_coding_end >= down_exon_start
+                    else None
+                ),
+                "reached_annotated_cds_end": reached_cds_end,
+                "ends_at_the_annotated_termination_codon": normal_termination,
                 "first_stop_codon_in_joined_sequence": (
                     joined_stop + 1 if joined_stop >= 0 else None
                 ),
-                "stop_found_downstream_of_the_insertion": joined_stop >= 0,
+                "stop_found_downstream_of_the_insertion": premature_stop,
             }
-            if joined_stop >= 0:
+            if not settled:
+                downstream_report["reason"] = (
+                    "the insertion shifts the frame and no stop appears before the end of "
+                    "the downstream exon, so the first stop lies in an exon not read here"
+                )
+            if premature_stop:
                 stop_index = joined_stop
 
     return {

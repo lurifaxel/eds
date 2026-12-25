@@ -45,6 +45,27 @@ OFF_FRAME_SIBLING = {
     "Translation": {"start": 142, "end": 420},
 }
 
+# A transcript whose last exon runs on past the annotated CDS end into a 3' UTR, which is what
+# a real terminal exon looks like. Its native termination codon sits at 418-420.
+TERMINAL_UTR = {
+    "Exon": [
+        {"start": 100, "end": 108},
+        {"start": 400, "end": 450},
+    ],
+    "Translation": {"start": 100, "end": 420},
+}
+
+# A transcript whose coding sequence continues past the downstream exon into a further exon,
+# so reading one exon does not settle whether a shifted frame terminates early.
+INTERNAL_EXON = {
+    "Exon": [
+        {"start": 100, "end": 108},
+        {"start": 400, "end": 420},
+        {"start": 600, "end": 650},
+    ],
+    "Translation": {"start": 100, "end": 650},
+}
+
 GENE = {
     "Transcript": [
         {"id": "ENSTTEST", "biotype": "protein_coding"},
@@ -89,6 +110,10 @@ class FrameTests(unittest.TestCase):
                 return SIBLING
             if "ENSTOFF" in path:
                 return OFF_FRAME_SIBLING
+            if "ENSTUTR" in path:
+                return TERMINAL_UTR
+            if "ENSTMID" in path:
+                return INTERNAL_EXON
             if "ENSG" in path:
                 return GENE
             return TRANSCRIPT
@@ -100,9 +125,10 @@ class FrameTests(unittest.TestCase):
         frame.fetch_json = self._json
         frame.fetch_sequence = self._seq
 
-    def _run(self, overrides, upstream=(150, 200), downstream=(230, 400), gene_id=None):
+    def _run(self, overrides, upstream=(150, 200), downstream=(230, 400), gene_id=None,
+             transcript="ENSTTEST"):
         frame.fetch_sequence = FakeGenome(overrides)
-        return frame.analyse("ENSTTEST", "9", upstream, downstream, gene_id=gene_id)
+        return frame.analyse(transcript, "9", upstream, downstream, gene_id=gene_id)
 
     def test_the_reported_intron_is_offset_by_one_from_the_junction_numbers(self):
         result = self._run(canonical_overrides([(150, 200), (230, 400)]))
@@ -195,6 +221,51 @@ class FrameTests(unittest.TestCase):
         # 30 A bases give ten AAA codons; codon 11 is T plus the downstream exon's opening AA.
         self.assertEqual(result["first_stop_codon_in_reconstructed_path"], 11)
         self.assertFalse(result["productive"])
+
+    def test_the_transcripts_own_termination_codon_is_not_read_as_a_premature_stop(self):
+        # Codex finding: a stop-free, frame-preserving cassette rejoining a terminal exon must
+        # not be called unproductive just because that exon carries the native stop. Cassette
+        # 200..232 is 33 bases; downstream coding 400..420 is 21; the native TAA is at 418-420,
+        # the final codon, and the UTR at 421-450 is not translated at all.
+        overrides = canonical_overrides([(108, 200), (232, 400)])
+        overrides.update({418: "T", 419: "A", 420: "A"})
+        result = self._run(
+            overrides, upstream=(108, 200), downstream=(232, 400), transcript="ENSTUTR"
+        )
+        check = result["downstream_frame_check"]
+        self.assertTrue(check["resolved"])
+        self.assertTrue(check["reached_annotated_cds_end"])
+        self.assertTrue(check["ends_at_the_annotated_termination_codon"])
+        self.assertFalse(check["stop_found_downstream_of_the_insertion"])
+        self.assertEqual(check["downstream_coding_read"], [400, 420])
+        self.assertIsNone(result["first_stop_codon_in_reconstructed_path"])
+        self.assertTrue(result["productive"])
+
+    def test_a_stop_before_the_annotated_end_is_still_premature_in_a_terminal_exon(self):
+        overrides = canonical_overrides([(108, 200), (232, 400)])
+        overrides.update({403: "T", 404: "A", 405: "A", 418: "T", 419: "A", 420: "A"})
+        result = self._run(
+            overrides, upstream=(108, 200), downstream=(232, 400), transcript="ENSTUTR"
+        )
+        check = result["downstream_frame_check"]
+        self.assertTrue(check["stop_found_downstream_of_the_insertion"])
+        self.assertFalse(check["ends_at_the_annotated_termination_codon"])
+        self.assertFalse(result["productive"])
+
+    def test_a_shifted_frame_with_no_stop_in_the_exon_read_is_unresolved(self):
+        # 31 bases shift the frame, and with no stop before this internal exon ends the first
+        # stop lies in an exon this script did not read. That must be null, not productive.
+        overrides = canonical_overrides([(108, 200), (230, 400)])
+        result = self._run(
+            overrides, upstream=(108, 200), downstream=(230, 400), transcript="ENSTMID"
+        )
+        check = result["downstream_frame_check"]
+        self.assertFalse(check["reached_annotated_cds_end"])
+        self.assertEqual(check["frame_shift_caused_by_insertion"], 1)
+        self.assertFalse(check["stop_found_downstream_of_the_insertion"])
+        self.assertFalse(check["resolved"])
+        self.assertIn("not read here", check["reason"])
+        self.assertIsNone(result["productive"])
 
     def test_productivity_is_unresolved_when_the_downstream_frame_cannot_be_read(self):
         # The downstream junction lands on no annotated exon, so the frame it returns to is

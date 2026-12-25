@@ -327,6 +327,13 @@ script now reads on into the downstream exon before calling a path productive, a
 150 bases, so its result is unchanged, but the function could have given a wrong answer on
 another gene.
 
+A third Codex finding, on commit `a5b1633`, caught the fix for the second one going too far: the
+downstream read translated the whole downstream exon, so a terminal exon's own termination codon
+at the annotated CDS end would be scored as a premature stop and an intact path called
+unproductive. The read is now clipped to the annotated CDS end, a final stop that reaches it is
+reported as normal termination, and a shifted frame with no stop before the end of the exon read
+returns `productive: null` rather than a guess. COL5A1's result is again unchanged.
+
 Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
 it implies about who the GTEx estimates are weighted towards; the distinction between the European case
 counts and the all-ancestry meta-analysis odds ratios; the largest aFC in the gene being in vagina, not
