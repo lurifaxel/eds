@@ -257,10 +257,18 @@ nulls.
   gene-wide intronic scan `#203` argued for and supplies it with a second class of target: not only
   variants that create splice sites, which SpliceAI finds, but variants inside weak existing exons, which
   it does not.
-- **A quantitative follow-up is available and fully computational.** Percent-spliced-in for the cassette
-  exon by rs7871741 genotype can be computed from GTEx junction read counts, which are published in the
-  same bucket. That would convert this from a ratio effect into a transcript fraction, and is the one
-  step that could make this variant an anchor. It needs no outside access and no person.
+- **The quantitative follow-up splits in two, and only the first half is executable here.** GTEx
+  publishes per-sample junction read counts openly, at
+  `bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz`, so the **pooled** fraction of
+  COL5A1 transcript taking the unproductive path can be computed per sample and per tissue with no
+  outside access. That is the more important number for the dose argument, because it says how much
+  transcript the path diverts at all. **Stratifying it by rs7871741 genotype cannot be done here**:
+  GTEx publishes no genotypes in the open bucket, and individual-level genotypes are controlled-access
+  through dbGaP, which needs an application by the repository owner. A mixture model over the per-sample
+  distribution, anchored on the known allele frequency, could *infer* genotype groups without them, but
+  that is an inference rather than a measurement and would not be an anchor. So the step that could make
+  this variant the anchor does need outside access after all, and this corrects the first version of
+  this report, which claimed it needed none.
 
 ## What this does not establish
 
@@ -345,7 +353,15 @@ the acceptor with the offset the reference transcript has there, which covers in
 extensions, exon swaps and skips in one expression instead of a list of patched cases.
 
 COL5A1's path skips nothing — MANE has no exon between the donor and exon 65 — so its numbers
-are the same through all five rounds. The corrections are to a utility that would otherwise
+are the same through all five rounds.
+
+A sixth finding is the one that changed a conclusion rather than a utility, and it was right:
+this report's single authorised follow-up was described as needing no outside access, but
+stratifying percent-spliced-in by rs7871741 genotype needs individual-level genotypes, which
+GTEx places under dbGaP controlled access (S591). Checked directly: the open bucket carries
+per-sample junction counts but no genotype object of any kind. The follow-up is now split — the
+pooled transcript fraction is executable here, the genotype-stratified version is an owner
+access decision — in this report, in D124 and in STATUS.md. The corrections are to a utility that would otherwise
 mislead on the next gene it is pointed at, not to anything this report concludes.
 
 Twelve minor findings are also applied, including the African-ancestry allele frequency of 51% and what
@@ -426,7 +442,7 @@ reproducible from the retained files; re-extract the member from S587 to check i
 Input sizes, as served on 2026-12-25: SuSiE sQTL 168,570,880 bytes; single-tissue sQTL 1,960,018,416;
 single-tissue eQTL 2,561,047,718; median TPM 8,846,936.
 
-Data: GTEx v10 (S585, S586, S587, S588), Pan-UKB (S577), Ensembl REST (S589), dbSNP (S590). SpliceAI window SHA-256
+Data: GTEx v10 (S585, S586, S587, S588), Pan-UKB (S577), Ensembl REST (S589), dbSNP (S590), GTEx access policy (S591). SpliceAI window SHA-256
 `5f55d1602d3c85eb62bcb24cc6bb825833882f3dc9dbf24eb110dafdd81d1290`. Software: Python 3.13.18,
 pyarrow, TensorFlow 2.22.1 (CPU), Keras 3.16.0, spliceai 1.3.1 (S579).
 

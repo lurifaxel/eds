@@ -1301,10 +1301,20 @@ isoform is a dose variant in principle, and is invisible to eQTL analysis by con
 locus's total output does not change. It is not an anchor yet, because intron-excision ratios are not
 percent-spliced-in.
 
-**The one follow-up this authorises.** Compute percent-spliced-in for the cassette exon by rs7871741
-genotype from GTEx junction read counts, which are published in the same public bucket. That converts a
-ratio effect into a transcript fraction and is the single step that could turn this variant into the
-anchor. Fully computational, no outside access, no person.
+**The follow-up this authorises, with its access dependency stated.** Compute the **pooled**
+percent-spliced-in for the cassette exon from GTEx's open per-sample junction read counts
+(`bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz`). That converts a ratio effect
+into a transcript fraction and says how much transcript the unproductive path diverts. It is fully
+computational and needs no outside access.
+
+**Stratifying that by rs7871741 genotype is a different matter and is not authorised as executable
+here.** GTEx publishes no genotypes in the open bucket; individual-level genotypes are controlled-access
+through dbGaP and would need an application by the owner. The first version of this decision claimed the
+whole follow-up needed no outside access, which was wrong, and an automated reviewer caught it. The
+genotype-stratified step is therefore recorded as **blocked on an owner decision about dbGaP access**,
+alongside the model and assay access that already block #36 and #38, not as unblocked computational work.
+A mixture model over the per-sample distribution could infer genotype groups from allele frequency alone,
+but an inference is not an anchor and that route is not recommended.
 
 **What this changes for the portfolio.** The T01 dose premise is unchanged — nothing here weakens it — but
 the route to quantifying it has moved from expression to splicing. The gene-wide intronic scan argued for
