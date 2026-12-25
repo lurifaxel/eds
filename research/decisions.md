@@ -1379,3 +1379,11 @@ biobank null as evidence about cEDS — rejected, because it was tested in a gen
 allele frequency, which excludes only a large effect on coded hospital diagnoses. Treating SpliceAI's
 silence as evidence against the sQTL — rejected, because the same run reproduces its internal positive
 control at 0.986 and the model is known not to learn splicing-enhancer grammar.
+
+## December 25 cycle effort allocation
+
+Provisional effort allocation is symptom relief and GI 30%, lab access 25%, genetics and RNA 25%, tissue compensation 15%, infrastructure 5%.
+
+This allocation protects practical relief work while retaining model access and allele-aware research. It reflects the owner’s cycle priorities and unresolved access constraints. It does not estimate treatment efficacy.
+
+Review after PR #204 and the GI comparisons. Reassess if model access or independent functional evidence changes. No outreach, spending, experiments or Atlas publication are authorized.
