@@ -1,4 +1,4 @@
-"""Offline tests for the GTEx cis-QTL harvest and credible-set summary (issue #205).
+"""Offline tests for the GTEx cis-QTL harvest and credible-set summary (the unfiled GTEx dose-anchor plan).
 
 Every test builds its own tar in memory from synthetic rows. Nothing here reaches the
 network or reads a GTEx release file, so the suite runs with no data present.

@@ -14,7 +14,7 @@ responsibility within a locus for the measured molecular trait and nothing more.
 
 Usage:
     python3 scripts/summarise_gtex_credible_sets.py \\
-        --table data/issue-205-gtex/susie_sqtl_col5a1.tsv --pip-threshold 0.5
+        --table data/gtex-dose-anchor-qtl/susie_sqtl_col5a1.tsv --pip-threshold 0.5
 """
 
 from __future__ import annotations

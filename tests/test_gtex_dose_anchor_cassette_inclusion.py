@@ -1,4 +1,4 @@
-"""Offline tests for the pooled cassette-inclusion measurement (issue #205).
+"""Offline tests for the pooled cassette-inclusion measurement (the unfiled GTEx dose-anchor plan).
 
 All inputs are synthetic and written to a temporary directory; nothing reaches the network.
 """

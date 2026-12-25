@@ -26,10 +26,10 @@ Only aggregate read counts are read. No individual-level data are involved.
 
 Usage:
     python3 scripts/measure_col5a1_cassette_inclusion.py \\
-        --rows data/issue-205-psi/rows.tsv \\
-        --header data/issue-205-psi/header.tsv \\
-        --attributes data/issue-205-psi/sample_attributes.txt \\
-        --json-out data/issue-205-psi/cassette_inclusion.json
+        --rows data/gtex-dose-anchor-psi/rows.tsv \\
+        --header data/gtex-dose-anchor-psi/header.tsv \\
+        --attributes data/gtex-dose-anchor-psi/sample_attributes.txt \\
+        --json-out data/gtex-dose-anchor-psi/cassette_inclusion.json
 """
 
 from __future__ import annotations

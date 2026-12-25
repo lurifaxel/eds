@@ -1,4 +1,4 @@
-"""Offline tests for the COL5A1 cassette-exon frame analysis (issue #205).
+"""Offline tests for the COL5A1 cassette-exon frame analysis (the unfiled GTEx dose-anchor plan).
 
 The Ensembl calls are replaced with a small synthetic transcript and a synthetic genome,
 so no test reaches the network. The synthetic genome is built so that the junctions used

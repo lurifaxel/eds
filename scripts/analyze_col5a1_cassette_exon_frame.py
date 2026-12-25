@@ -23,7 +23,7 @@ Usage:
         --transcript ENST00000371817 \\
         --upstream-junction 134830176:134832742 \\
         --downstream-junction 134832891:134834971 \\
-        --json-out data/issue-205-gtex/cassette_frame.json
+        --json-out data/gtex-dose-anchor-qtl/cassette_frame.json
 """
 
 from __future__ import annotations

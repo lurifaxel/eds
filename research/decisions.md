@@ -1277,7 +1277,7 @@ This supersedes the environment judgments in D118 and in the leadership passes o
 **Decision.** Stop pursuing a human expression-dose anchor for COL5A1 through eQTL data, and redirect the
 dose question to splicing.
 
-**Why.** [#205](https://github.com/lurifaxel/eds/issues/205) asked whether GTEx v10 and Pan-UK Biobank
+**Why.** the GTEx dose-anchor plan asked whether GTEx v10 and Pan-UK Biobank
 together supply the dose-to-phenotype anchor that D-level work under
 [#191](https://github.com/lurifaxel/eds/issues/191) found missing. The answer for expression is no, with numbers
 attached (E336). COL5A1 fails eGene significance in cultured fibroblasts, sun-exposed skin and
@@ -1365,7 +1365,7 @@ the coordinate lift by two routes and the junction convention. The volume of cor
 to treat the splicing half as provisional.
 
 **Process exception recorded.** AGENTS.md requires an issue with prespecified criteria before substantive
-investigation. The criteria for #205 were written after the first three eGenes tables had been read, and
+investigation. The criteria for that plan were written after the first three eGenes tables had been read, and
 the splicing half of the work was not covered by them at all. Both facts are stated in the report and in
 E338's status field rather than smoothed over. Separately, **the issue could not be filed**: three attempts
 to open it on GitHub were refused by the session's automated policy classifier, so the plan is preserved

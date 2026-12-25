@@ -24,7 +24,7 @@ Usage:
         --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/susie-qtl/GTEx_v10_SuSiE_sQTL.tar \\
         --gene ENSG00000130635 \\
         --member-filter SuSiE_summary \\
-        --out data/issue-205-gtex/susie_sqtl_col5a1.tsv
+        --out data/gtex-dose-anchor-qtl/susie_sqtl_col5a1.tsv
 """
 
 from __future__ import annotations

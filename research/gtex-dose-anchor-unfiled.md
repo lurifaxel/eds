@@ -1,6 +1,6 @@
 # COL5A1 has no common-variant expression dose handle in dermal tissue, but a strong splicing one
 
-**Issue:** this analysis was carried out under the plan written for `#205`. **The issue itself could not be
+**Issue:** this analysis was carried out under a plan that was written but never filed as an issue. **The issue itself could not be
 filed:** three attempts to open it on GitHub were refused by the session's automated policy classifier.
 The plan and its criteria are reproduced verbatim in the appendix below so the prespecification is on
 the record, and the honesty note about criteria ordering is kept with it.
@@ -491,37 +491,37 @@ remains necessary and is not replaced by AI review.
 python3 scripts/fetch_gtex_qtl_for_gene.py \
   --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/susie-qtl/GTEx_v10_SuSiE_sQTL.tar \
   --gene ENSG00000130635 --member-filter SuSiE_summary \
-  --out data/issue-205-gtex/susie_sqtl_col5a1.tsv
+  --out data/gtex-dose-anchor-qtl/susie_sqtl_col5a1.tsv
 
 python3 scripts/fetch_gtex_qtl_for_gene.py \
   --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_sQTL.tar \
   --gene ENSG00000130635 --member-filter sGenes \
-  --out data/issue-205-gtex/sgenes_col5a1.tsv
+  --out data/gtex-dose-anchor-qtl/sgenes_col5a1.tsv
 
 python3 scripts/summarise_gtex_credible_sets.py \
-  --table data/issue-205-gtex/susie_sqtl_col5a1.tsv --pip-threshold 0.5 \
-  --json-out data/issue-205-gtex/susie_sqtl_summary.json
+  --table data/gtex-dose-anchor-qtl/susie_sqtl_col5a1.tsv --pip-threshold 0.5 \
+  --json-out data/gtex-dose-anchor-qtl/susie_sqtl_summary.json
 
 python3 scripts/analyze_col5a1_cassette_exon_frame.py \
   --upstream-junction 134830176:134832742 \
   --downstream-junction 134832891:134834971 \
-  --json-out data/issue-205-gtex/cassette_frame.json
+  --json-out data/gtex-dose-anchor-qtl/cassette_frame.json
 
 curl -s "https://rest.ensembl.org/sequence/region/human/9:134822803-134842803?content-type=text/x-fasta" \
-  -o data/issue-205-gtex/rs7871741_window.fa
+  -o data/gtex-dose-anchor-qtl/rs7871741_window.fa
 python3 scripts/predict_col5a1_intronic_splicing.py \
-  --fasta data/issue-205-gtex/rs7871741_window.fa \
+  --fasta data/gtex-dose-anchor-qtl/rs7871741_window.fa \
   --window-start 134822803 --variant-position 134832803 --ref A --alt G \
   --report-start 134832600 --report-end 134833000 \
   --positions 134832742 134832891 134830177 134834971 134830045 134830044 \
-  --json-out data/issue-205-gtex/spliceai_rs7871741.json
+  --json-out data/gtex-dose-anchor-qtl/spliceai_rs7871741.json
 
 python3 scripts/query_panukb_region.py \
   --manifest data/issue-202-biobank/phenotype_manifest.tsv.bgz \
   --phenotypes icd10:M66 icd10:M75 icd10:M67 icd10:M65 icd10:M76 icd10:M77 icd10:M24 \
                icd10:L90 icd10:I83 icd10:K40 icd10:K42 icd10:K43 icd10:N81 \
   --chrom 9 --start 137724549 --end 137724749 \
-  --json-out data/issue-205-gtex/panukb_rs7871741.json
+  --json-out data/gtex-dose-anchor-qtl/panukb_rs7871741.json
 ```
 
 The pooled inclusion share:
@@ -529,17 +529,17 @@ The pooled inclusion share:
 ```
 curl -s https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz \
   | zcat | awk -F'\t' '
-      NR==3 {print > "data/issue-205-psi/header.tsv"; next}
+      NR==3 {print > "data/gtex-dose-anchor-psi/header.tsv"; next}
       $1=="chr9:134830177-134832741:+" || $1=="chr9:134830177-134834970:+" \
-        || $1=="chr9:134830045-134834970:+" {print >> "data/issue-205-psi/rows.tsv"}'
+        || $1=="chr9:134830045-134834970:+" {print >> "data/gtex-dose-anchor-psi/rows.tsv"}'
 
 curl -s https://storage.googleapis.com/adult-gtex/annotations/v10/metadata-files/GTEx_Analysis_v10_Annotations_SampleAttributesDS.txt \
-  -o data/issue-205-psi/sample_attributes.txt
+  -o data/gtex-dose-anchor-psi/sample_attributes.txt
 
 python3 scripts/measure_col5a1_cassette_inclusion.py \
-  --rows data/issue-205-psi/rows.tsv --header data/issue-205-psi/header.tsv \
-  --attributes data/issue-205-psi/sample_attributes.txt \
-  --json-out data/issue-205-psi/cassette_inclusion.json
+  --rows data/gtex-dose-anchor-psi/rows.tsv --header data/gtex-dose-anchor-psi/header.tsv \
+  --attributes data/gtex-dose-anchor-psi/sample_attributes.txt \
+  --json-out data/gtex-dose-anchor-psi/cassette_inclusion.json
 ```
 
 The junction matrix names a row by the **intron's own** first and last base, which is not the
@@ -553,15 +553,15 @@ The expression half, and the provenance of the COL5A2 comparator:
 python3 scripts/fetch_gtex_qtl_for_gene.py \
   --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/single-tissue-cis-qtl/GTEx_Analysis_v10_eQTL.tar \
   --gene ENSG00000130635 --member-filter eGenes \
-  --out data/issue-205-gtex/egenes_col5a1.tsv
+  --out data/gtex-dose-anchor-qtl/egenes_col5a1.tsv
 
 python3 scripts/fetch_gtex_qtl_for_gene.py \
   --url https://storage.googleapis.com/adult-gtex/bulk-qtl/v10/susie-qtl/GTEx_v10_SuSiE_eQTL.tar \
   --gene ENSG00000130635 --member-filter SuSiE_summary \
-  --out data/issue-205-gtex/susie_eqtl_col5a1.tsv
+  --out data/gtex-dose-anchor-qtl/susie_eqtl_col5a1.tsv
 
 curl -s https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_RNASeQCv2.4.2_gene_median_tpm.gct.gz \
-  -o data/issue-205-gtex/gene_median_tpm.gct.gz
+  -o data/gtex-dose-anchor-qtl/gene_median_tpm.gct.gz
 ```
 
 **The "576 significant pairs" figure for COL5A2 in fibroblasts** comes from
@@ -578,7 +578,7 @@ pyarrow, TensorFlow 2.22.1 (CPU), Keras 3.16.0, spliceai 1.3.1 (S579).
 
 ## Appendix — the plan that could not be filed as an issue
 
-Reproduced verbatim from the body prepared for `#205`, including the ordering note, because the issue
+Reproduced verbatim from the issue body prepared for that plan, including the ordering note, because the issue
 itself was refused.
 
 > **Honesty note on ordering.** AGENTS.md asks for an issue with prespecified criteria before substantive
