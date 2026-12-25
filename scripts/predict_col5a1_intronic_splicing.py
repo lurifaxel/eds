@@ -2,9 +2,11 @@
 """Score a COL5A1 intronic variant with SpliceAI and compare it with the reported pseudoexon.
 
 The variant COL5A1 NM_000093.5:c.1774-95C>T was shown by a minigene assay to cause
-inclusion of a 139-bp pseudoexon from intron 15 (PMC13181039). That experiment used no
-in-silico prediction, so this script asks the reverse question: does a standard predictor
-recover the cryptic sites that the experiment demonstrated?
+inclusion of a 139-bp pseudoexon from intron 15 (PMC13181039). That paper states that
+"bioinformatic prediction indicated a possible splicing alteration", which prompted the
+functional work, but it names no predictor and reports no scores. This script therefore
+asks a specific, answerable question: does a standard, named predictor recover the cryptic
+sites that the experiment demonstrated, at scores that can be quoted?
 
 SpliceAI is run on the reference and variant sequence over a window around the variant,
 and acceptor and donor probabilities are reported per position, together with the gains

@@ -1,0 +1,190 @@
+#!/usr/bin/env python3
+"""Decide whether a GTEx splice junction path through COL5A1 is productive or not.
+
+GTEx sQTL phenotypes are LeafCutter intron-excision ratios, named
+``chr:start:end:cluster:gene``. The coordinates follow regtools' convention, in which
+``start`` is the **last base of the upstream exon** and ``end`` is the **first base of the
+downstream exon**; the intron itself is ``start+1 .. end-1``. That convention is verified
+here rather than assumed, by checking that the intron begins ``GT`` and ends ``AG``.
+
+Given two consecutive junctions that flank an unannotated exon, the script reconstructs the
+sequence that the alternative path inserts into the MANE transcript, checks that the
+insertion starts at a codon boundary, translates it, and reports the first in-frame stop.
+An insertion with an early stop makes the path unproductive: transcripts taking it are
+premature-termination substrates rather than protein. Which allele favours that path is
+read from the sign of the sQTL slope, not from this script.
+
+The assembly is GRCh38 throughout, matching GTEx v10 and the MANE transcript.
+
+Usage:
+    python3 scripts/analyze_col5a1_cassette_exon_frame.py \\
+        --transcript ENST00000371817 \\
+        --upstream-junction 134830176:134832742 \\
+        --downstream-junction 134832891:134834971 \\
+        --json-out data/issue-205-gtex/cassette_frame.json
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.request
+
+ENSEMBL = "https://rest.ensembl.org"
+
+_BASES = "TCAG"
+_AMINO = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG"
+CODON_TABLE = {
+    a + b + c: _AMINO[i]
+    for i, (a, b, c) in enumerate(
+        (a, b, c) for a in _BASES for b in _BASES for c in _BASES
+    )
+}
+
+
+def fetch_json(path: str) -> dict:
+    with urllib.request.urlopen(f"{ENSEMBL}{path}") as response:
+        return json.load(response)
+
+
+def fetch_sequence(chrom: str, start: int, end: int) -> str:
+    url = f"{ENSEMBL}/sequence/region/human/{chrom}:{start}..{end}?content-type=text/plain"
+    with urllib.request.urlopen(url) as response:
+        return response.read().decode().strip().upper()
+
+
+def translate(sequence: str) -> str:
+    return "".join(
+        CODON_TABLE.get(sequence[i : i + 3], "X")
+        for i in range(0, len(sequence) - len(sequence) % 3, 3)
+    )
+
+
+def cds_offset_at_exon_end(exons: list[dict], cds_start: int, cds_end: int, position: int):
+    """Coding bases up to and including ``position``, which must be an annotated exon end."""
+    total = 0
+    for exon in sorted(exons, key=lambda e: e["start"]):
+        coding_start = max(exon["start"], cds_start)
+        coding_end = min(exon["end"], cds_end)
+        if coding_end >= coding_start:
+            total += coding_end - coding_start + 1
+        if exon["end"] == position:
+            return total
+    return None
+
+
+def check_splice_dinucleotides(chrom: str, upstream_exon_end: int, downstream_exon_start: int) -> dict:
+    """Confirm the regtools coordinate convention by reading the intron's own boundaries."""
+    donor = fetch_sequence(chrom, upstream_exon_end + 1, upstream_exon_end + 2)
+    acceptor = fetch_sequence(chrom, downstream_exon_start - 2, downstream_exon_start - 1)
+    return {
+        "intron": [upstream_exon_end + 1, downstream_exon_start - 1],
+        "donor_dinucleotide": donor,
+        "acceptor_dinucleotide": acceptor,
+        "canonical": donor == "GT" and acceptor == "AG",
+    }
+
+
+def parse_junction(text: str) -> tuple[int, int]:
+    start, end = text.split(":")
+    return int(start), int(end)
+
+
+def analyse(
+    transcript: str,
+    chrom: str,
+    upstream: tuple[int, int],
+    downstream: tuple[int, int],
+) -> dict:
+    record = fetch_json(f"/lookup/id/{transcript}?expand=1;content-type=application/json")
+    exons = record["Exon"]
+    cds_start = record["Translation"]["start"]
+    cds_end = record["Translation"]["end"]
+
+    up_exon_end, cassette_start = upstream
+    cassette_end, down_exon_start = downstream
+
+    anchors = {
+        "upstream": check_splice_dinucleotides(chrom, up_exon_end, cassette_start),
+        "downstream": check_splice_dinucleotides(chrom, cassette_end, down_exon_start),
+    }
+
+    annotated_exon_ends = {exon["end"] for exon in exons}
+    annotated_exon_starts = {exon["start"] for exon in exons}
+
+    # The downstream junction must land on an annotated exon for the path to rejoin MANE.
+    rejoins_annotated_exon = down_exon_start in annotated_exon_starts
+
+    # Everything between the last annotated exon end at or before the upstream donor and
+    # the cassette's own end is inserted relative to MANE.
+    prior_ends = [end for end in annotated_exon_ends if end <= up_exon_end]
+    last_annotated_end = max(prior_ends) if prior_ends else None
+    coding_before = (
+        cds_offset_at_exon_end(exons, cds_start, cds_end, last_annotated_end)
+        if last_annotated_end is not None
+        else None
+    )
+
+    pieces = []
+    if last_annotated_end is not None and up_exon_end > last_annotated_end:
+        pieces.append(("upstream_exon_extension", last_annotated_end + 1, up_exon_end))
+    pieces.append(("cassette_exon", cassette_start, cassette_end))
+
+    inserted = ""
+    piece_report = []
+    for name, start, end in pieces:
+        sequence = fetch_sequence(chrom, start, end)
+        inserted += sequence
+        piece_report.append({"name": name, "start": start, "end": end, "length": len(sequence)})
+
+    in_frame_start = coding_before is not None and coding_before % 3 == 0
+    protein = translate(inserted) if in_frame_start else None
+    stop_index = protein.find("*") if protein else -1
+
+    return {
+        "transcript": transcript,
+        "assembly": "GRCh38",
+        "junction_convention": (
+            "regtools: start is the last base of the upstream exon, end the first base "
+            "of the downstream exon"
+        ),
+        "splice_site_check": anchors,
+        "rejoins_annotated_exon": rejoins_annotated_exon,
+        "last_annotated_exon_end_before_donor": last_annotated_end,
+        "coding_bases_before_insertion": coding_before,
+        "insertion_starts_at_codon_boundary": in_frame_start,
+        "inserted_pieces": piece_report,
+        "inserted_length": len(inserted),
+        "inserted_length_is_multiple_of_three": len(inserted) % 3 == 0,
+        "translated_insertion": protein,
+        "first_stop_codon_in_insertion": (stop_index + 1) if stop_index >= 0 else None,
+        "productive": bool(protein) and stop_index < 0,
+    }
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--transcript", default="ENST00000371817")
+    parser.add_argument("--chrom", default="9")
+    parser.add_argument("--upstream-junction", required=True, help="start:end, GRCh38")
+    parser.add_argument("--downstream-junction", required=True, help="start:end, GRCh38")
+    parser.add_argument("--json-out")
+    args = parser.parse_args(argv)
+
+    result = analyse(
+        args.transcript,
+        args.chrom,
+        parse_junction(args.upstream_junction),
+        parse_junction(args.downstream_junction),
+    )
+    text = json.dumps(result, indent=2)
+    if args.json_out:
+        with open(args.json_out, "w") as handle:
+            handle.write(text + "\n")
+    print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

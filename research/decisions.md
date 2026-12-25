@@ -1271,3 +1271,55 @@ This supersedes the environment judgments in D118 and in the leadership passes o
 **Alternatives considered and rejected.** Refreshing the GEO dataset search — rejected because the 2026-12-02 screen already captured every EDS series and nothing relevant has been deposited since October 2026. Further orthologue-based conservation work — rejected as superseded by base-resolution scores. Further cEDS gastrointestinal symptom review — rejected under D111. Protein structure prediction for COL5A1 variants — rejected as off-mechanism for a dosage defect. Resuming [#87](https://github.com/lurifaxel/eds/issues/87) — rejected because no biological decision depends on decoder reconstruction quality.
 
 **Unchanged.** Model and assay access still block [#36](https://github.com/lurifaxel/eds/issues/36) and [#38](https://github.com/lurifaxel/eds/issues/38), and that remains an owner authorisation, not a research problem. No outreach, spending or experiment was performed or is authorised. Track scores and allocations from D097 stand.
+
+## D124 — The GTEx dose route is closed and the splicing route is opened, 2026-12-25
+
+**Decision.** Stop pursuing a human expression-dose anchor for COL5A1 through eQTL data, and redirect the
+dose question to splicing.
+
+**Why.** [#205](https://github.com/lurifaxel/eds/issues/205) asked whether GTEx v10 and Pan-UK Biobank
+together supply the dose-to-phenotype anchor that D-level work under
+[#191](https://github.com/lurifaxel/eds/issues/191) found missing. The answer for expression is no, with a
+number attached (E336). COL5A1 fails eGene significance in cultured fibroblasts, sun-exposed skin and
+non-sun-exposed skin, and the strongest fibroblast cis-eQTL bounds the per-allele effect to a fold change
+of 0.82 to 1.10. Haploinsufficiency is a halving. The common-variant handle is a fifth to a tenth of the
+size of the step it would have to calibrate, so no amount of further biobank work on common expression
+variants can anchor the dose curve. This is not a power problem: COL5A2 is an eGene in the same fibroblast
+samples at q = 4.4 × 10⁻²⁰, and fibroblasts are the third-highest COL5A1-expressing tissue in GTEx.
+
+**What replaces it.** The same gene is a significant sGene in 18 of 48 tissues, including fibroblasts and
+both skin tissues (E337), and one variant dominates: rs7871741 is the sole member of a credible set at
+`pip ≥ 0.95` in fourteen tissues and suppresses an unproductive splicing path carrying an in-frame stop at
+its thirteenth codon (E338). A variant that moves transcript between a productive and an unproductive
+isoform is a dose variant in principle, and is invisible to eQTL analysis by construction because the
+locus's total output does not change. It is not an anchor yet, because intron-excision ratios are not
+percent-spliced-in.
+
+**The one follow-up this authorises.** Compute percent-spliced-in for the cassette exon by rs7871741
+genotype from GTEx junction read counts, which are published in the same public bucket. That converts a
+ratio effect into a transcript fraction and is the single step that could turn this variant into the
+anchor. Fully computational, no outside access, no person.
+
+**What this changes for the portfolio.** The T01 dose premise is unchanged — nothing here weakens it — but
+the route to quantifying it has moved from expression to splicing. The gene-wide intronic scan argued for
+in [#203](https://github.com/lurifaxel/eds/issues/203) gains a second class of target: not only variants
+that create splice sites, which SpliceAI finds, but variants inside weak existing exons, which it does
+not. SpliceAI predicted nothing at all for rs7871741 (largest delta 0.0038) while fourteen tissues of
+junction data single it out, which is a calibrated statement about where that predictor is blind and
+should bound how the scan's negatives are read.
+
+**Process exception recorded.** AGENTS.md requires an issue with prespecified criteria before substantive
+investigation. The criteria for #205 were written after the first three eGenes tables had been read, and
+the splicing half of the work was not covered by them at all. Both facts are stated in the report and in
+E338's status field rather than smoothed over. Separately, **the issue could not be filed**: three attempts
+to open it on GitHub were refused by the session's automated policy classifier, so the plan is preserved
+verbatim in the report's appendix. That is a gap in the repository's issue trail, not in its record.
+
+**Alternatives considered and rejected.** Using the lymphoblastoid eQTL (allelic fold change ×0.33, the
+largest in the gene) as the dose handle — rejected under the prespecified expression-floor criterion,
+because COL5A1 sits at 5.6 TPM in that transformed cell line. Using the brain credible sets — rejected
+under the prespecified tissue-relevance criterion, and they sit below 3 TPM as well. Reading rs7871741's
+biobank null as evidence about cEDS — rejected, because it was tested in a general population and at 2.1%
+allele frequency, which excludes only a large effect on coded hospital diagnoses. Treating SpliceAI's
+silence as evidence against the sQTL — rejected, because the same run reproduces its internal positive
+control at 0.986 and the model is known not to learn splicing-enhancer grammar.
