@@ -330,7 +330,7 @@ unresolved variants gene-wide:
 
 **`NM_000093.5(COL5A1):c.2088+188G>A` — chr9:134,765,922 G>A, Uncertain significance,
 188 bases from the nearest annotated exon, donor gain +0.641** at the position that would become the
-new donor.
+new donor. Mechanism corrected below: an extension of an authentic exon, not a new pseudoexon.
 
 The signature matches the two knowns in the way that matters. The other two substitutions at that
 same position score **0.002 and 0.001**: the prediction is specific to the reported change. And
@@ -340,11 +340,31 @@ one of the 330 benign controls.
 The other 25 unresolved deep-intronic variants scored low enough not to reach the top 40 at all.
 This is one candidate, not a list.
 
+### Checked afterwards: it is an exon extension, not a pseudoexon
+
+The paragraph above was written before looking at what surrounds the position, and the framing
+needs correcting. chr9:134,765,922 lies 188 bases past the end of an authentic exon,
+chr9:134,765,681-134,765,734, whose acceptor scores **0.9965** and donor **0.9937** in the
+reference. The only strong acceptor in range is that authentic one, 242 bases upstream. So the
+mechanism the score describes is a **second, competing donor 188 bases downstream of a near-perfect
+authentic donor**, which would retain intronic sequence at the end of an existing exon (a
+frameshift, since 188 is not a multiple of 3), and not a free-standing pseudoexon like c.1774-95C>T,
+which created both of its own sites in the middle of an intron.
+
+That is a weaker proposition. A donor gained at +0.641 has to outcompete one already at 0.994 on the
+same acceptor, and the score does not say how often it would. The variant is absent from gnomAD v4.1
+genomes (checked), which fits a rare variant and says nothing about effect. The specificity result
+is unaffected, since the 330 benign controls were scored by the same gain statistic, but the
+confirmed-pseudoexon comparison (0.868) is less close a precedent for this variant than it first
+looked. It remains the one deep-intronic unresolved variant that scores in the pathogenic range;
+it is a weaker hypothesis than "creates a pseudoexon" implied.
+
 ### What that one candidate is and is not
 
 It is a hypothesis with a measured false-alarm rate behind it, which is more than this project could
 say about anything in deep intronic COL5A1 yesterday. A laboratory could test it in a minigene assay
-of the kind that settled c.1774-95C>T, and that assay is the only thing that would make it a finding.
+of the kind that settled c.1774-95C>T, and that assay is the only thing that would make it a finding;
+the assay would need to read out donor competition at the end of the authentic exon.
 
 It is not a diagnosis, a reclassification, or a statement about whoever carries it. ClinVar's
 aggregate record gives no identifiable person, and none is the subject of this work. Nothing here
@@ -405,5 +425,8 @@ Offline tests: `tests/test_issue205_pseudoexon_scan.py` (23) and
 
 ## Independent review
 
-Not yet reviewed. The calibration result in particular — a percentile that fell outside both
-prespecified bands — should be checked by someone who did not write the criteria.
+Not independently reviewed. One self-check was done after the scan finished and corrected the
+mechanism claimed for the single candidate (see "it is an exon extension"). It is the author
+checking the author, and does not substitute for review. The calibration result — a percentile that
+fell outside both prespecified bands — and the framing of the benign controls should be checked by
+someone who did not write the criteria.
