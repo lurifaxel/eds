@@ -52,6 +52,13 @@ See [the assessment](research/issue-196-repeated-load-assessment.md). Independen
 
 Updated 2026-12-23. Research remains exploratory. No treatment recommendation.
 
+## December 25 cycle
+
+Provisional effort mix is symptom relief and GI 30%, lab access 25%, genetics and RNA 25%, tissue compensation 15%, infrastructure 5%. See the latest decision entry.
+
+Check PR #204 before integration. Prioritize #188, then #186 and #189. Reassess access for #36 and #38 without outreach. Evaluate #205 separately. No spending, experiments, publication or schedules are authorized.
+
+
 ## Current handoff
 
 The [D122 portfolio update](research/decisions.md#d122-exploratory-portfolio-2026-12-23) supersedes the earlier stop recommendation. Issue #193 is complete.
