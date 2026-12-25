@@ -1,5 +1,16 @@
 # Status
 
+## December 25 verified handoff
+
+PR [#204](https://github.com/lurifaxel/eds/pull/204) merged after correcting its summary and links. Issues #200–#203 are closed. The renamed [GTEx report](research/gtex-dose-anchor-unfiled.md) separates surviving RNA from unknown flux. #205 is a separate scan.
+
+The 121 focused checks passed in a local virtual environment. The full suite returned seven failures and eight errors on both PR and baseline. Missing local data and optional dependencies account for baseline failures.
+
+Provisional [#188](research/issue-188-postmeal-autonomic.md), [#186](research/issue-186-early-fullness.md) and [#189](research/issue-189-abdominal-wall.md) appraisals await independent review. None establishes a controlled molecular cEDS association. See the [access and scan review](research/dec25-access-and-scan-review.md). #36 and #38 remain blocked. #205 has not run. No outreach, spending, experiments or Atlas publication occurred.
+
+Next obtain independent review of the GI appraisals before integration. Reassess #205 under its prespecified calibration and compute budget. Research lead and scientific reviewer subagents were unavailable in this session. The branch remains provisional.
+
+
 ## The COL5A1 dose question moves from expression to splicing, 2026-12-25
 
 A fifth investigation followed the four below, under the plan for the GTEx dose-anchor plan. **The issue itself could not be filed** — three attempts were refused by the session's automated policy classifier — so the plan and its prespecified criteria are preserved verbatim in the [report](research/gtex-dose-anchor-unfiled.md)'s appendix. See [D124](research/decisions.md#d124--the-gtex-dose-route-is-closed-and-the-splicing-route-is-opened-2026-12-25).
@@ -76,6 +87,13 @@ See [the assessment](research/issue-196-repeated-load-assessment.md). Independen
 
 
 Updated 2026-12-23. Research remains exploratory. No treatment recommendation.
+
+## December 25 cycle
+
+Provisional effort mix is symptom relief and GI 30%, lab access 25%, genetics and RNA 25%, tissue compensation 15%, infrastructure 5%. See the latest decision entry.
+
+Check PR #204 before integration. Prioritize #188, then #186 and #189. Reassess access for #36 and #38 without outreach. Evaluate #205 separately. No spending, experiments, publication or schedules are authorized.
+
 
 ## Current handoff
 
@@ -919,3 +937,12 @@ See the [report](research/issue-159-gse251807-secretome-fractions.md). Inputs re
 
 Opened [P2 #157](https://github.com/lurifaxel/eds/issues/157) after finding a preliminary conference report that did not confirm three integrin changes in cEDS dermal fibroblasts.
 The report leaves donor counts and estimates unresolved. Next, compare study methods and look for a fuller report. Laboratory blockers and candidate priorities remain unchanged.
+
+## December 25 structural GI review
+
+Issue #206 has a reviewed [public evidence appraisal](research/issue-206-structural-gi.md).
+Anatomical concordance and impaired passage matter for obstruction. Structural pain can occur without obstruction.
+The adhesiolysis trial does not establish a pain benefit over diagnostic laparoscopy.
+No controlled molecular cEDS comparison establishes excess obstruction or treatment benefit.
+Independent AI review corrected the interpretation. Qualified clinical review remains necessary.
+The GI comparisons #186, #188 and #189 are also reviewed and recorded separately.
