@@ -4,12 +4,13 @@
 
 PR [#204](https://github.com/lurifaxel/eds/pull/204) merged after correcting its summary and links. Issues #200–#203 are closed. The renamed [GTEx report](research/gtex-dose-anchor-unfiled.md) separates surviving RNA from unknown flux. #205 is a separate scan.
 
-The 121 focused checks passed in a local virtual environment. The full suite returned seven failures and eight errors on both PR and baseline. Missing local data and optional dependencies account for baseline failures.
+The reviewed GI appraisals #186, #188, #189 and #206 are integrated. See [structural findings](research/issue-206-structural-gi.md).
+[Offline validation](research/issue-207-offline-validation.md) supersedes the earlier failing baseline. Optional environments remain unverified.
 
-Provisional [#188](research/issue-188-postmeal-autonomic.md), [#186](research/issue-186-early-fullness.md) and [#189](research/issue-189-abdominal-wall.md) appraisals await independent review. None establishes a controlled molecular cEDS association. See the [access and scan review](research/dec25-access-and-scan-review.md). #36 and #38 remain blocked. #205 has not run. No outreach, spending, experiments or Atlas publication occurred.
-
-Next obtain independent review of the GI appraisals before integration. Reassess #205 under its prespecified calibration and compute budget. Research lead and scientific reviewer subagents were unavailable in this session. The branch remains provisional.
-
+Start [#208](https://github.com/lurifaxel/eds/issues/208) on symptom-specific relief. Follow with [#209](https://github.com/lurifaxel/eds/issues/209) on nutrition.
+Assess [#210](https://github.com/lurifaxel/eds/issues/210) on internal scarring, [#211](https://github.com/lurifaxel/eds/issues/211) on compression and [#212](https://github.com/lurifaxel/eds/issues/212) on repair across organs separately.
+These are questions under D125. No internal fibrosis mechanism is established.
+Keep [#205](https://github.com/lurifaxel/eds/issues/205) at P2 under its calibration and compute limits. See the [access review](research/dec25-access-and-scan-review.md). #36 and #38 remain blocked.
 
 ## The COL5A1 dose question moves from expression to splicing, 2026-12-25
 
