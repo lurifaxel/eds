@@ -1307,6 +1307,16 @@ percent-spliced-in for the cassette exon from GTEx's open per-sample junction re
 into a transcript fraction and says how much transcript the unproductive path diverts. It is fully
 computational and needs no outside access.
 
+**The pooled measurement has since been run, and it closes the route rather than advancing it.** The
+unproductive path carries a median of 0.6% of spliced reads at this region in cultured fibroblasts, the
+tissue with by far the deepest coverage and the one that matters for cEDS, and 1.3% to 3.9% in skin,
+artery, nerve and adipose (E340). Abolishing or doubling that moves functional transcript by a few
+percent against a halving, so **the splicing handle is no closer to the dose step than the expression
+handle was**. The hopeful reading recorded above, that rs7871741 is in principle a dose variant worth
+pursuing as an anchor, is weakened by its own follow-up: a genotype-stratified version would be
+measuring a swing within a few percent of transcript. That changes the dbGaP question below from a
+promising next step into a low-yield one, and it is recorded here rather than left implied.
+
 **Stratifying that by rs7871741 genotype is a different matter and is not authorised as executable
 here.** GTEx publishes no genotypes in the open bucket; individual-level genotypes are controlled-access
 through dbGaP and would need an application by the owner. The first version of this decision claimed the

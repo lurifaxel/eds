@@ -201,6 +201,61 @@ measured fourteen times. One unreported detail cuts in the report's favour and i
 the largest acceptor loss anywhere in the scored window, 0.0033, falls exactly on the cassette acceptor at
 134,832,742, which is direction-consistent with the sQTL at a magnitude far too small to call.
 
+### How much transcript the unproductive path actually carries: a few percent
+
+This measurement was added after the rest of the report, once an automated reviewer forced the
+access question above to be answered properly. It is the quantity the dose argument turns on, and
+it is **not** flattering to the earlier framing in this report.
+
+GTEx's open per-sample junction counts give the share of spliced reads at the exon-64 region that
+enter the cassette. Across 65 tissues and 14,078 samples with at least 20 spliced reads over the
+region, the median tissue sits at **1.8%**. In the tissues that matter:
+
+| Tissue | Samples | Median share | Mean | Highest sample | Samples above 5% |
+|---|---:|---:|---:|---:|---:|
+| Spleen | 274 | 8.9% | 9.4% | 29.2% | 213 |
+| Nerve — tibial | 670 | 3.9% | 4.4% | 26.8% | 226 |
+| Thyroid | 607 | 3.4% | 4.4% | 33.3% | 195 |
+| Adipose — subcutaneous | 713 | 3.3% | 4.3% | 28.6% | 229 |
+| Artery — aorta | 472 | 2.7% | 3.2% | 33.6% | 63 |
+| Artery — tibial | 691 | 2.5% | 2.9% | 19.4% | 107 |
+| Skin — sun exposed | 679 | 1.3% | 2.7% | 27.3% | 122 |
+| Skin — not sun exposed | 583 | 0.6% | 1.8% | 14.3% | 46 |
+| **Cells — cultured fibroblasts** | **652** | **0.6%** | **0.7%** | **5.8%** | **1** |
+
+**The tissue that matters most for cEDS carries the least of it.** Cultured fibroblasts have by far
+the deepest coverage over the region, a median of 556 spliced reads against 49 to 229 elsewhere, and
+the lowest inclusion share of any well-sampled tissue: a median of 0.6%, with exactly one sample out
+of 652 above 5%.
+
+**What this does to the dose argument.** If the unproductive path carries around 1% of COL5A1
+transcript in fibroblasts and a few percent in skin and artery, then even a variant that abolished
+or doubled its use would move functional transcript by a few percent. Haploinsufficiency is a
+halving. **So the splicing handle is too small to be the dose anchor either**, by roughly the same
+order of magnitude as the expression handle it was supposed to replace, and the earlier reading in
+this report — that rs7871741 "is, in principle, a dose variant" worth pursuing as an anchor — is
+substantially weakened by its own follow-up measurement. The genotype-stratified version could
+still be run under dbGaP access, but it would now be testing a swing within a few percent of
+transcript, not a candidate halving.
+
+Two caveats, and both work against the measurement rather than for it, so the few-percent figure is
+if anything an over-estimate of the functional diversion:
+
+- **The entry junction is shared.** chr9:134,830,177–134,832,741 is annotated on the retained-intron
+  transcript ENST00000465877, so some reads on it belong to that transcript rather than to a path
+  that reaches exon 65. Those reads inflate the share.
+- **The exit junction cannot be measured at all.** The junction matrix holds annotated junctions
+  only, and chr9:134,832,892–134,834,970 is in no annotated transcript, so it is absent. The share
+  is therefore one-sided: it counts transcripts entering the cassette and assumes they leave it. The
+  absence is consistent with the donor being unannotated, which is what the structural section found;
+  it is not evidence the junction is unused.
+
+One observation that is suggestive and is deliberately not pressed: the spread across samples is
+wide, with individual samples reaching 19% to 34% in six tissues. rs7871741 is at roughly 8% in
+GTEx, so about 16% of donors carry it, while 34% of tibial-nerve samples exceed a 5% share — more
+than genotype alone would explain. Whatever drives the spread, this measurement cannot attribute it,
+which is exactly the gap the dbGaP-restricted analysis would fill.
+
 ### The biobank test is a clean null, at low power
 
 In Pan-UK Biobank at the lifted GRCh37 position 9:137,724,649 — verified against dbSNP's recorded
@@ -243,12 +298,15 @@ nulls.
   required. The 95% bounds are looser than the point estimates and do not exclude a common dermal effect
   of roughly a third of that step; they have simply not found one. `#191`'s finding stands, now with
   numbers attached. No further eQTL-based attempt on this gene is worth running.
-- **The interesting regulation is splicing, and that reframes rather than closes the question.** A common
-  variant that shifts COL5A1 between a productive and an unproductive isoform is, in principle, a dose
-  variant — it changes how much functional transcript is made without changing the locus's total output,
-  which is exactly why it is invisible to the eQTL analysis. It cannot be used as an anchor yet because
-  these files give the effect on a normalised intron-excision ratio, not a percent-spliced-in, so the
-  fraction of transcript diverted is unknown.
+- **The interesting regulation is splicing, but it is also too small to be the anchor.** A common
+  variant that shifts COL5A1 between a productive and an unproductive isoform is in principle a dose
+  variant, invisible to eQTL analysis by construction because the locus's total output does not change.
+  That was the hopeful reading, and the follow-up measurement undercuts it: the unproductive path
+  carries a median 0.6% of spliced reads in cultured fibroblasts and 1.3% to 3.9% in skin, artery, nerve
+  and adipose. Abolishing or doubling that moves functional transcript by a few percent, against a
+  halving. **Neither the expression handle nor the splicing handle is within an order of magnitude of
+  the dose step they would have to calibrate.** The route is closed on the measurement, not merely on
+  access.
 - **The `#203` pseudoexon result now has company.** That issue established that COL5A1 has at least one
   intronic position where a single base creates an exon; this one shows that COL5A1 carries exons absent
   from MANE — one of them annotated only on a retained-intron transcript, and used here with an
@@ -417,6 +475,29 @@ python3 scripts/query_panukb_region.py \
   --json-out data/issue-205-gtex/panukb_rs7871741.json
 ```
 
+The pooled inclusion share:
+
+```
+curl -s https://storage.googleapis.com/adult-gtex/bulk-gex/v10/rna-seq/GTEx_Analysis_v10_STARv2.7.10a_junctions.gct.gz \
+  | zcat | awk -F'\t' '
+      NR==3 {print > "data/issue-205-psi/header.tsv"; next}
+      $1=="chr9:134830177-134832741:+" || $1=="chr9:134830177-134834970:+" \
+        || $1=="chr9:134830045-134834970:+" {print >> "data/issue-205-psi/rows.tsv"}'
+
+curl -s https://storage.googleapis.com/adult-gtex/annotations/v10/metadata-files/GTEx_Analysis_v10_Annotations_SampleAttributesDS.txt \
+  -o data/issue-205-psi/sample_attributes.txt
+
+python3 scripts/measure_col5a1_cassette_inclusion.py \
+  --rows data/issue-205-psi/rows.tsv --header data/issue-205-psi/header.tsv \
+  --attributes data/issue-205-psi/sample_attributes.txt \
+  --json-out data/issue-205-psi/cassette_inclusion.json
+```
+
+The junction matrix names a row by the **intron's own** first and last base, which is not the
+convention the sQTL phenotype ids use; mixing the two returns nothing at all, because the wrong name
+is simply absent from the file. The streaming pass over the 3.9 GB matrix takes about five and a half
+minutes.
+
 The expression half, and the provenance of the COL5A2 comparator:
 
 ```
@@ -442,7 +523,7 @@ reproducible from the retained files; re-extract the member from S587 to check i
 Input sizes, as served on 2026-12-25: SuSiE sQTL 168,570,880 bytes; single-tissue sQTL 1,960,018,416;
 single-tissue eQTL 2,561,047,718; median TPM 8,846,936.
 
-Data: GTEx v10 (S585, S586, S587, S588), Pan-UKB (S577), Ensembl REST (S589), dbSNP (S590), GTEx access policy (S591). SpliceAI window SHA-256
+Data: GTEx v10 (S585, S586, S587, S588), Pan-UKB (S577), Ensembl REST (S589), dbSNP (S590), GTEx access policy (S591), GTEx junction counts (S592) and sample attributes (S593). SpliceAI window SHA-256
 `5f55d1602d3c85eb62bcb24cc6bb825833882f3dc9dbf24eb110dafdd81d1290`. Software: Python 3.13.18,
 pyarrow, TensorFlow 2.22.1 (CPU), Keras 3.16.0, spliceai 1.3.1 (S579).
 
