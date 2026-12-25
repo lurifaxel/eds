@@ -43,6 +43,14 @@ SECONDS_PER_VARIANT = 0.318
 USD_PER_CORE_SECOND = 0.0000131
 USD_PER_GIB_SECOND = 0.00000222
 
+TOTAL_VARIANTS = 584034  # intronic positions against MANE, three substitutions each
+
+# The answer this run must reproduce before it is trusted: the variant the minigene assay
+# tested, and the donor gain this project measured for it locally.
+KNOWN_VARIANT = 134754178
+KNOWN_DONOR_POSITION = 134754176
+KNOWN_DONOR_GAIN = 0.868
+
 GENE_START = 134641724
 GENE_END = 134844843
 WINDOW_START = 134636674  # the wide fetch, with 5,050-base flanks
@@ -77,6 +85,42 @@ def estimate_cost(
     }
 
 
+SLICE = 500  # variants scored between saves, so a lost container costs about three minutes
+
+
+def block_plan_size(seq: str, window_start: int, first: int, last: int) -> int:
+    """How many variants a block holds, which is how completion is judged."""
+    from saturate_col5a1_candidate_windows import planned_variants
+
+    return len(planned_variants(seq, window_start, first, last))
+
+
+def block_is_done(cached: int, planned: int) -> bool:
+    return planned > 0 and cached >= planned
+
+
+def slice_budgets(planned: int, cached: int, slice_size: int = SLICE) -> list[int]:
+    """The per-slice budgets needed to finish a block, one save between each.
+
+    Returned as a list rather than looped inline so that the durability behaviour — how much
+    work is at risk when a container dies — can be checked without Modal.
+    """
+    remaining = max(planned - cached, 0)
+    budgets = []
+    while remaining > 0:
+        step = min(slice_size, remaining)
+        budgets.append(step)
+        remaining -= step
+    return budgets
+
+
+def work_at_risk(slice_size: int = SLICE,
+                 seconds_per_variant: float = SECONDS_PER_VARIANT) -> float:
+    """Minutes of scoring lost if a container dies at the worst possible moment."""
+    return slice_size * seconds_per_variant / 60.0
+
+
+
 def planned_blocks(block: int = BLOCK) -> list[tuple[int, int]]:
     from run_full_col5a1_saturation import blocks
 
@@ -108,37 +152,131 @@ _RUNNING_UNDER_MODAL = (
 if _RUNNING_UNDER_MODAL:
     modal, app, volume = _modal_app()
 
-    @app.function(cpu=CORES, memory=MEMORY_GIB * 1024, timeout=60 * 60 * 3,
-                  volumes={"/cache": volume})
+    @app.function(
+        cpu=CORES,
+        memory=MEMORY_GIB * 1024,
+        timeout=60 * 60 * 3,
+        retries=modal.Retries(max_retries=3, backoff_coefficient=2.0, initial_delay=10.0),
+        volumes={"/cache": volume},
+    )
     def scan_block(first: int, last: int) -> dict:
-        """Saturate one block. Idempotent: an interrupted block resumes from its shard."""
+        """Saturate one block, saving every SLICE variants.
+
+        Two things make this survivable. The shard file is append-only and keyed by position
+        and base, so a block that dies part-way resumes from what it already has rather than
+        starting over. And the volume is committed after every slice, because writes to a
+        Modal volume are not durable until committed: without that, a container killed at
+        minute 29 of 30 would lose all of it. The cost is a commit every few minutes, which
+        is nothing against the work it protects.
+        """
         import sys as _sys
 
         _sys.path.insert(0, "/work/scripts")
         import saturate_col5a1_candidate_windows as sat
 
         shard = f"/cache/block_{first}.jsonl"
+        volume.reload()  # pick up a previous attempt's work before deciding what is left
+        seq = sat.read_fasta("/work/inputs/col5a1_gene_window_wide.fa")
+        planned = block_plan_size(seq, WINDOW_START, first, last)
+        cached = len(sat.load_cache(shard))
+        if block_is_done(cached, planned):
+            return {"block": [first, last], "scored": cached, "planned": planned,
+                    "resumed_complete": True}
+
+        for budget in slice_budgets(planned, cached):
+            sat.main(
+                [
+                    "--fasta", "/work/inputs/col5a1_gene_window_wide.fa",
+                    "--window-start", str(WINDOW_START),
+                    "--from", str(first),
+                    "--to", str(last),
+                    "--cache", shard,
+                    "--reference-scores", "/work/inputs/reference_scores.npz",
+                    "--budget", str(budget),
+                ]
+            )
+            volume.commit()
+
+        cached = len(sat.load_cache(shard))
+        return {"block": [first, last], "scored": cached, "planned": planned,
+                "complete": block_is_done(cached, planned)}
+
+    @app.function(cpu=CORES, memory=MEMORY_GIB * 1024, timeout=60 * 30,
+                  volumes={"/cache": volume})
+    def verify() -> dict:
+        """Re-derive a known answer on Modal before trusting it with the whole gene.
+
+        The window around the variant the minigene assay tested is rescored from scratch, in
+        a throwaway cache, and checked against what this project measured locally: that
+        variant ranking first of all 303 substitutions, with a donor gain of +0.868 at
+        chr9:134,754,176. A run that cannot reproduce that is misconfigured, and better
+        found out in thirty cheap seconds than after half an hour of scoring.
+        """
+        import json as _json
+        import sys as _sys
+
+        _sys.path.insert(0, "/work/scripts")
+        import saturate_col5a1_candidate_windows as sat
+
+        out = "/tmp/verify.json"
         sat.main(
             [
                 "--fasta", "/work/inputs/col5a1_gene_window_wide.fa",
                 "--window-start", str(WINDOW_START),
-                "--from", str(first),
-                "--to", str(last),
-                "--cache", shard,
+                "--from", str(KNOWN_VARIANT - 8), "--to", str(KNOWN_VARIANT + 8),
+                "--cache", "/tmp/verify.jsonl",
                 "--reference-scores", "/work/inputs/reference_scores.npz",
-                "--budget", "1000000",
+                "--budget", "100", "--json-out", out,
             ]
         )
-        volume.commit()
-        return {"block": [first, last], "shard": shard}
+        top = _json.load(open(out))["top_by_gain"][0]
+        agrees = (
+            top["position"] == KNOWN_VARIANT
+            and top["alt"] == "T"
+            and abs(top["donor_gain"] - KNOWN_DONOR_GAIN) < 0.01
+            and top["donor_gain_position"] == KNOWN_DONOR_POSITION
+        )
+        return {"top": top, "expected_gain": KNOWN_DONOR_GAIN, "agrees": agrees}
+
+    @app.function(volumes={"/cache": volume})
+    def status() -> dict:
+        """How far the scan has got, read from the volume rather than from a running job."""
+        import glob as _glob
+        import sys as _sys
+
+        _sys.path.insert(0, "/work/scripts")
+        import saturate_col5a1_candidate_windows as sat
+
+        volume.reload()
+        shards = sorted(_glob.glob("/cache/block_*.jsonl"))
+        scored = sum(len(sat.load_cache(path)) for path in shards)
+        return {
+            "shards": len(shards),
+            "scored_variants": scored,
+            "planned_variants": TOTAL_VARIANTS,
+            "fraction": scored / TOTAL_VARIANTS if TOTAL_VARIANTS else 1.0,
+        }
 
     @app.local_entrypoint()
-    def main(blocks: int = 0, block_size: int = BLOCK):
+    def main(blocks: int = 0, block_size: int = BLOCK, check: bool = True,
+             progress: bool = False):
+        if progress:
+            print(status.remote())
+            return
+        if check:
+            result = verify.remote()
+            print(result)
+            if not result["agrees"]:
+                raise SystemExit(
+                    "the known-answer check failed: this run does not reproduce the variant "
+                    "measured locally, so the scan is not started"
+                )
         todo = planned_blocks(block_size)
         if blocks:
             todo = todo[:blocks]
         print(f"{len(todo)} blocks; estimated total cost "
-              f"${estimate_cost(584034)['total_usd']:.2f} for the whole gene")
+              f"${estimate_cost(TOTAL_VARIANTS)['total_usd']:.2f} for the whole gene; "
+              f"at most {work_at_risk():.1f} minutes of work is unsaved at any moment")
         for result in scan_block.starmap(todo):
             print(result)
 

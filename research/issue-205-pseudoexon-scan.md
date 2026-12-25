@@ -209,7 +209,9 @@ container per block turns 52 serial hours into roughly half an hour of wall time
 volume. At Modal's published Functions rates — $0.0000131 per physical core-second and $0.00000222
 per GiB-second, read 2026-12-25 — the whole scan is **$4.87 of CPU and $1.65 of memory, about
 $6.52**, or roughly $11 if the measured throughput came from four physical cores rather than two.
-Modal's Starter plan includes $30 of compute a month, so the scan should fall inside it. **That file
+Modal's Starter plan includes $30 of compute a month, so the scan should fall inside it. The
+step-by-step runbook, including what happens when a container dies, is in
+[issue-205-modal-runbook.md](issue-205-modal-runbook.md). **That file
 has not been run**: this container cannot reach modal.com, so its API calls are written from Modal's
 documented interface and are unverified. The arithmetic and the block plan are tested offline; the
 decorators are what to expect to debug.

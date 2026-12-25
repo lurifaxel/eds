@@ -72,3 +72,58 @@ class CostTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DurabilityTests(unittest.TestCase):
+    """How much work a dead container can cost, and how a block resumes."""
+
+    def test_a_block_is_scored_in_slices_so_each_save_bounds_the_loss(self):
+        budgets = plan.slice_budgets(planned=1200, cached=0, slice_size=500)
+        self.assertEqual(budgets, [500, 500, 200])
+
+    def test_slices_resume_from_what_is_already_cached(self):
+        budgets = plan.slice_budgets(planned=1200, cached=900, slice_size=500)
+        self.assertEqual(budgets, [300])
+
+    def test_a_finished_block_asks_for_no_slices(self):
+        self.assertEqual(plan.slice_budgets(planned=100, cached=100), [])
+
+    def test_a_shard_holding_more_than_planned_asks_for_no_slices(self):
+        self.assertEqual(plan.slice_budgets(planned=100, cached=150), [])
+
+    def test_the_slices_sum_to_the_work_remaining(self):
+        budgets = plan.slice_budgets(planned=5725, cached=13, slice_size=500)
+        self.assertEqual(sum(budgets), 5725 - 13)
+
+    def test_a_block_counts_as_done_only_when_every_variant_is_cached(self):
+        self.assertTrue(plan.block_is_done(100, 100))
+        self.assertTrue(plan.block_is_done(101, 100))
+        self.assertFalse(plan.block_is_done(99, 100))
+
+    def test_an_empty_plan_is_not_reported_as_done(self):
+        # Guards against an empty or unreadable sequence silently marking a block finished.
+        self.assertFalse(plan.block_is_done(0, 0))
+
+    def test_at_most_a_few_minutes_of_scoring_is_ever_unsaved(self):
+        self.assertLess(plan.work_at_risk(), 5.0)
+
+    def test_the_block_plan_counts_three_substitutions_per_position(self):
+        self.assertEqual(plan.block_plan_size("ACGTACGT", 100, 100, 103), 12)
+
+
+class KnownAnswerTests(unittest.TestCase):
+    """The check the run must pass before it is allowed to scan the gene."""
+
+    def test_the_expected_answer_is_the_one_measured_locally(self):
+        self.assertEqual(plan.KNOWN_VARIANT, 134754178)
+        self.assertEqual(plan.KNOWN_DONOR_POSITION, 134754176)
+        self.assertAlmostEqual(plan.KNOWN_DONOR_GAIN, 0.868)
+
+    def test_the_known_variant_lies_inside_the_gene_being_scanned(self):
+        self.assertLessEqual(plan.GENE_START, plan.KNOWN_VARIANT)
+        self.assertLessEqual(plan.KNOWN_VARIANT, plan.GENE_END)
+
+    def test_the_verification_window_is_small_enough_to_be_cheap(self):
+        # 17 positions, three substitutions each: under a minute of scoring.
+        variants = 17 * 3
+        self.assertLess(variants * plan.SECONDS_PER_VARIANT, 60)
