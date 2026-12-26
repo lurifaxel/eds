@@ -968,3 +968,9 @@ Independent review is pending. The Swedish comparison includes the new limitatio
 Issue #209 has a provisional [nutrition comparison](research/issue-209-nutrition-and-intake.md).
 The diabetic gastroparesis texture trial improved some symptoms without establishing better daily intake.
 Independent AI review corrected effect sizes and attrition. The Swedish comparison records the transfer limits.
+
+## December 26 internal scarring review
+
+Issue #210 has a provisional [comparison](research/issue-210-internal-scarring.md).
+Postoperative obstruction and vEDS perforation do not establish excess cEDS fibrosis.
+Matched exposure and scar outcomes remain missing. Independent AI review verified the estimates.
