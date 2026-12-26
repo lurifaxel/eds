@@ -1,5 +1,11 @@
 # Status
 
+## December 27 work order
+
+Execute #216 first, then #219, then the scoped scar measurement check linked to #212.
+Keep #212 closed. Preserve the existing external blockers.
+Use public evidence only. No outreach, spending, experiments, schedules or Atlas publication.
+
 ## The gene-wide pseudoexon scan of COL5A1 is run, 2026-12-25
 
 Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issues/205) scanned the whole gene in two stages, because full saturation — about 600,000 substitutions at five model passes each — is roughly 55 hours here. All **203,120 positions** were scored for reference splice-site potential in 51 seconds, and **4,005 substitutions** across five windows were saturation-scanned against them.

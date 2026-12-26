@@ -1553,3 +1553,15 @@ Prefer #216 to expanding #214 while its cell-level data remain unverified. Keep 
 Owner Luna. Review if a dataset that samples the peritoneal surface becomes available. P2 #214.
 Single-nucleus GTEx v11 data were reachable. With rules committed before any gene value was read, [fibroblast COL5A1](research/issue-214-single-cell-collagen-v.md) is 1.7 to 3.2 times the skin fibroblast reference in all four gut tissues (E379), so the supporting band holds throughout. Two skin donors and unharmonised labels limit this to relative RNA.
 No peritoneal or mesothelial population exists in these files, so the peritoneum stays unaddressed. No functional or clinical conclusion follows.
+
+## D136: Paired swallowing and chewing comparisons, 2026-12-27
+
+Start #216, then #219, then scope the linked scar matrix measurement question from #212.
+The order follows the requested P1 and P2 priorities and preserves the completed organ appraisal.
+For #216, distinguish added transit findings after normal pressure measurements from clinical utility.
+A controlled cEDS association is required before prioritising a cEDS measure.
+For #219, distinguish maximum force and jaw symptoms from fatigue during chewing and measured intake.
+If evidence lacks the latter comparison, record the missing evidence and stop.
+For #212, chain detection alone cannot establish assembled collagen V.
+These criteria follow the issue scope. Initial source abstracts have already been inspected.
+Independent scientific review is required before integration. No change to external blockers.
