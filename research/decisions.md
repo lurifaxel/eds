@@ -1453,3 +1453,14 @@ Owner Luna. Review when matched digestive injury data become available.
 Reject a universal scar quantity prediction as a general explanation.
 A common upstream mechanism can still have different tissue outcomes.
 Independent AI review corrected lineage timing and uncertainty in cardiac function.
+
+## D133 December 26 handoff
+
+Owner Luna. Review when PR #213 or #215 changes materially.
+Issues #208–#212 are complete as bounded public evidence comparisons.
+No cEDS treatment benefit or excess internal fibrosis is established.
+Keep #205 at P2. The existing public report makes a duplicate scan low value.
+Private counts and output rights remain unverified.
+#214 remains open because single cell access was not checked.
+Formal GitHub approval was rejected for both PRs because the account authored them.
+The configured research lead hit its usage limit. Independent scientific reviews were completed.

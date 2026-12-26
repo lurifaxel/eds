@@ -1,5 +1,21 @@
 # Status
 
+## December 26 verified handoff
+
+The reviewed public evidence comparisons for #208–#212 are integrated.
+See the individual reports for source limits and independent AI review.
+Qualified clinical review remains necessary before patient facing use.
+
+[PR #215](https://github.com/lurifaxel/eds/pull/215) addresses bulk gut RNA only.
+Its title still needs the sampling qualification. #214 remains open for single cell access.
+[PR #213](https://github.com/lurifaxel/eds/pull/213) received a limited follow-up review.
+Private output counts and redistribution rights remain unverified.
+GitHub rejected formal approvals from the signed-in author account on both PRs.
+Review comments record the findings. An independent GitHub account must approve if required.
+
+Keep #205 at P2 pending #213 review and provenance resolution.
+Do not repeat the scan or incur costs. No new experiments or publication were authorized.
+
 ## December 25 verified handoff
 
 PR [#204](https://github.com/lurifaxel/eds/pull/204) merged after correcting its summary and links. Issues #200–#203 are closed. The renamed [GTEx report](research/gtex-dose-anchor-unfiled.md) separates surviving RNA from unknown flux. #205 is a separate scan.
