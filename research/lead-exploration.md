@@ -602,3 +602,10 @@ Public scoping only. Abstract links checked December 25. No data copied or reuse
 Extend #185 with [dyspepsia](https://pubmed.ncbi.nlm.nih.gov/22813445/) versus [BESST](https://pubmed.ncbi.nlm.nih.gov/37052334/) and the separate [nutrition trial](https://pubmed.ncbi.nlm.nih.gov/24419482/).
 Extend #206 with comparable surgical exposure and [duodenal compression](https://pubmed.ncbi.nlm.nih.gov/34611011/). Separate incidental anatomy from passage impairment.
 Compare [scar size](https://pubmed.ncbi.nlm.nih.gov/32621799/) with [matrix organization](https://pubmed.ncbi.nlm.nih.gov/41022798/). Cardiac studies alone cannot answer the digestive question.
+
+## 2026-12-26 Swallowing difficulty and diagnostic ascertainment
+
+Preliminary public source checks only. Abstract records checked December 26. No individual data acquired.
+[Multicentre manometry](https://pubmed.ncbi.nlm.nih.gov/42119906/) supplies symptomatic controls. The [younger referral cohort](https://pubmed.ncbi.nlm.nih.gov/38747032/) provides an inflammation signal whose testing denominators need review.
+For #208, [antroduodenal manometry](https://pubmed.ncbi.nlm.nih.gov/39745483/) motivates checking whether test status modifies relief. A descriptive physiology study cannot answer the treatment comparison.
+For #209, the [SCOFF study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13469731/) motivates separating screening, reasons for avoidance and daily intake. A screening score alone cannot establish nutritional change.
