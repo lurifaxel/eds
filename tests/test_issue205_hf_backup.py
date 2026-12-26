@@ -12,6 +12,7 @@ import gzip
 import hashlib
 import io
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -248,6 +249,60 @@ class StagingSafetyTests(ScanDirectoryCase):
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(hf.main(), 3)
         self.assertTrue((self.scan / "block_134641724.jsonl").exists())
+
+
+class InRepoStagingTests(ScanDirectoryCase):
+    """In a repository, staging may only go where git positively ignores it."""
+
+    def setUp(self):
+        super().setUp()
+        self.repo = self.tmp / "repo"
+        (self.repo / "research").mkdir(parents=True)
+        (self.repo / ".gitignore").write_text("data/\n")
+        subprocess.run(["git", "init", "-q", str(self.repo)], check=True)
+
+    def validate(self, staging):
+        return hf.validate_staging(Path(staging), self.scan, self.repo)
+
+    def test_a_new_path_under_the_ignored_data_tree_is_accepted(self):
+        self.validate(self.repo / "data" / "issue-205" / "hf-staging")
+
+    def test_a_new_child_of_a_tracked_directory_is_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(self.repo / "research" / "hf-staging")
+        self.assertFalse((self.repo / "research" / "hf-staging").exists())
+
+    def test_a_new_path_at_the_repository_top_level_is_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(self.repo / "stage-here")
+
+    def test_a_path_outside_the_repository_is_accepted(self):
+        self.validate(self.tmp / "elsewhere" / "stage")
+
+    def test_doubt_counts_as_not_ignored(self):
+        """If git cannot be run or the answer is unclear, staging inside the repo is refused."""
+        with mock.patch.object(hf.subprocess, "run", side_effect=OSError("no git")):
+            with self.assertRaises(hf.Refused):
+                self.validate(self.repo / "data" / "x")
+
+
+class CardVisibilityTests(ScanDirectoryCase):
+    def card(self, public):
+        return hf.dataset_card("owner/name", hf.collect_files(self.scan), 1, public)
+
+    def test_a_private_upload_says_so(self):
+        card = self.card(False)
+        self.assertIn("created private", card)
+        self.assertNotIn("uploaded with --public", card)
+
+    def test_a_public_upload_does_not_claim_to_be_private(self):
+        card = self.card(True)
+        self.assertIn("uploaded with --public", card)
+        self.assertNotIn("created private", card)
+        self.assertNotIn("is private", card)
+
+    def test_the_default_is_the_private_wording(self):
+        self.assertEqual(hf.dataset_card("o/n", hf.collect_files(self.scan), 1), self.card(False))
 
 
 class MainTests(ScanDirectoryCase):

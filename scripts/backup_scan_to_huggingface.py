@@ -33,6 +33,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -110,9 +111,16 @@ def total_bytes(files: list[Path]) -> int:
     return sum(Path(p).stat().st_size for p in files)
 
 
-def dataset_card(repo: str, files: list[Path], size: int) -> str:
+def dataset_card(repo: str, files: list[Path], size: int, public: bool = False) -> str:
     """The README a dataset repository needs, stating provenance and limits."""
     blocks = sum(1 for p in files if Path(p).name.startswith("block_"))
+    if public:
+        visibility_note = ("This dataset was uploaded with --public selected. Those terms should have been "
+                           "read and recorded before publication; if they were not, make it private "
+                           "until they have been.")
+    else:
+        visibility_note = ("This dataset was uploaded without --public, so it is created private. It should "
+                           "stay private until those terms have been read and recorded.")
     return f"""---
 license: other
 license_name: terms-of-each-source-apply
@@ -164,9 +172,8 @@ a ClinVar *Likely pathogenic* variant 791 bases deep (chr9:134,821,306 G>A) at
 established.** The terms of each source apply to the data derived from it: Ensembl
 sequence (EMBL-EBI terms of use), ClinVar records (NCBI data-use policy and any terms
 of individual submitters), and scores produced by SpliceAI, whose own licence and
-the status of scores derived from it must be checked before any redistribution. This
-repository is private and should stay so until those terms have been read and
-recorded.
+the status of scores derived from it must be checked before any redistribution.
+{visibility_note}
 
 ## Limitations
 
@@ -209,12 +216,24 @@ STAGING_MARKER = ".hf-staging"
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
+def git_ignored(path: Path, repo_root: Path) -> bool:
+    """True only if git positively reports the path as ignored; any doubt counts as not ignored."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo_root), "check-ignore", "-q", "--", str(path)],
+            capture_output=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return result.returncode == 0
+
+
 def validate_staging(staging: Path, scan_dir: Path, repo_root: Path = REPO_ROOT) -> Path:
     """Refuse a staging directory that deleting could damage, before anything is deleted.
 
     The staging directory is emptied on every run, so it must be a place this script made
     and owns. It is refused if it is, contains, or lies inside the scan directory or the
-    repository root, if it is the filesystem root or the home directory, or if it exists,
+    repository root, if it is the filesystem root or the home directory, if it is inside the repository at a
+    path git does not ignore, or if it exists,
     is not empty, and lacks the marker this script writes into every staging directory it
     creates. This runs in dry runs too, because a dry run stages and so deletes as well.
     """
@@ -228,6 +247,9 @@ def validate_staging(staging: Path, scan_dir: Path, repo_root: Path = REPO_ROOT)
             raise Refused(f"staging {target} is, or contains, the {name} {other}")
     if target.is_relative_to(scan):
         raise Refused(f"staging {target} lies inside the scan directory {scan}")
+    if target.is_relative_to(repo) and not git_ignored(target, repo):
+        raise Refused(f"staging {target} is inside the repository at a path git does not ignore; "
+                      f"use a directory under the ignored data/ tree, or one outside the repository")
     if target.exists():
         if not target.is_dir():
             raise Refused(f"staging {target} exists and is not a directory")
@@ -298,7 +320,7 @@ def main() -> int:
 
     staging = stage(files, scan_dir, args.staging)
     (staging / "MANIFEST.sha256").write_text("\n".join(lines) + "\n")
-    (staging / "README.md").write_text(dataset_card(args.repo, files, size))
+    (staging / "README.md").write_text(dataset_card(args.repo, files, size, args.public))
 
     if args.dry_run:
         print(f"dry run: staged in {staging}, nothing uploaded")

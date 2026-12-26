@@ -56,6 +56,11 @@ cp data/issue-205-pseudoexon-scan/clinvar_col5a1.jsonl \
    data/issue-205-pseudoexon-scan/volume/
 ```
 
+The staging directory (`--staging`) is emptied on every run, so it is validated first: it must be
+a new or empty directory, or one this script made earlier (it carries a `.hf-staging` marker), and
+inside the repository it must be a path git ignores, in practice under `data/`. Anything else is
+refused, dry runs included.
+
 ## How to know it worked
 
 The script does not trust the upload. After `upload_folder` returns it lists the
