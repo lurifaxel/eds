@@ -2,9 +2,9 @@
 
 ## Peritoneal comparison, 2026-12-26
 
-[The #214 tissue check](research/issue-214-peritoneal-results.md) found both collagen V transcripts in both marker proxy groups across three tissue libraries.
+[The #214 tissue check](research/issue-214-peritoneal-results.md) found positive values for both targets in both marker proxy groups across three tissue libraries.
 The ten dialysis effluent libraries were excluded. The gut analysis remains complete.
-The result is exploratory. Cell identities, donor links and the raw count scale are not independently validated.
+Independent AI review reproduced the exploratory result. Cell identities, donor links and the raw count scale remain unverified.
 No comparable skin reference or cEDS group exists in this dataset.
 The original quantitative comparison remains unresolved pending comparable tissue data and validated annotations.
 See D140. Keep the laboratory blockers unchanged.

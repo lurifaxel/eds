@@ -1602,10 +1602,11 @@ Prefer this bounded check over reopening #212, #216 or #219. Their evidence gaps
 ## D140: Peritoneal detection is exploratory, 2026-12-26
 
 GSE130888 contains three surgical tissue libraries and ten separate dialysis effluent libraries.
-The prespecified marker proxies detected both genes in both groups across all tissue libraries.
+Both targets had positive supplied values in both marker proxy groups across all tissue libraries.
 The result nominates compartments for measurement and does not establish assembled collagen V.
 Cell identity, ambient RNA, donor mapping and selection remain uncertain.
 The mitochondrial screen uses supplied values with unverified normalization. It cannot reproduce the original UMI quality control.
 No comparable skin reference supports the original quantitative comparison.
 Keep that comparison unresolved until tissue data with comparable processing and validated labels are available.
-Independent review is pending. Preserve the completed gut analysis and external laboratory blockers.
+Independent AI review reproduced the summaries and qualified the matrix scale.
+Preserve the completed gut analysis and external laboratory blockers.

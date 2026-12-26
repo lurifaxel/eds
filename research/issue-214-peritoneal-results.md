@@ -3,7 +3,7 @@
 ## Result and decision
 
 The [prespecified comparison](issue-214-peritoneal-prespecification.md) passed its quality rules in all three tissue libraries.
-Both COL5A1 and COL5A2 were detected in both marker proxy groups in every library.
+Both COL5A1 and COL5A2 had positive supplied values in both marker proxy groups in every library.
 Fibroblast proxy detection was more frequent in the reported summaries.
 This nominates both compartments for future measurement.
 The evidence does not establish true cell identity, assembled collagen V, repair function or cEDS involvement.
@@ -77,4 +77,6 @@ No dataset specific restriction or permission for raw redistribution was identif
 Only coarse nonidentifying summaries and code are included here.
 Registry sources S640 to S644 and policy S196 support this report.
 Evidence entries E387 and E388 record the source and computation.
-Independent review remains pending.
+Independent AI review reproduced the coarse summaries and checked the source mapping and checksums.
+The review identified the unverified matrix scale. The limitations above reflect that finding.
+Seven focused tests and six registry tests passed. Qualified scientific review remains useful before further interpretation.
