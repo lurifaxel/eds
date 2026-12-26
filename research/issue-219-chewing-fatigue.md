@@ -5,7 +5,7 @@
 [Issue #219](https://github.com/lurifaxel/eds/issues/219) asks whether a reproducible chewing measure merits prioritisation.
 The issue specified the comparison before extraction.
 A chewing limitation predicts worsening jaw symptoms or performance during chewing before meal termination.
-A swallowing or fullness limitation predicts symptoms at a different stage.
+A swallowing or fullness limitation may show a different pattern. Symptoms can overlap during one meal.
 General fatigue or pain could affect both without a specific chewing defect.
 A controlled association with measured intake would support prioritising a measure.
 Maximum force or symptom prevalence alone does not meet that threshold.
