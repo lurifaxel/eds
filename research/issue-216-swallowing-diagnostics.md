@@ -20,7 +20,7 @@ Additional findings without better outcomes would not establish clinical utility
 | Study | Population and comparison | Findings | Limits |
 | --- | --- | --- | --- |
 | [Multicentre study](https://pubmed.ncbi.nlm.nih.gov/42119906/) | 134 hEDS/HSD and 166 nonhypermobile symptomatic referrals with dysphagia. | Normal high resolution manometry: 83/134 versus 76/166. Ineffective motility: 39/134 versus 44/166. Adjusted association with dysmotility was not significant, p = 0.12. | Structural explanations had been excluded by endoscopy before physiological referral. Historical labels were included. This is not a molecular cEDS cohort. |
-| [Younger referral cohort](https://pubmed.ncbi.nlm.nih.gov/38747032/) | 435 children and young adults with hEDS/JHS at one centre. | Dysphagia was reported in 32%. Authors report EoE in 33% with dysphagia versus 16% without, p < 0.001. Motility studies were abnormal in 31% of 80 tested. | Testing was symptom driven, not universal. These percentages do not give biopsy yield among all referred patients. No equivalent nonhypermobile referral control or paired pressure and passage table was established. |
+| [Younger referral cohort](https://pubmed.ncbi.nlm.nih.gov/38747032/) | 435 children and young adults with hEDS/JHS at one centre. | Dysphagia was reported in 32%. Authors report EoE in 33% with dysphagia versus 16% without, p < 0.001. Upper endoscopy was performed in 293/435. Motility studies of different types were abnormal in 31% of 80 tested. | Testing was symptom driven, not universal. These percentages do not give biopsy yield among all referred patients. No equivalent nonhypermobile referral control or paired pressure and passage table was established. |
 | [Paired impedance study](https://pubmed.ncbi.nlm.nih.gov/18564161/) | 576 symptomatic referrals with normal oesophageal body manometry underwent combined testing. | 158/576 had abnormal impedance (27.4%). Among those with abnormal transit, 60% had viscous findings, 19% liquid findings and 21% both. Dysphagia was the primary symptom in 23% versus 10% of 146 selected normal transit comparators. | Ten liquid and ten viscous supine swallows were tested. Viscous is not solid food. No cEDS comparison, usual symptom reproduction or intake outcome is established in the abstract. Older pressure criteria limit transfer to modern testing. |
 
 The paired study estimates added findings among normal manometry referrals, not among all referrals.
@@ -28,6 +28,7 @@ The comparison group was selected from normal transit patients and was not match
 The study compared presenting symptoms, not responses during individual swallows.
 The hEDS/HSD study used separate dysphagia and reflux groups.
 Its reflux impedance results cannot supply a transit cross table for the normal pressure subgroup.
+The adjusted p value does not establish equivalence between groups.
 The younger cohort reports inflammatory findings after selective investigation.
 It does not establish that inflammation caused each symptom or that each case had a stricture.
 The reported stricture counts in investigated subsets do not estimate population prevalence.
