@@ -6,21 +6,28 @@ looked at. The three choices that could otherwise be made after the fact:
 
 * The skin reference is the MEAN of the two skin tissues' median TPM (sun-exposed lower
   leg and not-sun-exposed suprapubic). Not the larger, not the smaller.
-* The PRIMARY tissues are the whole-wall bulk tissues named in the issue. The sub-layer
-  tissues (mucosa, muscularis) and the omentum are SECONDARY and exploratory, and do not
-  enter the primary reading. GTEx has no peritoneum or mesothelium sample, so omentum
+* The PRIMARY tissues are the bulk gut tissues named in the issue; whether each sample
+  spans the whole wall was not verified, so "whole wall" is not claimed. The sub-layer
+  tissues (mucosa, muscularis), the omentum and the gastro-oesophageal junction are
+  SECONDARY and exploratory, and do not enter the primary reading. The junction was
+  moved from primary to secondary AFTER the first run, on review, because GTEx describes
+  its specimen as muscularis propria, not a bulk wall sample; the reading is unchanged
+  either way and the move is recorded in the report. GTEx has no peritoneum or mesothelium sample, so omentum
   adipose is the nearest proxy and is labelled as one.
 * The reading is made per tissue. There is no pooled verdict across tissues, because
   tissues differ in composition and a pool would hide which one drives it.
 
 Bands (from the issue, exhaustive): ratio >= 0.25 supports plausibility, <= 0.10 does
-not, and anything between is INCONCLUSIVE and stays that way.
+not, and anything between is INCONCLUSIVE and stays that way. The issue prespecified them
+for COL5A1 only; applying them to COL5A2 is EXPLORATORY. They are plausibility conventions,
+not validated cut-offs, and conclusions are limited to relative bulk RNA.
 """
 
 from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
 import json
 import sys
 
@@ -32,17 +39,39 @@ GENES = {
 }
 SKIN_REFERENCE = ("Skin_Sun_Exposed_Lower_leg", "Skin_Not_Sun_Exposed_Suprapubic")
 PRIMARY = ("Stomach", "Small_Intestine_Terminal_Ileum", "Colon_Sigmoid",
-           "Colon_Transverse", "Esophagus_Gastroesophageal_Junction")
-SECONDARY = ("Stomach_Mucosa", "Stomach_Muscularis", "Colon_Transverse_Mucosa",
+           "Colon_Transverse")
+SECONDARY = ("Esophagus_Gastroesophageal_Junction",
+             "Stomach_Mucosa", "Stomach_Muscularis", "Colon_Transverse_Mucosa",
              "Colon_Transverse_Muscularis", "Esophagus_Mucosa", "Esophagus_Muscularis",
              "Adipose_Visceral_Omentum")
 FIBROBLAST = "Cells_Cultured_fibroblasts"
+# The file as retrieved on 2026-12-25 for the dose-anchor work (registry S588). The reader
+# refuses to proceed on any other bytes, so a changed or truncated download cannot
+# silently feed the reading.
+EXPECTED_SHA256 = "b951fd32aae5cad48435026e07225860596a411a75efd0519e00f330b7a98294"
 SUPPORTS = 0.25
 DOES_NOT = 0.10
 
 
-def read_median_tpm(path):
-    """gene id (version stripped) -> {tissue: median TPM}."""
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def read_median_tpm(path, expected_sha256=EXPECTED_SHA256):
+    """gene id (version stripped) -> {tissue: median TPM}.
+
+    Verifies the checksum first (pass None only for synthetic test files), then checks the
+    header names the columns it needs and every row has exactly as many fields as the
+    header, before any value is used.
+    """
+    if expected_sha256 is not None:
+        found = file_sha256(path)
+        if found != expected_sha256:
+            raise ValueError(f"checksum mismatch: expected {expected_sha256}, found {found}")
     opener = gzip.open if str(path).endswith(".gz") else open
     wanted = {v for v in GENES.values()}
     table = {}
@@ -50,9 +79,17 @@ def read_median_tpm(path):
         handle.readline()
         handle.readline()
         header = handle.readline().rstrip("\n").split("\t")
+        if header[:2] != ["Name", "Description"]:
+            raise ValueError(f"unexpected leading columns: {header[:2]}")
         tissues = header[2:]
-        for line in handle:
+        needed = set(PRIMARY) | set(SECONDARY) | set(SKIN_REFERENCE) | {FIBROBLAST}
+        absent = needed - set(tissues)
+        if absent:
+            raise ValueError(f"tissues absent from the header: {sorted(absent)}")
+        for number, line in enumerate(handle, start=4):
             fields = line.rstrip("\n").split("\t")
+            if len(fields) != len(header):
+                raise ValueError(f"row {number} has {len(fields)} fields, header has {len(header)}")
             gene = fields[0].split(".")[0]
             if gene in wanted:
                 table[gene] = {t: float(v) for t, v in zip(tissues, fields[2:])}
