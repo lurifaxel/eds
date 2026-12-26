@@ -23,12 +23,13 @@ A selected surgical series without exposure denominators cannot decide between t
 
 ## Decision threshold for future evidence
 
-Compare first operations separately from reoperations.
+Compare first operations separately from reoperations. First surgery does not exclude prior inflammation.
 Record prior injury, inflammation, procedure, site, time since injury and detection method.
 Use comparable symptomatic and surgical controls with denominators and follow-up.
 Measure scar amount, organization, narrowing, passage and symptoms separately.
 A consistent excess with matched exposure would change the priority.
-No excess with adequate precision would weaken it. Precision criteria require prospective agreement.
+A confidence interval excluding a meaningful excess would weaken it. Set that margin prospectively.
+Balance the opportunity for operative detection. A nonsignificant difference cannot establish equivalence.
 
 ## Provenance and review
 
