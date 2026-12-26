@@ -1582,3 +1582,12 @@ Healthy volunteers reported fatigue after prolonged chewing, which does not esta
 Independent AI review identified selection and blinding limits. These are recorded in the report.
 Keep the measure unselected until repeated chewing and actual intake can be compared in symptomatic groups.
 Continue the scoped #212 measurement check. Preserve the completed organ appraisal.
+
+## D138: Do not expand the scar proteomics precedent, 2026-12-26
+
+The #212 follow-up checked Hsieh et al. as a measurement precedent, not a cEDS study.
+Cultured fibroblast matrices do not provide matched anatomical scar and reference tissue.
+Chain specific peptide assignments and data reuse terms were not verified.
+Independent AI review confirmed the limits and noted donor age and insoluble matrix coverage.
+Keep the organ appraisal closed. No quantitative follow-up issue is justified on this source.
+Reassess if permitted chain level data and matched scar tissue become available.
