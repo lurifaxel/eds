@@ -1424,3 +1424,11 @@ Smaller trials and secondary signals warrant separate symptom measures.
 A defined cEDS comparison with intake and harm follow-up could change this judgment.
 Independent AI review corrected the subgroup interpretation. Clinical review remains open.
 The configured research lead could not run because its usage limit was reached.
+
+## D129 Nutrition evidence, 2026-12-26
+
+Owner Luna. Review after #210 or by 2027-03-17.
+The texture trial supports some symptom changes in diabetic gastroparesis.
+It does not establish adequate intake or pain relief in cEDS.
+Retain daily intake, burden and harms as separate outcomes.
+Independent AI review added trial intervals, attrition and limitations.
