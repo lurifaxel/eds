@@ -78,9 +78,8 @@ chr9:134,821,306 G>A should give 0.696.
 
 ## Licence
 
-**No licence is asserted.** The dataset card says `license: other` and that the terms of each source
-apply. Redistribution rights have not been established for any of them: Ensembl sequence (EMBL-EBI
-terms of use), ClinVar records (NCBI data-use policy and any terms of individual submitters), and the
-SpliceAI scores, whose licence and the status of derived scores must be read. Do not make the
-repository public until each is recorded here. A repository already uploaded under the earlier card
-still carries the earlier licence line until the upload is rerun.
+**No licence is asserted.** The dataset card says `license: other`. The binding constraint is SpliceAI's
+non-commercial terms for its models and scores; see [the terms reading](issue-205-data-terms.md) for
+what each source says, where it is silent, and the open questions, chiefly whether locally computed
+scores may be redistributed at all. Keep the repository private. A repository already uploaded under an
+earlier card carries that card's wording until the upload is rerun.

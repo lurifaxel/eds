@@ -169,10 +169,14 @@ a ClinVar *Likely pathogenic* variant 791 bases deep (chr9:134,821,306 G>A) at
 ## Licence and redistribution
 
 **No licence is asserted for this dataset, and redistribution rights have not been
-established.** The terms of each source apply to the data derived from it: Ensembl
-sequence (EMBL-EBI terms of use), ClinVar records (NCBI data-use policy and any terms
-of individual submitters), and scores produced by SpliceAI, whose own licence and
-the status of scores derived from it must be checked before any redistribution.
+established.** The scores come from SpliceAI, whose trained models are CC BY NC 4.0 for
+academic and non-commercial use, so treat everything here as **academic and
+non-commercial use only**. The SpliceAI README does not address redistribution of
+scores a user computes. ClinVar asks for attribution (cite ClinVar as the data source
+and a ClinVar publication) and NCBI states that submitters may claim rights in their
+data; NCBI's disclaimer applies. Ensembl states no restrictions on use of its data and
+asks nothing on redistribution. Attribute Ensembl, ClinVar and SpliceAI. The full
+reading is in `research/issue-205-data-terms.md` in the source repository.
 {visibility_note}
 
 ## Limitations
