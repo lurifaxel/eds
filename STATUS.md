@@ -1,5 +1,17 @@
 # Status
 
+## The gene-wide pseudoexon scan of COL5A1 is run, 2026-12-25
+
+Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issues/205) scanned the whole gene in two stages, because full saturation — about 600,000 substitutions at five model passes each — is roughly 55 hours here. All **203,120 positions** were scored for reference splice-site potential in 51 seconds, and **4,005 substitutions** across five windows were saturation-scanned against them.
+
+**The prespecified calibration fell between the two readings the issue fixed in advance.** The one experimentally confirmed pseudoexon's own sites sit at the **99.76th percentile** of intronic positions — above the 99th, below the 99.9th — so the criteria were incomplete, which is recorded rather than resolved by picking a reading (E350). On this single example the map ranks the real sites high yet leaves 390 better-looking pairs ahead of them; one case does not establish an enrichment or the map's usefulness.
+
+**Unprompted, the ranking recovered real exons.** Six of its top 50 pairs overlap an exon annotated on some COL5A1 transcript, and rank 3 is an exact match to `ENST00000371820`'s exon 64 — the alternative exon the GTEx junction work found independently, from different data (E351). The map measures site quality rather than activatability, which is why a confirmed pseudoexon ranks below exons that are genuinely used.
+
+**Saturation inside a window works.** The known pathogenic variant ranks **first of all 303 substitutions** in its own 101 bases, at the site the minigene assay demonstrated (E352) — and three unreported substitutions in those same bases also exceed 0.5, which is the warning that goes with it. Of 32 predicted activators above 0.5, two exist in gnomAD as single alleles and the known pathogenic variant does not (E353). Those are hypotheses with a population count attached: nothing here connects any variant to any phenotype in anyone, and no clinical inference follows. See [D126](research/decisions.md#d126-the-gene-wide-pseudoexon-scan-is-run-in-two-stages-and-ranks-real-exons-better-than-activatable-ones-2026-12-25) and the [report](research/issue-205-pseudoexon-scan.md).
+
+**The saturation scan is finished (D127).** All 584,034 variants were scored. Two reference points reproduce exactly (the minigene-supported variant, and a ClinVar Likely pathogenic record with no assertion criteria that is not an independent true positive). Among 330 benign-labelled deep-intronic ClinVar variants, **0** score above 0.5 (E356); this is a positive-call rate, not a validated false-positive rate. One of 26 unresolved deep-intronic variants, c.2088+188G>A at +0.641, scores above every benign-labelled control and below both reference points; on checking, it is a competing donor next to an authentic exon and not a new pseudoexon (E357). Exploratory; not independently verified; no clinical inference follows.
+
 ## December 26 verified handoff
 
 The reviewed public evidence comparisons for #208–#212 are integrated.

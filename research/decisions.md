@@ -1416,6 +1416,83 @@ Owner prioritizes practical relief. Start with controlled comparisons before exp
 
 Direct cEDS comparisons may be absent. Preserve negative results and distinguish indirect evidence from demonstrated benefit.
 
+## D126 The gene-wide pseudoexon scan is run in two stages, and ranks real exons better than activatable ones, 2026-12-25
+
+**Why.** [#205](https://github.com/lurifaxel/eds/issues/205) acted on `#203`'s recommendation of a
+gene-wide intronic scan of COL5A1. `#203` had also recorded why it was not run: about 600,000
+substitutions at five model passes each. Measured in this container, that is roughly 55 hours, so the
+scan was split into a stage that is exhaustive and cheap and a stage that is expensive and targeted.
+
+**What was done.** All 203,120 positions of the gene were scored for reference acceptor and donor
+probability in 41 windowed passes, in 51 seconds, because SpliceAI scores a whole window in one pass.
+Intronic positions were paired with the best downstream donor at pseudoexon spacing. Then 4,005
+substitutions across five windows were saturation-scanned, reusing the stored reference after
+checking that it agrees with a reference recomputed inside the variant window to 4.1e-08.
+
+**What it showed, including where it fell short.** The prespecified calibration — where the one
+experimentally confirmed pseudoexon's own sites rank in the reference distribution — came out at the
+**99.76th and 99.77th percentiles**. The issue had fixed two readings in advance, above the 99.9th
+and below the 99th, and **the result fell between them**. The criteria were incomplete, and that is
+recorded rather than settled by choosing the flattering reading. On this single example the map
+ranks the real sites high while leaving 390 better-looking pairs ahead of them; one case does not
+establish an enrichment or the map's usefulness (E350).
+
+The ranking does something else well, which was not prespecified at all: **six of its top 50 pairs
+overlap an exon annotated on some COL5A1 transcript, and rank 3 is an exact match to
+`ENST00000371820`'s exon 64**, the alternative exon the GTEx junction work found independently
+(E351). Given no annotation information, the sequence model surfaces exons that are genuinely used.
+Together those two results say the map measures *site quality* rather than *activatability* — it
+finds unannotated real exons better than it finds latent ones, which is a coherent reason for the
+confirmed pseudoexon ranking only 391st and not an excuse for it.
+
+Saturation inside a window works as hoped: the known pathogenic variant ranks **first of all 303
+substitutions** in its own 101 bases, with the donor gain at the site the minigene assay demonstrated
+(E352). Three unreported substitutions in those same 101 bases also exceed 0.5, which is the warning
+that travels with the result.
+
+**The decision.** Rank intervals cheaply, then spend model passes only where the geometry is already
+half-built. Full saturation stays the real answer, needs no new data access, and is about 55 hours
+away; the cache makes it resumable in chunks rather than feasible in one sitting. Whether to spend
+that time is an owner call and is not taken here.
+
+**What is not decided and must not be read into this.** Two of the 32 substitutions scoring above 0.5
+exist in gnomAD, each as one heterozygous allele (E353). Those are predictions with a population
+observation attached. Neither has been connected to any phenotype in anyone, no individual is
+identifiable from aggregate allele counts, and no clinical inference follows. No oligonucleotide is
+designed and none should be ordered on the strength of a prediction. The selected windows were chosen
+for already carrying strong latent sites, so the proportion of substitutions above any threshold here
+is enriched by construction and is not a rate for the gene or the genome.
+
+**Addendum, same day: the full scan is set up rather than estimated.** The targeted stage was
+extended with `scripts/run_full_col5a1_saturation.py`, which walks the gene in 2,000-position blocks
+with one shard cache each and stops cleanly on a time budget, so the scan resumes rather than
+restarts — on this machine or another. Throughput was measured at every batch size (0.441, 0.358 and
+0.318 s per variant at batches of 32, 64 and 96), giving **53 hours** for the gene's 584,034 intronic
+variants.
+
+Running it end to end earned its keep immediately by exposing two faults that estimating would not
+have: the gene's first and last 50 bases could not be scored at all, because a variant needs 5,000
+bases of context plus the 50-base report radius and the sequence had been fetched with flanks of
+exactly 5,000; and the stored-reference reuse could slice out of range at that same edge, which would
+have compared deltas against the wrong positions rather than failing loudly. Both are fixed, the
+second by recomputing the reference for any batch the stored array cannot cover.
+
+**The scan is not finished and was not left looking as though it were.** This container cannot hold a
+53-hour job, so the cache holds 0.2% of the gene. Finishing needs a machine that can run unattended
+for about two days. That is an owner decision, and prioritising is not a substitute for it: the
+confirmed pseudoexon's own sites score 0.0030 and 0.0071 while only 394 positions in the gene exceed
+0.05, so any shortlist built from latent score would have missed the one case known to be real.
+
+## D127: The full COL5A1 saturation scan is complete; it gives a rough positive-call rate among benign-labelled variants, and its one candidate is an exon extension (2026-12-26)
+
+The 584,034-variant saturation scan ran to completion on Modal. It reproduced two reference points exactly: the HEK293T minigene-supported variant (0.868) and a ClinVar Likely pathogenic variant (0.696) whose record has no assertion criteria and no functional evidence found, so it is a reference point and not an independent true positive. Among 330 deep-intronic ClinVar variants labelled benign, **0 exceed 0.5 and 2 exceed 0.2** (E356). That is a positive-call rate among benign-labelled variants, not a validated false-positive rate. It supersedes D126's statement that the scan was unfinished.
+
+Exactly one of 26 unresolved deep-intronic variants scores above every benign-labelled control: c.2088+188G>A, +0.641, which is below both reference points (E357). Checked afterwards, it sits 188 bases past an authentic exon whose donor scores 0.994, so the prediction is a competing donor extending that exon and not a free-standing pseudoexon. That is a weaker hypothesis than first stated and the record says so.
+
+Limits that stand: benign labels often rest on population frequency, which flatters the predictor by an unknown margin; one gene, one predictor, no assay; and the calibration result that fell between the prespecified bands has had no independent review. Nothing here changes any variant's classification, and no outreach, order or patient-facing statement follows.
+
+All ClinVar-derived figures are exploratory: no threshold was fixed before the data were seen. The calibration result stays inconclusive. An independent review of 2026-12-26 required these corrections.
+
 ## D128 Symptom specific evidence, 2026-12-26
 
 Owner Luna. Review after #209 or by 2027-03-17.
