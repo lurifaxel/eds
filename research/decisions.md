@@ -1415,3 +1415,12 @@ Owner prioritizes practical relief. Start with controlled comparisons before exp
 | P1 #212 | 2/2/2/2/1/3 | 12 | Test transfer across organs and injury models. |
 
 Direct cEDS comparisons may be absent. Preserve negative results and distinguish indirect evidence from demonstrated benefit.
+
+## D128 Symptom specific evidence, 2026-12-26
+
+Owner Luna. Review after #209 or by 2027-03-17.
+Keep #208 descriptive. The larger fullness and nausea trials missed their primary outcomes.
+Smaller trials and secondary signals warrant separate symptom measures.
+A defined cEDS comparison with intake and harm follow-up could change this judgment.
+Independent AI review corrected the subgroup interpretation. Clinical review remains open.
+The configured research lead could not run because its usage limit was reached.
