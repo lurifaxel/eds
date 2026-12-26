@@ -114,7 +114,9 @@ def dataset_card(repo: str, files: list[Path], size: int) -> str:
     """The README a dataset repository needs, stating provenance and limits."""
     blocks = sum(1 for p in files if Path(p).name.startswith("block_"))
     return f"""---
-license: cc-by-4.0
+license: other
+license_name: terms-of-each-source-apply
+license_link: https://github.com/lurifaxel/eds
 tags:
 - genomics
 - splicing
@@ -156,10 +158,24 @@ The scan reproduces the one COL5A1 pseudoexon with experimental support
 a ClinVar *Likely pathogenic* variant 791 bases deep (chr9:134,821,306 G>A) at
 **0.696**.
 
+## Licence and redistribution
+
+**No licence is asserted for this dataset, and redistribution rights have not been
+established.** The terms of each source apply to the data derived from it: Ensembl
+sequence (EMBL-EBI terms of use), ClinVar records (NCBI data-use policy and any terms
+of individual submitters), and scores produced by SpliceAI, whose own licence and
+the status of scores derived from it must be checked before any redistribution. This
+repository is private and should stay so until those terms have been read and
+recorded.
+
 ## Limitations
 
-These are **predictions, not measurements**. No variant in this dataset has been
-shown to alter splicing in any cell. One gene, one predictor, GRCh38, plus strand.
+These are **predictions, not measurements**. One variant, c.1774-95C>T, has
+experimental support (a HEK293T minigene assay showed it inserts a 139-bp
+pseudoexon; no patient RNA or protein). No splicing assay was found for any other
+variant here, and none has been shown to alter splicing in a person. One gene, one
+predictor, GRCh38, plus strand.
+
 The positive-call rate among benign-labelled ClinVar variants reported in the
 repository is not a validated false-positive rate: many benign labels come from
 population frequency rather than from a splicing assay, so it is favourable to the
@@ -188,12 +204,45 @@ def visibility_decision(exists: bool, existing_private: bool | None, want_public
     return ("refuse", "existing repo is public and --public was not given")
 
 
+STAGING_MARKER = ".hf-staging"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def validate_staging(staging: Path, scan_dir: Path, repo_root: Path = REPO_ROOT) -> Path:
+    """Refuse a staging directory that deleting could damage, before anything is deleted.
+
+    The staging directory is emptied on every run, so it must be a place this script made
+    and owns. It is refused if it is, contains, or lies inside the scan directory or the
+    repository root, if it is the filesystem root or the home directory, or if it exists,
+    is not empty, and lacks the marker this script writes into every staging directory it
+    creates. This runs in dry runs too, because a dry run stages and so deletes as well.
+    """
+    target = Path(staging).resolve()
+    scan = Path(scan_dir).resolve()
+    repo = Path(repo_root).resolve()
+    if target == Path(target.anchor) or target == Path.home().resolve():
+        raise Refused(f"{target} is the filesystem root or the home directory")
+    for name, other in (("scan directory", scan), ("repository root", repo)):
+        if target == other or other.is_relative_to(target):
+            raise Refused(f"staging {target} is, or contains, the {name} {other}")
+    if target.is_relative_to(scan):
+        raise Refused(f"staging {target} lies inside the scan directory {scan}")
+    if target.exists():
+        if not target.is_dir():
+            raise Refused(f"staging {target} exists and is not a directory")
+        if any(target.iterdir()) and not (target / STAGING_MARKER).is_file():
+            raise Refused(f"staging {target} is not empty and was not made by this script "
+                          f"(no {STAGING_MARKER} marker); choose an empty or new directory")
+    return target
+
+
 def stage(files: list[Path], scan_dir: Path, staging: Path) -> Path:
     """Copy the chosen files into a clean directory, with the manifest and card."""
-    staging = Path(staging)
+    staging = validate_staging(staging, scan_dir)
     if staging.exists():
         shutil.rmtree(staging)
     staging.mkdir(parents=True)
+    (staging / STAGING_MARKER).write_text("made by backup_scan_to_huggingface.py; safe to empty\n")
     root = Path(scan_dir).resolve()
     for path in files:
         relative = Path(path).resolve().relative_to(root)
@@ -226,7 +275,12 @@ def main() -> int:
         print(f"no such directory: {scan_dir}", file=sys.stderr)
         return 2
 
-    files = collect_files(scan_dir)
+    try:
+        validate_staging(Path(args.staging), scan_dir)
+        files = collect_files(scan_dir)
+    except Refused as error:
+        print(f"refused: {error}", file=sys.stderr)
+        return 3
     if not files:
         print(f"nothing to upload in {scan_dir}", file=sys.stderr)
         return 2
@@ -275,13 +329,15 @@ def main() -> int:
     prefix = args.path_in_repo.strip("/")
     api.upload_folder(folder_path=str(staging), repo_id=args.repo,
                       repo_type="dataset", path_in_repo=prefix,
+                      ignore_patterns=[STAGING_MARKER],
                       commit_message="COL5A1 saturation splice-prediction scan")
 
     # Verify by listing what actually landed, rather than trusting the upload.
     remote = set(api.list_repo_files(args.repo, repo_type="dataset"))
     expected = {f"{prefix}/{p.relative_to(staging).as_posix()}" if prefix
                 else p.relative_to(staging).as_posix()
-                for p in staging.rglob("*") if p.is_file()}
+                for p in staging.rglob("*")
+                if p.is_file() and p.name != STAGING_MARKER}
     missing = sorted(expected - remote)
     print(json.dumps({"uploaded": len(expected), "missing_after_upload": missing},
                      indent=2))

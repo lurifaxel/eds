@@ -64,8 +64,10 @@ rather than resolved by picking whichever reading flatters the method.
 What the number means on its face: the true sites sit in the top quarter-percent of intronic
 positions, roughly 400-fold enriched over a position drawn at random, but about 470 intronic
 positions score higher on each axis, and **390 acceptor-donor pairs in the gene have a higher
-product than the real one**. So the reference map is a real but weak prior: useful for ranking, not
-for producing a short list. The pairing also chose the wrong partner for the true acceptor,
+product than the real one**. On this one example the reference map did not isolate the pseudoexon.
+Whether the map is useful for ranking at all is **unvalidated**: a single confirmed pseudoexon cannot
+establish detector performance, and these percentile statements are post hoc descriptions of one case,
+not a performance estimate. The pairing also chose the wrong partner for the true acceptor,
 preferring a donor at chr9:134,754,155 over the real one at 134,754,176, 21 bases away.
 
 | intronic reference distribution | acceptor | donor |
@@ -154,16 +156,19 @@ connected to any phenotype, in anyone, by anything in this repository.
 
 ## Interpretation
 
-- **The reference map is a weak prior for activatable pseudoexons and a good detector of real
-  unannotated exons.** Those are different jobs, and the scan is better at the second. The
-  experimentally confirmed pseudoexon sits at the 99.76th percentile with 390 better-looking pairs
-  ahead of it, while a genuinely used alternative exon ranks third.
-- **Saturation inside a chosen window works well.** The known variant ranks first of 303 in its own
-  region, and the method finds plausible single-base activators elsewhere at the same strength.
-- **The combination is the useful product**, not either half: rank candidate intervals cheaply, then
-  spend model passes only where the geometry is already half-built.
-- **Full saturation remains the real answer, and is now set up to run.** `#205` was extended to
-  build the driver for it rather than only to estimate it. See the next section.
+- **Descriptive observation, not validated performance.** The one pseudoexon with experimental
+  support sits at the 99.76th percentile with 390 better-looking pairs ahead of it, while a used
+  alternative exon ranks third. Read post hoc, that suggests the map reflects site quality more than
+  whether a site is activated. It rests on one pseudoexon and one exon match, and neither detector
+  performance nor ranking usefulness has been validated.
+- **Saturation inside a chosen window ranked the known variant first.** It ranks first of 303 in its
+  own region, and the method finds plausible single-base activators elsewhere at similar scores.
+  That is one example, not a performance estimate.
+- **A shortlist from the reference map would have missed the one case with experimental support.**
+  This section originally proposed ranking intervals cheaply and then saturating only those. The
+  later full scan undercuts that: only 394 positions in the gene exceed a reference score of 0.05,
+  while that pseudoexon's own sites score 0.003 and 0.007. The combination is therefore not
+  supported by this case, and full saturation was run instead (see the finished-scan sections).
 
 ## The full scan: set up, measured, and not finished here
 
@@ -404,8 +409,10 @@ author's run.
 
 ## What this does not establish
 
-- **A prediction is not splicing.** No variant scored here has been shown to alter splicing in any
-  cell, let alone in a person.
+- **A prediction is not splicing.** One scored variant, `c.1774-95C>T`, has experimental support: a
+  HEK293T minigene assay showed it inserts a 139-bp pseudoexon, with no patient RNA or protein.
+  Splicing assays for the other scored variants were not found, and none has been shown to alter
+  splicing in a person.
 - **No variant here is implicated in disease.** The two gnomAD singletons are predictions with a
   population observation attached, not findings about those individuals, who are not identifiable
   from aggregate counts and are not the subject of this work. No clinical inference follows and none
@@ -454,10 +461,28 @@ tabix index; it takes a few minutes and downloads nothing to keep.
 Offline tests: `tests/test_issue205_pseudoexon_scan.py` (23) and
 `tests/test_issue205_saturation.py` (16). No test loads a model or touches the network.
 
-## Independent review
+## Authorisation, and what has and has not been reviewed
 
-Not independently reviewed. One self-check was done after the scan finished and corrected the
-mechanism claimed for the single candidate (see "it is an exon extension"). It is the author
-checking the author, and does not substitute for review. The calibration result — a percentile that
-fell outside both prespecified bands — and the framing of the benign controls should be checked by
-someone who did not write the criteria.
+**Authorisation for the work that left the repository.** Each of these was requested or approved by the
+repository owner in the project thread, in the owner's own words, on 2026-12-25 unless stated:
+
+- *The cloud run.* The owner asked for "a modal run with pricing info", was given the estimate
+  (about $6.50 to $11.40, and about $9 at the measured rate), and answered "Go for it". The run used
+  the owner's Modal account and the owner's own machine to launch it. The owner confirmed that it
+  should survive a closed laptop and not lose work.
+- *The external backup.* The owner wrote: "ensure the data we need is backed up to hugging face".
+- *The destination and its visibility.* The owner named the dataset repository, `lurifaxel/eds`, and
+  chose **private**, and ran the upload from their own machine with their own login. Nothing was
+  uploaded by an automated agent, and no credential was handled by one.
+
+These are statements of what was asked and approved, taken from the thread; they are not independent
+records, and a reviewer who needs more should ask the owner.
+
+**What review has covered.** Two independent reviews of the pull request contents (code, reports,
+registry rows, tests, the backup script) and an automated code review on a related change. Corrections
+from them are made. **No reviewer has verified the private outputs or any count derived from them**:
+the scan blocks, the ClinVar inputs and the cross-reference JSON sit in a private dataset and on the
+owner's machine. Every reported count is regenerated by the committed scripts from those files, but
+has been run only by the author. The calibration result, a percentile that fell outside both
+prespecified bands, remains unresolved and should be checked by someone who did not write the
+criteria.

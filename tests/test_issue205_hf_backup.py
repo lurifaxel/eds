@@ -125,6 +125,7 @@ class StagingAndCardTests(ScanDirectoryCase):
     def test_staging_starts_clean(self):
         stale = self.tmp / "stage"
         stale.mkdir()
+        (stale / hf.STAGING_MARKER).write_text("made by an earlier run")
         (stale / "block_999.jsonl").write_text("from an older run")
         staged = hf.stage(hf.collect_files(self.scan), self.scan, stale)
         self.assertFalse((staged / "block_999.jsonl").exists())
@@ -177,6 +178,76 @@ class VisibilityTests(unittest.TestCase):
         source = Path(hf.__file__).read_text()
         self.assertIn('"--public"', source)
         self.assertNotIn('"--private"', source)
+
+
+class StagingSafetyTests(ScanDirectoryCase):
+    """The staging directory is emptied on every run, dry runs included."""
+
+    def validate(self, staging, repo_root=None):
+        return hf.validate_staging(Path(staging), self.scan, repo_root or self.tmp / "repo")
+
+    def test_a_new_directory_is_accepted(self):
+        self.validate(self.tmp / "stage")
+
+    def test_the_scan_directory_itself_is_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(self.scan)
+
+    def test_a_parent_of_the_scan_directory_is_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(self.tmp)
+
+    def test_a_directory_inside_the_scan_directory_is_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(self.scan / "inputs")
+
+    def test_the_repository_root_and_its_parents_are_refused(self):
+        repo = self.tmp / "repo"
+        repo.mkdir()
+        with self.assertRaises(hf.Refused):
+            self.validate(repo, repo_root=repo)
+        with self.assertRaises(hf.Refused):
+            self.validate(self.tmp, repo_root=repo)
+
+    def test_the_home_directory_and_filesystem_root_are_refused(self):
+        with self.assertRaises(hf.Refused):
+            self.validate(Path.home())
+        with self.assertRaises(hf.Refused):
+            self.validate(Path("/"))
+
+    def test_a_nonempty_directory_without_the_marker_is_refused(self):
+        other = self.tmp / "someones-files"
+        other.mkdir()
+        (other / "precious.txt").write_text("do not delete")
+        with self.assertRaises(hf.Refused):
+            self.validate(other)
+        self.assertTrue((other / "precious.txt").exists())
+
+    def test_an_empty_existing_directory_is_accepted(self):
+        empty = self.tmp / "empty-stage"
+        empty.mkdir()
+        self.validate(empty)
+
+    def test_a_directory_this_script_made_may_be_reused(self):
+        first = hf.stage(hf.collect_files(self.scan), self.scan, self.tmp / "stage")
+        self.assertTrue((first / hf.STAGING_MARKER).is_file())
+        self.validate(first)
+
+    def test_stage_refuses_before_deleting_anything(self):
+        other = self.tmp / "someones-files"
+        other.mkdir()
+        (other / "precious.txt").write_text("do not delete")
+        with self.assertRaises(hf.Refused):
+            hf.stage(hf.collect_files(self.scan), self.scan, other)
+        self.assertTrue((other / "precious.txt").exists())
+
+    def test_a_dry_run_refuses_an_unsafe_staging_directory(self):
+        argv = ["backup", "--repo", "o/n", "--scan-dir", str(self.scan),
+                "--staging", str(self.scan), "--dry-run"]
+        with mock.patch.object(sys, "argv", argv), \
+                contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(hf.main(), 3)
+        self.assertTrue((self.scan / "block_134641724.jsonl").exists())
 
 
 class MainTests(ScanDirectoryCase):

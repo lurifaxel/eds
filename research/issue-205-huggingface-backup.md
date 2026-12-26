@@ -73,7 +73,9 @@ chr9:134,821,306 G>A should give 0.696.
 
 ## Licence
 
-The dataset card states CC-BY-4.0, which covers this project's derived scores.
-ClinVar records are public domain; Ensembl sequence is distributed under the
-EMBL-EBI terms of use. If the repository is created public, confirm those terms
-still hold at the time of upload rather than relying on this note.
+**No licence is asserted.** The dataset card says `license: other` and that the terms of each source
+apply. Redistribution rights have not been established for any of them: Ensembl sequence (EMBL-EBI
+terms of use), ClinVar records (NCBI data-use policy and any terms of individual submitters), and the
+SpliceAI scores, whose licence and the status of derived scores must be read. Do not make the
+repository public until each is recorded here. A repository already uploaded under the earlier card
+still carries the earlier licence line until the upload is rerun.
