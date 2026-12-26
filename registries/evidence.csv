@@ -362,3 +362,8 @@ E370,Suggestive SMA imaging occurred in 7 of 141 selected young patients,clinica
 E371,Right of midline duodenal impression can be a normal finding,clinical observation,C,S616,Pediatric upper GI imaging,Clinical and imaging classifications disagreed,provisional
 E372,Weight restoration was associated with symptom improvement in selected SMA reports,review synthesis,C,S617,73 articles; 189 malnourished individuals,Uncontrolled reports and variable definitions limit treatment comparisons,provisional
 E373,Compression review described selected hEDS and HSD experience,review synthesis,C,S618,Clinical review and case experience,No matched molecular cEDS passage comparison,provisional
+E374,Conditional collagen V depletion enlarged cardiac scars and worsened function,experimental observation,B,S619,Mouse ischemic injury,Cell specific deletion differs from constitutional haploinsufficiency,provisional
+E375,Macrophage collagen V deletion disrupted early cardiac fibril alignment,experimental observation,B,S620,Mouse infarction models,Early matrix organization is distinct from scar quantity,provisional
+E376,Col5a1 haploinsufficient mice closed skin wounds more slowly,experimental observation,B,S621,Mouse dermal wounds,Small study; skin cannot establish bowel fibrosis,provisional
+E377,Female haploinsufficient mice showed altered tendon repair mechanics,experimental observation,B,S622,Mouse patellar tendon injury,Sex and tissue limit transfer,provisional
+E378,Corneal injury produced delayed repair and atrophic scars in a classical EDS model,experimental observation,B,S623,Mouse corneal repair,Organ specific architecture; no digestive comparison,provisional

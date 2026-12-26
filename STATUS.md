@@ -980,3 +980,9 @@ Matched exposure and scar outcomes remain missing. Independent AI review verifie
 Issue #211 has a provisional [comparison](research/issue-211-compression.md).
 Anatomical narrowing alone does not establish impaired passage.
 Independent AI review verified the source contrasts. No cEDS risk or benefit estimate is established.
+
+## December 26 organ repair review
+
+Issue #212 has a provisional [organ comparison](research/issue-212-organ-repair.md).
+Cardiac scar expansion and altered organization cannot establish digestive fibrosis.
+Independent review is pending.
