@@ -38,13 +38,18 @@ Every primary tissue falls in the supporting band, for both genes.
 | gastro-oesophageal junction | 79.8 | 4.85 | 3.46 | 0.41 |
 | *skin reference* | *16.5* | *1.00* | *1.00* | *0.08* |
 
-The secondary tissues also all clear 0.25. The sub-layers split sharply: **muscularis is 3.8 to 5.7
-times skin for COL5A1, mucosa 0.36 to 0.61 times**, so the bulk numbers are driven mostly by the muscle
-layer, not the lining. Omentum adipose, the peritoneum proxy, is 1.9 times skin.
+The secondary tissues also all clear 0.25. The sub-layers differ sharply in their own median TPM:
+**muscularis is 3.8 to 5.7 times skin for COL5A1, mucosa 0.36 to 0.61 times**. These are separately
+normalised per-layer medians. They do not measure how much of the whole wall each layer makes up or
+how much each contributes to whole-wall expression, so they do not show which layer drives the bulk
+numbers; that would need a composition-weighted analysis. Omentum adipose, the peritoneum proxy, is
+1.9 times skin.
 
 By the prespecified reading, **collagen V expression in gut tissue is plausible, and in most tissues
-exceeds the skin reference.** Collagen V is also relatively more abundant against collagen I in gut
-than in skin (0.15 to 0.41 against 0.08), which is a reason to think it is not a bystander there.
+exceeds the skin reference.** The COL5A1 to COL1A1 **transcript** ratio is also higher in gut than in
+skin (0.15 to 0.41 against 0.08). That is a transcript-level observation only. It does not measure
+collagen V or collagen I protein or assembled matrix, and it leaves relative protein abundance and
+functional importance unresolved.
 
 ## Why this is a weaker result than it looks
 
