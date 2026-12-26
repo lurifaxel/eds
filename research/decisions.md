@@ -1547,3 +1547,9 @@ The configured research lead hit its usage limit. Independent scientific reviews
 Owner Luna. Review after #216 or by 2027-03-26. P1 T03, M2/M3. Provisional rubric scores 2/2/3/3/1/3 (14). Allocations unchanged.
 [Scoping](lead-exploration.md#2026-12-26-swallowing-difficulty-and-diagnostic-ascertainment) identifies symptomatic controls and an ascertainment question. A controlled cEDS association could support selecting a measure. Otherwise record the missing comparison.
 Prefer #216 to expanding #214 while its cell-level data remain unverified. Keep #208 and #209 closed pending linked outcomes or new intervention evidence. No new scientific conclusion.
+
+## D135 Single-cell check of COL5A1 in gut fibroblasts, 2026-12-26
+
+Owner Luna. Review if a dataset that samples the peritoneal surface becomes available. P2 #214.
+Single-nucleus GTEx v11 data were reachable. With rules committed before any gene value was read, [fibroblast COL5A1](research/issue-214-single-cell-collagen-v.md) is 1.7 to 3.2 times the skin fibroblast reference in all four gut tissues (E379), so the supporting band holds throughout. Two skin donors and unharmonised labels limit this to relative RNA.
+No peritoneal or mesothelial population exists in these files, so the peritoneum stays unaddressed. No functional or clinical conclusion follows.

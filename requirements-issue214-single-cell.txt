@@ -1,0 +1,4 @@
+# Issue 214 single-cell analysis (scripts/analyze_gut_single_cell_collagen_v.py).
+# Versions used to produce E379: Python 3.13.18, numpy 2.5.3, h5py 3.14.0.
+numpy==2.5.3
+h5py==3.14.0

@@ -17,7 +17,7 @@ Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issue
 Start [P1 #216](https://github.com/lurifaxel/eds/issues/216) under D134. Compare diagnostic yields for swallowing difficulty, accounting for who received each test.
 Keep #208 and #209 closed pending data that link symptoms, test results and daily intake.
 PRs #213 and #215 have merged. The limited review and provenance caveats below remain relevant.
-[P2 #214](https://github.com/lurifaxel/eds/issues/214) remains open for single-cell access and provenance. Bulk RNA cannot establish gut wall mechanics or peritoneal expression.
+[P2 #214](https://github.com/lurifaxel/eds/issues/214) single-cell data are now analysed ([report](research/issue-214-single-cell-collagen-v.md), E379, D135): gut fibroblast COL5A1 is 1.7 to 3.2 times the skin fibroblast reference in all four gut tissues. No peritoneal population exists in these files, so the peritoneum stays open, and expression is not function. Keep #214 open for a dataset that samples the peritoneal surface.
 
 ## December 26 verified handoff
 
@@ -26,7 +26,7 @@ See the individual reports for source limits and independent AI review.
 Qualified clinical review remains necessary before patient facing use.
 
 [PR #215](https://github.com/lurifaxel/eds/pull/215) addresses bulk gut RNA only.
-The title now reflects bulk sampling. #214 remains open for single cell access.
+The title now reflects bulk sampling. #214's single-cell part is done (E379); only the peritoneal question remains open.
 [PR #213](https://github.com/lurifaxel/eds/pull/213) received a limited follow-up review.
 Private output counts and redistribution rights remain unverified.
 GitHub rejected formal approvals from the signed-in author account on both PRs.
