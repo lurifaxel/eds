@@ -4,7 +4,9 @@
 
 [P1 #216](https://github.com/lurifaxel/eds/issues/216) and [P2 #219](https://github.com/lurifaxel/eds/issues/219) have reviewed reports.
 [Swallowing](research/issue-216-swallowing-diagnostics.md) and [chewing](research/issue-219-chewing-fatigue.md) lack controlled cEDS evidence for measure selection.
-Next: scope scar matrix measurement from closed #212. Preserve external blockers.
+The [scar measurement scope check](research/issue-212-scar-measurement-scope.md) is complete, E386 and D138.
+The precedent uses cultured matrix, not matched scar tissue. Chain specific peptides and reuse rights remain unverified.
+No new analysis issue is warranted on this source. Keep #212 closed and preserve external blockers.
 Use public evidence only. No outreach, spending, experiments, schedules or Atlas publication.
 
 ## The gene-wide pseudoexon scan of COL5A1 is run, 2026-12-25

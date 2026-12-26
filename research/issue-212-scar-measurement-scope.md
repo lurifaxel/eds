@@ -15,6 +15,7 @@ The article describes five affected children and five normal organ donors overal
 Its matrix proteomic comparison reports three EoE and three normal samples.
 These are cultured matrices, not matched scar and reference tissue from the same anatomical layer.
 The disease biopsies and normal organ donor sources also differ in ascertainment.
+Normal donors were older. The insoluble matrix fraction could not be assessed.
 The tissue validation focused on thrombospondin 1, not assembled collagen V.
 
 The [public manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC8342625/) describes protein analysis but does not name COL5A1 or COL5A2.
@@ -53,4 +54,5 @@ No new issue is warranted for a quantitative analysis of this source now.
 Sources S638 and S639 support the study description and access distinction.
 The public manuscript and endpoint responses were checked on 2026-12-26.
 No raw proteomics files were acquired or analysed.
-Independent scientific review is recorded after review of this scope check.
+Independent AI review verified the design and advised adding donor age and insoluble matrix limits.
+These limits are included. Qualified laboratory review remains necessary for future measurement decisions.
