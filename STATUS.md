@@ -1,9 +1,13 @@
 # Status
 
-## Next research task
+## Peritoneal comparison, 2026-12-26
 
-Start [P2 #214](https://github.com/lurifaxel/eds/issues/214) with the peritoneal tissue metadata in GSE130888 under D139. Verify donor mapping and data terms before analysis. The gut comparison is complete.
-Keep #216, #219 and #212 closed pending the new comparisons specified in D136–D138. Lab blockers remain unchanged.
+[The #214 tissue check](research/issue-214-peritoneal-results.md) found both collagen V transcripts in both marker proxy groups across three tissue libraries.
+The ten dialysis effluent libraries were excluded. The gut analysis remains complete.
+The result is exploratory. Cell identities and donor links are not independently validated.
+No comparable skin reference or cEDS group exists in this dataset.
+The original quantitative comparison remains unresolved pending comparable tissue data and validated annotations.
+See D140. Keep the laboratory blockers unchanged.
 
 ## December 26 work order
 
