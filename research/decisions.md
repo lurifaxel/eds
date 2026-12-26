@@ -1565,3 +1565,11 @@ If evidence lacks the latter comparison, record the missing evidence and stop.
 For #212, chain detection alone cannot establish assembled collagen V.
 These criteria follow the issue scope. Initial source abstracts have already been inspected.
 Independent scientific review is required before integration. No change to external blockers.
+
+### D136 review outcome
+
+#216 is complete as a bounded comparison. Independent AI review checked the source denominators.
+The 158/576 paired transit finding is descriptive and cannot establish cEDS utility.
+The hEDS/HSD comparison had age and sex differences. Its adjusted null is not equivalence.
+Require paired testing in molecular cEDS and comparable symptomatic controls before selecting a measure.
+Continue #219. Keep the #212 organ appraisal closed.

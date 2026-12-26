@@ -28,6 +28,8 @@ The comparison group was selected from normal transit patients and was not match
 The study compared presenting symptoms, not responses during individual swallows.
 The hEDS/HSD study used separate dysphagia and reflux groups.
 Its reflux impedance results cannot supply a transit cross table for the normal pressure subgroup.
+The groups differed in mean age (35.4 versus 45.5 years) and female proportion (91.0% versus 64.5%).
+The adjusted model included age, sex, autonomic dysfunction and opioids.
 The adjusted p value does not establish equivalence between groups.
 The younger cohort reports inflammatory findings after selective investigation.
 It does not establish that inflammation caused each symptom or that each case had a stricture.
@@ -54,4 +56,5 @@ The multicentre table was checked in the [journal article](https://www.cghjourna
 The younger study was checked against its public article and abstract.
 The paired study was checked at abstract level. Full cross tables and utility outcomes remain unverified.
 Public bibliographic findings are summarised with attribution. No patient data were acquired.
-Independent review is recorded after review of this contribution.
+Independent AI review verified the main findings and requested the group differences and tested denominators.
+Those cautions are included. Qualified clinical review remains necessary before patient facing use.
