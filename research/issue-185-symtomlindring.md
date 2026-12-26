@@ -20,6 +20,23 @@ Sökningen var begränsad. Det går därför inte att rangordna behandlingarna e
 | Kan ändrad kost lindra IBS-besvär? | En [journalstudie](https://pubmed.ncbi.nlm.nih.gov/30834032/) omfattade 165 personer med IBS. Symtomen minskade efter kost med mindre fermenterbara kolhydrater (låg FODMAP), både med och utan ledöverrörlighetssyndrom. | Alla följde kosten. Det saknades jämförelse med oförändrad kost. Enligt [AGA:s expertöversikt](https://pubmed.ncbi.nlm.nih.gov/35337654/) passar restriktiva upplägg dåligt vid risk för undernäring. Återintroduktion ingår i metoden. |
 | Finns studier av kostråd eller tarmriktad hypnos? | [CANDI-hEDS2](https://clinicaltrials.gov/study/NCT05148039) anger följsamhet till kostråd som primärt utfall. [Hypnosstudien](https://clinicaltrials.gov/study/NCT06325345) anger IBS-symtom. | Inget av registren redovisade resultat vid kontrollen. Det säger inget om eventuell effekt eller publicering på annat håll. |
 
+### Tidig mättnad och illamående
+
+En [studie med 96 personer](https://pubmed.ncbi.nlm.nih.gov/37052334/) fann ingen skillnad mellan buspiron och placebo för det primära måttet på tidig mättnad och fyllnad efter fyra veckor.
+En mindre [studie med 17 personer](https://pubmed.ncbi.nlm.nih.gov/22813445/) vid funktionell dyspepsi fann förbättring av vissa måltidssymtom.
+Resultaten gäller olika grupper. De visar ingen säker effekt vid cEDS.
+
+I en [studie med 126 personer](https://pubmed.ncbi.nlm.nih.gov/29111115/) nådde aprepitant inte sitt primära mål för illamående.
+Vissa andra symtommått förbättrades, men biverkningar rapporterades av 22 av 63 jämfört med 11 av 63 med placebo.
+Dagligt intag behöver följas separat. Läkemedelsval kräver medicinsk bedömning.
+
+### Matens konsistens och faktiskt intag
+
+I en [studie med 56 personer](https://pubmed.ncbi.nlm.nih.gov/24419482/) med diabetes och gastropares gav finfördelad mat mindre illamående och fyllnad än jämförelsekosten.
+Buksmärta, vikt och de flesta näringsmått förbättrades inte tydligt jämfört med kontrollgruppen.
+Studien visar ingen särskild effekt vid cEDS. Följ mat och dryck över flera dagar vid bedömning av näringsintag.
+En dietist kan hjälpa till att bedöma näringsbehov och undvika onödiga begränsningar.
+
 ## När smärta påverkar viljan att äta
 
 I en [enkät med 680 personer med hEDS/HSD](https://pubmed.ncbi.nlm.nih.gov/37970870/) uppgav 62,3 procent att de regelbundet hoppade över måltider.
