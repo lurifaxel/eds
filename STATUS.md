@@ -954,3 +954,11 @@ Issue #207 separates local-input checks from default offline tests.
 The repaired suite ran 426 tests with 13 skips and no failures or errors.
 See [validation details](research/issue-207-offline-validation.md) for exclusions.
 Torch, local research inputs and the pinned model environment remain necessary for their checks.
+
+## December 26 symptom specific review
+
+Issue #208 has a provisional [controlled evidence comparison](research/issue-208-symptom-specific-relief.md).
+The primary fullness and nausea trials did not establish the proposed benefits.
+Some smaller studies and secondary outcomes suggest effects worth distinguishing.
+No molecular cEDS treatment benefit or daily intake improvement is established.
+Independent review is pending. The Swedish comparison includes the new limitations.
