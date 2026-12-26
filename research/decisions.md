@@ -1573,3 +1573,12 @@ The 158/576 paired transit finding is descriptive and cannot establish cEDS util
 The hEDS/HSD comparison had age and sex differences. Its adjusted null is not equivalence.
 Require paired testing in molecular cEDS and comparable symptomatic controls before selecting a measure.
 Continue #219. Keep the #212 organ appraisal closed.
+
+## D137: Chewing measures remain unselected, 2026-12-26
+
+#219 found jaw symptoms in historical EDS or hEDS groups, but no controlled cEDS meal limitation comparison.
+The hEDS bite force result was nonsignificant. It does not establish equivalence.
+Healthy volunteers reported fatigue after prolonged chewing, which does not establish everyday intake effects.
+Independent AI review identified selection and blinding limits. These are recorded in the report.
+Keep the measure unselected until repeated chewing and actual intake can be compared in symptomatic groups.
+Continue the scoped #212 measurement check. Preserve the completed organ appraisal.

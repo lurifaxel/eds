@@ -2,8 +2,9 @@
 
 ## December 26 work order
 
-Execute #216 first, then #219, then the scoped scar measurement check linked to #212.
-Keep #212 closed. Preserve the existing external blockers.
+[P1 #216](https://github.com/lurifaxel/eds/issues/216) and [P2 #219](https://github.com/lurifaxel/eds/issues/219) have reviewed reports.
+[Swallowing](research/issue-216-swallowing-diagnostics.md) and [chewing](research/issue-219-chewing-fatigue.md) lack controlled cEDS evidence for measure selection.
+Next: scope scar matrix measurement from closed #212. Preserve external blockers.
 Use public evidence only. No outreach, spending, experiments, schedules or Atlas publication.
 
 ## The gene-wide pseudoexon scan of COL5A1 is run, 2026-12-25
@@ -20,7 +21,7 @@ Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issue
 
 ## December 26 work order
 
-Start [P1 #216](https://github.com/lurifaxel/eds/issues/216) under D134. Compare diagnostic yields for swallowing difficulty, accounting for who received each test.
+The #216 and #219 comparisons supersede the earlier work order. See D136 and D137.
 Keep #208 and #209 closed pending data that link symptoms, test results and daily intake.
 PRs #213 and #215 have merged. The limited review and provenance caveats below remain relevant.
 [P2 #214](https://github.com/lurifaxel/eds/issues/214) single-cell data are now analysed ([report](research/issue-214-single-cell-collagen-v.md), E379, D135): gut fibroblast COL5A1 is 1.7 to 3.2 times the skin fibroblast reference in all four gut tissues. No peritoneal population exists in these files, so the peritoneum stays open, and expression is not function. Keep #214 open for a dataset that samples the peritoneal surface.
