@@ -12,6 +12,13 @@ Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issue
 
 **The saturation scan is finished (D127).** All 584,034 variants were scored. Two reference points reproduce exactly (the minigene-supported variant, and a ClinVar Likely pathogenic record with no assertion criteria that is not an independent true positive). Among 330 benign-labelled deep-intronic ClinVar variants, **0** score above 0.5 (E356); this is a positive-call rate, not a validated false-positive rate. One of 26 unresolved deep-intronic variants, c.2088+188G>A at +0.641, scores above every benign-labelled control and below both reference points; on checking, it is a competing donor next to an authentic exon and not a new pseudoexon (E357). Exploratory; not independently verified; no clinical inference follows.
 
+## December 26 work order
+
+Start [P1 #216](https://github.com/lurifaxel/eds/issues/216) under D134. Compare diagnostic yields for swallowing difficulty, accounting for who received each test.
+Keep #208 and #209 closed pending data that link symptoms, test results and daily intake.
+PRs #213 and #215 have merged. The limited review and provenance caveats below remain relevant.
+[P2 #214](https://github.com/lurifaxel/eds/issues/214) remains open for single-cell access and provenance. Bulk RNA cannot establish gut wall mechanics or peritoneal expression.
+
 ## December 26 verified handoff
 
 The reviewed public evidence comparisons for #208–#212 are integrated.
