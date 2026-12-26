@@ -65,13 +65,20 @@ def inspect_matrix(matrix, features, barcodes):
             raise ValueError("Fewer than 20 cells in a proxy group")
         if max(np.mean(detected(gene)[mask]) for gene in CONTROLS) < 0.5:
             raise ValueError("Housekeeping detection control failed")
-    return {
+    result = {
         label: {
             "cells": int(np.count_nonzero(mask)),
             "detection": {gene: float(np.mean(detected(gene)[mask])) for gene in TARGETS},
+            "controls": {gene: float(np.mean(detected(gene)[mask])) for gene in CONTROLS},
         }
         for label, mask in groups.items()
     }
+    result["quality"] = {
+        "input_cells": int(matrix.shape[1]),
+        "quality_cells": int(np.count_nonzero(quality)),
+        "eligible_cells": int(np.count_nonzero(eligible)),
+    }
+    return result
 
 
 def summarize(results):

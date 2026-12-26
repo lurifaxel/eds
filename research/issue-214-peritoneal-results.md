@@ -26,12 +26,22 @@ The local output retains exact values for reproducibility.
 The [original study](https://pubmed.ncbi.nlm.nih.gov/31167927/) describes three hernia surgery tissue donors.
 The other ten libraries are dialysis effluent from short or long term patients.
 They were excluded.
+The public tissue mapping is shown below.
+
+| GEO label | Library | BioSample | SRA experiment |
+| --- | --- | --- | --- |
+| HC rep1 | GSM3755693 | SAMN11604935 | SRX5807015 |
+| HC rep2 | GSM3755694 | SAMN11604934 | SRX5807016 |
+| HC rep3 | GSM3755695 | SAMN11604917 | SRX5807017 |
+
 The tissue library labels agree with the reported donor count.
 An independent donor crosswalk and cEDS status were unavailable.
 The [published reanalysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC7908046/) identifies fibroblast and mesothelial clusters.
 A barcode mapping to those published clusters was not verified.
 
-The script checked feature and barcode dimensions, uniqueness and integer counts.
+The script checked feature and barcode dimensions, uniqueness and integer values.
+GEO describes normalization and filtering. Integer values alone do not verify raw UMI counts.
+Only positive detection was analysed.
 All libraries passed the specified cell quality, group size and housekeeping checks.
 The marker rules are exploratory and may select particular cell states.
 Fibroblast markers include collagen I genes, which can bias selection toward matrix producing cells.
