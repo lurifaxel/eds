@@ -974,3 +974,9 @@ Independent AI review corrected effect sizes and attrition. The Swedish comparis
 Issue #210 has a provisional [comparison](research/issue-210-internal-scarring.md).
 Postoperative obstruction and vEDS perforation do not establish excess cEDS fibrosis.
 Matched exposure and scar outcomes remain missing. Independent AI review verified the estimates.
+
+## December 26 compression review
+
+Issue #211 has a provisional [comparison](research/issue-211-compression.md).
+Anatomical narrowing alone does not establish impaired passage.
+Independent review is pending. No cEDS risk or benefit estimate is established.
