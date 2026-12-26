@@ -1554,7 +1554,7 @@ Owner Luna. Review if a dataset that samples the peritoneal surface becomes avai
 Single-nucleus GTEx v11 data were reachable. With rules committed before any gene value was read, [fibroblast COL5A1](research/issue-214-single-cell-collagen-v.md) is 1.7 to 3.2 times the skin fibroblast reference in all four gut tissues (E379), so the supporting band holds throughout. Two skin donors and unharmonised labels limit this to relative RNA.
 No peritoneal or mesothelial population exists in these files, so the peritoneum stays unaddressed. No functional or clinical conclusion follows.
 
-## D136: Paired swallowing and chewing comparisons, 2026-12-27
+## D136: Paired swallowing and chewing comparisons, 2026-12-26
 
 Start #216, then #219, then scope the linked scar matrix measurement question from #212.
 The order follows the requested P1 and P2 priorities and preserves the completed organ appraisal.

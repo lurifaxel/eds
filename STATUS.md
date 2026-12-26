@@ -1,6 +1,6 @@
 # Status
 
-## December 27 work order
+## December 26 work order
 
 Execute #216 first, then #219, then the scoped scar measurement check linked to #212.
 Keep #212 closed. Preserve the existing external blockers.
