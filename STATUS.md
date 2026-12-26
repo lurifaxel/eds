@@ -979,4 +979,4 @@ Matched exposure and scar outcomes remain missing. Independent AI review verifie
 
 Issue #211 has a provisional [comparison](research/issue-211-compression.md).
 Anatomical narrowing alone does not establish impaired passage.
-Independent review is pending. No cEDS risk or benefit estimate is established.
+Independent AI review verified the source contrasts. No cEDS risk or benefit estimate is established.
