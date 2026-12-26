@@ -75,18 +75,23 @@ def inspect_matrix(matrix, features, barcodes):
 
 
 def summarize(results):
-    return {
-        label: {
-            gene: {
-                "median": float(np.median(values)),
-                "min": float(np.min(values)),
-                "max": float(np.max(values)),
+    """Return coarse intervals to avoid exposing library values in summaries."""
+    if len(results) != len(LIBRARIES):
+        raise ValueError("All tissue libraries are required")
+    summary = {}
+    for label in ("fibroblast", "mesothelial"):
+        summary[label] = {}
+        for gene in TARGETS:
+            values = [result[label]["detection"][gene] for result in results]
+            median = float(np.median(values))
+            summary[label][gene] = {
+                "median_interval": [float(np.floor(median * 10) / 10),
+                                    float(np.ceil(median * 10) / 10)],
+                "range_interval": [float(np.floor(min(values) * 10) / 10),
+                                   float(np.ceil(max(values) * 10) / 10)],
+                "positive_in_all_libraries": all(value > 0 for value in values),
             }
-            for gene in TARGETS
-            for values in [[result[label]["detection"][gene] for result in results]]
-        }
-        for label in ("fibroblast", "mesothelial")
-    }
+    return summary
 
 
 def main():
@@ -99,7 +104,7 @@ def main():
         features = read_lines(args.input_dir / f"{library}features.tsv.gz")
         barcodes = read_lines(args.input_dir / f"{library}barcodes.tsv.gz")
         with gzip.open(args.input_dir / f"{library}matrix.mtx.gz", "rb") as handle:
-            matrix = mmread(handle)
+            matrix = mmread(handle, spmatrix=True)
         results.append(inspect_matrix(matrix, features, barcodes))
         del matrix
     if args.local_detail:
