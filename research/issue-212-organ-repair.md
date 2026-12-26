@@ -8,9 +8,10 @@ The direction of scar size is not a transferable measure of function.
 No direct digestive injury comparison was identified in the bounded search.
 
 The contrast was recorded in [#212](https://github.com/lurifaxel/eds/issues/212) before extraction.
-A shared excess fibrosis mechanism would predict concordant scar quantity across organs.
+A universal excess scar quantity hypothesis predicts concordant changes across organs.
 A competing explanation predicts tissue and time dependent organization defects.
-Discordant quantity and mechanics weaken the shared excess fibrosis explanation.
+Discordant quantity and mechanics weaken that universal prediction.
+A common upstream mechanism could still produce tissue and time dependent effects.
 
 ## Evidence by organ
 
@@ -28,6 +29,7 @@ Discordant quantity and mechanics weaken the shared excess fibrosis explanation.
 Distinguish deposited matrix amount, fibril alignment, scar area, tissue strength and organ function.
 Compare similar injury timing and initial damage. Conditional deletion and constitutional haploinsufficiency are distinct models.
 A larger scar can reflect expansion of a weak matrix or altered deposition.
+Area alone does not measure collagen quantity. The proposed signalling mechanism remains an interpretation.
 A direct digestive comparison needs site, prior injury, inflammation, timing and matched controls.
 If scar size changes without corresponding functional impairment, a general fibrosis mechanism remains unsupported.
 Set meaningful function and harm margins before future comparisons.
@@ -37,4 +39,6 @@ Set meaningful function and harm margins before future comparisons.
 The bounded search checked the two cardiac studies and skin, tendon, corneal and digestive repair leads.
 Sources S619–S623 support E374–E378. The GI context uses S601 and the reviewed #210 comparison.
 Published abstracts and available article text were checked on 2026-12-26.
-Independent review is pending. Qualified clinical review remains necessary.
+Independent AI review corrected lineage timing and qualified functional trends.
+The [commentary](https://pubmed.ncbi.nlm.nih.gov/32788685/) discusses uncertainty in the signalling interpretation.
+Qualified clinical review remains necessary.

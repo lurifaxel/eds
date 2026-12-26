@@ -1446,3 +1446,10 @@ Owner Luna. Review after #212 or by 2027-03-17.
 Keep compression conditional on concordant anatomy, passage and symptoms.
 Independent AI review clarified imaging denominators and diagnostic circularity.
 A matched comparison with timing and intake would change the decision.
+
+## D132 Organ repair evidence, 2026-12-26
+
+Owner Luna. Review when matched digestive injury data become available.
+Reject a universal scar quantity prediction as a general explanation.
+A common upstream mechanism can still have different tissue outcomes.
+Independent AI review corrected lineage timing and uncertainty in cardiac function.
