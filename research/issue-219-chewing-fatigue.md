@@ -14,7 +14,7 @@ Maximum force or symptom prevalence alone does not meet that threshold.
 
 | Source | Population and comparator | Measure and finding | Burden, nulls and limits |
 | --- | --- | --- | --- |
-| [Bech 2022](https://pubmed.ncbi.nlm.nih.gov/35694904/) | 26 hEDS participants and 39 healthy controls. Other connective tissue disorders were excluded. | More temporomandibular disorder signs and pain in hEDS. No significant difference in bite force or teeth in contact. | Examination and imaging do not measure fatigue during a meal. A nonsignificant difference is not equivalence. Genetic testing did not establish a molecular cause for hEDS. No measured intake. |
+| [Bech 2022](https://pubmed.ncbi.nlm.nih.gov/35694904/) | 26 hEDS referrals and 39 healthy dental students or staff. A genetic panel helped exclude other EDS subtypes. | More temporomandibular disorder signs and pain in hEDS. No significant difference in bite force or teeth in contact. | Examiners were unblinded. Healthy controls do not address symptomatic comparisons. Examination and imaging do not measure fatigue during a meal. A nonsignificant difference is not equivalence. The panel did not exclude every connective tissue disorder or establish a molecular cause for hEDS. No measured intake. |
 | [Hagberg 2004](https://pubmed.ncbi.nlm.nih.gov/14989754/) | 114 adults with historical EDS labels and 114 population controls. | Questionnaire and self registered maximum mouth opening. Difficulty opening for thick food was more frequent in EDS. | Self report and opening range are not repeated chewing performance. Molecular subtype and actual intake were not established. |
 | [Experimental chewing study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7322929/) | 31 healthy adults in a randomised comparison of two chewing durations. | Subjective fatigue rose after both durations. It persisted up to 20 minutes. | The prolonged gum task imposed burden. No significant fatigue difference between durations. No EDS group or meal intake outcome. |
 
@@ -39,5 +39,6 @@ If only force or symptoms differ, the proposed link to intake remains unproven.
 Sources S635 to S637 support E383 to E385 respectively.
 The first article is open access under CC BY 4.0. Other findings are summarised with attribution.
 Public abstracts and accessible article sections were checked on 2026-12-26.
-Independent scientific review is recorded after review of this contribution.
+Independent AI review verified the main findings and requested the recruitment and testing caveats.
+These caveats are included. Qualified clinical review remains necessary before patient facing use.
 No patient advice or intervention efficacy follows from this comparison.
