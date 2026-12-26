@@ -30,6 +30,13 @@ I en [studie med 126 personer](https://pubmed.ncbi.nlm.nih.gov/29111115/) nådde
 Vissa andra symtommått förbättrades, men biverkningar rapporterades av 22 av 63 jämfört med 11 av 63 med placebo.
 Dagligt intag behöver följas separat. Läkemedelsval kräver medicinsk bedömning.
 
+### Matens konsistens och faktiskt intag
+
+I en [studie med 56 personer](https://pubmed.ncbi.nlm.nih.gov/24419482/) med diabetes och gastropares gav finfördelad mat mindre illamående och fyllnad än jämförelsekosten.
+Buksmärta, vikt och de flesta näringsmått förbättrades inte tydligt jämfört med kontrollgruppen.
+Studien visar ingen särskild effekt vid cEDS. Följ mat och dryck över flera dagar vid bedömning av näringsintag.
+En dietist kan hjälpa till att bedöma näringsbehov och undvika onödiga begränsningar.
+
 ## När smärta påverkar viljan att äta
 
 I en [enkät med 680 personer med hEDS/HSD](https://pubmed.ncbi.nlm.nih.gov/37970870/) uppgav 62,3 procent att de regelbundet hoppade över måltider.
