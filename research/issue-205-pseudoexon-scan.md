@@ -61,8 +61,8 @@ reference map a usable prior; below the 99th for either would make it useless. T
 neither band, and **the prespecification was incomplete** — that is a flaw in the criteria, recorded
 rather than resolved by picking whichever reading flatters the method.
 
-What the number means on its face: the true sites sit in the top quarter-percent of intronic
-positions, roughly 400-fold enriched over a position drawn at random, but about 470 intronic
+What the number means on its face: the sites of this one pseudoexon sit in the top quarter-percent of intronic
+positions, but about 470 intronic
 positions score higher on each axis, and **390 acceptor-donor pairs in the gene have a higher
 product than the real one**. On this one example the reference map did not isolate the pseudoexon.
 Whether the map is useful for ranking at all is **unvalidated**: a single confirmed pseudoexon cannot
@@ -411,12 +411,15 @@ author's run.
 
 - **A prediction is not splicing.** One scored variant, `c.1774-95C>T`, has experimental support: a
   HEK293T minigene assay showed it inserts a 139-bp pseudoexon, with no patient RNA or protein.
-  Splicing assays for the other scored variants were not found, and none has been shown to alter
-  splicing in a person.
-- **No variant here is implicated in disease.** The two gnomAD singletons are predictions with a
-  population observation attached, not findings about those individuals, who are not identifiable
-  from aggregate counts and are not the subject of this work. No clinical inference follows and none
-  should be drawn.
+  No splicing assay for any other scored variant was identified in the sources consulted here, and
+  ClinVar submitter evidence was not reviewed, so the absence of one found is not evidence that none
+  exists. This work shows no variant to alter splicing in a person.
+- **This work establishes no disease link for any variant.** Links that exist come from their own
+  sources and were not evaluated here: `c.1774-95C>T` is reported with a minigene assay in a published
+  report, and ClinVar records carry submitters' classifications of varying review status. The two
+  gnomAD singletons are predictions with a population observation attached, not findings about those
+  individuals, who are not identifiable from aggregate counts and are not the subject of this work.
+  No clinical inference follows and none should be drawn.
 - **The positive-call rate among benign-labelled variants rests on labels, not experiments, and is not a validated false-positive rate.** The 0 of 330 figure is measured
   against ClinVar's benign calls, many of which rest on population frequency rather than on any
   splicing assay. A frequency-based benign label is weak evidence that a variant creates no

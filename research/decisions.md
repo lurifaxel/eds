@@ -1433,9 +1433,9 @@ checking that it agrees with a reference recomputed inside the variant window to
 experimentally confirmed pseudoexon's own sites rank in the reference distribution — came out at the
 **99.76th and 99.77th percentiles**. The issue had fixed two readings in advance, above the 99.9th
 and below the 99th, and **the result fell between them**. The criteria were incomplete, and that is
-recorded rather than settled by choosing the flattering reading. On its face the map enriches the
-true sites several hundred-fold over a random intronic position while leaving 390 better-looking
-pairs ahead of the real one (E350).
+recorded rather than settled by choosing the flattering reading. On this single example the map
+ranks the real sites high while leaving 390 better-looking pairs ahead of them; one case does not
+establish an enrichment or the map's usefulness (E350).
 
 The ranking does something else well, which was not prespecified at all: **six of its top 50 pairs
 overlap an exon annotated on some COL5A1 transcript, and rank 3 is an exact match to

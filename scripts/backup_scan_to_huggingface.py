@@ -172,8 +172,9 @@ recorded.
 
 These are **predictions, not measurements**. One variant, c.1774-95C>T, has
 experimental support (a HEK293T minigene assay showed it inserts a 139-bp
-pseudoexon; no patient RNA or protein). No splicing assay was found for any other
-variant here, and none has been shown to alter splicing in a person. One gene, one
+pseudoexon; no patient RNA or protein). No splicing assay for any other variant
+was identified in the sources consulted, and ClinVar submitter evidence was not
+reviewed. Nothing here shows any variant to alter splicing in a person. One gene, one
 predictor, GRCh38, plus strand.
 
 The positive-call rate among benign-labelled ClinVar variants reported in the
