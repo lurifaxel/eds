@@ -962,3 +962,9 @@ The primary fullness and nausea trials did not establish the proposed benefits.
 Some smaller studies and secondary outcomes suggest effects worth distinguishing.
 No molecular cEDS treatment benefit or daily intake improvement is established.
 Independent review is pending. The Swedish comparison includes the new limitations.
+
+## December 26 nutrition review
+
+Issue #209 has a provisional [nutrition comparison](research/issue-209-nutrition-and-intake.md).
+The diabetic gastroparesis texture trial improved some symptoms without establishing better daily intake.
+Independent AI review corrected effect sizes and attrition. The Swedish comparison records the transfer limits.
