@@ -973,4 +973,4 @@ Independent AI review corrected effect sizes and attrition. The Swedish comparis
 
 Issue #210 has a provisional [comparison](research/issue-210-internal-scarring.md).
 Postoperative obstruction and vEDS perforation do not establish excess cEDS fibrosis.
-Matched exposure and scar outcomes remain missing. Independent review is pending.
+Matched exposure and scar outcomes remain missing. Independent AI review verified the estimates.

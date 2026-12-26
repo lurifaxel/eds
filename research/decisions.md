@@ -1432,3 +1432,10 @@ The texture trial supports some symptom changes in diabetic gastroparesis.
 It does not establish adequate intake or pain relief in cEDS.
 Retain daily intake, burden and harms as separate outcomes.
 Independent AI review added trial intervals, attrition and limitations.
+
+## D130 Internal scarring, 2026-12-26
+
+Owner Luna. Review after #211 or by 2027-03-17.
+Keep cEDS excess fibrosis unquantified. Obstruction and perforation have different endpoints.
+Independent AI review confirmed the estimates and their selection limits.
+Reassess with matched injury exposure, scar measurements and follow-up.
