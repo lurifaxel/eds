@@ -55,6 +55,28 @@ class PeritonealTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Fewer than 20"):
             inspect_matrix(matrix.tocoo(), features, barcodes)
 
+    def test_mitochondrial_screen_boundary(self):
+        matrix, features, barcodes = self.fixture()
+        matrix = matrix.tolil()
+        mito = next(i for i, row in enumerate(features) if row[1] == "MT-CO1")
+        filler = len(features) - 1
+        for column, mitochondrial in ((0, 300), (1, 301)):
+            total = int(matrix[:, column].sum())
+            matrix[filler, column] += 700 - total
+            matrix[mito, column] = mitochondrial
+        result = inspect_matrix(matrix.tocoo(), features, barcodes)
+        self.assertEqual(result["fibroblast"]["cells"], 24)
+        self.assertEqual(result["quality"]["quality_cells"], 49)
+
+    def test_reject_failed_housekeeping(self):
+        matrix, features, barcodes = self.fixture()
+        matrix = matrix.tolil()
+        for gene in CONTROLS:
+            row = next(i for i, feature in enumerate(features) if feature[1] == gene)
+            matrix[row, :] = 0
+        with self.assertRaisesRegex(ValueError, "Housekeeping"):
+            inspect_matrix(matrix.tocoo(), features, barcodes)
+
     def test_reject_noninteger_counts(self):
         matrix, features, barcodes = self.fixture()
         matrix.data = matrix.data.astype(float)
