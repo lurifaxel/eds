@@ -235,7 +235,7 @@ turns the list into statements about real reported variants. It was built and te
 scan finishing, and run the moment the results landed.
 
 **What ClinVar holds for this gene.** 4,543 records, 4,040 of them single substitutions with a
-canonical SPDI, 4,038 inside the gene (S607). Positions were taken from ClinVar's normalised SPDI
+canonical SPDI, 4,038 inside the gene (S627). Positions were taken from ClinVar's normalised SPDI
 rather than parsed out of HGVS titles, and **every one matched the GRCh38 reference base this
 project scored against — zero mismatches**, which is the check that the two datasets describe the
 same coordinates.

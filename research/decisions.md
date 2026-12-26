@@ -1492,3 +1492,52 @@ Exactly one of 26 unresolved deep-intronic variants scores above every benign-la
 Limits that stand: benign labels often rest on population frequency, which flatters the predictor by an unknown margin; one gene, one predictor, no assay; and the calibration result that fell between the prespecified bands has had no independent review. Nothing here changes any variant's classification, and no outreach, order or patient-facing statement follows.
 
 All ClinVar-derived figures are exploratory: no threshold was fixed before the data were seen. The calibration result stays inconclusive. An independent review of 2026-12-26 required these corrections.
+
+## D128 Symptom specific evidence, 2026-12-26
+
+Owner Luna. Review after #209 or by 2027-03-17.
+Keep #208 descriptive. The larger fullness and nausea trials missed their primary outcomes.
+Smaller trials and secondary signals warrant separate symptom measures.
+A defined cEDS comparison with intake and harm follow-up could change this judgment.
+Independent AI review corrected the subgroup interpretation. Clinical review remains open.
+The configured research lead could not run because its usage limit was reached.
+
+## D129 Nutrition evidence, 2026-12-26
+
+Owner Luna. Review after #210 or by 2027-03-17.
+The texture trial supports some symptom changes in diabetic gastroparesis.
+It does not establish adequate intake or pain relief in cEDS.
+Retain daily intake, burden and harms as separate outcomes.
+Independent AI review added trial intervals, attrition and limitations.
+
+## D130 Internal scarring, 2026-12-26
+
+Owner Luna. Review after #211 or by 2027-03-17.
+Keep cEDS excess fibrosis unquantified. Obstruction and perforation have different endpoints.
+Independent AI review confirmed the estimates and their selection limits.
+Reassess with matched injury exposure, scar measurements and follow-up.
+
+## D131 Compression evidence, 2026-12-26
+
+Owner Luna. Review after #212 or by 2027-03-17.
+Keep compression conditional on concordant anatomy, passage and symptoms.
+Independent AI review clarified imaging denominators and diagnostic circularity.
+A matched comparison with timing and intake would change the decision.
+
+## D132 Organ repair evidence, 2026-12-26
+
+Owner Luna. Review when matched digestive injury data become available.
+Reject a universal scar quantity prediction as a general explanation.
+A common upstream mechanism can still have different tissue outcomes.
+Independent AI review corrected lineage timing and uncertainty in cardiac function.
+
+## D133 December 26 handoff
+
+Owner Luna. Review when PR #213 or #215 changes materially.
+Issues #208–#212 are complete as bounded public evidence comparisons.
+No cEDS treatment benefit or excess internal fibrosis is established.
+Keep #205 at P2. The existing public report makes a duplicate scan low value.
+Private counts and output rights remain unverified.
+#214 remains open because single cell access was not checked.
+Formal GitHub approval was rejected for both PRs because the account authored them.
+The configured research lead hit its usage limit. Independent scientific reviews were completed.

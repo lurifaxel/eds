@@ -10,9 +10,25 @@ Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issue
 
 **Saturation inside a window works.** The known pathogenic variant ranks **first of all 303 substitutions** in its own 101 bases, at the site the minigene assay demonstrated (E352) — and three unreported substitutions in those same bases also exceed 0.5, which is the warning that goes with it. Of 32 predicted activators above 0.5, two exist in gnomAD as single alleles and the known pathogenic variant does not (E353). Those are hypotheses with a population count attached: nothing here connects any variant to any phenotype in anyone, and no clinical inference follows. See [D126](research/decisions.md#d126-the-gene-wide-pseudoexon-scan-is-run-in-two-stages-and-ranks-real-exons-better-than-activatable-ones-2026-12-25) and the [report](research/issue-205-pseudoexon-scan.md).
 
-## December 25 verified handoff
-
 **The saturation scan is finished (D127).** All 584,034 variants were scored. Two reference points reproduce exactly (the minigene-supported variant, and a ClinVar Likely pathogenic record with no assertion criteria that is not an independent true positive). Among 330 benign-labelled deep-intronic ClinVar variants, **0** score above 0.5 (E356); this is a positive-call rate, not a validated false-positive rate. One of 26 unresolved deep-intronic variants, c.2088+188G>A at +0.641, scores above every benign-labelled control and below both reference points; on checking, it is a competing donor next to an authentic exon and not a new pseudoexon (E357). Exploratory; not independently verified; no clinical inference follows.
+
+## December 26 verified handoff
+
+The reviewed public evidence comparisons for #208–#212 are integrated.
+See the individual reports for source limits and independent AI review.
+Qualified clinical review remains necessary before patient facing use.
+
+[PR #215](https://github.com/lurifaxel/eds/pull/215) addresses bulk gut RNA only.
+The title now reflects bulk sampling. #214 remains open for single cell access.
+[PR #213](https://github.com/lurifaxel/eds/pull/213) received a limited follow-up review.
+Private output counts and redistribution rights remain unverified.
+GitHub rejected formal approvals from the signed-in author account on both PRs.
+Review comments record the findings. An independent GitHub account must approve if required.
+
+Keep #205 at P2 pending #213 review and provenance resolution.
+Do not repeat the scan or incur costs. No new experiments or publication were authorized.
+
+## December 25 verified handoff
 
 PR [#204](https://github.com/lurifaxel/eds/pull/204) merged after correcting its summary and links. Issues #200–#203 are closed. The renamed [GTEx report](research/gtex-dose-anchor-unfiled.md) separates surviving RNA from unknown flux. #205 is a separate scan.
 
@@ -966,3 +982,35 @@ Issue #207 separates local-input checks from default offline tests.
 The repaired suite ran 426 tests with 13 skips and no failures or errors.
 See [validation details](research/issue-207-offline-validation.md) for exclusions.
 Torch, local research inputs and the pinned model environment remain necessary for their checks.
+
+## December 26 symptom specific review
+
+Issue #208 has a provisional [controlled evidence comparison](research/issue-208-symptom-specific-relief.md).
+The primary fullness and nausea trials did not establish the proposed benefits.
+Some smaller studies and secondary outcomes suggest effects worth distinguishing.
+No molecular cEDS treatment benefit or daily intake improvement is established.
+Independent review is pending. The Swedish comparison includes the new limitations.
+
+## December 26 nutrition review
+
+Issue #209 has a provisional [nutrition comparison](research/issue-209-nutrition-and-intake.md).
+The diabetic gastroparesis texture trial improved some symptoms without establishing better daily intake.
+Independent AI review corrected effect sizes and attrition. The Swedish comparison records the transfer limits.
+
+## December 26 internal scarring review
+
+Issue #210 has a provisional [comparison](research/issue-210-internal-scarring.md).
+Postoperative obstruction and vEDS perforation do not establish excess cEDS fibrosis.
+Matched exposure and scar outcomes remain missing. Independent AI review verified the estimates.
+
+## December 26 compression review
+
+Issue #211 has a provisional [comparison](research/issue-211-compression.md).
+Anatomical narrowing alone does not establish impaired passage.
+Independent AI review verified the source contrasts. No cEDS risk or benefit estimate is established.
+
+## December 26 organ repair review
+
+Issue #212 has a provisional [organ comparison](research/issue-212-organ-repair.md).
+Cardiac scar expansion and altered organization cannot establish digestive fibrosis.
+Independent AI review corrected lineage timing and functional uncertainty.
