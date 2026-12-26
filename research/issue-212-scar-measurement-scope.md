@@ -22,8 +22,9 @@ The [public manuscript](https://pmc.ncbi.nlm.nih.gov/articles/PMC8342625/) descr
 No chain specific peptide sequences, identification confidence or sample level mapping were verified.
 The reported protein analysis cannot establish that either chain was uniquely detected.
 Absence from the article text is not evidence that a chain was absent from the samples.
-The text describes mass tag labelling and also refers to log2 label free intensities.
-The analytical basis needs clarification before quantitative reuse.
+The text describes two contrasts: normal cells on different matrices and EoE versus normal derived matrix.
+It describes mass tag labelling for the first and log2 label free intensities in the methods.
+The analytical basis for each contrast needs clarification before quantitative reuse.
 
 ## Access and interpretation
 
@@ -38,7 +39,8 @@ No data redistribution or reanalysis rights were established.
 Even a unique peptide would identify a chain, not prove assembled type V collagen.
 Relative protein abundance is distinct from scar area, fibril organization, strength and organ function.
 A negative detection could reflect extraction, peptide coverage or measurement sensitivity.
-A useful comparison needs matched anatomical layers, injury timing and independent samples.
+A useful comparison needs comparable anatomical layers, injury timing and independent samples.
+Suitably matched independent controls could suffice. Within-person pairing is not essential.
 It also needs verified chain assignments, comparable processing and explicit data terms.
 No cEDS mechanism or treatment conclusion follows.
 
