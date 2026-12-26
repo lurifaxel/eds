@@ -18,8 +18,7 @@ to 3.8 times.
 | Sigmoid colon | 4 | 179.7 | 1.88 | supports |
 | Transverse colon | 4 | 300.6 | 3.15 | supports |
 
-Skin fibroblast COL5A1 is 73.5 CPM (lower leg; donors 93.3 and 53.8) and 117.2 CPM (suprapubic; donors
-181.2 and 53.2); the reference is their mean. Per-donor values for every tissue are in the script output.
+Skin fibroblast COL5A1 is 73.5 CPM in the lower leg and 117.2 CPM in the suprapubic tissue (tissue means over two donors each); the reference is their mean. Donor-level values are kept only in the ignored `data/issue-214-single-cell/result.json`, not in this report.
 
 **Where in the tissue.** COL5A1 counts are not confined to fibroblasts. Smooth muscle cells carry the
 largest share in stomach (49% of counts against 16% of nuclei), sigmoid colon (64% against 68%) and
@@ -43,9 +42,8 @@ transcript-level ratio and says nothing about collagen fibril composition.
 - **Peritoneum is not addressed.** No mesothelial or peritoneal population is annotated in any of the six
   files, so a question about the peritoneal surface needs a dataset that samples it.
 - The comparison is not between matched cell states. "Fibroblast" is each tissue's own label, and gut
-  fibroblast subtypes differ from dermal ones. The skin reference rests on two donors whose values range
-  from 53 to 181 CPM, which is wide, though even the lowest skin value leaves every ratio above the
-  supporting threshold. The two skin donors are also two of the four gut donors, so the comparison is
+  fibroblast subtypes differ from dermal ones. The skin reference rests on two donors per tissue, whose
+  values differ several-fold, which is wide; even so, every ratio is far above the supporting threshold. The two skin donors are also two of the four gut donors, so the comparison is
   partly paired.
 - Single-nucleus counts are sparse and CPM is compositional. The bands are plausibility conventions
   carried over from the bulk comparison, not validated cut-offs.
@@ -65,5 +63,5 @@ transcript-level ratio and says nothing about collagen fibril composition.
 
 Reproduce: download the six files from `https://storage.googleapis.com/adult-gtex/single-cell/v11/h5ad-by-tissue/`
 into `data/issue-214-single-cell/`, then run `python3 scripts/analyze_gut_single_cell_collagen_v.py`
-(needs `h5py`; about 20 seconds). The files are not committed. Their data-use terms were not reviewed in this
+in the environment pinned by `requirements-issue214-single-cell.txt` (Python 3.13.18, numpy 2.5.3, h5py 3.14.0; about 20 seconds). The files are not committed. Their data-use terms were not reviewed in this
 pass; they are public GTEx releases, but the portal's terms should be read before any redistribution.

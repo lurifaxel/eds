@@ -8,8 +8,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import h5py
-import numpy as np
+try:
+    import h5py
+    import numpy as np
+except ImportError as exc:  # optional analysis environment: requirements-issue214-single-cell.txt
+    raise unittest.SkipTest(f"single-cell analysis dependencies unavailable: {exc}")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import analyze_gut_single_cell_collagen_v as sc  # noqa: E402
