@@ -7,7 +7,7 @@ See the individual reports for source limits and independent AI review.
 Qualified clinical review remains necessary before patient facing use.
 
 [PR #215](https://github.com/lurifaxel/eds/pull/215) addresses bulk gut RNA only.
-Its title still needs the sampling qualification. #214 remains open for single cell access.
+The title now reflects bulk sampling. #214 remains open for single cell access.
 [PR #213](https://github.com/lurifaxel/eds/pull/213) received a limited follow-up review.
 Private output counts and redistribution rights remain unverified.
 GitHub rejected formal approvals from the signed-in author account on both PRs.
