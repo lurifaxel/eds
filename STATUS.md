@@ -1,5 +1,10 @@
 # Status
 
+## Next research task
+
+Start [P2 #214](https://github.com/lurifaxel/eds/issues/214) with the peritoneal tissue metadata in GSE130888 under D139. Verify donor mapping and data terms before analysis. The gut comparison is complete.
+Keep #216, #219 and #212 closed pending the new comparisons specified in D136–D138. Lab blockers remain unchanged.
+
 ## December 26 work order
 
 [P1 #216](https://github.com/lurifaxel/eds/issues/216) and [P2 #219](https://github.com/lurifaxel/eds/issues/219) have reviewed reports.

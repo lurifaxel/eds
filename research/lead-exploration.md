@@ -609,3 +609,9 @@ Preliminary public source checks only. Abstract records checked December 26. No 
 [Multicentre manometry](https://pubmed.ncbi.nlm.nih.gov/42119906/) supplies symptomatic controls. The [younger referral cohort](https://pubmed.ncbi.nlm.nih.gov/38747032/) provides an inflammation signal whose testing denominators need review.
 For #208, [antroduodenal manometry](https://pubmed.ncbi.nlm.nih.gov/39745483/) motivates checking whether test status modifies relief. A descriptive physiology study cannot answer the treatment comparison.
 For #209, the [SCOFF study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13469731/) motivates separating screening, reasons for avoidance and daily intake. A screening score alone cannot establish nutritional change.
+
+## 2026-12-26 Peritoneal source check after swallowing, chewing and scar reviews
+
+[GSE130888](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130888) lists three human hernia-surgery tissue sources alongside dialysis effluent. Checked public GEO text metadata and the supplementary directory on December 26. See [the primary paper](https://pubmed.ncbi.nlm.nih.gov/31167927/).
+Only metadata were read. Verify donor mapping, clinical context and reuse terms before analysis. Effluent is an indirect source. No sample values were acquired.
+The fresh tissue source addresses the missing compartment in D135. It does not resolve the scar protein, swallowing, or intake comparisons.

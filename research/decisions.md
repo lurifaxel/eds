@@ -1591,3 +1591,10 @@ Chain specific peptide assignments and data reuse terms were not verified.
 Independent AI review confirmed the limits and noted donor age and insoluble matrix coverage.
 Keep the organ appraisal closed. No quantitative follow-up issue is justified on this source.
 Reassess if permitted chain level data and matched scar tissue become available.
+
+## D139 Prioritize tissue source verification for the remaining #214 question, 2026-12-26
+
+Owner Luna. Review after #214 or by 2027-03-26. P2 T03. Provisional rubric scores 2/2/3/2/1/3 (13). Existing allocations unchanged.
+[Source check](lead-exploration.md#2026-12-26-peritoneal-source-check-after-swallowing-chewing-and-scar-reviews) identifies tissue and separate effluent samples. A qualified tissue comparison could nominate a compartment for future measurement.
+Prespecify criteria before reading expression. Unresolved provenance or inadequate controls stop the analysis. Keep the gut analysis complete. Require independent review for findings.
+Prefer this bounded check over reopening #212, #216 or #219. Their evidence gaps require matched scar material or clinical comparisons. Access-dependent restoration and compensation work remains blocked.
