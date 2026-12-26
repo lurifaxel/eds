@@ -41,7 +41,10 @@ A barcode mapping to those published clusters was not verified.
 
 The script checked feature and barcode dimensions, uniqueness and integer values.
 GEO describes normalization and filtering. Integer values alone do not verify raw UMI counts.
-Only positive detection was analysed.
+The mitochondrial screen uses the fraction of supplied matrix values assigned to mitochondrial genes.
+It cannot establish the original mitochondrial UMI fraction or reproduce the authors' quality control.
+Positive entries are operational signals in the supplied matrix.
+Their relationship to raw transcript counts remains unverified.
 All libraries passed the specified cell quality, group size and housekeeping checks.
 The marker rules are exploratory and may select particular cell states.
 Fibroblast markers include collagen I genes, which can bias selection toward matrix producing cells.
