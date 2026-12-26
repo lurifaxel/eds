@@ -1598,3 +1598,15 @@ Owner Luna. Review after #214 or by 2027-03-26. P2 T03. Provisional rubric score
 [Source check](lead-exploration.md#2026-12-26-peritoneal-source-check-after-swallowing-chewing-and-scar-reviews) identifies tissue and separate effluent samples. A qualified tissue comparison could nominate a compartment for future measurement.
 Prespecify criteria before reading expression. Unresolved provenance or inadequate controls stop the analysis. Keep the gut analysis complete. Require independent review for findings.
 Prefer this bounded check over reopening #212, #216 or #219. Their evidence gaps require matched scar material or clinical comparisons. Access-dependent restoration and compensation work remains blocked.
+
+## D140: Peritoneal detection is exploratory, 2026-12-26
+
+GSE130888 contains three surgical tissue libraries and ten separate dialysis effluent libraries.
+Both targets had positive supplied values in both marker proxy groups across all tissue libraries.
+The result nominates compartments for measurement and does not establish assembled collagen V.
+Cell identity, ambient RNA, donor mapping and selection remain uncertain.
+The mitochondrial screen uses supplied values with unverified normalization. It cannot reproduce the original UMI quality control.
+No comparable skin reference supports the original quantitative comparison.
+Keep that comparison unresolved until tissue data with comparable processing and validated labels are available.
+Independent AI review reproduced the summaries and qualified the matrix scale.
+Preserve the completed gut analysis and external laboratory blockers.
