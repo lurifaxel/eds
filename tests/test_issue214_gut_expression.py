@@ -119,6 +119,14 @@ class ReaderTests(unittest.TestCase):
             g.read_median_tpm(self.write(rows, tissues=tissues), expected_sha256=None)
         self.assertIn("Stomach", str(caught.exception))
 
+    def test_duplicate_tissue_headers_are_refused(self):
+        """A repeated tissue name would let one column silently overwrite another."""
+        tissues = list(ALL_TISSUES) + ["Stomach"]
+        rows = {gene: [1] * len(tissues) for gene in g.GENES.values()}
+        with self.assertRaises(ValueError) as caught:
+            g.read_median_tpm(self.write(rows, tissues=tissues), expected_sha256=None)
+        self.assertIn("duplicate", str(caught.exception))
+
     def test_unexpected_leading_columns_are_refused(self):
         with self.assertRaises(ValueError):
             g.read_median_tpm(self.write(self.rows({}), header_prefix=("Gene", "Desc")),

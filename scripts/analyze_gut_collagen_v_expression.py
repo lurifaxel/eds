@@ -12,8 +12,9 @@ looked at. The three choices that could otherwise be made after the fact:
   SECONDARY and exploratory, and do not enter the primary reading. The junction was
   moved from primary to secondary AFTER the first run, on review, because GTEx describes
   its specimen as muscularis propria, not a bulk wall sample; the reading is unchanged
-  either way and the move is recorded in the report. GTEx has no peritoneum or mesothelium sample, so omentum
-  adipose is the nearest proxy and is labelled as one.
+  either way and the move is recorded in the report. Visceral omentum is adipose tissue; it is
+  carried as an exploratory comparison only and says nothing about the peritoneum or mesothelium,
+  for which GTEx has no sample.
 * The reading is made per tissue. There is no pooled verdict across tissues, because
   tissues differ in composition and a pool would hide which one drives it.
 
@@ -79,6 +80,9 @@ def read_median_tpm(path, expected_sha256=EXPECTED_SHA256):
         handle.readline()
         handle.readline()
         header = handle.readline().rstrip("\n").split("\t")
+        duplicated = sorted({t for t in header if header.count(t) > 1})
+        if duplicated:
+            raise ValueError(f"duplicate column names in the header: {duplicated}")
         if header[:2] != ["Name", "Description"]:
             raise ValueError(f"unexpected leading columns: {header[:2]}")
         tissues = header[2:]

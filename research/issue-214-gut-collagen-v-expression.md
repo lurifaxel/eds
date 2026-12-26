@@ -46,12 +46,22 @@ Every primary tissue falls in the supporting band for COL5A1, and the explorator
 | transverse colon | 46.6 | 2.83 | 2.81 | 0.18 |
 | *skin reference* | *16.5* | *1.00* | *1.00* | *0.08* |
 
-The secondary tissues also all clear 0.25, including the gastro-oesophageal junction (COL5A1 4.85 times skin, a muscularis propria specimen). The sub-layers differ sharply in their own median TPM:
-**muscularis is 3.8 to 5.7 times skin for COL5A1, mucosa 0.36 to 0.61 times**. These are separately
-normalised per-layer medians. They do not measure how much of the whole wall each layer makes up or
-how much each contributes to whole-wall expression, so they do not show which layer drives the bulk
-numbers; that would need a composition-weighted analysis. Omentum adipose, the peritoneum proxy, is
-1.9 times skin.
+The secondary tissues also all clear 0.25, including the gastro-oesophageal junction (COL5A1 4.85
+times skin, a muscularis propria specimen). The layer-specific tissues are named by organ, because
+the ranges below span three organs and not one:
+
+| organ | mucosa, COL5A1 ratio to skin | muscularis, COL5A1 ratio to skin |
+|---|---|---|
+| stomach | 0.36 | 4.34 |
+| transverse colon | 0.57 | 5.70 |
+| oesophagus | 0.61 | 3.83 |
+
+So **muscularis is 3.8 to 5.7 times skin for COL5A1 across stomach, transverse colon and oesophagus,
+and mucosa 0.36 to 0.61 times**. These are separately normalised per-layer medians. They do not
+measure how much of the wall each layer makes up or how much each contributes to bulk expression,
+so they do not show which layer drives the bulk numbers; that would need a composition-weighted
+analysis. Visceral omentum is adipose tissue and is included as an exploratory comparison only (1.9
+times skin); it says nothing about the peritoneum or mesothelium.
 
 By the prespecified reading, **COL5A1 transcript levels in these bulk gut tissues are at or above the
 skin reference, which is consistent with plausibility.** The bands are plausibility conventions, not
