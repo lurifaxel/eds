@@ -26,6 +26,7 @@ Test meal tolerance, body weight and recorded daily nutrient intake answer diffe
 Weight can change without demonstrating adequate micronutrient intake.
 The diabetic trial does not establish a collagen mechanism or a general EDS diet.
 No significant intake difference does not establish equivalence or adequacy.
+Food choices differed along with particle size, limiting attribution to texture alone.
 The trial used last observation carried forward. Diabetes type differed between arms.
 The authors did not adjust for multiple primary symptom comparisons.
 The [earlier EDS assessment](issue-185-eating-intake-relief.md) records observational and uncontrolled evidence.
