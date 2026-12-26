@@ -1439,3 +1439,10 @@ Owner Luna. Review after #211 or by 2027-03-17.
 Keep cEDS excess fibrosis unquantified. Obstruction and perforation have different endpoints.
 Independent AI review confirmed the estimates and their selection limits.
 Reassess with matched injury exposure, scar measurements and follow-up.
+
+## D131 Compression evidence, 2026-12-26
+
+Owner Luna. Review after #212 or by 2027-03-17.
+Keep compression conditional on concordant anatomy, passage and symptoms.
+Independent AI review clarified imaging denominators and diagnostic circularity.
+A matched comparison with timing and intake would change the decision.
