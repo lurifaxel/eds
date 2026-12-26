@@ -45,7 +45,7 @@ python3 scripts/backup_scan_to_huggingface.py \
   --scan-dir data/issue-205-pseudoexon-scan/volume
 ```
 
-Every eds dataset shares one repo, one subfolder per issue (`--path-in-repo`, default `issue-205-pseudoexon-scan`). Add `--private` to create the dataset repository private. The ClinVar inputs are
+Every eds dataset shares one repo, one subfolder per issue (`--path-in-repo`, default `issue-205-pseudoexon-scan`). The repository is created **private** by default; `--public` is the explicit authorisation to publish, an existing public repository is refused without it, and the script never changes an existing repository's visibility. The ClinVar inputs are
 not in the Modal volume, so copy them alongside the blocks first if they were
 fetched elsewhere:
 

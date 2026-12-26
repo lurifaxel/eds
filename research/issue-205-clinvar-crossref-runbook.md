@@ -32,16 +32,16 @@ disagrees with the sequence everything was scored against. Anything above zero m
 not describing the same coordinates, and the rest of the output should not be trusted until that is
 understood.
 
-**`false_positive_rate_from_benign_deep_intronic`** is the number this whole exercise has been
-missing. It reports, for thresholds of 0.2, 0.5 and 0.8, what share of the 330 deep-intronic
-variants that laboratories classified benign the method would have flagged. A low rate means the
-candidate list is worth reading; a high one means it is noise with two lucky hits.
+**`positive_call_rate_among_benign_labelled_deep_intronic`** is the rough measure this exercise had been
+missing: not a validated false-positive rate, because a benign label is not an experiment. It reports, for thresholds of 0.2, 0.5 and 0.8, what share of the 330 deep-intronic
+variants that laboratories classified benign the method would have flagged. A low rate is mild reassurance that the
+candidate list is not noise; a high one would mean it is.
 
 **`top_unresolved`** is the point of the exercise: reported variants, in real patients, that nobody
 could classify, ranked by how strongly a new splice site is predicted.
 
 **`pathogenic_for_comparison`** is the sanity check, kept separate so it cannot flatter the
-headline. The deep one, `c.4555-791G>A`, should appear with a donor gain near +0.696.
+headline. The deep one, `c.4555-791G>A`, should appear with a donor gain near +0.696; its ClinVar record has no assertion criteria, so it is a reference point and not a true positive.
 
 ## How to read a hit
 

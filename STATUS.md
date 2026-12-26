@@ -12,7 +12,7 @@ Acting on `#203`'s recommendation, [#205](https://github.com/lurifaxel/eds/issue
 
 ## December 25 verified handoff
 
-**The saturation scan is finished (D127).** All 584,034 variants were scored; both outside-supported deep-intronic variants reproduce exactly, and **0 of 330** benign deep-intronic ClinVar variants exceed 0.5 (E356). One of 26 unresolved deep-intronic variants scores in the pathogenic range, c.2088+188G>A at +0.641, and on checking it is a competing donor next to an authentic exon rather than a new pseudoexon (E357). Not independently reviewed; no clinical inference follows.
+**The saturation scan is finished (D127).** All 584,034 variants were scored. Two reference points reproduce exactly (the minigene-supported variant, and a ClinVar Likely pathogenic record with no assertion criteria that is not an independent true positive). Among 330 benign-labelled deep-intronic ClinVar variants, **0** score above 0.5 (E356); this is a positive-call rate, not a validated false-positive rate. One of 26 unresolved deep-intronic variants, c.2088+188G>A at +0.641, scores above every benign-labelled control and below both reference points; on checking, it is a competing donor next to an authentic exon and not a new pseudoexon (E357). Exploratory; not independently verified; no clinical inference follows.
 
 PR [#204](https://github.com/lurifaxel/eds/pull/204) merged after correcting its summary and links. Issues #200–#203 are closed. The renamed [GTEx report](research/gtex-dose-anchor-unfiled.md) separates surviving RNA from unknown flux. #205 is a separate scan.
 

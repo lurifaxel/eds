@@ -1483,10 +1483,12 @@ for about two days. That is an owner decision, and prioritising is not a substit
 confirmed pseudoexon's own sites score 0.0030 and 0.0071 while only 394 positions in the gene exceed
 0.05, so any shortlist built from latent score would have missed the one case known to be real.
 
-## D127: The full COL5A1 saturation scan is complete; it measures a false-positive rate, and its one candidate is an exon extension (2026-12-26)
+## D127: The full COL5A1 saturation scan is complete; it gives a rough positive-call rate among benign-labelled variants, and its one candidate is an exon extension (2026-12-26)
 
-The 584,034-variant saturation scan ran to completion on Modal. It reproduced both outside-supported deep-intronic variants exactly (0.868 and 0.696). Against 330 deep-intronic ClinVar variants classified benign, **0 exceed 0.5 and 2 exceed 0.2**, the first specificity estimate this project has had (E356). That supersedes D126's statement that the scan was unfinished and that no false-positive rate existed.
+The 584,034-variant saturation scan ran to completion on Modal. It reproduced two reference points exactly: the HEK293T minigene-supported variant (0.868) and a ClinVar Likely pathogenic variant (0.696) whose record has no assertion criteria and no functional evidence found, so it is a reference point and not an independent true positive. Among 330 deep-intronic ClinVar variants labelled benign, **0 exceed 0.5 and 2 exceed 0.2** (E356). That is a positive-call rate among benign-labelled variants, not a validated false-positive rate. It supersedes D126's statement that the scan was unfinished.
 
-Exactly one of 26 unresolved deep-intronic variants scores in the pathogenic range: c.2088+188G>A, +0.641 (E357). Checked afterwards, it sits 188 bases past an authentic exon whose donor scores 0.994, so the prediction is a competing donor extending that exon and not a free-standing pseudoexon. That is a weaker hypothesis than first stated and the record says so.
+Exactly one of 26 unresolved deep-intronic variants scores above every benign-labelled control: c.2088+188G>A, +0.641, which is below both reference points (E357). Checked afterwards, it sits 188 bases past an authentic exon whose donor scores 0.994, so the prediction is a competing donor extending that exon and not a free-standing pseudoexon. That is a weaker hypothesis than first stated and the record says so.
 
 Limits that stand: benign labels often rest on population frequency, which flatters the predictor by an unknown margin; one gene, one predictor, no assay; and the calibration result that fell between the prespecified bands has had no independent review. Nothing here changes any variant's classification, and no outreach, order or patient-facing statement follows.
+
+All ClinVar-derived figures are exploratory: no threshold was fixed before the data were seen. The calibration result stays inconclusive. An independent review of 2026-12-26 required these corrections.

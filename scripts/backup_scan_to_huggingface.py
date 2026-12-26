@@ -18,7 +18,7 @@ a future change to the directory cannot make that false without anyone noticing.
 Run it from the machine that holds the files:
 
     pip install huggingface_hub
-    huggingface-cli login            # or export HF_TOKEN=...
+    hf auth login                    # or export HF_TOKEN=...
     python3 scripts/backup_scan_to_huggingface.py --repo <owner>/<name> --dry-run
     python3 scripts/backup_scan_to_huggingface.py --repo <owner>/<name>
 
@@ -137,7 +137,7 @@ repository [lurifaxel/eds](https://github.com/lurifaxel/eds), issue 205.
 | `block_<position>.jsonl` | one record per variant: `position`, `ref`, `alt`, acceptor/donor gain and loss, and the position of any gained site |
 | `clinvar_col5a1.jsonl` | ClinVar single-substitution records for COL5A1, from NCBI eutils |
 | `all_annotated_exons.json` | exon intervals for all ten Ensembl transcripts of ENSG00000130635 |
-| `clinvar_crossref.json` | the join of the two, with group counts and false-positive rates |
+| `clinvar_crossref.json` | the join of the two, with group counts and the positive-call rate among benign-labelled variants |
 | `*.fa` | the Ensembl reference window everything was scored against |
 | `MANIFEST.sha256` | checksums; verify with `sha256sum -c MANIFEST.sha256` |
 
@@ -160,13 +160,32 @@ a ClinVar *Likely pathogenic* variant 791 bases deep (chr9:134,821,306 G>A) at
 
 These are **predictions, not measurements**. No variant in this dataset has been
 shown to alter splicing in any cell. One gene, one predictor, GRCh38, plus strand.
-The specificity figure reported in the repository rests on ClinVar benign labels,
-many of which come from population frequency rather than from a splicing assay, so
-it is favourable to the predictor by an unknown margin.
+The positive-call rate among benign-labelled ClinVar variants reported in the
+repository is not a validated false-positive rate: many benign labels come from
+population frequency rather than from a splicing assay, so it is favourable to the
+predictor by an unknown margin. All ClinVar-derived figures are exploratory.
 
 Nothing here is a clinical finding or a variant interpretation, and nothing here
 should be used to inform the care of any person.
 """
+
+
+def visibility_decision(exists: bool, existing_private: bool | None, want_public: bool):
+    """What to do about repo visibility, decided before anything is uploaded.
+
+    Publication is a separate, deliberate act. The default is private, and an existing
+    PUBLIC repo is refused unless --public says so, because uploading into it would
+    publish the files whatever the caller intended. This never changes an existing
+    repo's visibility; that is done in the repo settings.
+    """
+    if not exists:
+        return ("create_public" if want_public else "create_private", "new repo")
+    if existing_private:
+        return ("ok", "existing repo is private" + (
+            "; --public does not change visibility" if want_public else ""))
+    if want_public:
+        return ("ok", "existing repo is public and --public was given")
+    return ("refuse", "existing repo is public and --public was not given")
 
 
 def stage(files: list[Path], scan_dir: Path, staging: Path) -> Path:
@@ -194,8 +213,10 @@ def main() -> int:
     parser.add_argument("--path-in-repo", default="issue-205-pseudoexon-scan",
                         help="subfolder inside the dataset repo, so every eds dataset can "
                              "share one repo: one subfolder per issue")
-    parser.add_argument("--private", action="store_true",
-                        help="create the dataset repo private rather than public")
+    parser.add_argument("--public", action="store_true",
+                        help="authorise creating or writing to a PUBLIC dataset repo. "
+                             "Without this flag the repo is created private, and an existing "
+                             "public repo is refused. Publishing cannot be undone.")
     parser.add_argument("--dry-run", action="store_true",
                         help="list and checksum everything, contact nothing")
     args = parser.parse_args()
@@ -237,8 +258,20 @@ def main() -> int:
         return 2
 
     api = HfApi(token=token)
-    api.create_repo(args.repo, repo_type="dataset", private=args.private,
-                    exist_ok=True)
+    try:
+        info = api.repo_info(args.repo, repo_type="dataset")
+        exists, existing_private = True, bool(info.private)
+    except Exception as error:  # a missing repo raises; anything else must not be guessed at
+        if error.__class__.__name__ != "RepositoryNotFoundError":
+            raise
+        exists, existing_private = False, None
+    action, reason = visibility_decision(exists, existing_private, args.public)
+    print(f"visibility: {action} ({reason})")
+    if action == "refuse":
+        print("refusing to upload into a public repo without --public", file=sys.stderr)
+        return 3
+    if not exists:
+        api.create_repo(args.repo, repo_type="dataset", private=(action == "create_private"))
     prefix = args.path_in_repo.strip("/")
     api.upload_folder(folder_path=str(staging), repo_id=args.repo,
                       repo_type="dataset", path_in_repo=prefix,

@@ -3,7 +3,7 @@
 No test reaches the network. What is tested is everything that could silently produce a wrong
 clinical-sounding claim: how ClinVar's free-text classifications are grouped, how a variant's
 distance from an exon is measured, how variants are sorted into targets and controls, and how
-the false-positive rate is computed from the benign set.
+the positive-call rate among benign-labelled variants is computed from the benign set.
 """
 
 from __future__ import annotations
@@ -123,13 +123,13 @@ class GroupingTests(unittest.TestCase):
 
 
 class FalsePositiveTests(unittest.TestCase):
-    """The benign deep-intronic set is what finally gives the method a specificity number."""
+    """The benign deep-intronic set is what finally gives the method a rough positive-call rate among benign-labelled variants."""
 
     def _rows(self, gains):
         return [{"group": "benign_deep", "gain": gain} for gain in gains]
 
     def test_the_rate_is_the_share_of_benign_controls_above_each_threshold(self):
-        rates = cross.false_positive_rates(self._rows([0.9, 0.6, 0.3, 0.01]))
+        rates = cross.positive_call_rates(self._rows([0.9, 0.6, 0.3, 0.01]))
         self.assertEqual(rates["0.8"]["above"], 1)
         self.assertEqual(rates["0.5"]["above"], 2)
         self.assertEqual(rates["0.2"]["above"], 3)
@@ -137,15 +137,15 @@ class FalsePositiveTests(unittest.TestCase):
 
     def test_unscored_controls_are_not_counted_as_passing(self):
         rows = self._rows([0.9]) + [{"group": "benign_deep"}]
-        rates = cross.false_positive_rates(rows)
+        rates = cross.positive_call_rates(rows)
         self.assertEqual(rates["0.8"]["of"], 1)
 
     def test_only_deep_benign_variants_are_controls(self):
         rows = self._rows([0.9]) + [{"group": "benign_near_exon", "gain": 0.95}]
-        self.assertEqual(cross.false_positive_rates(rows)["0.8"]["of"], 1)
+        self.assertEqual(cross.positive_call_rates(rows)["0.8"]["of"], 1)
 
     def test_no_controls_yet_reports_no_rate_rather_than_zero(self):
-        rates = cross.false_positive_rates([])
+        rates = cross.positive_call_rates([])
         self.assertIsNone(rates["0.5"]["rate"])
         self.assertEqual(rates["0.5"]["above"], 0)
 

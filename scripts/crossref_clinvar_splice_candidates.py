@@ -14,7 +14,7 @@ hypothesis about that person's result.
 
 **Benign deep-intronic variants** — these are the control this project has lacked. `#203` and
 the scan's own calibration could show that the method finds the one pseudoexon known to be
-real, but one true positive gives no false-positive rate. Several hundred deep-intronic
+real, but one positive gives no measure of how often the method calls harmless variants. Several hundred deep-intronic
 variants that laboratories have classified benign do: whatever share of them scores above a
 threshold is roughly the rate at which that threshold cries wolf.
 
@@ -123,7 +123,7 @@ def group_of(row: dict) -> str:
     return "pathogenic_deep" if deep else "pathogenic_near_exon"
 
 
-def false_positive_rates(rows: list[dict]) -> dict:
+def positive_call_rates(rows: list[dict]) -> dict:
     """What share of benign deep-intronic variants would each threshold have flagged."""
     controls = [row for row in rows if row["group"] == "benign_deep" and "gain" in row]
     rates = {}
@@ -223,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
         "reference_mismatches_excluded": len(mismatches),
         "deep_intronic_threshold": DEEP,
         "groups": groups,
-        "false_positive_rate_from_benign_deep_intronic": false_positive_rates(rows),
+        "positive_call_rate_among_benign_labelled_deep_intronic": positive_call_rates(rows),
         "top_unresolved": ranked[:40],
         "pathogenic_for_comparison": pathogenic[:20],
     }
