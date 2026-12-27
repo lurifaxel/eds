@@ -3,7 +3,7 @@
 ## Decision
 
 [Issue #221](https://github.com/lurifaxel/eds/issues/221) follows [the availability assessment](issue-220-protein-availability.md).
-The processed atlas supports provisional detection of both chains at protein-group level.
+The locally copied atlas file supports provisional detection of both chains at protein-group level.
 Sequence mapping supports gene-specific assignments within the tested reference.
 Neither result establishes native assembly, tissue localization or functional collagen V.
 Do not calculate a ratio against the adhesion studies.
@@ -54,7 +54,7 @@ The aggregate group assignment cannot be attributed separately to fixed or froze
 
 | Approach | What it could support | What it cannot establish alone |
 | --- | --- | --- |
-| Chain-targeted mass spectrometry | Deposited chain material if the tissue fraction, chain specificity, recovery and quantification are validated | Intact trimer composition or activity |
+| Chain-targeted mass spectrometry | Chain-derived peptides in the recovered fraction if specificity and recovery are validated | Extracellular deposition, intact trimer composition or activity |
 | Validated tissue staining | Spatial localization of an accessible chain epitope | Native assembly or absolute abundance |
 | Extraction and fractionation | Recovery of matrix-associated material and chain composition in recovered fractions | Complete insoluble recovery or native assembly from denaturing bands |
 | Orthogonal native association measurement | Potential evidence for chains within the same intact molecule, if specificity and stoichiometry are demonstrated | Clinical benefit or a validated human assay without qualification |
@@ -79,6 +79,10 @@ It needs comparable recovery from insoluble matrix and a record of unrecovered m
 A native claim needs appropriate assembled references, specificity against other collagen assemblies and evidence of within-molecule association.
 Controls must address co-extraction, dissociation, blanks, dilution and reproducibility.
 A native co-capture signal alone could reflect neighboring molecules in fibrils.
+A deposition claim needs an independently validated spatial or matrix-specific measurement.
+A qualified assay would distinguish the common two-alpha-1 and one-alpha-2 assembly from alternative assemblies.
+It would require evidence of intact molecules and appropriate reference material.
+A chain-specific signal or co-capture alone cannot establish that stoichiometry.
 No qualified human peritoneal assay meeting these requirements was verified.
 
 ## Reproduction and limits
@@ -87,6 +91,7 @@ Keep source files under ignored `data/issue-221-protein/`.
 The processed file was copied from the preceding local audit.
 Its size matches the PRIDE listing.
 A repeat direct FTP-host HTTPS download failed.
+The local hash does not independently verify the file against PRIDE.
 The source listing does not supply a checksum.
 
 Download the [processed file](https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD071403/proteinGroups.txt) when accessible.
@@ -116,3 +121,10 @@ No cEDS samples or causal effects were established.
 Obtain the original search FASTA and peptide-spectrum evidence for independent identification review.
 A separate qualified native assay and matched anatomical specimens are necessary for the assembly comparison.
 Until then, retain group-level detection and reference-limited gene specificity.
+
+## Independent review
+
+An independent AI reviewer reproduced the mapping and focused tests.
+The reviewer confirmed the mouse precedent and emphasized the local file provenance limitation.
+The report and evidence registry retain that limitation.
+A qualified proteomics specialist must assess any proposed native assay before use.

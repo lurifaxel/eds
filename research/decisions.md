@@ -1631,3 +1631,13 @@ Independent AI review supports stopping and distinguished histology from the sma
 Owner Luna. Review after #221 or by 2027-03-27. P1 T03, M3. Provisional scores 2/2/3/3/1/3 (14). Allocations unchanged.
 [Scoping](lead-exploration.md#2026-12-27-processed-protein-group-and-assembly-leads) identifies an accessible processed file. Verify chain assignment before considering raw reprocessing.
 Keep #220 closed. Prefer this bounded audit to comparing incompatible samples. Require evidence appropriate to each claimed level and independent critical review. No new scientific conclusion.
+
+## D144 Audit chain detection without claiming native assembly, 2026-12-27
+
+Owner Luna. Review after qualified assay or source verification becomes available, or by 2027-03-27.
+[PXD071403 audit](issue-221-chain-evidence.md) supports provisional group detection and reference-limited gene specificity.
+The local file matches the listed size but lacks an independently verified PRIDE checksum.
+No matched human native assembly assay was established.
+Independent AI review reproduced the mapping and identified the provenance limitation.
+Close #221 as a bounded audit. Retain external laboratory blockers.
+Reconsider native comparison only with matched tissue and a qualified assembly-sensitive measurement.
