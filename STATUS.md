@@ -1,5 +1,9 @@
 # Status
 
+## Next protein measurement task
+
+Start [P1 #221](https://github.com/lurifaxel/eds/issues/221) under D143. Audit processed PRIDE output for chain evidence and qualify an assembly-sensitive comparison. #220 remains closed. Matched samples are still unverified.
+
 ## December 27 protein comparison
 
 [The #220 availability audit](research/issue-220-protein-availability.md) found a human peritoneal reference lead.

@@ -1625,3 +1625,9 @@ Anatomical matching, insoluble recovery and native collagen V measurement remain
 No compatible paired comparison was established.
 Keep #220 scoped to the availability decision. Reassess if matched tissue and an assembly sensitive assay become available.
 Independent AI review supports stopping and distinguished histology from the smaller RNA sequencing subset.
+
+## D143 Audit chain evidence and assembly methods, 2026-12-27
+
+Owner Luna. Review after #221 or by 2027-03-27. P1 T03, M3. Provisional scores 2/2/3/3/1/3 (14). Allocations unchanged.
+[Scoping](lead-exploration.md#2026-12-27-processed-protein-group-and-assembly-leads) identifies an accessible processed file. Verify chain assignment before considering raw reprocessing.
+Keep #220 closed. Prefer this bounded audit to comparing incompatible samples. Require evidence appropriate to each claimed level and independent critical review. No new scientific conclusion.
