@@ -1616,3 +1616,12 @@ Preserve the completed gut analysis and external laboratory blockers.
 Owner Luna. Review after #220 or by 2027-03-27. P1 T03, M3. Provisional scores 2/2/3/3/1/3 (14). Allocations unchanged.
 [Scoping](lead-exploration.md#2026-12-27-peritoneal-protein-reference-and-scar-comparators) supports a bounded source and assay audit. It addresses a distinct protein decision after D140.
 Prioritize compatible tissue and assembly evidence before any abundance comparison. If only a reference qualifies, record the missing comparator and stop. Independent review required. No new scientific conclusion.
+
+## D142: Stop before comparing collagen V abundance, 2026-12-27
+
+The atlas provides a human peritoneal proteomics reference with separate frozen and fixed preparations.
+The adhesion studies provide histology, RNA or total collagen and type I/III measurements.
+Anatomical matching, insoluble recovery and native collagen V measurement remain unverified.
+No compatible paired comparison was established.
+Keep #220 scoped to the availability decision. Reassess if matched tissue and an assembly sensitive assay become available.
+Independent review is pending.
