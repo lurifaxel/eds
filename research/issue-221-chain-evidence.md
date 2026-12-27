@@ -128,3 +128,12 @@ An independent AI reviewer reproduced the mapping and focused tests.
 The reviewer confirmed the mouse precedent and emphasized the local file provenance limitation.
 The report and evidence registry retain that limitation.
 A qualified proteomics specialist must assess any proposed native assay before use.
+
+## Validation
+
+The three focused audit tests and six registry tests pass.
+The full suite ran 573 tests with three failures, 48 errors and 27 skips.
+The unchanged main baseline ran 570 tests with the same failing test names.
+The local environment lacks dependencies including NumPy and pysam.
+The baseline also has existing numerical and backup-test failures.
+No new failing test names appeared.
