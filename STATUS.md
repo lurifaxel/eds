@@ -1,8 +1,13 @@
 # Status
 
-## Next protein measurement task
+## December 27 chain evidence audit
 
-Start [P1 #221](https://github.com/lurifaxel/eds/issues/221) under D143. Audit processed PRIDE output for chain evidence and qualify an assembly-sensitive comparison. #220 remains closed. Matched samples are still unverified.
+[P1 #221](https://github.com/lurifaxel/eds/issues/221) is complete as a bounded [audit](research/issue-221-chain-evidence.md).
+Both targets have provisional protein-group assignments and reference-limited gene-specific sequence matches.
+The local file matches the PRIDE listing size. Its origin was not independently verified.
+Independent AI review reproduced the mapping and tests. No native human assembly assay was verified.
+See E391 to E393 and D144. Keep #220 closed and external laboratory blockers unchanged.
+Next: reassess the live queue. Reopen this comparison only with verified source evidence and a qualified matched-tissue assay.
 
 ## December 27 protein comparison
 
