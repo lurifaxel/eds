@@ -4,7 +4,7 @@
 
 [The #220 availability audit](research/issue-220-protein-availability.md) found a human peritoneal reference lead.
 The adhesion studies do not establish a matched native collagen V measurement.
-No quantitative comparison was performed. Independent review is pending.
+No quantitative comparison was performed. Independent AI review supports stopping.
 Keep #214 blocked for its RNA comparison and preserve laboratory blockers.
 
 ## Peritoneal comparison, 2026-12-26

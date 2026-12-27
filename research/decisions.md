@@ -1624,4 +1624,4 @@ The adhesion studies provide histology, RNA or total collagen and type I/III mea
 Anatomical matching, insoluble recovery and native collagen V measurement remain unverified.
 No compatible paired comparison was established.
 Keep #220 scoped to the availability decision. Reassess if matched tissue and an assembly sensitive assay become available.
-Independent review is pending.
+Independent AI review supports stopping and distinguished histology from the smaller RNA sequencing subset.
