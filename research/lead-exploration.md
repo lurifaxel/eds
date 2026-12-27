@@ -620,3 +620,8 @@ The fresh tissue source addresses the missing compartment in D135. It does not r
 
 [PRIDE PXD071403](https://www.ebi.ac.uk/pride/archive/projects/PXD071403) and its [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12923890/) list human peritoneum proteomics across 43 fixed and five frozen samples. Checked article and PRIDE project metadata December 27. No files or sample values acquired.
 [Human adhesion and control specimens](https://www.nature.com/articles/s41467-020-17883-1) and [mature adhesion composition](https://pubmed.ncbi.nlm.nih.gov/17605037/) warrant assay and matching checks. No assembled collagen V comparison was verified.
+
+## 2026-12-27 Processed protein group and assembly leads
+
+[PRIDE PXD071403](https://www.ebi.ac.uk/pride/archive/projects/PXD071403) listed proteinGroups.txt, about 2.9 MB, and instrument archives. The processed file responded to HTTPS HEAD. No sample values were inspected. No separate peptide table was seen.
+The [mouse heterotrimer precedent](https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/) and [assay feasibility](assay-feasibility.md) inform a distinct assembly review. Human tissue qualification remains open.
