@@ -615,3 +615,8 @@ For #209, the [SCOFF study](https://pmc.ncbi.nlm.nih.gov/articles/PMC13469731/) 
 [GSE130888](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130888) lists three human hernia-surgery tissue sources alongside dialysis effluent. Checked public GEO text metadata and the supplementary directory on December 26. See [the primary paper](https://pubmed.ncbi.nlm.nih.gov/31167927/).
 Only metadata were read. Verify donor mapping, clinical context and reuse terms before analysis. Effluent is an indirect source. No sample values were acquired.
 The fresh tissue source addresses the missing compartment in D135. It does not resolve the scar protein, swallowing, or intake comparisons.
+
+## 2026-12-27 Peritoneal protein reference and scar comparators
+
+[PRIDE PXD071403](https://www.ebi.ac.uk/pride/archive/projects/PXD071403) and its [paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC12923890/) list human peritoneum proteomics across 43 fixed and five frozen samples. Checked article and PRIDE project metadata December 27. No files or sample values acquired.
+[Human adhesion and control specimens](https://www.nature.com/articles/s41467-020-17883-1) and [mature adhesion composition](https://pubmed.ncbi.nlm.nih.gov/17605037/) warrant assay and matching checks. No assembled collagen V comparison was verified.

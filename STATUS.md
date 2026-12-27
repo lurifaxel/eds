@@ -1,5 +1,9 @@
 # Status
 
+## December 27 priority
+
+Start [P1 #220](https://github.com/lurifaxel/eds/issues/220). Verify comparable human adhesion and peritoneal reference samples for type V collagen measurement. PXD071403 supplies a reference lead. A comparable assembled collagen V measurement remains unverified. Keep #214 blocked for its RNA comparison.
+
 ## Peritoneal comparison, 2026-12-26
 
 [The #214 tissue check](research/issue-214-peritoneal-results.md) found positive values for both targets in both marker proxy groups across three tissue libraries.

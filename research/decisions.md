@@ -1610,3 +1610,9 @@ No comparable skin reference supports the original quantitative comparison.
 Keep that comparison unresolved until tissue data with comparable processing and validated labels are available.
 Independent AI review reproduced the summaries and qualified the matrix scale.
 Preserve the completed gut analysis and external laboratory blockers.
+
+## D141 Test feasibility of a matched peritoneal protein comparison, 2026-12-27
+
+Owner Luna. Review after #220 or by 2027-03-27. P1 T03, M3. Provisional scores 2/2/3/3/1/3 (14). Allocations unchanged.
+[Scoping](lead-exploration.md#2026-12-27-peritoneal-protein-reference-and-scar-comparators) supports a bounded source and assay audit. It addresses a distinct protein decision after D140.
+Prioritize compatible tissue and assembly evidence before any abundance comparison. If only a reference qualifies, record the missing comparator and stop. Independent review required. No new scientific conclusion.
