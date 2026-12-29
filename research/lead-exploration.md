@@ -645,3 +645,11 @@ The bounded search yielded no new matched human assembly comparison. Existing la
 Public abstract checks on December 29. No files copied. Compare [postprandial distress](https://pubmed.ncbi.nlm.nih.gov/42297316/) and [broader functional dyspepsia](https://pubmed.ncbi.nlm.nih.gov/34555865/) with #209. Population and response definitions differ. Verify actual intake separately.
 The [human synthesis report](https://pubmed.ncbi.nlm.nih.gov/25103963/) adds a measurement question to [the mechanics study](https://pubmed.ncbi.nlm.nih.gov/25122555/). Resolve overlap before interpreting joint evidence.
 The bounded search yielded no new direct cEDS treatment evidence. No treatment inference follows.
+
+## 2026-12-29 Coriell cross-reference
+
+[GM21639](https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM21639) points to [GM21640](https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM21640).
+The latter public catalog page identifies human skin fibroblasts and reports a COL5A1 null allele. Direct retrieval succeeded after a browser fetch error.
+These linked descriptions cannot independently confirm mechanism. Stock, permission, and supporting molecular evidence remain unresolved.
+[GM01788](https://www.cellosaurus.org/CVCL_AM87) has a historical EDS label without sufficient mechanism evidence on that page.
+Public metadata checked December 29. No files retained or redistribution rights assumed. See [#227](https://github.com/lurifaxel/eds/issues/227).
