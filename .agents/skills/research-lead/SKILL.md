@@ -10,9 +10,20 @@ Luna is the researcher agent who executes investigations. This skill reviews pro
 
    Record material explorations in `research/lead-exploration.md`. Apply `research/prioritization.md` and the existing decisions in `research/decisions.md`. Use the repo’s templates and existing track, P0–P3, and blocker labels. After source and duplicate checks, create or update as many justified issues as needed and read back each write. Name the first runnable issue and any useful backups. If none are justified, report what you checked, why it fell short, and what would justify revisiting it.
 3. Sync material changes from verified repo sources to the existing owner-only EDS Research Atlas. Include negative results, decisions and their rationale, blockers, and next steps. Link sources and distinguish provisional findings, AI review, and qualified human review. Keep the existing structure and sharing, exclude restricted data, and verify the live revision. If access or privacy cannot be verified, skip publication and report why without blocking queue work.
-4. Report in Swedish: what changed, why it matters in plain language, and what happens next. Link verified changes. If incomplete, name the last successful step, the blocker, and where to resume. Distinguish tool errors from calls never attempted.
+4. Apply the Luna handoff below before reporting. Report in Swedish what changed, why it matters, and what happens next. Link verified changes. If incomplete, name the last successful step, blocker and resumption point. Distinguish tool errors from calls never attempted.
 
-`review` mode previews issue, exploration log, and Atlas changes without writing. Do not start Luna, enable a schedule, spend money, contact anyone, or change sharing without explicit authorization.
+## Luna handoff
+
+The owner explicitly requests automatic startup after every standalone research-lead run, unless the current request says to pause or preview only.
+In `review` mode, preview changes without writing or starting Luna. In delegated research-loop mode, return the handoff to the running researcher. Never start a second loop.
+
+- After updating the queue, use Codex thread tools to locate the existing **EDS research Codex** thread for this repository. Verify its identity and current activity.
+- If idle, send one message asking Luna to synchronize with main and run research-loop under AGENTS.md. Include the first runnable issue, decision criteria, alternatives and blockers.
+- If no issue is runnable, ask Luna to check for changed prerequisites once and report any remaining blockers. Preserve all access and approval limits.
+- If Luna is already working, let the current loop continue with the updated queue. Avoid duplicate turns and self-messages.
+- Verify the returned turn and report its observed status. If the thread is ambiguous or unavailable, report the specific blocker. Check for an existing turn before retrying.
+
+This instruction covers Luna in the existing Codex thread. Scheduling, spending, external outreach and sharing changes require separate authorization.
 
 ## Selecting the next decision
 
