@@ -1689,3 +1689,13 @@ Research lead provisionally ranks [#227](https://github.com/lurifaxel/eds/issues
 Score 3/2/2/3/2/3 = 15/18 in portfolio order. A cheap public check could change M1 despite uncertain documentation and experimental access.
 Shortlist only for expert review if supported. Exclude contradictory mechanisms or park pending specific documentation. Keep #36 and #38 blocked.
 This precedes #225 because model eligibility directly affects functional validation. Preserve #225 for indirect symptom evidence and #226 for measurement interpretation.
+
+## 2026-12-29 NMD flux lead
+
+Research lead adds [#228](https://github.com/lurifaxel/eds/issues/228) as P2 on T04 behind #227 and #225.
+Owner Luna. Review after completion or by 2027-03-29. Track allocations remain unchanged.
+[GEO exploration](lead-exploration.md#2026-12-29-nmd-inhibition-and-flux-datasets) found [GSE289489](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489), a public HEK-293 SMG1i TimeLapse-Seq dataset.
+Provisional rubric score 3/2/2/2/1/3 = 13/18. This addresses the open T04 splicing-flux gap noted after E340.
+Start with a coverage gate for `COL5A1` and `ENST00000371820` exon 64. Stop if absent or too sparse.
+Do not displace #227 (M1) or #225 (symptom evidence). Keep #36, #37, #38, and #214 blocked.
+No outreach, spending, experiments, or clinical inference.

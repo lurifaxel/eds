@@ -1,5 +1,13 @@
 # Status
 
+## December 29 T04 NMD-flux lead
+
+[#227](https://github.com/lurifaxel/eds/issues/227) (P1, T01) remains the first runnable issue.
+[#225](https://github.com/lurifaxel/eds/issues/225) (P1, T03) remains the symptom alternative.
+Added [#228](https://github.com/lurifaxel/eds/issues/228) (P2, T04) to test `COL5A1` exon 64 NMD flux in [GSE289489](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489).
+Local `#224` audit (`integration/issue-224-local`, `db775b7`) records a stop decision; public integration remains unauthorized.
+Keep #36, #37, #38, and #214 blocked. See [the decision](research/decisions.md#2026-12-29-nmd-flux-lead).
+
 ## December 29 revised queue
 
 After #224, check [P1 #227](https://github.com/lurifaxel/eds/issues/227) before #225 and #226.
