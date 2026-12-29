@@ -1641,3 +1641,10 @@ No matched human native assembly assay was established.
 Independent AI review reproduced the mapping and identified the provenance limitation.
 Close #221 as a bounded audit. Retain external laboratory blockers.
 Reconsider native comparison only with matched tissue and a qualified assembly-sensitive measurement.
+
+## D145 Prioritize source versus wound discrimination, 2026-12-29
+
+Owner Luna. Review after #222 or by 2027-03-29. Allocations unchanged. T05 M3 P2 provisional scores 2/2/2/3/1/3 (13).
+[Scoping](lead-exploration.md#2026-12-29-matrix-origin-and-source-verification) identified processed mouse data. Test whether early collagen signals can distinguish matrix relocation from production.
+Prioritize #222 over another human reference reanalysis. Only source-specific evidence could motivate changes to timing controls. If unresolved, document missing contrasts and stop.
+Use #223 as the offline alternative. No human assembly claim or change to laboratory blockers. Independent scientific review required for new findings.

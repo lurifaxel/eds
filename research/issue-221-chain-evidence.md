@@ -94,6 +94,9 @@ A repeat direct FTP-host HTTPS download failed.
 The local hash does not independently verify the file against PRIDE.
 The source listing does not supply a checksum.
 
+Update on 2026-12-29. A fresh HTTPS download from the PRIDE link below matched the recorded SHA-256 and 2,861,440 bytes.
+The check used curl and shasum -a 256 on the unmodified download. This verifies file identity only. Spectra remain unchecked.
+
 Download the [processed file](https://ftp.pride.ebi.ac.uk/pride/data/archive/2025/12/PXD071403/proteinGroups.txt) when accessible.
 The [UniProt stream](https://rest.uniprot.org/uniprotkb/stream?format=fasta&compressed=true&query=%28proteome%3AUP000005640%29) supplies the reference.
 Record the release header before decompressing the reference.

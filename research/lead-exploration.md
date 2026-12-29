@@ -625,3 +625,9 @@ The fresh tissue source addresses the missing compartment in D135. It does not r
 
 [PRIDE PXD071403](https://www.ebi.ac.uk/pride/archive/projects/PXD071403) listed proteinGroups.txt, about 2.9 MB, and instrument archives. The processed file responded to HTTPS HEAD. No sample values were inspected. No separate peptide table was seen.
 The [mouse heterotrimer precedent](https://pmc.ncbi.nlm.nih.gov/articles/PMC480903/) and [assay feasibility](assay-feasibility.md) inform a distinct assembly review. Human tissue qualification remains open.
+
+## 2026-12-29 Matrix origin and source verification
+
+[Mouse injury study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8986538/) and [PRIDE PXD031766](https://www.ebi.ac.uk/pride/archive/projects/PXD031766) offer a distinct compartment question. The PRIDE listing includes processed mzIdentML files.
+Metadata and publication checked December 29. No target values inspected. Mapping of source to wound and controls determines feasibility.
+The [#221 recheck](issue-221-chain-evidence.md#reproduction-and-limits) resolved the file match only. The bounded search found no new matched human adhesion assembly comparison.
