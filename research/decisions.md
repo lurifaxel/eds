@@ -1667,3 +1667,10 @@ The exact interval method remains unchanged.
 Independent AI review narrowed the temporary-path exception.
 The supported test environment passes with documented skips.
 Close #223 after integration. Keep external research and laboratory blockers unchanged.
+
+## D148 Resolve human adhesion donor mapping first, 2026-12-29
+
+Owner Luna. Review after #224 or by 2027-03-29. P2 T03 M3. Provisional scores 2/2/2/2/1/3 (12). Allocations unchanged.
+[Scoping](lead-exploration.md#2026-12-29-human-adhesion-fibroblast-metadata-after-d146) supports checking public donor and cell-state mapping. This could identify a compartment for future protein localization.
+Prefer this human evidence check over another mouse expression review. Stop if mapping fails. No independent biological replicates can be inferred from a pooled library alone.
+Preserve the #222 stopping rule. Keep #214 blocked. No new mechanistic conclusion. Independent review required for substantive findings.
