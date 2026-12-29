@@ -4,7 +4,7 @@
 
 [Issue #222](https://github.com/lurifaxel/eds/issues/222) follows D145.
 The published tables identify both collagen V gene groups provisionally.
-The peritoneal Mascot export contains tagged assignments at the original site.
+The peritoneal Mascot export contains candidate modified assignments at the original site.
 This audit found no mapped tagged assignment at the distant wound for either target.
 It cannot establish that either chain was transferred or absent from the wound.
 Keep source-specific transfer and native assembly unresolved.
@@ -16,7 +16,7 @@ Keep source-specific transfer and native assembly unresolved.
 | [Study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8986538/) | Mouse liver, peritoneum and cecum matrix was locally labeled. Original sites and distant wounds were sampled at 24 hours. | General matrix labeling does not identify a particular chain. |
 | [Supplementary Tables 2–4](https://pmc-oa-opendata.s3.amazonaws.com/PMC8986538.1/41590_2022_1166_MOESM14_ESM.xlsx) | Both gene symbols occur in all three organ tables. Peritoneal Col5a1 has one accession. Col5a2 has a grouped assignment. | Counts and abundance columns do not establish which peptides carry the source label. |
 | [PRIDE design](https://www.ebi.ac.uk/pride/archive/projects/PXD031766) | The community SDRF has 27 rows. Peritoneum has six original and three distant entries. | The table has six columns per peritoneal condition. Three distant columns lack an SDRF match. Individual animal identifiers and sex are unavailable. |
-| [Peritoneal Mascot export](https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/05/PXD031766/FIA13057_perit_SwissMouse_perc_CAMthio_oxP_2mc_F075978.xml) | Rank-one matches marked unique by Mascot include CAMthiopropanoyl assignments for both targets at the mapped original site. | No mapped distant match with this modification was found in the inspected assignments. Original search FASTA and independent spectrum review remain unavailable. |
+| [Peritoneal Mascot export](https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/05/PXD031766/FIA13057_perit_SwissMouse_perc_CAMthio_oxP_2mc_F075978.xml) | Rank-one matches marked unique by Mascot include candidate CAMthiopropanoyl assignments for both targets at the mapped original site. | No mapped distant match with this modification was found in the inspected assignments. Original search FASTA and independent spectrum review remain unavailable. |
 
 The paper describes affinity capture of labeled matrix proteins before proteomics.
 The [Unimod entry](https://www.unimod.org/modifications_view.php?editid1=293) describes CAMthiopropanoyl as compatible with reduced NHS-SS-biotin or DSP.
@@ -28,10 +28,13 @@ It does not establish independent sequence specificity against the complete orig
 
 | Target | Table assignment | Mapped tagged rank-one matches | Interpretation |
 | --- | --- | --- | --- |
-| Col5a1 | O88207 | Five matches, four distinct sequences at the original site | Candidate labeled source material only |
+| Col5a1 | O88207 | Five matches, four distinct sequences at the original site | Candidate source-label assignments only |
 | Col5a2 | Q3U962 and Q63870 group | Eleven matches, three distinct sequences for Q3U962 at the original site | Group ambiguity remains. No tagged match for Q63870 was found. |
 
-These are reported assignments, not independent animals or validated spectra.
+These are unfiltered candidate assignments, not independent animals or validated spectra.
+The audit filters rank and Mascot uniqueness only.
+It does not verify Percolator thresholds, subset false discovery rates or modification localization.
+The candidate counts cannot inherit the publication-wide error estimate.
 The Mascot export names a spiked mouse SwissProt database.
 The PRIDE protocol reports an average decoy-based false discovery estimate below one percent.
 That estimate does not establish the error rate of these tagged target subsets.
@@ -47,6 +50,7 @@ Replicate numbers alone do not establish animal pairing.
 ## Stop and smallest missing evidence
 
 The source-site assignments are compatible with labeled chain material.
+That interpretation remains hypothetical pending identification and localization review.
 They do not demonstrate chain-specific transfer to the wound.
 A negative tagged match may reflect sensitivity, labeling coverage or incomplete mapping.
 The inspected design does not establish a matched unlabeled capture control or recovery for each target.
@@ -85,3 +89,9 @@ python3 -m unittest discover -s tests -p test_audit_pxd031766.py
 The script maps Mascot titles through unique instrument prefixes in the SDRF.
 Unmatched prefixes remain unmapped.
 The output contains aggregate counts and hashes, without sequences or sample values.
+
+## Independent review
+
+Independent AI review reproduced the hashes, candidate counts and focused tests.
+The reviewer identified the missing subset confidence and localization checks.
+The report retains those limitations. No biological absence or transfer is established.

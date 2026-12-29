@@ -638,3 +638,4 @@ S653,public dataset,PXD031766 mouse injury proteomics,https://www.ebi.ac.uk/prid
 S654,supplement,Mouse injury protein tables,https://pmc-oa-opendata.s3.amazonaws.com/PMC8986538.1/41590_2022_1166_MOESM14_ESM.xlsx,2026-12-29,CC BY article supplement. MD5 matches PMC metadata.
 S655,database,Unimod 293 CAMthiopropanoyl,https://www.unimod.org/modifications_view.php?editid1=293,2026-12-29,Modification can arise from NHS-SS-biotin or DSP.
 S656,documentation,Mascot CSV export field definitions,https://www.matrixscience.com/help/csv_headers.html,2026-12-29,Defines search-relative peptide uniqueness.
+S657,processed search export,Peritoneal Mascot search export,https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/05/PXD031766/FIA13057_perit_SwissMouse_perc_CAMthio_oxP_2mc_F075978.xml,2026-12-29,PRIDE CC0. Local SHA-256 recorded in issue 222 report.

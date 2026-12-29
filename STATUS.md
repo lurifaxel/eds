@@ -2,7 +2,9 @@
 
 ## December 29 work order
 
-Start [P2 #222](https://github.com/lurifaxel/eds/issues/222) with a source and control audit for mouse matrix transfer. See D145.
+[P2 #222](https://github.com/lurifaxel/eds/issues/222) completed the [mouse matrix source audit](research/issue-222-matrix-origin.md). See D146.
+Candidate modified assignments occur at the original site. Chain transfer remains unverified.
+Independent AI review reproduced the aggregates and identified confidence limitations.
 [P2 #223](https://github.com/lurifaxel/eds/issues/223) is the independent offline validation backup. #36 and #38 remain blocked.
 The direct PXD071403 file retrieval now matches the #221 SHA-256. Spectrum verification and matched native assembly remain unresolved.
 

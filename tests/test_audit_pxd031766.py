@@ -65,6 +65,26 @@ class MatrixAuditTests(unittest.TestCase):
         self.assertEqual(buckets[0]['modification'], 'tagged')
         self.assertEqual(audit_design(design)['individuals_recorded'], 0)
 
+    def test_ambiguous_and_missing_prefixes_remain_unmapped(self):
+        design = self.root / 'design.tsv'
+        design.write_text(
+            'comment[data file]\tcharacteristics[sample material]\n'
+            'FIA1X01a.raw\tbiotin-labelled matrix at the original labelling site\n'
+            'FIA1X01b.raw\tbiotin-labelled matrix transferred to the distant wound\n'
+        )
+        xml = self.root / 'result.xml'
+        xml.write_text(
+            '<root><protein accession="O88207">'
+            '<peptide rank="1" isunique="1"><pep_seq>A</pep_seq>'
+            '<pep_scan_title>FIA1X01</pep_scan_title></peptide>'
+            '<peptide rank="1" isunique="1"><pep_seq>B</pep_seq>'
+            '<pep_scan_title>unknown</pep_scan_title></peptide>'
+            '</protein></root>'
+        )
+        buckets = audit_mascot(xml, design)['O88207']['buckets']
+        self.assertEqual(buckets[0]['group'], 'unmapped')
+        self.assertEqual(buckets[0]['matches'], 2)
+
 
 if __name__ == '__main__':
     unittest.main()
