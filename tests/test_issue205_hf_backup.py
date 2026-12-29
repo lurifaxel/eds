@@ -44,6 +44,19 @@ class ScanDirectoryCase(unittest.TestCase):
         return {p.name for p in hf.collect_files(self.scan)}
 
 
+
+class PrivatePathTests(unittest.TestCase):
+    def test_macos_system_prefix_does_not_hide_private_subdirectories(self):
+        with mock.patch.object(hf.sys, "platform", "darwin"):
+            self.assertFalse(hf.has_private_component(Path("/private/var/tmp/fixture")))
+            self.assertFalse(hf.has_private_component(Path("/private/tmp/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/private/var/tmp/private/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/Users/example/private/fixture")))
+
+    def test_other_platforms_do_not_ignore_private(self):
+        with mock.patch.object(hf.sys, "platform", "linux"):
+            self.assertTrue(hf.has_private_component(Path("/private/var/tmp/fixture")))
+
 class SelectionTests(ScanDirectoryCase):
     def test_collects_every_block(self):
         names = self.names()

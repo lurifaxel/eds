@@ -1,9 +1,14 @@
 """Offline checks with synthetic inputs only."""
 
+import contextlib
+import importlib.util
+import io
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from scripts import analyze_gnomad_plof_burden as burden
 
@@ -80,6 +85,7 @@ class PlofBurdenTest(unittest.TestCase):
         records, _ = burden.collect(path, "COL5A1", "NM_000093.5")
         self.assertEqual(len(records), 1)
 
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy required for exact intervals")
     def test_class_split_separates_snvs_from_indels(self):
         path = self.write(
             [
@@ -100,12 +106,27 @@ class PlofBurdenTest(unittest.TestCase):
         )
         self.assertEqual(summary["recurrent_alleles"][0]["ac"], 9)
 
+    def test_missing_scipy_refuses_to_write_intervals(self):
+        path = self.write([vcf_line(100, "C", "T", "stop_gained", 1, 1000)])
+        out = self.root / "out.json"
+        errors = io.StringIO()
+        with mock.patch.dict(sys.modules, {"scipy.stats": None}), contextlib.redirect_stderr(errors):
+            with self.assertRaisesRegex(RuntimeError, "SciPy is required"):
+                burden.poisson_ci(16)
+            code = burden.main(["--vcf", path, "--symbol", "COL5A1",
+                                "--transcript", "NM_000093.5", "--json-out", str(out)])
+        self.assertEqual(code, 2)
+        self.assertIn("SciPy is required", errors.getvalue())
+        self.assertFalse(out.exists())
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy required for exact intervals")
     def test_poisson_interval_brackets_the_count(self):
         low, high = burden.poisson_ci(16)
         self.assertLess(low, 16)
         self.assertGreater(high, 16)
         self.assertAlmostEqual(burden.poisson_ci(0)[0], 0.0)
 
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "SciPy required for exact intervals")
     def test_cli_writes_json(self):
         path = self.write([vcf_line(100, "C", "T", "stop_gained", 1, 1000)])
         out = self.root / "out.json"

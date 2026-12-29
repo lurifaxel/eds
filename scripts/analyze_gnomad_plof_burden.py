@@ -125,8 +125,8 @@ def poisson_ci(count: int, alpha: float = 0.05) -> tuple[float, float]:
     """Exact Poisson confidence limits for an observed count, via chi-square quantiles."""
     try:
         from scipy.stats import chi2  # type: ignore
-    except ImportError:
-        return (float("nan"), float("nan"))
+    except ImportError as error:
+        raise RuntimeError("SciPy is required for exact Poisson confidence limits") from error
 
     lower = 0.0 if count == 0 else chi2.ppf(alpha / 2, 2 * count) / 2
     upper = chi2.ppf(1 - alpha / 2, 2 * (count + 1)) / 2
@@ -325,7 +325,11 @@ def main(argv: list[str] | None = None) -> int:
     records, tally = collect(
         args.vcf, args.symbol, args.transcript, loftee=args.loftee or ""
     )
-    summary = summarise(records, tally)
+    try:
+        summary = summarise(records, tally)
+    except RuntimeError as error:
+        print(str(error), file=sys.stderr)
+        return 2
     summary["gene"] = args.symbol
     summary["transcript"] = args.transcript
     summary["loftee_requirement"] = args.loftee
