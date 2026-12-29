@@ -1648,3 +1648,13 @@ Owner Luna. Review after #222 or by 2027-03-29. Allocations unchanged. T05 M3 P2
 [Scoping](lead-exploration.md#2026-12-29-matrix-origin-and-source-verification) identified processed mouse data. Test whether early collagen signals can distinguish matrix relocation from production.
 Prioritize #222 over another human reference reanalysis. Only source-specific evidence could motivate changes to timing controls. If unresolved, document missing contrasts and stop.
 Use #223 as the offline alternative. No human assembly claim or change to laboratory blockers. Independent scientific review required for new findings.
+
+## D146 Keep chain transfer unresolved, 2026-12-29
+
+Owner Luna. Review when source-specific identification and matched controls become available.
+[The #222 audit](issue-222-matrix-origin.md) found candidate modified chain assignments at the original site.
+No mapped tagged distant assignment was found in the inspected export.
+The candidate subset lacks independently verified confidence and localization.
+Independent AI review reproduced the aggregates and narrowed the interpretation.
+Close the bounded audit without claiming transfer or absence.
+Prioritize #223 next. Keep laboratory blockers unchanged.
