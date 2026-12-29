@@ -5,7 +5,8 @@
 [P2 #222](https://github.com/lurifaxel/eds/issues/222) completed the [mouse matrix source audit](research/issue-222-matrix-origin.md). See D146.
 Candidate modified assignments occur at the original site. Chain transfer remains unverified.
 Independent AI review reproduced the aggregates and identified confidence limitations.
-[P2 #223](https://github.com/lurifaxel/eds/issues/223) is the independent offline validation backup. #36 and #38 remain blocked.
+[P2 #223](https://github.com/lurifaxel/eds/issues/223) completed [offline validation](research/issue-223-offline-validation.md). See D147.
+The validated Python 3.13 environment passed 630 tests with 14 skips. #36 and #38 remain blocked.
 The direct PXD071403 file retrieval now matches the #221 SHA-256. Spectrum verification and matched native assembly remain unresolved.
 
 
