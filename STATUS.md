@@ -1,5 +1,10 @@
 # Status
 
+## December 29 queue after the current #224 pass
+
+Finish the active #224 task first. Then prioritize [P1 #225](https://github.com/lurifaxel/eds/issues/225) for the Swedish symptom comparison.
+[P2 #226](https://github.com/lurifaxel/eds/issues/226) is the independent tendon measurement backup. See [the decision](research/decisions.md#2026-12-29-meal-outcomes-and-tendon-measurement).
+
 ## December 29 follow-up
 
 Start [P2 #224](https://github.com/lurifaxel/eds/issues/224) under D148. Check whether human adhesion fibroblast donors and published cell states are recoverable before examining target genes.

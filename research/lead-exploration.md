@@ -639,3 +639,9 @@ Public metadata checked December 29. [Foster et al.](https://www.nature.com/arti
 The listed matrix, barcode and feature files alone do not verify donor or cluster assignments. No target data inspected or copied.
 The alternative [GSE156127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156127) concerns mouse postoperative mesothelial RNA. It cannot resolve source-specific protein transfer.
 The bounded search yielded no new matched human assembly comparison. Existing laboratory and publicity limits remain.
+
+## 2026-12-29 Meal trial and tendon turnover leads
+
+Public abstract checks on December 29. No files copied. Compare [postprandial distress](https://pubmed.ncbi.nlm.nih.gov/42297316/) and [broader functional dyspepsia](https://pubmed.ncbi.nlm.nih.gov/34555865/) with #209. Population and response definitions differ. Verify actual intake separately.
+The [human synthesis report](https://pubmed.ncbi.nlm.nih.gov/25103963/) adds a measurement question to [the mechanics study](https://pubmed.ncbi.nlm.nih.gov/25122555/). Resolve overlap before interpreting joint evidence.
+The bounded search yielded no new direct cEDS treatment evidence. No treatment inference follows.
