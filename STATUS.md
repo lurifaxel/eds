@@ -1,12 +1,17 @@
 # Status
 
+## December 29 follow-up
+
+Start [P2 #224](https://github.com/lurifaxel/eds/issues/224) under D148. Check whether human adhesion fibroblast donors and published cell states are recoverable before examining target genes.
+Keep #222 closed until mapped wound evidence and controls become available. #36 and #38 remain blocked.
+
 ## December 29 work order
 
 [P2 #222](https://github.com/lurifaxel/eds/issues/222) completed the [mouse matrix source audit](research/issue-222-matrix-origin.md). See D146.
 Candidate modified assignments occur at the original site. Chain transfer remains unverified.
 Independent AI review reproduced the aggregates and identified confidence limitations.
 [P2 #223](https://github.com/lurifaxel/eds/issues/223) completed [offline validation](research/issue-223-offline-validation.md). See D147.
-The validated Python 3.13 environment passed 630 tests with 14 skips. #36 and #38 remain blocked.
+The validated Python 3.13 environment ran 630 tests with 14 skips and no failures or errors. #36 and #38 remain blocked.
 The direct PXD071403 file retrieval now matches the #221 SHA-256. Spectrum verification and matched native assembly remain unresolved.
 
 

@@ -631,3 +631,11 @@ The [mouse heterotrimer precedent](https://pmc.ncbi.nlm.nih.gov/articles/PMC4809
 [Mouse injury study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8986538/) and [PRIDE PXD031766](https://www.ebi.ac.uk/pride/archive/projects/PXD031766) offer a distinct compartment question. The PRIDE listing includes processed mzIdentML files.
 Metadata and publication checked December 29. No target values inspected. Mapping of source to wound and controls determines feasibility.
 The [#221 recheck](issue-221-chain-evidence.md#reproduction-and-limits) resolved the file match only. The bounded search found no new matched human adhesion assembly comparison.
+
+## 2026-12-29 Human adhesion fibroblast metadata after D146
+
+Public metadata checked December 29. [Foster et al.](https://www.nature.com/articles/s41467-020-17883-1) describe three patients for Figure 8.
+[GSE153929](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE153929) describes four human samples. [GSM4658494](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM4658494) lists one human pool labelled patients 1–3.
+The listed matrix, barcode and feature files alone do not verify donor or cluster assignments. No target data inspected or copied.
+The alternative [GSE156127](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156127) concerns mouse postoperative mesothelial RNA. It cannot resolve source-specific protein transfer.
+The bounded search yielded no new matched human assembly comparison. Existing laboratory and publicity limits remain.
