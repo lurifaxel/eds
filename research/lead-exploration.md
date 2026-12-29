@@ -664,3 +664,13 @@ No dermal fibroblast or skin NMD-inhibition RNA-seq series appeared in the bound
 Only public GEO and PubMed metadata were inspected. No raw archives or sample values were downloaded.
 Because HEK-293 is not skin or fibroblast tissue, [#228](https://github.com/lurifaxel/eds/issues/228) requires a coverage gate before flux analysis.
 Revisit if a fibroblast or skin NMD-inhibition RNA-seq dataset is deposited in open repositories.
+
+## 2026-12-29 Evidence for allele loss
+
+Public abstract checks on December 29. No copies retained. No reuse rights assumed.
+[PMID 10796876](https://pubmed.ncbi.nlm.nih.gov/10796876/) reports absent or unstable RNA from one allele in six individuals with historical EDS labels.
+[S18](https://pmc.ncbi.nlm.nih.gov/articles/PMC1378044/) distinguishes reduced allele expression from identification of the underlying sequence change.
+Neither abstract provided direct GM21640 verification. Do not assign any publication variant to this line from an exon number.
+[Coriell GM26642](https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM26642) lists blood B lymphocytes, excluding it from this skin fibroblast comparison.
+Updated [#227](https://github.com/lurifaxel/eds/issues/227) to separate evidence for sequence identity, allele expression and permitted access.
+Retain existing priority, owner and review date. Revisit model eligibility upon receipt of line-specific documentation.
