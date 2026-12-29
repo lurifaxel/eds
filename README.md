@@ -78,6 +78,7 @@ Install the relevant pinned requirements in a separate environment for each anal
 Local integration checks require research inputs and caches.
 Set `EDS_RUN_LOCAL_INTEGRATION=1` to include the gated checks.
 See [offline validation](research/issue-207-offline-validation.md) for exclusions and prerequisites.
+The [#223 validation report](research/issue-223-offline-validation.md) records the tested environment and platform fixes.
 
 The script downloads GEO series and sample records into ignored `data/geo/` and records URLs, retrieval times, sizes, and SHA-256 hashes. Files use content hashes in their names. A failed refresh preserves the previous manifest and referenced files. Sample records can contain expression tables. Downloads may change upstream. Compare their hashes with [the recorded run](research/geo-acquisition-2026-12-02.json).
 

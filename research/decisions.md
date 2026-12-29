@@ -1658,3 +1658,12 @@ The candidate subset lacks independently verified confidence and localization.
 Independent AI review reproduced the aggregates and narrowed the interpretation.
 Close the bounded audit without claiming transfer or absence.
 Prioritize #223 next. Keep laboratory blockers unchanged.
+
+## D147 Resolve offline validation regressions, 2026-12-29
+
+Owner Luna. Review when dependencies or platform path behavior change.
+[The #223 report](issue-223-offline-validation.md) separates missing dependencies from the macOS path bug.
+The exact interval method remains unchanged.
+Independent AI review narrowed the temporary-path exception.
+The supported test environment passes with documented skips.
+Close #223 after integration. Keep external research and laboratory blockers unchanged.

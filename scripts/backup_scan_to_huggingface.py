@@ -52,6 +52,18 @@ class Refused(Exception):
     """Raised instead of skipping, so a wrong directory fails loudly."""
 
 
+
+def has_private_component(resolved: Path) -> bool:
+    """Ignore only macOS's system prefix when checking private directories."""
+    parts = resolved.parts
+    temporary_root = (
+        parts[:4] in (("/", "private", "var", "folders"), ("/", "private", "var", "tmp"))
+        or parts[:3] == ("/", "private", "tmp")
+    )
+    if sys.platform == "darwin" and temporary_root:
+        parts = parts[2:]
+    return any(part in REFUSED_PARTS for part in parts)
+
 def refuse_restricted(paths, scan_dir: Path) -> None:
     """Refuse anything private, or anything reaching outside the scan directory.
 
@@ -64,7 +76,7 @@ def refuse_restricted(paths, scan_dir: Path) -> None:
         resolved = Path(path).resolve()
         if not resolved.is_relative_to(root):
             raise Refused(f"{resolved} is outside {root}")
-        if any(part in REFUSED_PARTS for part in resolved.parts):
+        if has_private_component(resolved):
             raise Refused(f"{resolved} is under a private directory")
 
 

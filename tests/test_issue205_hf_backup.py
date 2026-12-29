@@ -44,6 +44,44 @@ class ScanDirectoryCase(unittest.TestCase):
         return {p.name for p in hf.collect_files(self.scan)}
 
 
+
+class PrivatePathTests(unittest.TestCase):
+    def test_macos_system_prefix_does_not_hide_private_subdirectories(self):
+        with mock.patch.object(hf.sys, "platform", "darwin"):
+            self.assertFalse(hf.has_private_component(Path("/private/var/tmp/fixture")))
+            self.assertFalse(hf.has_private_component(Path("/private/tmp/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/private/var/tmp/private/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/Users/example/private/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/private/var/root/fixture")))
+            self.assertTrue(hf.has_private_component(Path("/private/var/db/fixture")))
+            self.assertFalse(hf.has_private_component(Path("/private/var/folders/ab/T/fixture")))
+
+    def test_other_platforms_do_not_ignore_private(self):
+        with mock.patch.object(hf.sys, "platform", "linux"):
+            self.assertTrue(hf.has_private_component(Path("/private/var/tmp/fixture")))
+
+
+    def test_resolved_temporary_tree_preserves_private_and_symlink_checks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            scan = root / "scan"
+            scan.mkdir()
+            allowed = scan / "block_1.jsonl"
+            allowed.write_text("{}")
+            hf.refuse_restricted([allowed], scan)
+            private = scan / "private"
+            private.mkdir()
+            protected = private / "data.jsonl"
+            protected.write_text("{}")
+            with self.assertRaises(hf.Refused):
+                hf.refuse_restricted([protected], scan)
+            outside = root / "outside.jsonl"
+            outside.write_text("{}")
+            link = scan / "block_2.jsonl"
+            link.symlink_to(outside)
+            with self.assertRaises(hf.Refused):
+                hf.refuse_restricted([link], scan)
+
 class SelectionTests(ScanDirectoryCase):
     def test_collects_every_block(self):
         names = self.names()
