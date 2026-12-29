@@ -56,9 +56,11 @@ class Refused(Exception):
 def has_private_component(resolved: Path) -> bool:
     """Ignore only macOS's system prefix when checking private directories."""
     parts = resolved.parts
-    if sys.platform == "darwin" and parts[:3] in (
-        ("/", "private", "var"), ("/", "private", "tmp"),
-    ):
+    temporary_root = (
+        parts[:4] in (("/", "private", "var", "folders"), ("/", "private", "var", "tmp"))
+        or parts[:3] == ("/", "private", "tmp")
+    )
+    if sys.platform == "darwin" and temporary_root:
         parts = parts[2:]
     return any(part in REFUSED_PARTS for part in parts)
 
