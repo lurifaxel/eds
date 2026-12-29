@@ -1,10 +1,17 @@
 # Status
 
+## December 29 work order
+
+Start [P2 #222](https://github.com/lurifaxel/eds/issues/222) with a source and control audit for mouse matrix transfer. See D145.
+[P2 #223](https://github.com/lurifaxel/eds/issues/223) is the independent offline validation backup. #36 and #38 remain blocked.
+The direct PXD071403 file retrieval now matches the #221 SHA-256. Spectrum verification and matched native assembly remain unresolved.
+
+
 ## December 27 chain evidence audit
 
 [P1 #221](https://github.com/lurifaxel/eds/issues/221) is complete as a bounded [audit](research/issue-221-chain-evidence.md).
 Both targets have provisional protein-group assignments and reference-limited gene-specific sequence matches.
-The local file matches the PRIDE listing size. Its origin was not independently verified.
+The December 29 recheck supersedes the original file provenance limitation.
 Independent AI review reproduced the mapping and tests. No native human assembly assay was verified.
 See E391 to E393 and D144. Keep #220 closed and external laboratory blockers unchanged.
 Next: reassess the live queue. Reopen this comparison only with verified source evidence and a qualified matched-tissue assay.
