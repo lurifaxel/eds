@@ -1,6 +1,12 @@
 # Status
 
-## December 29 queue after the current #224 pass
+## December 29 revised queue
+
+After #224, check [P1 #227](https://github.com/lurifaxel/eds/issues/227) before #225 and #226.
+Coriell lists a potential human skin fibroblast model. Mechanism and access require verification. Keep #36 and #38 blocked.
+See [the prioritization decision](research/decisions.md#2026-12-29-coriell-fibroblast-lead).
+
+## December 29 earlier queue
 
 Finish the active #224 task first. Then prioritize [P1 #225](https://github.com/lurifaxel/eds/issues/225) for the Swedish symptom comparison.
 [P2 #226](https://github.com/lurifaxel/eds/issues/226) is the independent tendon measurement backup. See [the decision](research/decisions.md#2026-12-29-meal-outcomes-and-tendon-measurement).

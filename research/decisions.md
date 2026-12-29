@@ -1681,3 +1681,11 @@ Owner Luna. Review after #225 or by 2027-03-29. No allocation change. [Sources](
 Preserve active #224. Next #225, P1 T03, provisional scores 2/2/3/3/1/3 (14). Controlled comparisons could change the symptom evidence table. Missing intake prevents a combined benefit claim.
 Backup #226, P2 T01 M3, scores 2/2/3/2/1/3 (13). A short-term synthesis measure needs paired functional evidence. Stop if that link is absent.
 These decisions take precedence over a repeat survey of adhesion protein sources without new data. Independent review required before substantive conclusions.
+
+## 2026-12-29 Coriell fibroblast lead
+
+Research lead provisionally ranks [#227](https://github.com/lurifaxel/eds/issues/227) P1 after #224. Luna owns review by 2027-03-29 or upon new evidence.
+[Catalog cross-reference](lead-exploration.md#2026-12-29-coriell-cross-reference) adds a human model candidate missing from #177.
+Score 3/2/2/3/2/3 = 15/18 in portfolio order. A cheap public check could change M1 despite uncertain documentation and experimental access.
+Shortlist only for expert review if supported. Exclude contradictory mechanisms or park pending specific documentation. Keep #36 and #38 blocked.
+This precedes #225 because model eligibility directly affects functional validation. Preserve #225 for indirect symptom evidence and #226 for measurement interpretation.
