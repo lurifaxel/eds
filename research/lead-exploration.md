@@ -653,3 +653,14 @@ The latter public catalog page identifies human skin fibroblasts and reports a C
 These linked descriptions cannot independently confirm mechanism. Stock, permission, and supporting molecular evidence remain unresolved.
 [GM01788](https://www.cellosaurus.org/CVCL_AM87) has a historical EDS label without sufficient mechanism evidence on that page.
 Public metadata checked December 29. No files retained or redistribution rights assumed. See [#227](https://github.com/lurifaxel/eds/issues/227).
+
+## 2026-12-29 NMD inhibition and flux datasets
+
+Checked NCBI GEO via E-utilities on December 29 for open human NMD-inhibition or EJC RIPiT-Seq datasets addressing the T04 exon 64 flux gap (E340).
+No dermal fibroblast or skin NMD-inhibition RNA-seq series appeared in the bounded query.
+[GSE179843](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE179843) provides RIPiT-Seq and NMD RNA-seq in HCT116 cells.
+[GSE289489](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489) (public 2026-02-10; [PMID 40161772](https://pubmed.ncbi.nlm.nih.gov/40161772/); *Genome Biol.* 2026, doi:10.1186/s13059-026-04204-w) profiles HEK-293 under DMSO vs 1 µM SMG1i (8 h) using TimeLapse-Seq, unlabeled RNA-seq, and Iso-seq (10 samples, `GSE289489_RAW.tar`).
+[GSE324908](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE324908) (public 2026-03-16; [PMID 41678398](https://pubmed.ncbi.nlm.nih.gov/41678398/)) profiles CHX/DMSO and Upf1 siRNA in neuronal models.
+Only public GEO and PubMed metadata were inspected. No raw archives or sample values were downloaded.
+Because HEK-293 is not skin or fibroblast tissue, [#228](https://github.com/lurifaxel/eds/issues/228) requires a coverage gate before flux analysis.
+Revisit if a fibroblast or skin NMD-inhibition RNA-seq dataset is deposited in open repositories.
