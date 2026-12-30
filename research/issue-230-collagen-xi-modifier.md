@@ -88,3 +88,12 @@ Missing data needed to resolve:
 - #195: lacks exposure-matched families, so it is not used here.
 
 Review by 2027-03-30, or sooner on new evidence.
+
+## Open items
+
+Tracked 2026-12-30. Each item must be closed before the verdict can change.
+
+1. Per-group sample sizes and 95% confidence intervals for Wenstrup et al. 2011 Fig 6A and Fig 6B. The text gives image and fibril counts, not per-genotype animal n, and no intervals. Source: [S569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/).
+2. A combined collagen V and collagen XI dataset from the same experiment, with intervals, to test the interaction term directly. None of the sources checked provides one.
+3. The corresponding-author address for Wenstrup et al. 2011. Axel will supply it from the first-page screenshot.
+4. The non-additive tail signal in Fig 6A. This is a candidate from the figure, not a confirmed finding. The statistics are needed to confirm or reject it. Any claim of synergy stays unsupported until then.
