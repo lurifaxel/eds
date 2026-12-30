@@ -44,6 +44,7 @@
 - Log priority decisions, alternatives, evidence, scores, uncertainty, owner, and review date. Scores are provisional judgments.
 - Investigate and report labeled exploratory hypotheses autonomously. Seek independent critical review for material provisional conclusions. Require qualified human review before claiming validated efficacy or starting patient-facing or experimental clinical work.
 - Use GitHub issues for actionable work, acceptance criteria, and dependencies. Before undertaking any substantive investigation, create or update an issue with its question, expected information gain, priority, and completion criteria. Minor source checks and preliminary scoping are exempt. Avoid duplicate issues.
+- Log the reason for every dropped issue and every source checked and rejected, in `research/lead-exploration.md`.
 - Use a separate branch for each substantive research task. Integrate completed work into main using non-fast-forward merges after appropriate review and validation.
 - Use independent reviewer subagents for material scientific findings. Scale review effort to significance and uncertainty. Routine changes require only relevant validation.
 - PRs are optional. Use them when human approval, external collaboration or unresolved scientific concerns require discussion. Changes to the mission or fundamental guardrails require human approval.
