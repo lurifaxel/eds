@@ -1,6 +1,6 @@
 # GM21640 public documentation audit
 
-[Issue #227](https://github.com/lurifaxel/eds/issues/227) · P1 · T01 · 2026-12-30 · provisional, pending independent review
+[Issue #227](https://github.com/lurifaxel/eds/issues/227) · P1 · T01 · 2026-12-30 · independently reviewed public audit
 
 ## Decision and scope
 
@@ -42,3 +42,7 @@ Public HTML and Europe PMC metadata accessed 2026-12-30. Manual comparison of ca
 | S18 | `dbd8e9f36ca610a4e504f70c0a5cec7912a0735263427cf1f958331c0c3b8cf1` |
 | Title and abstract search | `7811bb2f107de0be6f221b96cca71ac2f1f108b6ba5e18271353acc8f7c66f52` |
 | Unfielded search | `1a4040c25aad8894c5286f9da63def2cdd6b3bab9bf8730535a61c206f5c0185` |
+
+## Review
+
+A separate Codex scientific reviewer agent examined 5c71dc1, verified all eight response checksums and found no material objection. Unindexed evidence remains possible. This was AI review only. No human expert qualification was obtained.

@@ -639,3 +639,7 @@ S654,supplement,Mouse injury protein tables,https://pmc-oa-opendata.s3.amazonaws
 S655,database,Unimod 293 CAMthiopropanoyl,https://www.unimod.org/modifications_view.php?editid1=293,2026-12-29,Modification can arise from NHS-SS-biotin or DSP.
 S656,documentation,Mascot CSV export field definitions,https://www.matrixscience.com/help/csv_headers.html,2026-12-29,Defines search-relative peptide uniqueness.
 S657,processed search export,Peritoneal Mascot search export,https://ftp.pride.ebi.ac.uk/pride/data/archive/2022/05/PXD031766/FIA13057_perit_SwissMouse_perc_CAMthio_oxP_2mc_F075978.xml,2026-12-29,PRIDE CC0. Local SHA-256 recorded in issue 222 report.
+S658,repository record,Coriell GM21640,https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM21640,2026-12-30,Public catalog metadata. Dependent with S659. No permission inferred.
+S659,repository record,Coriell GM21639,https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM21639,2026-12-30,Public catalog cross-reference. Neither independent nor a skin fibroblast comparator.
+S660,repository policy,Coriell MTA signatory guidance,https://catalog.coriell.org/1/Support/MTA-Assurance-Form,2026-12-30,General guidance only. S118 ordering page also rechecked.
+S661,article,Schwarze et al. Null alleles of COL5A1 in historical classical EDS,https://europepmc.org/article/MED/10796876,2026-12-30,Abstract checked alongside S18. No direct identification of GM21640.

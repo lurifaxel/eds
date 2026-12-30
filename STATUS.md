@@ -1,5 +1,10 @@
 # Status
 
+## December 30 model documentation review
+
+[#227](research/issue-227-coriell.md) leaves GM21640 unqualified for M1. Revisit through #36 on permitted line-specific molecular documentation.
+[#225](https://github.com/lurifaxel/eds/issues/225) is the next runnable task. Keep #36, #37, #38 and #214 blocked. The local #224 stop and #150 verification gap remain.
+
 ## December 30 leadership check
 
 Keep [#227](https://github.com/lurifaxel/eds/issues/227) first, then #225. Defer the [sleep lead](research/lead-exploration.md#2026-12-30-sleep-and-daytime-function).
