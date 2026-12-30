@@ -682,3 +682,9 @@ The [Gaisl et al. abstract](https://europepmc.org/article/MED/28073822) checked 
 It reports sleep apnoea and daytime outcomes across mixed EDS. The abstract cannot establish genotype-specific estimates or symptom improvement after treatment.
 No separate sleep issue found in the GitHub title/body search. Defer a new task until accessible subtype-specific results or prospective treatment and function outcomes emerge.
 No inference about individual care. Only public summary metadata reviewed.
+
+## 2026-12-30 Compression and skin tolerability
+
+Checked [prospective cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC10340571/) via PMC HTML (CC BY 4.0, Europe PMC XML returned 500), and Europe PMC abstracts for [S174](https://europepmc.org/article/MED/37194618) and the [retrospective cohort](https://europepmc.org/article/MED/41286814). No copies retained.
+The mixed cohort includes a small classical group and a separate safety section. Subtype-specific outcomes remain unverified.
+E94 already addresses hEDS balance. The open and closed issue search found no dedicated review of skin outcomes and exposure denominators. #211 concerns digestive obstruction.
