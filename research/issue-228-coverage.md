@@ -14,6 +14,37 @@ Use the [existing E340 conventions](../scripts/measure_col5a1_cassette_inclusion
 
 ## Public deposit and publication
 
-- [GSE289489](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489), updated 2026-05-18, lists three TimeLapse replicates per arm plus one unlabeled short-read and one Iso-seq library per arm in HEK-293. These are not independent sets of six biological replicates per arm. GEO lists PMID 40161772. The final [Genome Biology article](https://doi.org/10.1186/s13059-026-04204-w) is indexed as [PMID 42458539](https://europepmc.org/article/MED/42458539) and names this accession. Use the DOI for the final paper.
+- [GSE289489](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489), updated 2026-05-18, lists three TimeLapse replicates per arm plus one unlabeled short-read and one Iso-seq library per arm in HEK-293. These are not independent sets of six biological replicates per arm. GEO lists the [bioRxiv version](https://pubmed.ncbi.nlm.nih.gov/40161772/). The final [Genome Biology article](https://doi.org/10.1186/s13059-026-04204-w) is indexed as [PMID 42458539](https://europepmc.org/article/MED/42458539) and names this accession. Use the DOI for the final paper.
 - [GEO archive](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289489/suppl/GSE289489_RAW.tar): all 96 member names match the sample manifest. These are TDF coverage tracks by strand and conversion bin across eight short-read libraries, despite the bedgraph wording. Neither direct junction counts nor replicate isoform tables are in the TAR. No long-read supplementary file was listed per GSM. Coverage across a region does not establish read pairing across a splice. No full archive download.
 - [Mabin et al. Additional file 2](https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-026-04204-w/MediaObjects/13059_2026_4204_MOESM2_ESM.xlsx) contains processed estimates outside GEO. Table S2A reports ENST00000371817 (mean 1.14 versus 1.0475 TPM in DMSO versus SMG1i), S2B reports NM_000093.5. Neither provides the requested event. No COL5A1 rows identified by symbol or ENSG00000130635 in S2C/D. S6B has 252,555 data rows. Neither identifier nor any target boundary within two bases appeared in its worksheet scan. Filtered table absence cannot establish biological absence or lack of raw reads.
+- [Author repository](https://github.com/isaacvock/EZbakR_Isoforms_and_NMD_scripts) links [Figshare version 1](https://doi.org/10.6084/m9.figshare.28660403.v1). The single Ensembl abundance export (file 53217230) includes the alternative transcript identifier. A single fitted abundance file cannot establish replicate junction coverage. No overlapping chr9 feature was found in the Mix trimmed annotation (53217242) across the interval between the reference donor and next exon. Do not equate annotation filtering with lack of transcription.
+- [ENA PRJNA1223303](https://www.ebi.ac.uk/ena/browser/view/PRJNA1223303) lists 186,393,271,108 compressed FASTQ bytes across the six labeled runs, more than the available local space (about 60 GiB). Full raw read alignment was not performed. Streaming or external reprocessing would require separate resource planning and validation.
+
+## Access and reproducibility
+
+Public checks on 2026-12-30. [NCBI molecular data policy](https://www.ncbi.nlm.nih.gov/home/about/policies/#data) permits use subject to possible contributor rights. [Final article](https://pmc.ncbi.nlm.nih.gov/articles/PMC13651330/) CC BY 4.0 except as noted. Figshare API license fields were empty. No redistribution rights assumed. Only aggregate observations and provenance shared.
+
+Local commands, headers, source responses and checksums are under ignored `data/geo/GSE289489/`. For each tar header, request 512 bytes starting at offset 0, validate HTTP Content-Range and parse with Python tarfile.TarInfo.frombuf. Advance by 512 plus the member size rounded up to the next multiple of 512, stopping on an all-zero block. Compare sorted names with the non-NONE sample file list. Manifest rows are tab-separated decimal offset, name, size and SHA-256 of header bytes. The manifest hash is not a full TAR hash.
+
+Resolve workbook relationships and shared strings in the XLSX archive. Check S2A–D and S6B for gene symbol and Ensembl gene ID. Cross-check S6B independently of gene naming for the five boundaries above with ±2 bp offsets. Compare Ensembl REST lookup records with expand=1 to the spliced paths. Verify Figshare MD5 against the article file metadata before inspection.
+
+SHA-256 of local source responses and manifest:
+
+```text
+cf1ce5a9f4a979c85f8d74b4ecb20e5606b5e824a0a4c82bfccdc02114b23e34  series.txt
+463702fda677a9ba7630223260bfc2ba9d182da2405826417ac1c0181a95bf89  gsm.txt
+cd3f1aa71c46163bcca0aa34cb3d35d0499b49d78e0dd5ec5c0ac3b3944f1f9e  members.tsv
+bad2b89cd9a722006dc4a5662b0e3231ed01be01ee79fef060386ce48963cda7  supp.xlsx
+301742e285874eed172739d8fc4f6dfa4c9de098d94dfb2d9cccae247f664e17  pub.json
+08d9cf17a5b32f6778e7e86e3389c63c118ef6c6267071bf7fc3d6a1df62b80a  pmc.html
+c803ecdb44058050f537b815004f880af6ed74cd8091ebb886a836f4cea8ec11  ena.tsv
+d0a3902ce31442804d0bd3c65a298a9a44c681f272e4a66ea78fb09510e29fad  ENST00000371817.json
+dec7cd1e31af072dbe845daba126ca5a150f9a3326e35d6c889cd6124e0bf625  ENST00000371820.json
+5dbba238559912aa0a88e7b4748f14c1646635635e6d547f358f1267cdbe797f  ENST00000465877.json
+d705e59198875f763193d80cde23b29ccaad4b8caac3d1a081bcc6302325d31f  figarticle.json
+f258550e751b43dfe51aa80d6ca94a9fcc5aa9eec4815bc29e6a8b5ac5537d48  ensembl.results
+0513b54802bea53f4934b7d3443c151d2103a50310530fa6d2706feeabc20753  mix.gtf
+9201f5a491ebd2a4118f7a2ab8b0cc2cb3cb3df6d7204accc8c59a7a51da8673  ensembl.rds
+c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad  ncbipolicy.html
+bfb23cfd6d520b527328d52c1eeaac606266971d7d353dcbcd073b95e78084b2  preprint.json
+```
