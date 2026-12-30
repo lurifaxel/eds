@@ -25,10 +25,14 @@ Decision thresholds:
 |---|---|---|
 | [Wenstrup et al. 2011, J Biol Chem](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/) (S569) | Read, public full text | Mouse tendon: Col5a1+/-, Col11a1 (cho/+ and cho/cho), and compound genotypes at E18 and P30 |
 | [Collagen XI regulates fibril acquisition in tendon](https://pmc.ncbi.nlm.nih.gov/articles/PMC7722227/) | Read, public full text | Tendon-specific Col11a1 knockout (Scx-Cre). XI only. No Col5a1 arm |
-| [Multi-tissue paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11500803/) | Not read. The site returned a bot challenge, and Europe PMC returned HTTP 403 | Not assessed |
-| [Patellar/Achilles paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11759649/) | Not read. Same access failure | Not assessed |
+| Ye et al. 2024, J Biomech Eng, [DOI 10.1115/1.4066570](https://doi.org/10.1115/1.4066570) (the plan's "multi-tissue" paper, PMC11500803) | Read by the analyst from the author's downloaded PDF. PMC ID matched by content, not by a PMC page | Tendon-targeted Col11a1 knockout (Col11a1 DTen/DTen) in ACH, FDL, SST and ACL. XI only. Col5a1 comparisons are cited from earlier studies, not from this experiment |
+| Cohen et al. 2024, Connect Tissue Res 65(6):497-510, [doi 10.1080/03008207.2024.2432324](https://doi.org/10.1080/03008207.2024.2432324) (the plan's "patellar/Achilles" paper, PMC11759649) | Read by the analyst from the author's downloaded manuscript. PMC ID matched by content, not by a PMC page | Scx-Cre Col11a1 knockout (heterozygous and homozygous) in patellar and Achilles tendon, P0 to P30. XI only, no Col5a1 arm |
 
-Unverified: direct replication, cohort overlap, and any contradictory or human evidence for the two unread papers. These gaps are material and keep the verdict unresolved.
+Both papers came from the project owner's downloads, after the bot-challenge failure. Neither tests a collagen V by collagen XI interaction, so neither changes the contrast. They are relevant to the XI-only part of the decomposition.
+
+Overlap: the [Cohen et al. paper](https://doi.org/10.1080/03008207.2024.2432324) and the Ye et al. paper come from the same laboratory and Col11a1 tendon-targeted line as PMC7722227 (the Scx-Cre knockout paper). Their XI-only effects are therefore not independent replications of one another, and are not independent of PMC7722227. They are not the same model as S569, which is a germline heterozygous Col5a1 and cho line. No cohort overlap with S569 is claimed.
+
+Unverified: any contradictory or human evidence, and quantitative per-genotype n and intervals (the extraction did not capture them).
 
 ## What S569 reports
 
@@ -67,12 +71,12 @@ Unresolved. No provisional structural interaction is retained. The paper's syner
 Missing data needed to resolve:
 1. Fig 6B values with per-genotype n, mean or median, and 95% intervals for fibril number at E18, with the genotype labels fixed.
 2. Equivalent fibril-number data at P30, if it exists.
-3. The two unread papers (PMC11500803, PMC11759649): whether they replicate a V-by-XI interaction, or only XI-only effects, and whether cohorts overlap with S569.
+3. A same-experiment Col5a1 and Col11a1 combined-genotype tendon dataset with intervals. The two papers in the plan do not provide one.
 4. Any human or non-tendon evidence on the double deficit. None was found in this pass.
 
 ## Limitations and scope
 
-- Mouse tendon only. Developmental E18 structure is not adult function.
+- Mouse tendon only. Developmental E18 structure is not adult function. The two new papers are adult or postnatal XI-only studies and add no evidence on the interaction.
 - No functional endpoint matched to the fibril-number contrast.
 - No inference about human benefit, adult rescue or treatment.
 - Public sources only. Reuse licenses are not verified. No raw data were downloaded or stored.
