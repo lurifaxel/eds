@@ -1,5 +1,12 @@
 # Status
 
+## December 30 full research-lead run
+
+Reviewed main through b26aba3 and the open queue (13 open issues). Recent main work: the #230 collagen XI audit, the Col-V presentation preprint check and the #229 garment review. No issues were created or changed. The existing [#230](https://github.com/lurifaxel/eds/issues/230) remains the first runnable P1 task. It still needs per-group sample sizes and confidence intervals for Wenstrup 2011 Fig 6A and 6B, a double collagen V and XI knockdown dataset, and the corresponding-author address. These are data requests for Axel, not new issues.
+New lead search was not performed in this run. Recorded as a gap, not a negative result.
+Private Atlas check: no owner-only EDS Research Atlas artifact is visible to this session under the search by name. The build succeeded (`python3 scripts/build_static_atlas.py`, site/dist/index.html). Publish is pending until the #150 Atlas target is confirmed with a verified slug and owner-only access.
+Researcher handoff: no thread tool is available here. Ready-to-paste handoff: sync with main at b26aba3, run research-loop on #230, and report the data needs above.
+
 ## December 30 natural modifier priority
 
 Start [#230](https://github.com/lurifaxel/eds/issues/230). Distinguish collagen XI interaction from independent developmental effects. Preserve prior blockers. #150 still lacks Sites access. Include #229 and #230 at the next private briefing check.
