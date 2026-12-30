@@ -1,5 +1,9 @@
 # Status
 
+## December 30 tendon measurement
+
+[#226](research/issue-226-tendon.md) found no verified within-person synthesis-to-function link. Park the surrogate claim. Next assess coverage for #228.
+
 ## December 30 symptom evidence
 
 [#225](research/issue-225-dyspepsia.md) updates the [Swedish comparison](research/issue-185-symtomlindring.md). Early satiety and pain have different evidential support. Adequate intake and EDS benefit remain unresolved.

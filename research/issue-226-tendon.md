@@ -1,6 +1,6 @@
 # Does tendon protein synthesis identify functional repair?
 
-[Issue #226](https://github.com/lurifaxel/eds/issues/226), T01 P2 M3, 2026-12-30. Provisional pending independent review.
+[Issue #226](https://github.com/lurifaxel/eds/issues/226), T01 P2 M3, 2026-12-30. Independent AI review completed.
 
 ## Decision
 
@@ -36,3 +36,7 @@ d0ba8a655116a989fe489adb3512d8fbdced1a6f730a01701e92bec6ff77f6f6  search.json
 ```
 
 Park this surrogate claim. Resume on a permitted report linking participant-level change in a defined synthesis fraction to matched assembly or mechanical outcomes, with uncertainty, timing and mechanism documented. More precise fraction information alone would not meet the criterion. No additional human access request warranted. Preserve #36 and #38 blockers.
+
+## Review
+
+An independent Codex scientific reviewer matched all four checksums and group estimates at 19ca6a1. No material objection. Participant overlap and full-text access remain unresolved. No human expert review.
