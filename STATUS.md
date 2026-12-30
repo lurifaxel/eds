@@ -1,5 +1,9 @@
 # Status
 
+## December 30 garment tolerability
+
+[#229](research/issue-229-garments.md) adds a cEDS uncertainty entry to the [Sweden comparison](research/eds-symptom-treatment-landscape-sweden.md). The mixed cohort does not establish subtype-specific skin risk, pain relief or functional benefit. Revisit with controlled subtype-specific outcomes and exposure denominators. Prior blockers and #224 restrictions remain. Include this decision in the pending #150 owner-only check.
+
 ## December 30 follow-up priority
 
 Start [#229](https://github.com/lurifaxel/eds/issues/229) on compression garment tolerability and outcomes. Preserve all prior blockers and #224 restrictions. Sites remains unavailable for #150. Include this decision in the pending private briefing check.

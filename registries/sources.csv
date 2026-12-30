@@ -653,3 +653,7 @@ S668,article,Mabin et al. Isoform-resolution kinetic landscape of nonsense-media
 S669,supplement,Mabin et al. Additional file 2,https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-026-04204-w/MediaObjects/13059_2026_4204_MOESM2_ESM.xlsx,2026-12-30,Tables S2 and S6. Processed data with filtering.
 S670,repository record,EZbakR author analysis data,https://doi.org/10.6084/m9.figshare.28660403.v1,2026-12-30,Figshare v1 MD5 checked. License fields empty. No redistribution assumed.
 S671,repository record,PRJNA1223303 run metadata,https://www.ebi.ac.uk/ena/browser/view/PRJNA1223303,2026-12-30,Public ENA read run metadata only. No raw read alignment.
+S672,article,Benistan et al. Prospective nonvascular EDS compression garment cohort,https://pmc.ncbi.nlm.nih.gov/articles/PMC10340571/,2026-12-30,CC BY 4.0. Figure 2 and section 3.11 use distinct populations. Industry funded.
+S673,registry record,Prospective mixed EDS compression garment study,https://clinicaltrials.gov/study/NCT03451188,2026-12-30,API v2. Six-month pain endpoint and industry sponsor. No posted results.
+S674,registry record,Compression garments and hEDS postural balance,https://clinicaltrials.gov/study/NCT03359135,2026-12-30,API v2. Observational label conflicts with reported randomization in S174. No posted results.
+S675,article,Boulu et al. Retrospective compression garment outcomes in hEDS and HSD,https://pmc.ncbi.nlm.nih.gov/articles/PMC12642080/,2026-12-30,CC BY-NC-ND 4.0. Aggregate appraisal only. No cEDS comparison.
