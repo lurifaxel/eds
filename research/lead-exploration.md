@@ -707,3 +707,22 @@ Checked abstracts for [32950601](https://europepmc.org/article/MED/32950601), [3
 - **Fetched abstracts:** [PMC1378060](https://pmc.ncbi.nlm.nih.gov/articles/PMC1378060) (Schwarze et al. 2000, AJHG, COL5A1 null alleles, six individuals with one allele absent or unstable). [Frontiers-indexed cEDS wound study](https://doaj.org/article/2a4e011ebf0a4dfa85e8a13f83456f84) (conditional Col5a1 loss in Col1a2+ fibroblasts, integrin inhibition and wild-type fibroblast injection). Sample sizes not in the abstract. Not retained or reused beyond these notes.
 - **Coverage check:** Every candidate was already in the repo. Schwarze 2000 is in `initial-assessment.md` and the 2026-12-29 allele-loss entry. The cEDS wound study is in `wound-intervention-appraisal.md` and `issue-178-post-baseline-reversal.md`. Readthrough is in `col5a1-readthrough-assessment.md`. The cornea haploinsufficiency mouse study (PMC8405695) is above in this log. Integrin and fibroblast-injection work is in `integrin-blockade-survival-assessment.md` and `issue-157`.
 - **Outcome:** No new lead that justifies an issue. No queue change. The search confirms that the already-logged tracks are the main open paths. Revisit if a new cEDS cornea, ocular or mechanotransduction study appears with genotype-confirmed cells or a matched control.
+
+## 2026-12-30 Ten-attempt lead search after Axel's request
+
+Ten attempts, each a different angle. Standard search mode. Attempts 1–3 were run earlier this afternoon. Repo coverage checked by identifier for each candidate. Abstracts fetched only where a candidate was new. No copies retained.
+
+| # | Angle | Result |
+| --- | --- | --- |
+| 1 | COL5A1 premature-termination readthrough or nonsense suppression | Covered by `col5a1-readthrough-assessment.md`. Dead end for new leads. |
+| 2 | Cornea and ocular collagen V phenotypes in classical EDS | Mouse cornea study (PMC8405695) already logged above. Dead end. |
+| 3 | Collagen V deficiency with integrin or YAP mechanotransduction | Covered by `integrin-blockade-survival-assessment.md` and `#157`. Dead end. |
+| 4 | Collagen XI knockdown in tendon or ligament under loading | Multi-tissue and FDL studies (PMC7722227) already audited in #230. Dead end for new leads. |
+| 5 | Heterozygous Col5a1 in tendon under loading or rehabilitation | **New lead:** [DiStefano et al. 2026, *J Orthop Res*](https://pmc.ncbi.nlm.nih.gov/articles/PMC12929041/). Male C57BL/6 mice, heterozygous and inducible models. Developmental loss gave larger fibril diameters and reduced tendon mechanics. Adult-onset loss left whole-tendon mechanics unchanged. Sample sizes n=10 for mechanics, n=5 for fibril morphology. Mouse only. Relevant to the adult reversibility question in #47 and #178. Not a new issue. |
+| 6 | Classical EDS patient skin biopsy collagen V immunostaining | Patient cohorts already covered (PMC3653713 in #185 and this log, PMC6826538 in #119). No new cohort found. Dead end. |
+| 7 | COL5A1 haploinsufficient iPSC fibroblasts | No cEDS iPSC source found. Repo already has PMC9029232 and PMC4849881. **New lead, mouse only:** [Fett et al. 2022, *Physiol Rep*](https://pmc.ncbi.nlm.nih.gov/articles/PMC9017971/). Col5a1+/− mice show emphysema-like lung changes and altered respiratory mechanics. n=10–11 per sex for mechanics. Authors state patient confirmation is needed. Organ-level signal relevant to #212 organ repair. Not a new issue. |
+| 8 | Small molecules that enhance procollagen processing or fibril assembly | Hits were LH2 activators for mineralization and bone, and a fibrosis patent. Not collagen V and not cEDS. **Dead end.** |
+| 9 | Public RNA-seq of classical EDS fibroblasts | GSE270199 and PRJNA1125404 are already in `independent-dataset-search.md` and the GEO search log. PMC6361458 is in `geo-sample-curation.md`. Dead end. |
+| 10 | Collagen V heterotypic fibril diameter and EM in human skin | Candidates are already in the repo or not EDS. Two unresolved hits (PMC3244988, PMC480903) were not opened. **Not pursued.** |
+
+**Outcome:** Two new sources, neither justifying an issue: the 2026 tendon developmental-versus-adult study (input to #47 and #178) and the 2022 lung phenotype (input to #212). No queue change. #230 remains the first runnable P1 task. Revisit when a human cEDS cohort reports lung or tendon function, or when #47 or #212 next resumes.
