@@ -18,7 +18,8 @@ The owner authorizes ongoing updates to the existing owner-only EDS Research Atl
 This permission covers private Site updates only. Never change sharing, create a replacement Site or publish restricted material.
 In review mode, report the proposed changes without writing.
 
-1. Use the Sites skill. Locate the existing EDS Research Atlas among owned Sites and read its access policy and latest successful deployment.
+1. Identify the publish target: the existing owner-only EDS Research Atlas under #150, and nothing else. Locate it with the publish tool your agent has, and read its access policy and latest successful deployment.
+   Claude: the claude-artifacts `publish_version` tool, once `get_artifact` confirms the Atlas slug and owner-only access. Codex: no publish tool is verified in this repository; if none is available, the publish is pending.
    Require one owner and no other users, groups, editors or external visitors. Stop publication on any ambiguity.
 2. Compare the deployed source with current main, reviewed local outcomes, the decision log and the full GitHub issue queue.
    Include changed conclusions, negative results, blockers, priorities and next actions even if no issue changed state.
@@ -26,9 +27,10 @@ In review mode, report the proposed changes without writing.
    Exclude correspondence, private workbooks, unpublished third-party data, personal information, credentials and sample values.
 3. For material changes, refresh the briefing, searchable map, related decisions, dates, counts and sources. Preserve previous briefings, Academy and existing structure.
    Distinguish provisional findings, AI review and qualified human review. Check coverage, links, rendering and privacy before saving.
-   Use the Sites source workflow and private deployment tool. Recheck for newer versions before writing and reconcile concurrent changes.
+   Build the site with `python3 scripts/build_static_atlas.py`, which writes `site/dist/index.html` without AI involvement. Then publish `site/dist/index.html` to the Atlas target from step 1. Recheck for newer versions before writing and reconcile concurrent changes.
 4. Verify successful deployment, saved version, live URL and unchanged owner-only access. Report the verified version and what changed.
    If current, report the checked version without creating a duplicate. Never equate a repository build with a live update.
+   If no publish tool is available, report the build as done and the publish as pending.
    If blocked, record the missing capability and pending changes. Retry at the next pass and continue research.
    When a delegated context lacks Sites access, return the pending check to the owning thread before reporting completion.
 
