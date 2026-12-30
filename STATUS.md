@@ -1,5 +1,9 @@
 # Status
 
+## December 30 follow-up priority
+
+Start [#229](https://github.com/lurifaxel/eds/issues/229) on compression garment tolerability and outcomes. Preserve all prior blockers and #224 restrictions. Sites remains unavailable for #150. Include this decision in the pending private briefing check.
+
 ## December 30 queue handoff
 
 The separate Codex leadership passes checked the live queue before each selection. These rows cover all 14 issues open at startup. The newest GitHub state takes precedence over earlier dated entries.

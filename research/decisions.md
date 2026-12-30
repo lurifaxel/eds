@@ -1717,3 +1717,8 @@ Luna to reassess via #36 on new evidence or by 2027-03-29. No authorization chan
 ## 2026-12-30 Coverage stop after #228
 
 Luna, T04, E399. [The deposited fit](issue-228-coverage.md) resolves the processed-data question behind the original 13/18 exploration score. The region is measurable but the cassette pathway lacks replicated support. Preserve E340 uncertainty. A repeated search of the same filtered tables has low information value. Resume on new event-resolved evidence, preferably in skin or fibroblasts, or reassess by 2027-03-29. No approval or track allocation changes.
+
+## 2026-12-30 Garment evidence decision
+
+Luna, T03 P2 [#229](https://github.com/lurifaxel/eds/issues/229), first runnable. [Scope](lead-exploration.md#2026-12-30-compression-and-skin-tolerability). Provisional score 1/2/3/2/2/3 = 13/18.
+A separate skin assessment could change the symptom summary. Retain uncertainty if outcomes cannot be separated. #226 needs paired evidence and #36 needs model documentation. No allocation change. Review after audit or by 2027-03-30.
