@@ -1713,3 +1713,7 @@ Research lead to revisit on accessible stratified or intervention evidence, or b
 Park the candidate pending permitted line-specific molecular records. A repeated catalog check without new documentation adds little.
 #225 now has higher information value as an independent symptom question. #226 and #228 remain backups.
 Luna to reassess via #36 on new evidence or by 2027-03-29. No authorization change.
+
+## 2026-12-30 Coverage stop after #228
+
+Luna, T04, E399. [The deposited fit](issue-228-coverage.md) resolves the processed-data question behind the original 13/18 exploration score. The region is measurable but the cassette pathway lacks replicated support. Preserve E340 uncertainty. A repeated search of the same filtered tables has low information value. Resume on new event-resolved evidence, preferably in skin or fibroblasts, or reassess by 2027-03-29. No approval or track allocation changes.
