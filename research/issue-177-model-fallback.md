@@ -51,3 +51,9 @@ No new treatment candidate, experiment, purchase, transfer, or external contact 
 ## Independent review
 
 Independent critical review identified three material wording corrections. The report now describes the search as bounded, distinguishes human functional studies from physical model access, and separates the two COL5A1 haploinsufficiency cases from the dominant-negative cases. The reviewer verified MGI availability records and checked the cited mouse and adjacent-model abstracts. Follow-up review confirmed all corrections and found no remaining material issue. Current catalog stock, private colony access, and sample permissions remain unverified. Qualified scientific and laboratory review remains necessary before experimental use.
+
+## 2026-12-30 human model follow-up
+
+[GM21640 documentation audit](issue-227-coriell.md) (E396) adds a human skin fibroblast lead.
+The linked catalog entries cannot resolve the sequence or document allele-specific expression in this line.
+No permitted access or independent controls confirmed. The fallback decision stands.

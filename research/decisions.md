@@ -1706,3 +1706,10 @@ Keep #227 first for M1 and #225 as the strongest independent symptom alternative
 [Sleep evidence](lead-exploration.md#2026-12-30-sleep-and-daytime-function) has provisional T03 scores 2/2/1/1/1/2 = 9/18.
 The mixed cohort leaves subgroup relevance uncertain. #225 directly addresses symptom response and intake.
 Research lead to revisit on accessible stratified or intervention evidence, or by 2027-03-30. No allocation change.
+
+## 2026-12-30 GM21640 documentation stop
+
+[The public audit](issue-227-coriell.md) (E396) resolves the bounded search proposed at [15/18](#2026-12-29-coriell-fibroblast-lead).
+Park the candidate pending permitted line-specific molecular records. A repeated catalog check without new documentation adds little.
+#225 now has higher information value as an independent symptom question. #226 and #228 remain backups.
+Luna to reassess via #36 on new evidence or by 2027-03-29. No authorization change.
