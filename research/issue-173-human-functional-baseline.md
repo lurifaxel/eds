@@ -48,3 +48,8 @@ No study, experiment, data transfer, purchase, or external contact was initiated
 - [Malfait et al., 2005, PubMed](https://pubmed.ncbi.nlm.nih.gov/15580559/): source record S458; assessed in the #172 partner review.
 
 The review is bounded and not systematic. No private, donor-level, or restricted data were accessed or reproduced.
+
+## 2026-12-30 measurement follow-up
+
+[Issue #226](issue-226-tendon.md) adds short-term patellar tendon synthesis evidence (E398).
+No within-person synthesis-to-function link was verified. The baseline assessment stands.
