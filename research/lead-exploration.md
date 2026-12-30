@@ -688,3 +688,9 @@ No inference about individual care. Only public summary metadata reviewed.
 Checked [prospective cohort](https://pmc.ncbi.nlm.nih.gov/articles/PMC10340571/) via PMC HTML (CC BY 4.0, Europe PMC XML returned 500), and Europe PMC abstracts for [S174](https://europepmc.org/article/MED/37194618) and the [retrospective cohort](https://europepmc.org/article/MED/41286814). No copies retained.
 The mixed cohort includes a small classical group and a separate safety section. Subtype-specific outcomes remain unverified.
 E94 already addresses hEDS balance. The open and closed issue search found no dedicated review of skin outcomes and exposure denominators. #211 concerns digestive obstruction.
+
+## 2026-12-30 Natural modifiers of collagen V deficiency
+
+Public scoping only. Europe PMC abstract checks for paternal mosaicism (PMIDs 34946877 and 33414558) did not resolve the earlier dermal exposure gap. The bounded biobank search surfaced vascular EDS (36866665), not a direct classical EDS comparison. Keep #195 criteria.
+[Mouse S569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/) has combined genotypes. #197 assessed preservation, leaving a separate question about departure from independent structural effects.
+Checked abstracts for [32950601](https://europepmc.org/article/MED/32950601), [39297758](https://europepmc.org/article/MED/39297758) and [39620714](https://europepmc.org/article/MED/39620714). XI-dependent mechanics alone cannot demonstrate buffering. No dedicated interaction audit found in the issue history. Links only.
