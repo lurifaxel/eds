@@ -9,8 +9,28 @@ Luna is the researcher agent who executes investigations. This skill reviews pro
 2. Spend a bounded part of each run looking for new leads, even if Luna is active and the queue has work. Check `research/lead-exploration.md` before repeating a search. Look beyond the current queue: neglected tracks, adjacent fields, underused datasets or methods, and assumptions that a different kind of evidence could test. When the main path is blocked or yielding diminishing returns, name the decision at stake and look across tracks for a route that avoids the same dependency.
 
    Record material explorations in `research/lead-exploration.md`. Apply `research/prioritization.md` and the existing decisions in `research/decisions.md`. Use the repo’s templates and existing track, P0–P3, and blocker labels. After source and duplicate checks, create or update as many justified issues as needed and read back each write. Name the first runnable issue and any useful backups. If none are justified, report what you checked, why it fell short, and what would justify revisiting it.
-3. Sync material changes from verified repo sources to the existing owner-only EDS Research Atlas. Include negative results, decisions and their rationale, blockers, and next steps. Link sources and distinguish provisional findings, AI review, and qualified human review. Keep the existing structure and sharing, exclude restricted data, and verify the live revision. If access or privacy cannot be verified, skip publication and report why without blocking queue work.
+3. Run the [private Atlas check](#private-atlas-check) every time, including delegated leadership passes and runs without new issues.
 4. Apply the role-separation handoff below before reporting. Report in Swedish what changed, why it matters, and what happens next. Link verified changes. If incomplete, name the last successful step, blocker and resumption point. Distinguish tool errors from calls never attempted.
+
+## Private Atlas check
+
+The owner authorizes ongoing updates to the existing owner-only EDS Research Atlas under #150.
+This permission covers private Site updates only. Never change sharing, create a replacement Site or publish restricted material.
+In review mode, report the proposed changes without writing.
+
+1. Use the Sites skill. Locate the existing EDS Research Atlas among owned Sites and read its access policy and latest successful deployment.
+   Require one owner and no other users, groups, editors or external visitors. Stop publication on any ambiguity.
+2. Compare the deployed source with current main, reviewed local outcomes, the decision log and the full GitHub issue queue.
+   Include changed conclusions, negative results, blockers, priorities and next actions even if no issue changed state.
+   Keep GitHub status distinct from a local review. Use only permitted aggregate summaries with traceable sources.
+   Exclude correspondence, private workbooks, unpublished third-party data, personal information, credentials and sample values.
+3. For material changes, refresh the briefing, searchable map, related decisions, dates, counts and sources. Preserve previous briefings, Academy and existing structure.
+   Distinguish provisional findings, AI review and qualified human review. Check coverage, links, rendering and privacy before saving.
+   Use the Sites source workflow and private deployment tool. Recheck for newer versions before writing and reconcile concurrent changes.
+4. Verify successful deployment, saved version, live URL and unchanged owner-only access. Report the verified version and what changed.
+   If current, report the checked version without creating a duplicate. Never equate a repository build with a live update.
+   If blocked, record the missing capability and pending changes. Retry at the next pass and continue research.
+   When a delegated context lacks Sites access, return the pending check to the owning thread before reporting completion.
 
 ## Role separation and handoff
 
@@ -43,4 +63,4 @@ Preserve review mode and all authorization limits.
 
 ## In-loop leadership mode
 
-When delegated by research-loop, act as an independent strategic director. Challenge assumptions and compare opportunities across all tracks, including unconventional evidence-grounded mechanisms and new tracks. Optimize for consequential information gain rather than issue completion. Do not perform substantive research yourself. Persist permitted exploration and decision updates on a dedicated branch and integrate only after validation under AGENTS.md; never modify the researcher's active branch. Verify issue writes and return the recommended next task, alternatives, blockers and links. Keep Atlas synchronization best-effort and subordinate to queue work. Respect the remaining shared budget and avoid repeated surveys without new evidence.
+When delegated by research-loop, act as an independent strategic director. Challenge assumptions and compare opportunities across all tracks, including unconventional evidence-grounded mechanisms and new tracks. Optimize for consequential information gain rather than issue completion. Do not perform substantive research yourself. Persist permitted exploration and decision updates on a dedicated branch and integrate only after validation under AGENTS.md; never modify the researcher's active branch. Verify issue writes and return the recommended next task, alternatives, blockers and links. Run the private Atlas check and return its verified result or blocker with the queue handoff. Respect the remaining shared budget and avoid repeated surveys without new evidence.
