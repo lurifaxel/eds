@@ -48,3 +48,7 @@ f258550e751b43dfe51aa80d6ca94a9fcc5aa9eec4815bc29e6a8b5ac5537d48  ensembl.result
 c99a36bb9daa8c6d14dc505a11a860a8a9cca7a5c94bf5c3961542decf563dad  ncbipolicy.html
 bfb23cfd6d520b527328d52c1eeaac606266971d7d353dcbcd073b95e78084b2  preprint.json
 ```
+
+## Independent check
+
+A separate Codex scientific reviewer verified source identity, 96 matching member names, transcript paths, S2A/B identifiers and aggregate means and the missing targets in S2C/D and all 252,555 S6B rows at 96eab9e. No material objection to the processed-table limit. No human expert review.

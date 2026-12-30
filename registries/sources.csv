@@ -648,3 +648,8 @@ S663,registry record,UK postprandial distress dietary trial,https://clinicaltria
 S664,article,Goyal et al. Functional dyspepsia dietary comparison,https://europepmc.org/article/MED/34555865,2026-12-30,Public abstract only. Full text subscription-listed.
 S665,registry record,CTRI functional dyspepsia dietary trial,https://trialsearch.who.int/Trial2.aspx?TrialID=CTRI/2019/06/019852,2026-12-30,WHO display of CTRI registration. Masking differs from abstract.
 S666,article,Nielsen et al. Tendon protein synthesis rate in classic Ehlers-Danlos patients,https://europepmc.org/article/MED/25103963,2026-12-30,Abstract checked. Fraction specificity and pairing to function remain unresolved. No reuse assumed.
+S667,repository record,GSE289489 HEK-293 kinetic data,https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289489,2026-12-30,GEO sample manifest checked against all archive headers. Source metadata and checksums in #228.
+S668,article,Mabin et al. Isoform-resolution kinetic landscape of nonsense-mediated mRNA decay,https://doi.org/10.1186/s13059-026-04204-w,2026-12-30,Genome Biology final paper PMID 42458539. GEO points to preprint PMID 40161772. CC BY 4.0 except as noted.
+S669,supplement,Mabin et al. Additional file 2,https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-026-04204-w/MediaObjects/13059_2026_4204_MOESM2_ESM.xlsx,2026-12-30,Tables S2 and S6. Processed data with filtering.
+S670,repository record,EZbakR author analysis data,https://doi.org/10.6084/m9.figshare.28660403.v1,2026-12-30,Figshare v1 MD5 checked. License fields empty. No redistribution assumed.
+S671,repository record,PRJNA1223303 run metadata,https://www.ebi.ac.uk/ena/browser/view/PRJNA1223303,2026-12-30,Public ENA read run metadata only. No raw read alignment.
