@@ -1699,3 +1699,10 @@ Provisional rubric score 3/2/2/2/1/3 = 13/18. This addresses the open T04 splici
 Start with a coverage gate for `COL5A1` and `ENST00000371820` exon 64. Stop if absent or too sparse.
 Do not displace #227 (M1) or #225 (symptom evidence). Keep #36, #37, #38, and #214 blocked.
 No outreach, spending, experiments, or clinical inference.
+
+## 2026-12-30 Sleep evidence triage
+
+Keep #227 first for M1 and #225 as the strongest independent symptom alternative.
+[Sleep evidence](lead-exploration.md#2026-12-30-sleep-and-daytime-function) has provisional T03 scores 2/2/1/1/1/2 = 9/18.
+The mixed cohort leaves subgroup relevance uncertain. #225 directly addresses symptom response and intake.
+Research lead to revisit on accessible stratified or intervention evidence, or by 2027-03-30. No allocation change.

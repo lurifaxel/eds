@@ -1,5 +1,11 @@
 # Status
 
+## December 30 leadership check
+
+Keep [#227](https://github.com/lurifaxel/eds/issues/227) first, then #225. Defer the [sleep lead](research/lead-exploration.md#2026-12-30-sleep-and-daytime-function).
+#224 remains open on GitHub despite a local stop. Preserve the existing publication limits and blockers.
+#150 pending. Sites tools unavailable. Next pass must verify owner-only access, latest deployment and briefing against main and the live queue, including this deferral.
+
 ## December 29 T04 NMD-flux lead
 
 [#227](https://github.com/lurifaxel/eds/issues/227) (P1, T01) remains the first runnable issue.

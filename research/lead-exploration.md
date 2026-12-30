@@ -674,3 +674,11 @@ Neither abstract provided direct GM21640 verification. Do not assign any publica
 [Coriell GM26642](https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM26642) lists blood B lymphocytes, excluding it from this skin fibroblast comparison.
 Updated [#227](https://github.com/lurifaxel/eds/issues/227) to separate evidence for sequence identity, allele expression and permitted access.
 Retain existing priority, owner and review date. Revisit model eligibility upon receipt of line-specific documentation.
+
+## 2026-12-30 Sleep and daytime function
+
+T03 scope check beyond the broad [#65](https://github.com/lurifaxel/eds/issues/65) review.
+The [Gaisl et al. abstract](https://europepmc.org/article/MED/28073822) checked December 30 includes 35% historical classical-type among 100 adults with EDS.
+It reports sleep apnoea and daytime outcomes across mixed EDS. The abstract cannot establish genotype-specific estimates or symptom improvement after treatment.
+No separate sleep issue found in the GitHub title/body search. Defer a new task until accessible subtype-specific results or prospective treatment and function outcomes emerge.
+No inference about individual care. Only public summary metadata reviewed.
