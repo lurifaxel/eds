@@ -46,17 +46,17 @@ Using the reported percentages only (no intervals, no per-genotype n):
 - Multiplicative expectation on retained fractions: 0.80 x 0.71 to 0.74 = 0.57 to 0.59 retained, i.e. 41 to 43% reduction, versus 44% observed.
 - The heterozygous combination (Col5a1+/-; Col11a1+/-) is reported at 26 to 29%, below the additive expectation of about 46 to 49%. This is opposite in direction to a supra-additive synergy.
 
-Reading: point estimates are compatible with an approximately additive or sub-additive pattern. They do not show the super-additive interaction the question asks about. Without intervals, the interaction term cannot be said to be zero or non-zero.
+Reading: the observed 44% lies between the additive (41 to 43%, multiplicative) and additive-sum (46 to 49%) expectations, so the numbers cannot distinguish the models. They are compatible with additivity and do not show super-additive synergy. They do not show the super-additive interaction the question asks about. Without intervals, the interaction term cannot be said to be zero or non-zero.
 
 ## Extraction caveat
 
-The extracted text lists "Col11a1 +/-, Col11a1 +/-, Col5a1 +/-, and Col11a1 -/-" for the 26 to 29% group. The repeated genotype label is ambiguous. The genotype assigned to each percentage must be checked against Fig 6B before any number here is used. This is the single largest uncertainty in the table above.
+The extracted text lists "Col11a1 +/-, Col11a1 +/-, Col5a1 +/-, and Col11a1 -/-" for the 26 to 29% group. The repeated genotype label is ambiguous. The genotype assigned to each percentage must be checked against Fig 6B before any number here is used. This is the single largest uncertainty in the table above. An independent Haiku 5.5 review (2026-12-30) confirmed the quoted sentences and the absence of intervals and interaction tests, and flagged the same ambiguity.
 
 ## Mapping to the prespecified criteria
 
 - Same tissue and age context: partly. E18 tendon fibril number is one context. Adult mechanics are a different outcome.
-- Biological unit: fibrils per area in the developmental tendon. Mice are the unit of replication. The number of mice per E18 genotype is not in the extracted text.
-- Uncertainty: none reported for the fibril-number percentages in the extracted text.
+- Biological unit: fibrils per area in the developmental tendon. Mice are the unit of replication. The text reports 2 to 7 tendons from 2 to 6 animals at E18, and image counts (for example 34 images and 2,643 fibrils for wild type; 39 images and 2,124 fibrils for Col5a1+/-). It does not state which counts feed Fig 6B, so per-genotype n for the fibril-number percentages is unclear.
+- Uncertainty: none reported. Only p values are given. No interaction test is stated; the analysis is one-way ANOVA by genotype.
 - Controls: wild-type littermates appear as controls. Littermate matching for the compound cross is stated only generally.
 - Scale: percentage reduction, not a fibril-number density, in the text reviewed.
 
