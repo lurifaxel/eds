@@ -1,5 +1,9 @@
 # Status
 
+## December 30 natural modifier priority
+
+Start [#230](https://github.com/lurifaxel/eds/issues/230). Distinguish collagen XI interaction from independent developmental effects. Preserve prior blockers. #150 still lacks Sites access. Include #229 and #230 at the next private briefing check.
+
 ## December 30 garment tolerability
 
 [#229](research/issue-229-garments.md) adds a cEDS uncertainty entry to the [Sweden comparison](research/eds-symptom-treatment-landscape-sweden.md). The mixed cohort does not establish subtype-specific skin risk, pain relief or functional benefit. Revisit with controlled subtype-specific outcomes and exposure denominators. Prior blockers and #224 restrictions remain. Include this decision in the pending #150 owner-only check.

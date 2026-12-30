@@ -1722,3 +1722,9 @@ Luna, T04, E399. [The deposited fit](issue-228-coverage.md) resolves the process
 
 Luna, T03 P2 [#229](https://github.com/lurifaxel/eds/issues/229), first runnable. [Scope](lead-exploration.md#2026-12-30-compression-and-skin-tolerability). Provisional score 1/2/3/2/2/3 = 13/18.
 A separate skin assessment could change the symptom summary. Retain uncertainty if outcomes cannot be separated. #226 needs paired evidence and #36 needs model documentation. No allocation change. Review after audit or by 2027-03-30.
+
+## 2026-12-30 Prioritize a natural modifier test
+
+[#230](https://github.com/lurifaxel/eds/issues/230), Luna, T03 P1, review by 2027-03-30. [Sources](lead-exploration.md#2026-12-30-natural-modifiers-of-collagen-v-deficiency).
+Provisional 2/3/2/3/2/3 = 15/18. Combined genotypes may distinguish interaction from parallel developmental deficits. Aggregate uncertainty may prevent a decision.
+Retain only the level supported. Developmental structure cannot establish adult protection. Prefer this audit while #195 lacks injury opportunity and #36 lacks qualified cells. No allocation change.
