@@ -1,6 +1,6 @@
 # Compression garments, skin tolerability and function by subtype
 
-[T03 #229](https://github.com/lurifaxel/eds/issues/229), 2026-12-30. Provisional pending independent review.
+[T03 #229](https://github.com/lurifaxel/eds/issues/229), 2026-12-30. Independent AI review completed. Qualified clinical review pending.
 
 ## Decision
 
@@ -52,3 +52,7 @@ d107bb9469e79d5e97acd3d7d4a3d2f85145e517b40227a9b98337d50c4b7eb7  med.xml
 1fcd98f0f308f0032d000c836b10f70b6844dbf3b541c757637d2353a94d4ab6  prospective.json
 f75efdffb728b2c520880b289336b77f74399ab023cc1e7182deb5d6c5f842a3  trial.json
 ```
+
+## Review
+
+An independent Codex scientific reviewer matched all seven checksums and verified the flow diagram, subtype counts, adverse event denominators, registry disagreement and Wilson intervals at 15ccccf. No material objection. The 57-person denominator remains unexplained. No human expert review.
