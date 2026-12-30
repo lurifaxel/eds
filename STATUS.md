@@ -1,5 +1,26 @@
 # Status
 
+## December 30 queue handoff
+
+The separate Codex leadership passes checked the live queue before each selection. These rows cover all 14 issues open at startup. The newest GitHub state takes precedence over earlier dated entries.
+
+| Issue | Outcome and resumption condition |
+| --- | --- |
+| [#225](research/issue-225-dyspepsia.md) | Closed after independent AI review. Revisit with controlled EDS pain and measured energy and protein adequacy. |
+| [#226](research/issue-226-tendon.md) | Closed after independent AI review. Revisit on paired longitudinal protein and functional evidence. |
+| [#228](research/issue-228-coverage.md) | The deposited fit has reference reads but insufficient replicated alternative support and no reported inclusion rows. Resume with event-resolved evidence. |
+| #224 | Local stop remains. No public integration authorized. |
+| #214 | Comparable skin and tissue data with validated cell labels and donor provenance still needed. |
+| #150 | Sites capability unavailable. Verify owner-only policy and latest deployment before comparing the briefing against #227, #225, #226, #228 and the open queue. No deployment attempted. |
+| #140 | [GEO series](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE266914) still dated 2024-08-23. Await authoritative count-column mapping and reconciled harvest time. |
+| #122 | Requires a qualified laboratory, characterized material and validated measurements. |
+| #87 | Needs fresh compatible held-out data and a specific biological decision before further tuning. |
+| #71 | [Brescia](https://iris.unibs.it/handle/11379/158172) returned HTTP 403 here. [Europe PMC](https://europepmc.org/article/MED/22705941) did not flag open access. Await lawful Zoppi full text. |
+| #38 | Depends on #36, materials, resources and expert review. |
+| #37 | Variant-confirmed model, qualified assays, authorized collaboration and funding still needed. |
+| #36 | [GM21640 check](research/issue-227-coriell.md) did not qualify a model. Await permitted evidence and institutional readiness. Avoid duplicate outreach. |
+| #3 | Needs an identifiable disease contrast with independent contemporaneous genotype-defined samples or an alternative justified design. |
+
 ## December 30 tendon measurement
 
 [#226](research/issue-226-tendon.md) found no verified within-person synthesis-to-function link. Park the surrogate claim. Next assess coverage for #228.
