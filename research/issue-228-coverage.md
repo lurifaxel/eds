@@ -1,6 +1,6 @@
 # Does GSE289489 resolve the COL5A1 cassette pathway?
 
-[T04 #228](https://github.com/lurifaxel/eds/issues/228), 2026-12-30. Published tables independently checked. Serialized fit findings provisional pending review.
+[T04 #228](https://github.com/lurifaxel/eds/issues/228), 2026-12-30. Published tables and serialized fit independently checked by AI.
 
 ## Decision boundary
 
@@ -74,3 +74,5 @@ bfb23cfd6d520b527328d52c1eeaac606266971d7d353dcbcd073b95e78084b2  preprint.json
 ## Independent check
 
 A separate Codex scientific reviewer verified source identity, 96 matching member names, transcript paths, S2A/B identifiers and aggregate means and the missing targets in S2C/D and all 252,555 S6B rows at 96eab9e. No material objection to the processed-table limit. No human expert review.
+
+The same independent reviewer rechecked the serialized fit contribution at 0ca2c1a, matched its MD5, ran the R checks and independently reproduced the aggregate coverage, control exclusions and target kinetics availability. No material objection to closing the processed-data question at the coverage gate. Additional validation ran 651 Python tests with 631 passes and 20 skips for optional dependencies, research environments or local inputs. The separate base R checks passed.
