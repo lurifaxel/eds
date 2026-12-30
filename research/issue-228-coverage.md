@@ -1,6 +1,6 @@
 # Does GSE289489 resolve the COL5A1 cassette pathway?
 
-[T04 #228](https://github.com/lurifaxel/eds/issues/228), 2026-12-30. Provisional audit pending further model checks and independent review.
+[T04 #228](https://github.com/lurifaxel/eds/issues/228), 2026-12-30. Published tables independently checked. Serialized fit findings provisional pending review.
 
 ## Decision boundary
 
@@ -19,6 +19,28 @@ Use the [existing E340 conventions](../scripts/measure_col5a1_cassette_inclusion
 - [Mabin et al. Additional file 2](https://static-content.springer.com/esm/art%3A10.1186%2Fs13059-026-04204-w/MediaObjects/13059_2026_4204_MOESM2_ESM.xlsx) contains processed estimates outside GEO. Table S2A reports ENST00000371817 (mean 1.14 versus 1.0475 TPM in DMSO versus SMG1i), S2B reports NM_000093.5. Neither provides the requested event. No COL5A1 rows identified by symbol or ENSG00000130635 in S2C/D. S6B has 252,555 data rows. Neither identifier nor any target boundary within two bases appeared in its worksheet scan. Filtered table absence cannot establish biological absence or lack of raw reads.
 - [Author repository](https://github.com/isaacvock/EZbakR_Isoforms_and_NMD_scripts) links [Figshare version 1](https://doi.org/10.6084/m9.figshare.28660403.v1). The single Ensembl abundance export (file 53217230) includes the alternative transcript identifier. A single fitted abundance file cannot establish replicate junction coverage. No overlapping chr9 feature was found in the Mix trimmed annotation (53217242) across the interval between the reference donor and next exon. Do not equate annotation filtering with lack of transcription.
 - [ENA PRJNA1223303](https://www.ebi.ac.uk/ena/browser/view/PRJNA1223303) lists 186,393,271,108 compressed FASTQ bytes across the six labeled runs, more than the available local space (about 60 GiB). Full raw read alignment was not performed. Streaming or external reprocessing would require separate resource planning and validation.
+
+## Serialized fit changes the coverage assessment
+
+**Stop before estimating a cassette share or flux.** Unlike S6B, the authors' Ensembl fit (Figshare file 53217281) contains individual junction feature summaries. We checked the six labeled libraries only. The article identifies 11j as the inhibitor. In each arm the reference skip has at least 20 assigned reads in every labeled replicate. Regional coverage is present. The alternative skip does not have positive rows in at least two inhibitor replicates. Neither inclusion boundary has a reported row in either arm. Missing summaries are not zeros.
+
+| Path | DMSO replicates with a positive row | SMG1i replicates with a positive row |
+| --- | ---: | ---: |
+| Reference skip | 3/3 | 3/3 |
+| Alternative skip | 3/3 | 1/3 |
+| Cassette entry | 0/3 | 0/3 |
+| Cassette exit | 0/3 | 0/3 |
+
+Reference skip mean ± sample SD of feature counts was 65.3 ± 12.7 in DMSO and 39.3 ± 8.5 in SMG1i. These are coverage diagnostics without library-size adjustment. No differential effect is inferred. No reported alternative skip row reached 20. The prespecified regional read floor alone cannot establish completed inclusion. The serialized kinetics table has ENST00000371817 in all six labeled libraries, with no ENST00000371820 or ENST00000465877 rows. There is no matched target degradation contrast to estimate. The two missing inhibitor alternative-skip rows preclude a replicated complete-case skip contrast under the gate. Do not equate steady-state shares with flux.
+
+[Reproduction script](../scripts/audit_gse289489_coverage.R) checks the deposited MD5, joins the fraction table to the treatment metadata, excludes unlabeled controls and rejects duplicate sample-path pairs. The [EZbakR documentation](https://github.com/isaacvock/EZbakR/blob/32a7d434afff646603e20fa83af3f4df7cd60b5d/R/EZbakRFractions.R#L383) defines n as feature-assigned reads. The exact software revision used for the deposit is unverified. A resource-intensive Python RDS parsing attempt was stopped before yielding results. Reanalysis used base R 4.5.0 (Debian 4.5.0-3) from the signed Debian archive.
+
+```sh
+Rscript --vanilla tests/test_gse289489_coverage.R
+Rscript --vanilla scripts/audit_gse289489_coverage.R data/geo/GSE289489/ensembl.rds
+```
+
+This bounded result is specific to the processed HEK-293 data. It does not show suppression, absence of splicing or low expression in tissues. Resume on validated event-resolving replicate junction data or a relevant tissue dataset. A neuronal surrogate would not resolve the missing HEK-293 measurement or establish a dermal mechanism. Keep E340 unresolved and #36, #37 and #38 blocked.
 
 ## Access and reproducibility
 
