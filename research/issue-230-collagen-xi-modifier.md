@@ -1,0 +1,86 @@
+# Issue 230: does collagen XI modify the effect of Col5a1 haploinsufficiency?
+
+Status: provisional public-source audit, 2026-12-30. Unresolved. Independent review is pending. Expert review is needed before any use beyond research triage.
+
+Plan source: [#230](https://github.com/lurifaxel/eds/issues/230), Luna P1 T03. Analysis run on Haiku 5.5.
+
+## Question and prespecified contrast
+
+Question: does reduced collagen V change its effect depending on collagen XI status, beyond the sum of the two independent developmental effects?
+
+Contrast, fixed before analysis: on fibril number per area at the same developmental stage, with the same tissue and age context.
+Interaction term = effect(double deficit) minus effect(V-reduced alone) minus effect(XI-reduced alone), on the absolute scale. A positive value would mean the double deficit is worse than additive.
+The ratio-scale version is also reported: expected retained fraction under independence = fraction(V) x fraction(XI).
+
+Decision thresholds:
+- Retain a structural interaction only if the interaction term's 95% confidence interval excludes zero in the same tissue and age context, with replication in an independent dataset.
+- Downgrade if an adequately powered, same-context comparison has an interval that excludes any interaction larger than the prespecified margin.
+- Otherwise mark unresolved.
+- A ranking of genotypes is not evidence of synergy.
+- Functional protection requires matched functional data. None is assessed here.
+
+## Sources checked
+
+| Source | Access | Content relevant to #230 |
+|---|---|---|
+| [Wenstrup et al. 2011, J Biol Chem](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/) (S569) | Read, public full text | Mouse tendon: Col5a1+/-, Col11a1 (cho/+ and cho/cho), and compound genotypes at E18 and P30 |
+| [Collagen XI regulates fibril acquisition in tendon](https://pmc.ncbi.nlm.nih.gov/articles/PMC7722227/) | Read, public full text | Tendon-specific Col11a1 knockout (Scx-Cre). XI only. No Col5a1 arm |
+| [Multi-tissue paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11500803/) | Not read. The site returned a bot challenge, and Europe PMC returned HTTP 403 | Not assessed |
+| [Patellar/Achilles paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11759649/) | Not read. Same access failure | Not assessed |
+
+Unverified: direct replication, cohort overlap, and any contradictory or human evidence for the two unread papers. These gaps are material and keep the verdict unresolved.
+
+## What S569 reports
+
+Model: heterozygous Col5a1 and heterozygous or null Col11a1 mice, plus compound genotypes, in tendon (FDL). Mouse, developmental stage, not adult.
+
+- P60 Col5a1+/- FDL (n = 7 vs 6 wild type littermates): cross-sectional area reduced, stiffness reduced, maximum load, maximum stress and modulus not significantly different. Adult mechanics are not a matched structural test of the interaction.
+- P30: Col5a1+/- fibril structure described as comparable with wild type. Fibril numbers are not reported in the extracted text for P30.
+- E18 fibril number (text, Fig 6B): Col5a1+/- about 20% reduction, not significant. Reduced-XI genotypes 26 to 29% reduction (p < 0.001). Col11a1-/-; Col5a1+/- about 44% reduction, significant versus other reduced genotypes (p < 0.001).
+- The paper concludes "synergistic rather than redundant" roles. This rests on the comparison of the double deficit with the other genotypes and on the authors' reading of the rank order.
+
+## Additive check on reported point estimates
+
+Using the reported percentages only (no intervals, no per-genotype n):
+- Additive expectation on the absolute percent scale: 20% + 26 to 29% = 46 to 49% reduction for the XI-null plus V-het combination, versus 44% observed.
+- Multiplicative expectation on retained fractions: 0.80 x 0.71 to 0.74 = 0.57 to 0.59 retained, i.e. 41 to 43% reduction, versus 44% observed.
+- The heterozygous combination (Col5a1+/-; Col11a1+/-) is reported at 26 to 29%, below the additive expectation of about 46 to 49%. This is opposite in direction to a supra-additive synergy.
+
+Reading: point estimates are compatible with an approximately additive or sub-additive pattern. They do not show the super-additive interaction the question asks about. Without intervals, the interaction term cannot be said to be zero or non-zero.
+
+## Extraction caveat
+
+The extracted text lists "Col11a1 +/-, Col11a1 +/-, Col5a1 +/-, and Col11a1 -/-" for the 26 to 29% group. The repeated genotype label is ambiguous. The genotype assigned to each percentage must be checked against Fig 6B before any number here is used. This is the single largest uncertainty in the table above.
+
+## Mapping to the prespecified criteria
+
+- Same tissue and age context: partly. E18 tendon fibril number is one context. Adult mechanics are a different outcome.
+- Biological unit: fibrils per area in the developmental tendon. Mice are the unit of replication. The number of mice per E18 genotype is not in the extracted text.
+- Uncertainty: none reported for the fibril-number percentages in the extracted text.
+- Controls: wild-type littermates appear as controls. Littermate matching for the compound cross is stated only generally.
+- Scale: percentage reduction, not a fibril-number density, in the text reviewed.
+
+## Verdict
+
+Unresolved. No provisional structural interaction is retained. The paper's synergy wording is not supported by the prespecified additive contrast, which cannot be evaluated without intervals. There is no adequate contradiction either, so the result is not a downgrade.
+
+Missing data needed to resolve:
+1. Fig 6B values with per-genotype n, mean or median, and 95% intervals for fibril number at E18, with the genotype labels fixed.
+2. Equivalent fibril-number data at P30, if it exists.
+3. The two unread papers (PMC11500803, PMC11759649): whether they replicate a V-by-XI interaction, or only XI-only effects, and whether cohorts overlap with S569.
+4. Any human or non-tendon evidence on the double deficit. None was found in this pass.
+
+## Limitations and scope
+
+- Mouse tendon only. Developmental E18 structure is not adult function.
+- No functional endpoint matched to the fibril-number contrast.
+- No inference about human benefit, adult rescue or treatment.
+- Public sources only. Reuse licenses are not verified. No raw data were downloaded or stored.
+- Source S569 title in the registry ("Coordinate interactions of collagens V and XI in developing tendon") differs from the published title ("Regulation of Collagen Fibril Nucleation and Initial Fibril Assembly Involves Coordinate Interactions with Collagens V and XI in Developing Tendon", J Biol Chem 2011;286:20455-20465). Registry correction pending.
+
+## Relation to other issues
+
+- [#197](issue-197-preserved-function.md): preserved function in Col5a1 models. Not the same question; #230 asks about interaction, not preservation.
+- #195: lacks exposure-matched families, so it is not used here.
+
+Review by 2027-03-30, or sooner on new evidence.
