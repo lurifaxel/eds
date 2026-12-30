@@ -1,5 +1,10 @@
 # Status
 
+## December 30 symptom evidence
+
+[#225](research/issue-225-dyspepsia.md) updates the [Swedish comparison](research/issue-185-symtomlindring.md). Early satiety and pain have different evidential support. Adequate intake and EDS benefit remain unresolved.
+Next compare human tendon synthesis and mechanics in #226, then check data coverage for #228.
+
 ## December 30 model documentation review
 
 [#227](research/issue-227-coriell.md) leaves GM21640 unqualified for M1. Revisit through #36 on permitted line-specific molecular documentation.

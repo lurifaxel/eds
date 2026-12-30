@@ -643,3 +643,7 @@ S658,repository record,Coriell GM21640,https://catalog.coriell.org/0/Sections/Se
 S659,repository record,Coriell GM21639,https://catalog.coriell.org/0/Sections/Search/Sample_Detail.aspx?Product=CC&Ref=GM21639,2026-12-30,Public catalog cross-reference. Neither independent nor a skin fibroblast comparator.
 S660,repository policy,Coriell MTA signatory guidance,https://catalog.coriell.org/1/Support/MTA-Assurance-Form,2026-12-30,General guidance only. S118 ordering page also rechecked.
 S661,article,Schwarze et al. Null alleles of COL5A1 in historical classical EDS,https://europepmc.org/article/MED/10796876,2026-12-30,Abstract checked alongside S18. No direct identification of GM21640.
+S662,article,Shiha et al. UK postprandial distress dietary trial,https://eprints.whiterose.ac.uk/id/eprint/242320/,2026-12-30,Accepted manuscript CC BY 4.0 except as noted. PMID 42297316. See #225 checksums.
+S663,registry record,UK postprandial distress dietary trial,https://clinicaltrials.gov/study/NCT05810168,2026-12-30,API v2. Registered threshold 0.5 and secondary nutritional intake.
+S664,article,Goyal et al. Functional dyspepsia dietary comparison,https://europepmc.org/article/MED/34555865,2026-12-30,Public abstract only. Full text subscription-listed.
+S665,registry record,CTRI functional dyspepsia dietary trial,https://trialsearch.who.int/Trial2.aspx?TrialID=CTRI/2019/06/019852,2026-12-30,WHO display of CTRI registration. Masking differs from abstract.

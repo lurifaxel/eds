@@ -1,6 +1,6 @@
 # Meal symptoms and daily intake in functional dyspepsia
 
-[T03 #225](https://github.com/lurifaxel/eds/issues/225), 2026-12-30. Provisional pending independent review.
+[T03 #225](https://github.com/lurifaxel/eds/issues/225), 2026-12-30. Independent AI review completed.
 
 ## Decision
 
@@ -20,7 +20,7 @@ Both compared low FODMAP advice with active traditional advice. Positive differe
 
 ### UK trial
 
-- [NCT05810168](https://clinicaltrials.gov/study/NCT05810168) first posted before enrollment. The current record names the 0.5 threshold comparing baseline to the weeks 4–6 average. The [publication](https://europepmc.org/article/MED/42297316) presents both thresholds. The accepted manuscript also calls 0.7 exploratory. It is absent from the registry primary definition. Exact averaging in the analysis and correction across the two thresholds were not verified.
+- [NCT05810168](https://clinicaltrials.gov/study/NCT05810168) first posted before enrollment. The current record names the 0.5 threshold comparing baseline to the weeks 4–6 average. The [publication](https://europepmc.org/article/MED/42297316) presents both thresholds. The manuscript describes exploring 0.7 and groups both thresholds under the primary endpoint. It is absent from the registry primary definition. Exact averaging in the analysis and correction across the two thresholds were not verified.
 - The accepted manuscript reports logistic marginal differences of 22.5 points (95% CI 0.6 to 44.4, p=0.04) and 36.4 (21.1 to 51.6, p<0.001), respectively. These differ from crude arithmetic. The discrepancy cannot be fully resolved from the report. The 0.5 result is sensitive to method. Post hoc adjustment for baseline somatic and gastrointestinal scores gives 19.8 (−8.9 to 48.6) and 36.2 (13.3 to 59.1). Secondary adequate relief at least half the time at weeks 4 and 6 was 71.0% versus 34.5% (p=0.005).
 - Both groups received 30–45 minutes of dietetic consultation and materials. Traditional advice addressed meal size, regularity and dietary triggers. Registry masking was none. The manuscript describes concealing the alternative diet. Of 60 starters, four versus one were lost. Modified intention-to-treat counted subsequent dropouts as primary nonresponders and described last observation carried forward. Self-reported frequent or consistent adherence was 74% versus 79%. Achieved restriction was not objectively quantified.
 - IBS was present in 38/60. Randomization was stratified by IBS. Both strata favored low FODMAP descriptively. Adjustment for IBS does not test effect modification. No formal interaction was located.
@@ -67,3 +67,7 @@ d8073b2c3715218b8aafd38c0a719db42ba07f6e558cd0eddb323e50d778309b  NCT06325345.js
 1ae1f3a69bbd9620e6eab73d670fb6d0d845b93b500d5c8c6100c3d942cdf082  eds.json
 eac13f22dcd2d2d48ec00f8d5e730dddb9de129e2b6d290f12e133f6da6c2b46  ctriwho.html
 ```
+
+## Review
+
+An independent Codex reviewer verified the eight source checksums and reproduced all three intervals at 9a5ec44. No material objection. Clarified how the manuscript describes the additional threshold. Clinical review remains outstanding.
