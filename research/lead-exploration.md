@@ -726,3 +726,32 @@ Ten attempts, each a different angle. Standard search mode. Attempts 1–3 were 
 | 10 | Collagen V heterotypic fibril diameter and EM in human skin | Candidates are already in the repo or not EDS. Two unresolved hits (PMC3244988, PMC480903) were not opened. **Not pursued.** |
 
 **Outcome:** Two new sources, neither justifying an issue: the 2026 tendon developmental-versus-adult study (input to #47 and #178) and the 2022 lung phenotype (input to #212). No queue change. #230 remains the first runnable P1 task. Revisit when a human cEDS cohort reports lung or tendon function, or when #47 or #212 next resumes.
+
+## 2026-12-30 Reasons for dropping sources from today's runs
+
+Every source read or checked today that produced no issue, with the reason. Earlier dead ends keep their reasons in the sections they name.
+
+| Source | Reason no issue was opened |
+| --- | --- |
+| [DiStefano et al. 2026, tendon collagen V](https://pmc.ncbi.nlm.nih.gov/articles/PMC12929041/) | Mouse only. Informs the existing adult-reversibility questions in #47 and #178 without changing a queue decision. Revisit when #47 resumes. |
+| [Fett et al. 2022, Col5a1 lung](https://pmc.ncbi.nlm.nih.gov/articles/PMC9017971/) | Mouse only. The authors state that patient confirmation is needed. Falls within #212's scope. Revisit with human lung or respiratory data. |
+| [Schwarze et al. 2000, COL5A1 null alleles](https://pmc.ncbi.nlm.nih.gov/articles/PMC1378060) | Already covered in `initial-assessment.md`. Adds no new cohort or mechanism. |
+| [cEDS wound study, integrin and fibroblast injection](https://doaj.org/article/2a4e011ebf0a4dfa85e8a13f83456f84) | Already covered in `wound-intervention-appraisal.md`. Conditional-knockout mouse model; wound endpoint only. |
+| [Mouse cornea, PMC8405695](https://pmc.ncbi.nlm.nih.gov/articles/PMC8405695) | Already logged above. Mouse only; no human cornea data. |
+| [Collagen XI FDL and multi-tissue studies, PMC7722227](https://pmc.ncbi.nlm.nih.gov/articles/PMC7722227) | Already audited in #230. Its findings sit inside that issue's open question. |
+| [Mouse S569, PMC3121453](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453) | Already covered in #230 and #197. |
+| [Collagen V tendon review, PMC25876927](https://pubmed.ncbi.nlm.nih.gov/25876927/) and [PMC4419209](https://pmc.ncbi.nlm.nih.gov/articles/PMC4419209) | Already covered in #197. |
+| [Collagen V dose and tendon, PMC12701723](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12701723/) and [PMC5632109](https://pmc.ncbi.nlm.nih.gov/articles/PMC5632109) | Already in `collagen-v-dose-function.md`. Mouse tendon. |
+| [Classical EDS 40-patient cohort, PMC3653713](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3653713/) | Already covered in #185. Genetic cohort without a functional comparison. |
+| [Classical EDS biopsy cohort, PMC6826538](https://pmc.ncbi.nlm.nih.gov/articles/PMC6826538) | Already covered in #119. |
+| [cEDS fibroblast transcriptome, PMC6361458](https://pmc.ncbi.nlm.nih.gov/articles/PMC6361458) | Already in `geo-sample-curation.md`. Sample curation covered. |
+| [GSE270199](https://www.omicsdi.org/dataset/geo/GSE270199) and [PRJNA1125404](https://www.omicsdi.org/dataset/project/PRJNA1125404) | Already in the GEO search logs. Dataset already assessed. |
+| [PMC9029232](https://pmc.ncbi.nlm.nih.gov/articles/PMC9029232) | Already in `matrix-compensation-assessment.md`. |
+| [PMC4849881](https://pmc.ncbi.nlm.nih.gov/articles/PMC4849881) | Already in #212. |
+| [PMC4483463](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483463) | Already in `functional-collagen-assays.md`. Assay methods only. |
+| [LH2 activators, PMC9761383](https://pmc.ncbi.nlm.nih.gov/articles/PMC9761383/fig2) and [PMC12548377](https://pmc.ncbi.nlm.nih.gov/articles/PMC12548377/) | Bone mineralization, not collagen V or cEDS. Dead end. |
+| [PMC3244988](https://pmc.ncbi.nlm.nih.gov/articles/PMC3244988) and [PMC480903](https://pmc.ncbi.nlm.nih.gov/articles/PMC480903) | Search hits only. Not opened, so no finding was drawn. |
+| [Royer et al. 2026 Col-V preprint, PMC13738768](https://pmc.ncbi.nlm.nih.gov/articles/PMC13738768) | Already logged above. Mouse NIH/3T3 fibroblasts only; no cEDS cells; data on request. |
+| Wenstrup 2011 and the other collagen XI papers | Feed the open question in #230, which already exists. Not re-read this session. See [the #230 note](issue-230-collagen-xi-modifier.md). |
+
+The ten-attempt dead ends (attempts 1–3, 6, 8–10) are rows in the ten-attempt table above, with a reason in each row.
