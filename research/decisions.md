@@ -1728,3 +1728,8 @@ A separate skin assessment could change the symptom summary. Retain uncertainty 
 [#230](https://github.com/lurifaxel/eds/issues/230), Luna, T03 P1, review by 2027-03-30. [Sources](lead-exploration.md#2026-12-30-natural-modifiers-of-collagen-v-deficiency).
 Provisional 2/3/2/3/2/3 = 15/18. Combined genotypes may distinguish interaction from parallel developmental deficits. Aggregate uncertainty may prevent a decision.
 Retain only the level supported. Developmental structure cannot establish adult protection. Prefer this audit while #195 lacks injury opportunity and #36 lacks qualified cells. No allocation change.
+
+## 2026-12-31 Gate #230 on new inputs
+
+Research lead, T03, Luna. Keep #230 P1 (prior 15/18) conditional on new animal-level uncertainty for matched factorial contrasts. A negative interaction interval could support developmental buffering only, a positive one would challenge it. Otherwise retain uncertainty. No repeated extraction.
+First runnable fallback [#224](https://github.com/lurifaxel/eds/issues/224), P2, provisional 1/2/2/2/2/3 = 12/18. A low-cost public metadata audit can resolve eligibility for donor-level RNA analysis despite uncertain mapping and indirect relevance. Stop before extraction without reliable donor and state assignments. This beats repeating [skin endpoint screening](lead-exploration.md#2026-12-31-can-instrumented-skin-mechanics-support-m3). Reconsider on new #36 model evidence, #230 inputs or by 2027-03-30. No allocation change.

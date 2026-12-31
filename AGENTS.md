@@ -60,3 +60,4 @@
 - Verify that intended research files are tracked and that checkpoint commits reach the remote. Preserve unrelated work and exclude sensitive or restricted data.
 - Never leave meaningful research results exclusively in the local working tree. If pushing fails, record the blocker and attempt recovery before continuing.
 - Only integrate into main after required review and validation.
+- Finish every completed change by merging its branch into main with --no-ff after required review and validation, pushing main and verifying the remote commit. If blocked, record the blocker and resume integration when resolved.
