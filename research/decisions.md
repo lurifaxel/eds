@@ -1737,3 +1737,44 @@ First runnable fallback [#224](https://github.com/lurifaxel/eds/issues/224), P2,
 ## 2026-12-31 Figure 6 source check
 
 [#230](issue-230-collagen-xi-modifier.md), E401, S569. Keep the existing P1 gate and review date. The compound groups are published and their labels are resolved. Neither density contrast establishes interaction without uncertainty across animals. Reopen quantitative assessment on receipt of group-level sampling details and suitable estimates or independent matched evidence. #224 remains first runnable.
+
+## D149 Keep human adhesion target analysis stopped, 2026-12-29
+
+Owner: research maintainers. Review when validated donor calls and target-independent states are available.
+The [#224 audit](issue-224-donor-mapping.md) verified the documented hashtag identities and corrected one lookup index.
+The four-tag sensitivity check omits unexpected tags and published RNA filtering.
+It cannot establish validated donor coverage. Published plots do not provide independent barcode-state assignments.
+Independent AI review confirmed the stop and identified the limits of the sensitivity check.
+Keep P2 scope and existing blockers unchanged. No target extraction or clinical inference is justified.
+Reassess a bounded target-blind reconstruction before any donor-paired comparison.
+
+## D150 Retain GM21640 as a conditional lead, 2026-12-29
+
+Owner: research maintainers. Review when line-specific molecular and access documentation becomes available.
+The [#227 audit](issue-227-coriell-model.md) confirms the catalog tissue annotation and reported null label.
+The exact variant and direct allele-expression measurement remain unverified. Related catalog records are dependent.
+Independent AI review confirmed these limits. M1 remains incomplete.
+Keep #36, #38 and #214 blocked. The companion checks for #225, #226 and #228 are recorded below.
+
+## D151 Review meal symptoms separately from intake, 2026-12-30
+
+#225 found indirect symptom evidence in functional dyspepsia.
+Neither trial establishes adequate daily intake in cEDS.
+Retain the Swedish comparison with this limitation.
+Revisit when measured intake and symptom outcomes are jointly available.
+Independent AI review corrected the threshold interpretation.
+
+## D152 Do not qualify synthesis as repair, 2026-12-30
+
+#226 found short-term protein synthesis and separate tendon mechanics evidence.
+Participant linkage remains unresolved.
+The synthesis paper contains conflicting standard errors.
+A participant-linked functional comparison is needed before surrogate qualification.
+Independent AI review confirmed these limits.
+
+## D153 Stop before target inference, 2026-12-30
+
+#228 found no target-resolved replicate evidence in the published filtered tables.
+The result does not establish absence of exon expression.
+Revisit with uniquely assigned junction counts or equivalent isoform evidence.
+Independent AI review reproduced the coverage audit.

@@ -1,5 +1,13 @@
 # Status
 
+## December 31 reconciliation of five reviewed local tasks
+
+[The #224 metadata audit](research/issue-224-donor-mapping.md) stopped before target extraction. Donor and cell-state assignments remain unverified.
+The local analyses for [#225](research/issue-225-dyspepsia-intake.md), [#226](research/issue-226-tendon-synthesis-function.md), [#227](research/issue-227-coriell-model.md) and [#228](research/issue-228-nmd-coverage.md) complement existing reports.
+They concern the same underlying sources. Count each study once. Existing decisions remain unchanged.
+See D149 through D153 and E402 through E404. Preserve #214, #36 and #38 blockers. Revisit #230 upon new evidence.
+Only reviewed aggregate material and reproducibility code were consolidated. Original donor-level outputs and history stay local.
+
 ## December 31 Figure 6 verification
 
 [Issue 230 audit](research/issue-230-collagen-xi-modifier.md) now maps all six groups. Published contact details located. Independent AI source review confirmed the density contrasts. Missing animal-level uncertainty keeps the interaction unresolved. #224 remains next.
