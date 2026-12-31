@@ -755,3 +755,10 @@ Every source read or checked today that produced no issue, with the reason. Earl
 | Wenstrup 2011 and the other collagen XI papers | Feed the open question in #230, which already exists. Not re-read this session. See [the #230 note](issue-230-collagen-xi-modifier.md). |
 
 The ten-attempt dead ends (attempts 1–3, 6, 8–10) are rows in the ten-attempt table above, with a reason in each row.
+
+## 2026-12-31 Can instrumented skin mechanics support M3?
+
+Europe PMC title/abstract screen, 2026-12-31, classical Ehlers-Danlos or COL5A1 with Cutometer, elastography or suction. Three records, no downloads or reuse. Checked local reports and GitHub duplicates.
+- [34462473](https://pubmed.ncbi.nlm.nih.gov/34462473/) abstract describes mouse corneal mechanics. Different time scales may matter, but there is no serial human skin measurement here. Retain the tissue boundary in [#165](issue-165-corneal-outcome-assessment.md).
+- [31791263](https://pubmed.ncbi.nlm.nih.gov/31791263/) and [PPR135688](https://europepmc.org/article/PPR/PPR135688) excluded at title screening. Both concern athlete muscle stiffness and rs12722, outside the intended phenotype and tissue.
+- [#121](issue-121-skin-measure-tracking.md) already covers cross-sectional suction measurements. Drop a repeat audit until serial molecularly characterized cEDS skin data with measurement error or responsiveness emerge. No new issue.
