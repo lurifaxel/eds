@@ -72,3 +72,12 @@
 - Never leave meaningful research results exclusively in the local working tree. If pushing fails, record the blocker and attempt recovery before continuing.
 - Only integrate into main after required review and validation.
 - Finish every completed change by merging its branch into main with --no-ff after required review and validation, pushing main and verifying the remote commit. If blocked, record the blocker and resume integration when resolved.
+
+### Private backup after each cycle
+
+After every research or leadership cycle, including blocked cycles, review new and changed outputs for redistribution rights and confidentiality.
+Include reviewed project code, reports and aggregate exports only. Exclude raw sources, individual values, private correspondence, restricted material and uncertain rights.
+Create separate safe summaries under ignored `data/issue-<number>-<name>/aggregate.json` when needed. Check Git exclusion first.
+Run `~/.hf-cli/venv/bin/python -I ~/.local/share/eds-backup/backup_research_cycle.py --approve path1 path2` with exact reviewed relative paths.
+Never use globs for approval. Omit the entire approval option when nothing qualifies. Check the verified receipt before handoff.
+A merge hook retries approved snapshots automatically. It cannot approve changes. Report any missing installation or failed verification and retry after correction.
