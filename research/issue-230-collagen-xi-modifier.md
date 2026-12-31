@@ -1,6 +1,6 @@
 # Issue 230: does collagen XI modify the effect of Col5a1 haploinsufficiency?
 
-Status: provisional public-source audit, 2026-12-30. Unresolved. Independent review is pending. Expert review is needed before any use beyond research triage.
+Status: provisional public-source audit, 2026-12-30. Unresolved. Independent AI source check of Figure 6 completed 2026-12-31. Full audit review remains pending. Expert review is needed before any use beyond research triage.
 
 Plan source: [#230](https://github.com/lurifaxel/eds/issues/230), Luna P1 T03. Analysis run on Haiku 5.5.
 
@@ -9,7 +9,7 @@ Plan source: [#230](https://github.com/lurifaxel/eds/issues/230), Luna P1 T03. A
 Question: does reduced collagen V change its effect depending on collagen XI status, beyond the sum of the two independent developmental effects?
 
 Contrast, fixed before analysis: on fibril number per area at the same developmental stage, with the same tissue and age context.
-Interaction term = effect(double deficit) minus effect(V-reduced alone) minus effect(XI-reduced alone), on the absolute scale. A positive value would mean the double deficit is worse than additive.
+On the loss scale, interaction term = effect(double deficit) minus effect(V-reduced alone) minus effect(XI-reduced alone), on the absolute scale. A positive value would mean the double deficit is worse than additive.
 The ratio-scale version is also reported: expected retained fraction under independence = fraction(V) x fraction(XI).
 
 Decision thresholds:
@@ -40,27 +40,37 @@ Model: heterozygous Col5a1 and heterozygous or null Col11a1 mice, plus compound 
 
 - P60 Col5a1+/- FDL (n = 7 vs 6 wild type littermates): cross-sectional area reduced, stiffness reduced, maximum load, maximum stress and modulus not significantly different. Adult mechanics are not a matched structural test of the interaction.
 - P30: Col5a1+/- fibril structure described as comparable with wild type. Fibril numbers are not reported in the extracted text for P30.
-- E18 fibril number (text, Fig 6B): Col5a1+/- about 20% reduction, not significant. Reduced-XI genotypes 26 to 29% reduction (p < 0.001). Col11a1-/-; Col5a1+/- about 44% reduction, significant versus other reduced genotypes (p < 0.001).
-- The paper concludes "synergistic rather than redundant" roles. This rests on the comparison of the double deficit with the other genotypes and on the authors' reading of the rank order.
+## Figure 6 extraction, 2026-12-31
+
+[Original panels](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/figure/F6/) and S569 methods, E18 mouse flexor digitorum longus tendon. V and XI denote Col5a1 and Col11a1. The first two counts are from the diameter methods. Panel B percentages are printed reductions in fibrils per square micrometre relative to WT. No bar heights were digitized.
+
+| V | XI | Images | Fibrils | 6A median (nm) | 6A Q3−Q1 (nm) | 6A Q4−Q3 (nm) | 6B reduction |
+|---|---|---:|---:|---:|---:|---:|---:|
+| +/+ | +/+ | 34 | 2643 | 35.1 | 7.1 | 17.4 | reference |
+| +/− | +/+ | 39 | 2124 | 37.7 | 7.2 | 17.6 | 20% |
+| +/+ | +/− | 41 | 1974 | 43.2 | 10.0 | 24.2 | 29% |
+| +/− | +/− | 58 | 1252 | 39.0 | 11.1 | 37.6 | 26% |
+| +/+ | −/− | 43 | 2050 | 35.1 | 14.6 | 68.5 | 28% |
+| +/− | −/− | 57 | 1094 | 34.8 | 16.1 | 75.5 | 44% |
+
+The upper tail broadens in the compound groups. Q4 depends on the sampled maximum and sample size. A pooled tail cannot establish an animal-level interaction. The methods describe two 0.18 μm² fields per image and 54–94 fibrils per field. Even the implied WT minimum (34 × 2 × 54 = 3672) exceeds 2643. Preserve the printed counts and seek clarification before relating them to density.
 
 ## Additive check on reported point estimates
 
-Using the reported percentages only (no intervals, no per-genotype n):
-- Additive expectation on the absolute percent scale: 20% + 26 to 29% = 46 to 49% reduction for the XI-null plus V-het combination, versus 44% observed.
-- Multiplicative expectation on retained fractions: 0.80 x 0.71 to 0.74 = 0.57 to 0.59 retained, i.e. 41 to 43% reduction, versus 44% observed.
-- The heterozygous combination (Col5a1+/-; Col11a1+/-) is reported at 26 to 29%, below the additive expectation of about 46 to 49%. This is opposite in direction to a supra-additive synergy.
+Using rounded percentages, density contrast D = compound − XI alone − V alone + WT, in percentage points of WT. This reverses the loss-scale sign above. Negative D would favor the prespecified buffering prediction in #230.
 
-Reading: the observed 44% lies between the additive (41 to 43%, multiplicative) and additive-sum (46 to 49%) expectations, so the numbers cannot distinguish the models. They are compatible with additivity and do not show super-additive synergy. They do not show the super-additive interaction the question asks about. Without intervals, the interaction term cannot be said to be zero or non-zero.
+- XI heterozygous: 26% loss versus 20 + 29 = 49% additive or 100 × (1 − 0.80 × 0.71) = 43.2% multiplicative. D ≈ +23 points.
+- XI null: 44% loss versus 20 + 28 = 48% additive or 100 × (1 − 0.80 × 0.72) = 42.4% multiplicative. D ≈ +4 points.
 
-## Extraction caveat
+Neither point estimate favors excess loss on the additive scale. The authors describe synergy. The V-only comparison with WT was nonsignificant, other mutants differed from WT at p < 0.001. The compound null differed from the other mutants at p < 0.001. These pairwise comparisons cannot establish or exclude interaction.
 
-The extracted text lists "Col11a1 +/-, Col11a1 +/-, Col5a1 +/-, and Col11a1 -/-" for the 26 to 29% group. The repeated genotype label is ambiguous. The genotype assigned to each percentage must be checked against Fig 6B before any number here is used. This is the single largest uncertainty in the table above. An independent Haiku 5.5 review (2026-12-30) confirmed the quoted sentences and the absence of intervals and interaction tests, and flagged the same ambiguity.
+Independent AI source review (Codex review230, 2026-12-31) verified panel B labels, signs, tail widths and sampling caveats. No qualified human review. Public read access, reuse rights unverified. Local source snapshots only. SHA-256 for [PMC HTML](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/) 0cfbdaf1c62b36b16cce4b2beca0d7f8b628273aa04fe3c3f9a2d67d02acbfbd and [panel JPEG](https://cdn.ncbi.nlm.nih.gov/pmc/blobs/815f/3121453/dc0ec0633ecd/zbc0271164680006.jpg) c9e36fbf034d7f05e3ae2ec52e2f74decf16019e62a3f219081f55ec5c67bc95.
 
 ## Mapping to the prespecified criteria
 
 - Same tissue and age context: partly. E18 tendon fibril number is one context. Adult mechanics are a different outcome.
 - Biological unit: fibrils per area in the developmental tendon. Mice are the unit of replication. The text reports 2 to 7 tendons from 2 to 6 animals at E18, and image counts (for example 34 images and 2,643 fibrils for wild type; 39 images and 2,124 fibrils for Col5a1+/-). It does not state which counts feed Fig 6B, so per-genotype n for the fibril-number percentages is unclear.
-- Uncertainty: none reported. Only p values are given. No interaction test is stated; the analysis is one-way ANOVA by genotype.
+- Uncertainty: 6B shows error bars of unspecified type. The legend reports ANOVA comparisons without animal-level intervals or a factorial interaction test.
 - Controls: wild-type littermates appear as controls. Littermate matching for the compound cross is stated only generally.
 - Scale: percentage reduction, not a fibril-number density, in the text reviewed.
 
@@ -69,7 +79,7 @@ The extracted text lists "Col11a1 +/-, Col11a1 +/-, Col5a1 +/-, and Col11a1 -/-"
 Unresolved. No provisional structural interaction is retained. The paper's synergy wording is not supported by the prespecified additive contrast, which cannot be evaluated without intervals. There is no adequate contradiction either, so the result is not a downgrade.
 
 Missing data needed to resolve:
-1. Fig 6B values with per-genotype n, mean or median, and 95% intervals for fibril number at E18, with the genotype labels fixed.
+1. Fig 6B values with per-genotype n, mean or median, and 95% intervals for fibril number at E18, with error-bar definitions and nesting by mouse and tendon.
 2. Equivalent fibril-number data at P30, if it exists.
 3. A same-experiment Col5a1 and Col11a1 combined-genotype tendon dataset with intervals. The two papers in the plan do not provide one.
 4. Any human or non-tendon evidence on the double deficit. None was found in this pass.
@@ -80,20 +90,7 @@ Missing data needed to resolve:
 - No functional endpoint matched to the fibril-number contrast.
 - No inference about human benefit, adult rescue or treatment.
 - Public sources only. Reuse licenses are not verified. No raw data were downloaded or stored.
-- Source S569 title in the registry ("Coordinate interactions of collagens V and XI in developing tendon") differs from the published title ("Regulation of Collagen Fibril Nucleation and Initial Fibril Assembly Involves Coordinate Interactions with Collagens V and XI in Developing Tendon", J Biol Chem 2011;286:20455-20465). Registry correction pending.
 
-## Relation to other issues
+## Next decision
 
-- [#197](issue-197-preserved-function.md): preserved function in Col5a1 models. Not the same question; #230 asks about interaction, not preservation.
-- #195: lacks exposure-matched families, so it is not used here.
-
-Review by 2027-03-30, or sooner on new evidence.
-
-## Open items
-
-Tracked 2026-12-30. Each item must be closed before the verdict can change.
-
-1. Per-group sample sizes and 95% confidence intervals for Wenstrup et al. 2011 Fig 6A and Fig 6B. The text gives image and fibril counts, not per-genotype animal n, and no intervals. Source: [S569](https://pmc.ncbi.nlm.nih.gov/articles/PMC3121453/).
-2. A combined collagen V and collagen XI dataset from the same experiment, with intervals, to test the interaction term directly. None of the sources checked provides one.
-3. The corresponding-author address for Wenstrup et al. 2011. Axel will supply it from the first-page screenshot.
-4. The non-additive tail signal in Fig 6A. This is a candidate from the figure, not a confirmed finding. The statistics are needed to confirm or reject it. Any claim of synergy stays unsupported until then.
+The original compound genotypes and published correspondence details are already available in S569. Seek per-mouse diameter distributions and densities, animal and tendon counts by group, field selection and aggregation rules, and the analysis unit. Estimate uncertainty separately by XI dosage if recoverable. Otherwise leave the interaction unresolved and prioritize #224. Keep any unpublished material local.
