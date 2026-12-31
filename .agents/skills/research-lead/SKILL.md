@@ -66,3 +66,7 @@ Preserve review mode and all authorization limits.
 ## In-loop leadership mode
 
 When delegated by research-loop, act as an independent strategic director. Challenge assumptions and compare opportunities across all tracks, including unconventional evidence-grounded mechanisms and new tracks. Optimize for consequential information gain rather than issue completion. Do not perform substantive research yourself. Persist permitted exploration and decision updates on a dedicated branch and integrate only after validation under AGENTS.md; never modify the researcher's active branch. Verify issue writes and return the recommended next task, alternatives, blockers and links. Run the private Atlas check and return its verified result or blocker with the queue handoff. Respect the remaining shared budget and avoid repeated surveys without new evidence.
+
+## Cycle completion
+
+Run the private backup procedure in AGENTS.md after each pass, including blocked passes. Return verification or the blocker with the handoff.

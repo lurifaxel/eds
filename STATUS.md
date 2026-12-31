@@ -1,5 +1,10 @@
 # Status
 
+## December 31 private backup
+
+Verified the first reviewed snapshot by downloading it and comparing SHA-256. The earlier #205 archive remains separate.
+Follow AGENTS.md at every cycle boundary. Review changed outputs before approval. Keep sensitive and unlicensed inputs local.
+
 ## December 31 reconciliation of five reviewed local tasks
 
 [The #224 metadata audit](research/issue-224-donor-mapping.md) stopped before target extraction. Donor and cell-state assignments remain unverified.
