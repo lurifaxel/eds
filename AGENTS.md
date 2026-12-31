@@ -51,6 +51,17 @@
 - Record review outcomes, verification, material limitations and expert review needs alongside the relevant findings or in the merge commit.
 - Before ending a session, persist findings and negative results, update STATUS.md, and list concrete next actions and blockers.
 
+### Worktree placement and cleanup
+
+- Use the existing checkout for sequential work when safe. Keep a separate branch per research task.
+- When isolation is needed, create worktrees under `~/.codex/worktrees/eds/<task>`, never alongside the main checkout in `~/Dev`.
+- Before finishing, clean up temporary worktrees created for your task. Run cleanup from a separate, retained checkout.
+- Verify remote integration, a clean Git status, and absence of active users, locks, untracked files and valuable ignored files.
+- Inspect ignored data explicitly. Git can remove ignored files even when status is clean.
+- Preserve local inputs and outputs in the primary checkout's ignored `data/` hierarchy. Verify checksums and permissions without overwriting existing files.
+- Remove only integrated, idle, disposable worktrees with `git worktree remove`. Never force removal, delete branches or prune unrelated registrations.
+- Keep any worktree with unpublished commits, unresolved data conflicts or uncertain ownership. Record the path and reason in the private handoff.
+
 ### Remote persistence
 
 - Create research branches from the latest origin/main and push immediately.
