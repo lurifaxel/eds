@@ -1,5 +1,9 @@
 # Status
 
+## December 31 Figure 6 verification
+
+[Issue 230 audit](research/issue-230-collagen-xi-modifier.md) now maps all six groups. Published contact details located. Independent AI source review confirmed the density contrasts. Missing animal-level uncertainty keeps the interaction unresolved. #224 remains next.
+
 ## December 31 queue review
 
 12 open issues on GitHub at review. Both P0 tasks (#36 and #38) remain blocked. [#230](https://github.com/lurifaxel/eds/issues/230) remains open P1. Its provisional mouse tendon audit lacks animal-level uncertainty and independent review. Check for new inputs once, then start [#224](https://github.com/lurifaxel/eds/issues/224) if unchanged. Confirm donor and cell-state mapping before RNA extraction. Codex subagent Luna verified main at 77bbd93 and both issues. No new inputs were found. Proceed to #224.

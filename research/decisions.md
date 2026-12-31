@@ -1733,3 +1733,7 @@ Retain only the level supported. Developmental structure cannot establish adult 
 
 Research lead, T03, Luna. Keep #230 P1 (prior 15/18) conditional on new animal-level uncertainty for matched factorial contrasts. A negative interaction interval could support developmental buffering only, a positive one would challenge it. Otherwise retain uncertainty. No repeated extraction.
 First runnable fallback [#224](https://github.com/lurifaxel/eds/issues/224), P2, provisional 1/2/2/2/2/3 = 12/18. A low-cost public metadata audit can resolve eligibility for donor-level RNA analysis despite uncertain mapping and indirect relevance. Stop before extraction without reliable donor and state assignments. This beats repeating [skin endpoint screening](lead-exploration.md#2026-12-31-can-instrumented-skin-mechanics-support-m3). Reconsider on new #36 model evidence, #230 inputs or by 2027-03-30. No allocation change.
+
+## 2026-12-31 Figure 6 source check
+
+[#230](issue-230-collagen-xi-modifier.md), E401, S569. Keep the existing P1 gate and review date. The compound groups are published and their labels are resolved. Neither density contrast establishes interaction without uncertainty across animals. Reopen quantitative assessment on receipt of group-level sampling details and suitable estimates or independent matched evidence. #224 remains first runnable.
