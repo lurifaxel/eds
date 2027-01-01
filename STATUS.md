@@ -1,4 +1,8 @@
 # Status
+## January 1 temporal skin outcomes
+
+D159 selects #240 and #241 after the seven D158 audits. Atlas #150 verified private v26. Static export still lacks hosted Academy and navigation. Reconcile before publishing.
+
 
 ## January 1 skin and bruising audits · E407–E413
 
