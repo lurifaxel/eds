@@ -6,7 +6,7 @@ D162 M3/M4. [STOPCUTS primary report](https://europepmc.org/articles/PMC5644264)
 
 Thirty-one injuries occurred among 18 people, six with recurrent events. More repeat injuries in usual care could drive the total difference. An event count gives greater weight to recurrent injury and cannot show protection against first events or isolate a recurrence effect. Only 27/44 continued wearing socks across the study period. Heat and fit limited use. Partial-day wear and selective discontinuation preclude treating actual wear as randomized exposure.
 
-Falls caused some injuries. Injury records cannot establish comparative fall rates or equal exposure to knocks. Twelve related adverse events were reported, including discomfort and blistering. Interview impressions about bruises do not supply a counted bruise outcome. [EDS consensus](https://doi.org/10.1093/ced/llae201) (publisher 403) supports protection in principle but supplies no comparative cEDS effect in its abstract.
+Falls caused some injuries. Injury records cannot establish comparative fall rates or equal exposure to knocks. Twelve adverse events with varying degrees of suspected relatedness were reported, including discomfort and blistering. Interview impressions about bruises do not supply a counted bruise outcome. [EDS consensus](https://doi.org/10.1093/ced/llae201) (publisher 403) supports protection in principle but supplies no comparative cEDS effect in its abstract.
 
 Retain feasibility only. Revisit with powered first-event estimates, recurrent-event analysis accounting for clustering within people, wear time, fall and contact exposure and separately ascertained new bruises. Older skin cannot establish transfer to cEDS.
 
