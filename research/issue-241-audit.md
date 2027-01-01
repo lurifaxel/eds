@@ -1,6 +1,6 @@
 # #241 · Provisional public evidence audit
 
-2027-01-01. Europe PMC MED records by PMID, abstract scope except where indicated. No full-text reuse assumed. Missing details below remain unverified. No clinical recommendation or cEDS efficacy inference.
+2027-01-01. Europe PMC MED records and PMC full texts. No full-text reuse assumed. Missing details below remain unverified. No clinical recommendation or cEDS efficacy inference.
 
 M3, D159. [Community study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4413862/) and [bleeding-disorder comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC5754865/) reviewed in full (both indexed CC BY). The comparison explicitly reuses the community group of 328 children, 2,570 observations and 3,523 bruise records. Count this comparator once.
 
