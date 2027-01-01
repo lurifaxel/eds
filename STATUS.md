@@ -2,6 +2,7 @@
 ## January 1 bleeding comorbidity and dermal ascorbate
 
 D161 selects #247 then #248. #245 remains access-blocked. Private Atlas v26 verified owner-only. Hosted Academy and map still require reconciliation before deployment.
+[#247](research/issue-247-audit.md) retains VWD as a covariate pending exposure-matched bruise outcomes within cEDS. Independent AI review cleared preliminary integration. Clinical review pending. Backup interpreter absent.
 
 ## January 1 protection despite fragile skin
 
