@@ -1,4 +1,8 @@
 # Status
+## January 1 expanded skin and bruise queue
+
+D158 adds #235–239 to #233–234. Start with symptom pairing and bleeding pattern. All seven are research questions pending assessment.
+
 ## January 1 skin and bruising leads
 
 D157 opens [#233](https://github.com/lurifaxel/eds/issues/233) for within-person symptom pairing and [#234](https://github.com/lurifaxel/eds/issues/234) for bruise measurement bias. Check S499 coding first. Both are scoping decisions pending investigation.
