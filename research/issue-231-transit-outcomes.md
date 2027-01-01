@@ -11,13 +11,17 @@ Consider selection, medication changes, outlet dysfunction and regression to the
 
 | Source | Population and design | Outcomes and limits |
 | --- | --- | --- |
-| [Adult cohort](https://pubmed.ncbi.nlm.nih.gov/40033166/) | 56 people with gastroparesis symptoms. Concurrent gastric scintigraphy and wireless capsule. Investigators recommended constipation medication changes. Six month follow-up. | Slow colon transit group improved on GCSI (P=0.007) and constipation scores (P=0.004). Delayed gastric emptying subgroup drove GCSI change (P=0.004). In the group with both delays, early fullness improved (P=0.002); upper abdominal pain was unchanged. Normal colon transit showed no significant GCSI change. |
+| [Adult cohort](https://pubmed.ncbi.nlm.nih.gov/40033166/) | 56 people with gastroparesis symptoms. Concurrent gastric scintigraphy and wireless capsule. Investigators recommended constipation medication changes. Six month follow-up. | Slow colon transit group improved on GCSI (P=0.007) and constipation scores (P=0.004). Delayed gastric emptying subgroup drove GCSI change (P=0.004). In the group with both delays, early fullness improved (P=0.002); upper abdominal pain showed no significant change. Normal colon transit showed no significant GCSI change. |
 | [Pediatric study](https://pubmed.ncbi.nlm.nih.gov/23532267/) | 28 enrolled, 23 completed both scans, one excluded as an outlier. 22 analyzed after fecal retention resolved, about 12 weeks later. | 21 reported dyspepsia initially and later reported relief. Water half emptying medians were 27 and 27.5 minutes (P=0.10). Symptoms can improve while measured water emptying remains delayed. |
 
 Adult groups comprised 36 with slow colon transit (15 delayed gastric emptying) and 20 with normal colon transit (4 delayed gastric emptying).
 Early fullness also improved in the normal colon and normal gastric transit subgroup (P=0.02).
 Mean GCSI changes were −0.58 and −0.36 in slow and normal colon transit groups respectively.
 The full text reports within-group P=0.007 and P=0.14.
+
+Of 167 enrolled, 135 had usable follow-up and transit data. The 56 with medication changes formed the analysis.
+Delayed gastric emptying was defined as wireless capsule transit over five hours. Slow colon transit exceeded 59 hours.
+Adherence, repeat capsule transit and outlet dysfunction were not established at follow-up.
 
 The adult study is a secondary analysis of a prospective cohort.
 The [parent registry](https://clinicaltrials.gov/study/NCT02022826) describes a single group diagnostic study.
