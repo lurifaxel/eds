@@ -6,7 +6,7 @@ D160 M3/M4. [Journal first page](https://jddonline.com/articles/a-randomized-pla
 
 A significant reduction in new lesions is reported, but the quantified 50% reduction concerns treated-group lesions versus baseline. Its denominator and contrast cannot be repurposed as placebo-adjusted new lesions. Appearance ratings cannot supply that contrast. Further journal pages required login. Allocation concealment, exact formulation, funding, conflicts and handling of missing observations remain unverified.
 
-16573267 is an uncontrolled combination-treatment case in progressive pigmented purpura, a different condition with possible spontaneous resolution. Exclude from the estimate. Withhold comparative benefit pending arm-specific incident counts, exposure windows, attrition and uncertainty or an explicit randomized effect estimate. No transfer to cEDS.
+16573267 is an uncontrolled combination-treatment case in progressive pigmented purpura, a different condition where spontaneous resolution is an alternative explanation, not a documented event in this case. Exclude from the estimate. Withhold comparative benefit pending arm-specific incident counts, exposure windows, attrition and uncertainty or an explicit randomized effect estimate. No transfer to cEDS.
 
 - [S694 · PMID 21720653](https://pubmed.ncbi.nlm.nih.gov/21720653/)
 - [S713 · PMID 16573267](https://pubmed.ncbi.nlm.nih.gov/16573267/)
