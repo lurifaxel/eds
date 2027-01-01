@@ -418,3 +418,4 @@ E417,Dermal appearance and vessel count cannot establish reduced incident bleedi
 E418,Platelet inflammatory barrier function cannot be inferred from routine aggregation or secretion,experimental observation,C,S711;S712;S404;S691,Issue 244,Indirect or incomplete evidence,provisional
 E419,Placebo-adjusted new purpura effect remains unverified,clinical observation,C,S694;S713,Issue 245,Indirect or incomplete evidence,provisional
 E420,Modeled pigment trajectories are optical proxies for bruise evolution,clinical observation,C,S714;S715,Issue 246,Indirect or incomplete evidence,provisional
+E421,Coexisting VWD remains a potential covariate without evidence of matched cEDS bruise differences,clinical observation,C,S716;S690;S481,Issue 247,Indirect or incomplete evidence,provisional
