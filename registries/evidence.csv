@@ -406,3 +406,4 @@ E405,Meal fullness and pain show discordant reported changes,clinical observatio
 E406,Chewing behavior does not uniquely identify jaw fatigue,clinical observation,C,S688;S485,Pediatric EoE and hEDS/JHS cohorts,No paired jaw endurance and swallowing measurements,provisional
 E407,Paired histories diverge in both directions,clinical observation,C,S499;S481,Ritelli cEDS cohort,Family clustering and disclosure limits,provisional
 E408,Platelet results do not resolve cEDS bleeding patterns,clinical observation,C,S689;S690;S404;S691,Issue 235,Abstract scope and uncertain cEDS transfer,provisional
+E409,Visibility and incident bruising require separate measurement,clinical observation,C,S692;S693;S694,Issue 234,Abstract scope and uncertain cEDS transfer,provisional
