@@ -1195,3 +1195,8 @@ The structural interaction remains unresolved. Published animal level uncertaint
 See research/issue-230-collagen-xi-modifier.md for the reviewed contrast and missing data.
 No functional protection is established. Independent AI review completed.
 The bounded queue review found no other runnable issue. #36 and #214 retain their prerequisites.
+
+## January 1 chewing assessment
+#232 found that chewing counts lack specificity for jaw fatigue.
+Paired endurance, swallowing and intake measurements remain missing.
+Independent AI review verified the primary results and clarified timing.
