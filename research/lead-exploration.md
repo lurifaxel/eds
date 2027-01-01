@@ -822,3 +822,11 @@ Europe PMC title/abstract and GitHub duplicate screen. No reuse assumed.
 - [#250](https://github.com/lurifaxel/eds/issues/250) Does silicone reduce measured stripping or subsequent injury during dressing removal? [38646282](https://pubmed.ncbi.nlm.nih.gov/38646282/) [23202590](https://pubmed.ncbi.nlm.nih.gov/23202590/) [39480729](https://pubmed.ncbi.nlm.nih.gov/39480729/) [29521640](https://pubmed.ncbi.nlm.nih.gov/29521640/)
 - [#251](https://github.com/lurifaxel/eds/issues/251) Does mechanical tension relief prevent scar widening without adhesive damage? [33667113](https://pubmed.ncbi.nlm.nih.gov/33667113/) [38767179](https://pubmed.ncbi.nlm.nih.gov/38767179/)
 Exclude 20301635 and 41546046 (different genetic or species context), 24443829 and 28177542 (practice or bundles), 34267122 (different intervention). PMC4659331 is a protocol, not independent outcome evidence.
+
+## 2027-01-01 Dermal measurement context
+
+Europe PMC title/abstract and GitHub duplicate screen. No reuse assumed.
+- [#252](https://github.com/lurifaxel/eds/issues/252) Does dermal thickness predict bruises at the same site within classical EDS? [14616379](https://pubmed.ncbi.nlm.nih.gov/14616379/) [19832951](https://pubmed.ncbi.nlm.nih.gov/19832951/) [37976114](https://pubmed.ncbi.nlm.nih.gov/37976114/)
+- [#253](https://github.com/lurifaxel/eds/issues/253) Do nailfold microhemorrhages track easy bruising independently of background findings? [37976114](https://pubmed.ncbi.nlm.nih.gov/37976114/) [31290463](https://pubmed.ncbi.nlm.nih.gov/31290463/)
+- [#254](https://github.com/lurifaxel/eds/issues/254) Could corticosteroid exposure confound comparisons of bruising and healing in fragile skin? [15486373](https://pubmed.ncbi.nlm.nih.gov/15486373/) [2372620](https://pubmed.ncbi.nlm.nih.gov/2372620/)
+41917426 already maps to #37 and reports bruising. 20301422, 12106623 and 22460356 are secondary, 26452443 and 6495307 concern differential diagnosis, 43167537, 32879701, 14601703, 11450296, 15566352 and 29381997 lack a suitable paired classical cohort in this screen. Exclude 38337770, 25379977 and 31016577 for other disease contexts.
