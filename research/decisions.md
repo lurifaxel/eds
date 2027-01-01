@@ -1786,3 +1786,9 @@ Research lead, T03 M3. Luna owns execution. Review by 2027-02-01 or after audit.
 #230 remains P1 for independent review. It addresses structural uncertainty without a direct meal outcome.
 #232 P2, provisional 2/1/2/2/2/3 = 12/18. Accessible observations challenge chewing specificity but paired jaw and swallowing measurements remain uncertain.
 Neither lead establishes benefit in cEDS. Require independent assessment and clinical review before translation.
+
+## D155 Separate meal outcomes after transit follow-up
+
+#231 supports separate measurement of fullness, pain and intake.
+The observed subgroup changes do not establish treatment effect modification.
+Reassess with controlled comparisons and measured intake. Independent AI review completed.
