@@ -1816,3 +1816,7 @@ T03 M3, Luna. [Sources](lead-exploration.md#2027-01-01-temporal-skin-outcomes-af
 ## D160 Protection despite fragile skin, 2027-01-01
 
 T03, M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-protection-despite-skin-fragility). First #242 P1 3/2/2/3/2/3: establish whether the purported human subgroup is identifiable before crediting a modifier. If exposure or mechanism is missing retain competing explanations. #243 and #244 P1 each 2/2/2/3/2/3: compare vessel support against matrix change and platelet barrier function against routine measures. #245 and #246 P2 each 1/2/2/2/2/3: demand placebo comparison and validated clearance respectively. Prefer over repeating #233 with the same marginal data. No treatment inference or reallocation. Review after audit or by 2027-04-01.
+
+## D161 Confounding and visible purpura, 2027-01-01
+
+T03, Luna, [screen](lead-exploration.md#2027-01-01-bleeding-comorbidity-and-dermal-ascorbate). Review on completion or by 2027-04-01. M3 #247 P1 provisional 2/3/2/3/2/3 tests a competing explanation before attributing protection. Without matched comparisons retain comorbidity as a variable only. M3/M4 #248 P2 2/2/2/2/2/3 checks a controlled dermal intervention. Withhold prevention if only area changed. Prefer these distinct outcomes to another #242 history review. No allocation change.
