@@ -1820,3 +1820,7 @@ T03, M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-protection-despite-ski
 ## D161 Confounding and visible purpura, 2027-01-01
 
 T03, Luna, [screen](lead-exploration.md#2027-01-01-bleeding-comorbidity-and-dermal-ascorbate). Review on completion or by 2027-04-01. M3 #247 P1 provisional 2/3/2/3/2/3 tests a competing explanation before attributing protection. Without matched comparisons retain comorbidity as a variable only. M3/M4 #248 P2 2/2/2/2/2/3 checks a controlled dermal intervention. Withhold prevention if only area changed. Prefer these distinct outcomes to another #242 history review. No allocation change.
+
+## D162 Mechanical skin protection, 2027-01-01
+
+T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-mechanical-skin-protection). Provisional #249 P1 2/2/3/3/2/3 first. Remaining P2 in listed order 2/2/2/2/2/3 each. Prefer direct injury incidence over repeating #237. Retain only feasibility absent interpretable incidence, barrier proxies absent clinical tears and width only with comparable healing. Reassess after audit or by 2027-04-01. No reallocation.

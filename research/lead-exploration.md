@@ -814,3 +814,11 @@ Do not infer protection from negative history alone. Exclude 32467296 (arterial 
 
 Europe PMC title/abstract and GitHub duplicate screen after #242–246. Public records only, reuse unverified. [#247](https://github.com/lurifaxel/eds/issues/247) compares a [selected VWD series](https://pubmed.ncbi.nlm.nih.gov/30084207/) with [EDS hemostasis](https://pubmed.ncbi.nlm.nih.gov/30312027/). [#248](https://github.com/lurifaxel/eds/issues/248) checks [paired topical trial](https://pubmed.ncbi.nlm.nih.gov/28833652/) after #243. Different intervention from the [collagen trial](https://pubmed.ncbi.nlm.nih.gov/36547800/), different outcome from #135.
 No new issue from references 20301422, 36108117 or 31329366 (secondary or other subtype), 37411028, 37685769, 41606623 or 38866246 (diagnostic practice or menstrual outcomes without targeted bruise comparison in titles). No eligible new exposure-matched COL5A1 cohort in this narrow search. [#245](issue-245-audit.md) publisher access still limited, Europe PMC lists no open text. Resume with authorized comparative results.
+
+## 2027-01-01 Mechanical skin protection
+
+Europe PMC title/abstract and GitHub duplicate screen. No reuse assumed.
+- [#249](https://github.com/lurifaxel/eds/issues/249) Does external padding prevent traumatic skin tears or only change recurrence among wearers? [29075507](https://pubmed.ncbi.nlm.nih.gov/29075507/) [38767179](https://pubmed.ncbi.nlm.nih.gov/38767179/)
+- [#250](https://github.com/lurifaxel/eds/issues/250) Does silicone reduce measured stripping or subsequent injury during dressing removal? [38646282](https://pubmed.ncbi.nlm.nih.gov/38646282/) [23202590](https://pubmed.ncbi.nlm.nih.gov/23202590/) [39480729](https://pubmed.ncbi.nlm.nih.gov/39480729/) [29521640](https://pubmed.ncbi.nlm.nih.gov/29521640/)
+- [#251](https://github.com/lurifaxel/eds/issues/251) Does mechanical tension relief prevent scar widening without adhesive damage? [33667113](https://pubmed.ncbi.nlm.nih.gov/33667113/) [38767179](https://pubmed.ncbi.nlm.nih.gov/38767179/)
+Exclude 20301635 and 41546046 (different genetic or species context), 24443829 and 28177542 (practice or bundles), 34267122 (different intervention). PMC4659331 is a protocol, not independent outcome evidence.
