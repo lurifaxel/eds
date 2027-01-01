@@ -1,4 +1,8 @@
 # Status
+## Mechanical skin protection (D162)
+
+Start #249 through #251. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+
 ## January 1 bleeding comorbidity and dermal ascorbate
 
 D161 selects #247 then #248. #245 remains access-blocked. Private Atlas v26 verified owner-only. Hosted Academy and map still require reconciliation before deployment.
