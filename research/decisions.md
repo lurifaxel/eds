@@ -1798,3 +1798,7 @@ Reassess with controlled comparisons and measured intake. Independent AI review 
 #232 found indirect evidence of eating adaptations in pediatric EoE.
 The available studies cannot distinguish jaw fatigue within the same participants.
 Revisit with paired measures and actual intake. Independent AI review completed.
+
+## D157 Skin and bruising endpoints, 2027-01-01
+
+T03 M3, lead triage for Luna. [Sources and exclusions](lead-exploration.md#2027-01-01-skin-splitting-and-bruising). First in this topic [#233](https://github.com/lurifaxel/eds/issues/233) P1, provisional 2/3/2/3/2/3 = 15/18. Direct cEDS pairing could show why separate histories matter. Agreement cannot validate substitution. If coding fails, retain only bounds. Prefer over another platelet review lacking subtype resolution. [#234](https://github.com/lurifaxel/eds/issues/234) P2 2/2/2/2/2/3 = 13/18. If new lesions cannot be distinguished from persistence, withhold incidence claims. No efficacy inference or change in portfolio allocation. Review after audit or by 2027-04-01.
