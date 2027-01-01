@@ -830,3 +830,11 @@ Europe PMC title/abstract and GitHub duplicate screen. No reuse assumed.
 - [#253](https://github.com/lurifaxel/eds/issues/253) Do nailfold microhemorrhages track easy bruising independently of background findings? [37976114](https://pubmed.ncbi.nlm.nih.gov/37976114/) [31290463](https://pubmed.ncbi.nlm.nih.gov/31290463/)
 - [#254](https://github.com/lurifaxel/eds/issues/254) Could corticosteroid exposure confound comparisons of bruising and healing in fragile skin? [15486373](https://pubmed.ncbi.nlm.nih.gov/15486373/) [2372620](https://pubmed.ncbi.nlm.nih.gov/2372620/)
 41917426 already maps to #37 and reports bruising. 20301422, 12106623 and 22460356 are secondary, 26452443 and 6495307 concern differential diagnosis, 43167537, 32879701, 14601703, 11450296, 15566352 and 29381997 lack a suitable paired classical cohort in this screen. Exclude 38337770, 25379977 and 31016577 for other disease contexts.
+
+## 2027-01-01 Collagen and hemostasis
+
+Europe PMC title/abstract and GitHub duplicate screen. No reuse assumed.
+- [#255](https://github.com/lurifaxel/eds/issues/255) Can platelet adhesion to collagen V itself explain bleeding in collagen V deficiency? [6651614](https://pubmed.ncbi.nlm.nih.gov/6651614/) [8118028](https://pubmed.ncbi.nlm.nih.gov/8118028/) [8193359](https://pubmed.ncbi.nlm.nih.gov/8193359/) [41284637](https://pubmed.ncbi.nlm.nih.gov/41284637/)
+- [#256](https://github.com/lurifaxel/eds/issues/256) Is a proposed collagen V heparin-binding explanation for chronic hematoma directly supported? [33109150](https://pubmed.ncbi.nlm.nih.gov/33109150/) [9614116](https://pubmed.ncbi.nlm.nih.gov/9614116/) [16815843](https://pubmed.ncbi.nlm.nih.gov/16815843/) [32682018](https://pubmed.ncbi.nlm.nih.gov/32682018/)
+- [#257](https://github.com/lurifaxel/eds/issues/257) Which bleeding histories remain unexplained after documented hemostasis testing in EDS? [1911298](https://pubmed.ncbi.nlm.nih.gov/1911298/) [30312027](https://pubmed.ncbi.nlm.nih.gov/30312027/) [2585722](https://pubmed.ncbi.nlm.nih.gov/2585722/)
+Exclude 21043583 (review), 2781531 (artificial stimulation), 27488172 (vascular subtype) and 39045829 (oncology context) from primary substrate comparison. 2585722 is a case, not a population denominator.
