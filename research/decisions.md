@@ -1808,3 +1808,7 @@ T03 M3, lead triage for Luna. [Sources and exclusions](lead-exploration.md#2027-
 2027-01-01, T03, Luna, review on audit or by 2027-04-01. [Sources](lead-exploration.md#2027-01-01-skin-and-bruising-follow-up). Provisional ratings in portfolio order.
 Keep #233 first. #235 P1 2/3/2/3/2/3 tests symptom specificity over repeating mechanism review. Without paired evidence keep the phenotype unresolved.
 P2 #234 first for detection bias, #236 2/2/2/2/2/3 for clinical events versus surrogate response, #237 and #238 each 2/2/2/2/2/3 for skin injury prevention and healing separately, #239 1/2/2/2/2/3 for clearance after initial injury. Other populations can inform endpoint selection only. Require direct cEDS validation before transfer. User-selected cycle ahead of unrelated tasks, no permanent allocation change.
+
+## D159 Temporal skin outcomes, 2027-01-01
+
+T03 M3, Luna. [Sources](lead-exploration.md#2027-01-01-temporal-skin-outcomes-after-d158). Prioritize #240 P1 2/2/3/3/2/3 over repeating #233. Test incremental prediction beyond falls and prior tears. Without a reduced-model comparison keep a candidate only. Then #241 P2 2/2/3/2/2/3 distinguishes incidence from observed burden after #234. Retain burden alone without lesion identity and time at risk. Both indirect. Review after audit or by 2027-04-01. No allocation change.
