@@ -1,4 +1,8 @@
 # Status
+## Dermal measurement context (D163)
+
+Start #252 through #254. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+
 ## Mechanical skin protection (D162)
 
 Start #249 through #251. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
