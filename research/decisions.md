@@ -1778,3 +1778,11 @@ Independent AI review confirmed these limits.
 The result does not establish absence of exon expression.
 Revisit with uniquely assigned junction counts or equivalent isoform evidence.
 Independent AI review reproduced the coverage audit.
+
+## D154 Separate fullness, pain and swallowing compensation, 2027-01-01
+
+Research lead, T03 M3. Luna owns execution. Review by 2027-02-01 or after audit. See [source screen](lead-exploration.md#2027-01-01-separate-meal-limitation-mechanisms).
+#231 P1 first, provisional 2/2/2/3/2/3 = 14/18. Longitudinal symptom discordance could change which meal outcomes count as relief.
+#230 remains P1 for independent review. It addresses structural uncertainty without a direct meal outcome.
+#232 P2, provisional 2/1/2/2/2/3 = 12/18. Accessible observations challenge chewing specificity but paired jaw and swallowing measurements remain uncertain.
+Neither lead establishes benefit in cEDS. Require independent assessment and clinical review before translation.

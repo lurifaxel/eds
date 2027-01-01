@@ -769,3 +769,11 @@ Europe PMC REST title/abstract screen for ("classical Ehlers-Danlos" OR COL5A1) 
 GitHub issue search for "corneal hysteresis" also returned zero. No source downloaded. This narrow screen cannot establish absence.
 Revisit with genotype-linked longitudinal measurements and reproducibility estimates. Keep ocular outcomes separate from skin function.
 Prioritize [#230](issue-230-collagen-xi-modifier.md) full independent audit over a new measurement review. The previous #224 fallback is closed.
+
+## 2027-01-01 Separate meal limitation mechanisms
+
+Public MEDLINE abstracts checked through Europe PMC. No raw material retained or redistribution assumed. GitHub and registry duplicate checks completed.
+- [40033166](https://pubmed.ncbi.nlm.nih.gov/40033166/) reports changes in early satiety but unchanged upper abdominal pain in a transit subgroup. [23532267](https://pubmed.ncbi.nlm.nih.gov/23532267/) reports pediatric symptom improvement despite persistent delayed water emptying. Test outcome separation in [#231](https://github.com/lurifaxel/eds/issues/231). Neither establishes cEDS benefit.
+- [38235740](https://pubmed.ncbi.nlm.nih.gov/38235740/) links eating duration to esophageal distensibility in pediatric eosinophilic esophagitis. [38747032](https://pubmed.ncbi.nlm.nih.gov/38747032/) links dysphagia and that diagnosis in referred hEDS/JHS. Different cohorts cannot establish mediation. Test measurement specificity in [#232](https://github.com/lurifaxel/eds/issues/232).
+- Drop a repeat abdominal wall screen after #189. [GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK1279/) supplies background without paired meal outcomes.
+- Peritoneal dialysis search yielded no verified paired intact collagen V comparison. Reject [mouse Col5a2 work](https://pmc.ncbi.nlm.nih.gov/articles/PMC5809516/) for tissue mismatch and [review](https://pubmed.ncbi.nlm.nih.gov/26910848/) for design at title screening. Keep #214 blocked.
