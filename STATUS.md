@@ -1,5 +1,10 @@
 # Status
 
+## January 1 meal outcomes follow-up
+
+D154 prioritizes #231 to separate fullness, pain and intake after bowel symptom changes. #230 remains due for full review.
+#232 tests whether swallowing adaptations confound chewing measures. Both leads are provisional. No clinical recommendation follows.
+
 ## January 1, 2027 leadership check
 
 [Issue #230](research/issue-230-collagen-xi-modifier.md) remains P1 pending independent review of the complete audit.
