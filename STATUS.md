@@ -2,6 +2,7 @@
 ## January 1 protection despite fragile skin
 
 D160 starts #242 before #243–246. The subgroup remains hypothetical. Private Atlas v26 verified owner-only. Hosted map through #232 needs reconciliation with the static export lacking Academy before publication.
+Luna completed provisional D160 audits. [#242](research/issue-242-audit.md) found no verified protected subgroup. Comparable exposure and explicit phenotypes remain decisive. [#243](research/issue-243-audit.md) separates visible burden from incident injury, [#244](research/issue-244-audit.md) separates sealing from repair. [#245](research/issue-245-audit.md) awaits authorized access to comparative results. [#246](research/issue-246-audit.md) retains optical proxies only. Independent AI review cleared bounded integration including the controlled forearm comparison. Human expert review pending. Private backups failed for all five reports because the configured interpreter is absent.
 
 ## January 1 temporal skin outcomes
 
