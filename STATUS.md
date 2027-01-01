@@ -1,4 +1,8 @@
 # Status
+## January 1 bleeding comorbidity and dermal ascorbate
+
+D161 selects #247 then #248. #245 remains access-blocked. Private Atlas v26 verified owner-only. Hosted Academy and map still require reconciliation before deployment.
+
 ## January 1 protection despite fragile skin
 
 D160 starts #242 before #243–246. The subgroup remains hypothetical. Private Atlas v26 verified owner-only. Hosted map through #232 needs reconciliation with the static export lacking Academy before publication.
