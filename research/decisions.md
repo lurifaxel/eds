@@ -1828,3 +1828,7 @@ T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-mechanical-skin-protect
 ## D163 Dermal measurement context, 2027-01-01
 
 T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-dermal-measurement-context). Provisional #252 P1 2/2/3/3/2/3 first. Remaining P2 in listed order 2/2/2/2/2/3 each. Prefer paired anatomy to repeating #121. Require same-site pairing for prediction. Keep nailfold and medication evidence as context absent subtype-specific validation. Reassess after audit or by 2027-04-01. No reallocation.
+
+## D164 Collagen and hemostasis, 2027-01-01
+
+T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-collagen-and-hemostasis). Provisional #255 P1 2/2/3/3/2/3 first. Remaining P2 in listed order 2/2/2/2/2/3 each. Challenge the direct collagen V substrate assumption before attributing bleeding to intrinsic platelet changes. Without matched controls keep only context-specific observations. Separate a binding hypothesis from patient evidence and residual bleeding from proof of structural cause. Reassess after audit or by 2027-04-01. No reallocation.
