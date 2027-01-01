@@ -113,3 +113,7 @@ The published percentages do not supply the required animal level variances or c
 No confidence interval or interaction significance can be reconstructed from them.
 
 Independent AI review supports the unresolved verdict. Full verification of every image count remains incomplete.
+
+The [2024 ORS abstract](https://www.ors.org/wp-content/uploads/AM24/1314.pdf) reports a related postnatal Achilles comparison.
+Its compound null and heterozygous design does not establish independent replication of the E18 factorial contrast.
+Cohort independence remains unverified.
