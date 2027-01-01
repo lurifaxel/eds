@@ -1189,3 +1189,9 @@ Independent AI review corrected lineage timing and functional uncertainty.
 ## January 1 transit audit
 #231 distinguishes fullness, pain and intake. The observational results leave treatment interaction unresolved.
 Independent AI review corrected subgroup reporting. Clinical review remains necessary.
+
+## Local #230 audit
+The structural interaction remains unresolved. Published animal level uncertainty is unavailable by XI dose.
+See research/issue-230-collagen-xi-modifier.md for the reviewed contrast and missing data.
+No functional protection is established. Independent AI review completed.
+The bounded queue review found no other runnable issue. #36 and #214 retain their prerequisites.
