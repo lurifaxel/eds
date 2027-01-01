@@ -404,3 +404,10 @@ E403,Published human adhesion clusters lack a verified target-independent barcod
 E404,A four-tag sensitivity check yields provisional assignments but does not reproduce published donor calls,computational observation,C,S677;S680,All supplied human barcodes and four documented hashtags,Unexpected tags and RNA quality filters are excluded. Results cannot validate donor-state comparisons.,provisional
 E405,Meal fullness and pain show discordant reported changes,clinical observation,C,S685;S686;S687,Non cEDS adult and pediatric cohorts,Uncontrolled changes and subgroup tests do not establish interaction or intake benefit,provisional
 E406,Chewing behavior does not uniquely identify jaw fatigue,clinical observation,C,S688;S485,Pediatric EoE and hEDS/JHS cohorts,No paired jaw endurance and swallowing measurements,provisional
+E407,Paired histories diverge in both directions,clinical observation,C,S499;S481,Ritelli cEDS cohort,Family clustering and disclosure limits,provisional
+E408,Platelet results do not resolve cEDS bleeding patterns,clinical observation,C,S689;S690;S404;S691,Issue 235,Abstract scope and uncertain cEDS transfer,provisional
+E409,Visibility and incident bruising require separate measurement,clinical observation,C,S692;S693;S694,Issue 234,Abstract scope and uncertain cEDS transfer,provisional
+E410,Bleeding time response alone cannot establish prevention,clinical observation,C,S695;S696;S155,Issue 236,Limited evidence scope and uncertain cEDS transfer,provisional
+E411,Aged care tear rates differ under bundled care,clinical observation,C,S697;S698,Issue 237,Limited evidence scope and uncertain cEDS transfer,provisional
+E412,Faster closure cannot establish removal safety,clinical observation,C,S699;S700,Issue 238,Limited evidence scope and uncertain cEDS transfer,provisional
+E413,Postinjury appearance change does not establish clearance,clinical observation,C,S701;S702,Issue 239,Abstract scope and uncertain cEDS transfer,provisional
