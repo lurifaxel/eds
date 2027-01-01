@@ -413,3 +413,4 @@ E412,Faster closure cannot establish removal safety,clinical observation,C,S699;
 E413,Postinjury appearance change does not establish clearance,clinical observation,C,S701;S702,Issue 239,Abstract scope and uncertain cEDS transfer,provisional
 E414,Baseline purpura predicts tears conditionally but incremental value remains unresolved,clinical observation,C,S703;S704,Issue 240,Japanese abstract only and uncertain cEDS transfer,provisional
 E415,Repeated pediatric bruise collections measure observed burden without confirmed incidence,clinical observation,C,S705;S706,Issue 241,Comparator reuse and uncertain cEDS transfer,provisional
+E416,Apparent sparing of bruises does not establish protection in COL5A1 haploinsufficiency,clinical observation,C,S707;S481,Issue 242,Indirect or incomplete evidence,provisional
