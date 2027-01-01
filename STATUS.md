@@ -3,6 +3,7 @@
 
 D161 selects #247 then #248. #245 remains access-blocked. Private Atlas v26 verified owner-only. Hosted Academy and map still require reconciliation before deployment.
 [#247](research/issue-247-audit.md) retains VWD as a covariate pending exposure-matched bruise outcomes within cEDS. Independent AI review cleared preliminary integration. Clinical review pending. Backup interpreter absent.
+[#248](research/issue-248-audit.md) retains a visible area signal in Bateman purpura. No verified incident outcome, deficiency mechanism or transfer to cEDS. Independent AI review cleared preliminary integration. Clinical review pending. Private backup unavailable for both reports.
 
 ## January 1 protection despite fragile skin
 
