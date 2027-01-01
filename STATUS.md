@@ -2,6 +2,7 @@
 ## January 1 temporal skin outcomes
 
 D159 selects #240 and #241 after the seven D158 audits. Atlas #150 verified private v26. Static export still lacks hosted Academy and navigation. Reconcile before publishing.
+Luna completed [#240](research/issue-240-audit.md) and [#241](research/issue-241-audit.md). Purpura remains a candidate pending matched model comparisons. Repeated counts support observed burden pending lesion linkage and time at risk. Independent AI review verified three full texts and one abstract for bounded integration. Expert review remains pending. Private backup unavailable for both reports until the approved interpreter and helper are installed.
 
 
 ## January 1 skin and bruising audits · E407–E413
