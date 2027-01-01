@@ -2,6 +2,7 @@
 ## Mechanical skin protection (D162)
 
 Start #249 through #251. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+[#251](research/issue-251-audit.md) Facial scar width signal only. Reopen for paired width, depth and removal harms with comparable healing in cEDS. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#250](research/issue-250-audit.md) Selected tapes reduced barrier disruption. Reopen for controlled incident removal injuries in fragile skin. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#249](research/issue-249-audit.md) Feasibility only. Reopen for powered first injury estimates and separately counted recurrent tears and bruises. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 
