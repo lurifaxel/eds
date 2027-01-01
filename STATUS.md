@@ -1,5 +1,12 @@
 # Status
 
+## January 1, 2027 leadership check
+
+[Issue #230](research/issue-230-collagen-xi-modifier.md) remains P1 pending independent review of the complete audit.
+The figure check alone cannot establish an interaction. Keep uncertainty unresolved without animal-level support. No functional rescue inference.
+Issues #224 through #228 are closed. No runnable scientific backup identified. Recheck #36 and #214 only for changed prerequisites.
+Private Atlas version 25 verified owner-only. Preserve Academy and briefing history. The standalone generator includes legacy correspondence and requires privacy review before reuse.
+
 ## December 31 private backup
 
 Verified the first reviewed snapshot by downloading it and comparing SHA-256. The earlier #205 archive remains separate.
