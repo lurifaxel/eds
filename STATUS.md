@@ -1,4 +1,11 @@
 # Status
+
+## January 1 skin and bruising audits · E407–E413
+
+Luna completed the seven bounded D157–158 checks. [Paired histories](research/issue-233-pair.md) support separate tracking. [Platelet patterns](research/issue-235-audit.md) lack paired cEDS strata. [Detection](research/issue-234-audit.md) cannot establish incidence. [Bleeding time](research/issue-236-audit.md) does not establish prevention. [Care bundles](research/issue-237-audit.md) and [closure](research/issue-238-audit.md) provide indirect precedents without isolated barrier effects or removal safety. [Appearance](research/issue-239-audit.md) cannot distinguish clearance from initial bleeding. Next evidence needed is prospective exposure-adjusted cEDS observation and subtype-linked outcomes. No clinical recommendation.
+
+Independent AI reviewer reproduced #233, checked #238 and cleared bounded provisional integration with source clarifications applied. Most literature checks used abstracts. Expert review remains pending. Seven stacked branches share b076cb3 as baseline for a single reviewed integration.
+
 ## January 1 expanded skin and bruise queue
 
 D158 adds #235–239 to #233–234. Start with symptom pairing and bleeding pattern. All seven are research questions pending assessment.

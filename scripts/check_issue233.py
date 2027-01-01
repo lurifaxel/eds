@@ -5,6 +5,9 @@ from pathlib import Path
 import random
 import xlrd
 
+if not __debug__:
+    raise RuntimeError("Run without optimization so input checks remain active")
+
 raw = Path("data/issue-233-audit/a").read_bytes()
 assert hashlib.sha256(raw).hexdigest() == "b0583350b9ae73e06f641bf7e1ae857cfec4457f25672302654acaaa42defb3d"
 sheet = xlrd.open_workbook(file_contents=raw).sheet_by_name("2017 Criteria")

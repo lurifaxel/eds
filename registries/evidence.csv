@@ -407,7 +407,7 @@ E406,Chewing behavior does not uniquely identify jaw fatigue,clinical observatio
 E407,Paired histories diverge in both directions,clinical observation,C,S499;S481,Ritelli cEDS cohort,Family clustering and disclosure limits,provisional
 E408,Platelet results do not resolve cEDS bleeding patterns,clinical observation,C,S689;S690;S404;S691,Issue 235,Abstract scope and uncertain cEDS transfer,provisional
 E409,Visibility and incident bruising require separate measurement,clinical observation,C,S692;S693;S694,Issue 234,Abstract scope and uncertain cEDS transfer,provisional
-E410,Bleeding time response alone cannot establish prevention,clinical observation,C,S695;S696,Issue 236,Abstract scope and uncertain cEDS transfer,provisional
-E411,Aged care tear rates differ under bundled care,clinical observation,C,S697;S698,Issue 237,Abstract scope and uncertain cEDS transfer,provisional
-E412,Faster closure cannot establish removal safety,clinical observation,C,S699;S700,Issue 238,Abstract scope and uncertain cEDS transfer,provisional
+E410,Bleeding time response alone cannot establish prevention,clinical observation,C,S695;S696;S155,Issue 236,Limited evidence scope and uncertain cEDS transfer,provisional
+E411,Aged care tear rates differ under bundled care,clinical observation,C,S697;S698,Issue 237,Limited evidence scope and uncertain cEDS transfer,provisional
+E412,Faster closure cannot establish removal safety,clinical observation,C,S699;S700,Issue 238,Limited evidence scope and uncertain cEDS transfer,provisional
 E413,Postinjury appearance change does not establish clearance,clinical observation,C,S701;S702,Issue 239,Abstract scope and uncertain cEDS transfer,provisional
