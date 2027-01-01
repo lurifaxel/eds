@@ -762,3 +762,10 @@ Europe PMC title/abstract screen, 2026-12-31, classical Ehlers-Danlos or COL5A1 
 - [34462473](https://pubmed.ncbi.nlm.nih.gov/34462473/) abstract describes mouse corneal mechanics. Different time scales may matter, but there is no serial human skin measurement here. Retain the tissue boundary in [#165](issue-165-corneal-outcome-assessment.md).
 - [31791263](https://pubmed.ncbi.nlm.nih.gov/31791263/) and [PPR135688](https://europepmc.org/article/PPR/PPR135688) excluded at title screening. Both concern athlete muscle stiffness and rs12722, outside the intended phenotype and tissue.
 - [#121](issue-121-skin-measure-tracking.md) already covers cross-sectional suction measurements. Drop a repeat audit until serial molecularly characterized cEDS skin data with measurement error or responsiveness emerge. No new issue.
+
+## 2027-01-01 Functional measurement alternative
+
+Europe PMC REST title/abstract screen for ("classical Ehlers-Danlos" OR COL5A1) AND ("corneal hysteresis" OR "ocular response analyzer") returned zero records.
+GitHub issue search for "corneal hysteresis" also returned zero. No source downloaded. This narrow screen cannot establish absence.
+Revisit with genotype-linked longitudinal measurements and reproducibility estimates. Keep ocular outcomes separate from skin function.
+Prioritize [#230](issue-230-collagen-xi-modifier.md) full independent audit over a new measurement review. The previous #224 fallback is closed.
