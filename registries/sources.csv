@@ -664,3 +664,6 @@ S679,supplement,Foster et al. source data workbook,https://pmc-oa-opendata.s3.am
 S680,software source,Seurat 3.1.1 HTODemux and normalization source,https://github.com/satijalab/seurat/blob/v3.1.1/R/preprocessing.R,2026-12-29,Versioned implementation used to assess methodological differences.
 S681,database,Cellosaurus GM21640,https://www.cellosaurus.org/CVCL_BA06,2026-12-29,Skin fibroblast annotation and linked GM21639. No direct allele-expression measurement.
 S682,reference annotation,Ensembl ENST00000371820 version 5,https://rest.ensembl.org/lookup/id/ENST00000371820?expand=1;content-type=application/json,2026-12-30,GRCh38 exon coordinates
+S685,article,Constipation therapies and transit,https://pubmed.ncbi.nlm.nih.gov/40033166/,2027-01-01,Public abstract and publisher full text checked
+S686,article,Pediatric fecal retention,https://pubmed.ncbi.nlm.nih.gov/23532267/,2027-01-01,CC BY NC 3.0
+S687,trial,NCT02022826,https://clinicaltrials.gov/study/NCT02022826,2027-01-01,Single group diagnostic parent study

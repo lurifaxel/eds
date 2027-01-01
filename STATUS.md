@@ -1185,3 +1185,7 @@ Independent AI review verified the source contrasts. No cEDS risk or benefit est
 Issue #212 has a provisional [organ comparison](research/issue-212-organ-repair.md).
 Cardiac scar expansion and altered organization cannot establish digestive fibrosis.
 Independent AI review corrected lineage timing and functional uncertainty.
+
+## January 1 transit audit
+#231 distinguishes fullness, pain and intake. The observational results leave treatment interaction unresolved.
+Independent AI review corrected subgroup reporting. Clinical review remains necessary.
