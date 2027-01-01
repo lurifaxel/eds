@@ -1,4 +1,8 @@
 # Status
+## January 1 protection despite fragile skin
+
+D160 starts #242 before #243–246. The subgroup remains hypothetical. Private Atlas v26 verified owner-only. Hosted map through #232 needs reconciliation with the static export lacking Academy before publication.
+
 ## January 1 temporal skin outcomes
 
 D159 selects #240 and #241 after the seven D158 audits. Atlas #150 verified private v26. Static export still lacks hosted Academy and navigation. Reconcile before publishing.

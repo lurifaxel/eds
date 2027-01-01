@@ -1812,3 +1812,7 @@ P2 #234 first for detection bias, #236 2/2/2/2/2/3 for clinical events versus su
 ## D159 Temporal skin outcomes, 2027-01-01
 
 T03 M3, Luna. [Sources](lead-exploration.md#2027-01-01-temporal-skin-outcomes-after-d158). Prioritize #240 P1 2/2/3/3/2/3 over repeating #233. Test incremental prediction beyond falls and prior tears. Without a reduced-model comparison keep a candidate only. Then #241 P2 2/2/3/2/2/3 distinguishes incidence from observed burden after #234. Retain burden alone without lesion identity and time at risk. Both indirect. Review after audit or by 2027-04-01. No allocation change.
+
+## D160 Protection despite fragile skin, 2027-01-01
+
+T03, M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-protection-despite-skin-fragility). First #242 P1 3/2/2/3/2/3: establish whether the purported human subgroup is identifiable before crediting a modifier. If exposure or mechanism is missing retain competing explanations. #243 and #244 P1 each 2/2/2/3/2/3: compare vessel support against matrix change and platelet barrier function against routine measures. #245 and #246 P2 each 1/2/2/2/2/3: demand placebo comparison and validated clearance respectively. Prefer over repeating #233 with the same marginal data. No treatment inference or reallocation. Review after audit or by 2027-04-01.
