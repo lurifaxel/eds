@@ -10,10 +10,12 @@ Prioritize a measure only if it discriminates these alternatives and tracks actu
 
 | Study | Observations | Limits |
 | --- | --- | --- |
-| [Pediatric EoE](https://pubmed.ncbi.nlm.nih.gov/38235740/) | 27 cases and 25 healthy controls consumed four textures. Hard solids required 19.0 versus 12.8 chews per bite (P=0.037). Consumption time was 114.1 versus 76.4 seconds (P=0.034). | Observational. Soft solids and chewable foods also differed. Eating behavior did not significantly differ by active versus inactive disease. Hard solid consumption time correlated with lower distensibility (r=−0.82). No paired jaw endurance test or daily intake was established. |
+| [Pediatric EoE](https://pubmed.ncbi.nlm.nih.gov/38235740/) | 27 cases and 25 healthy controls consumed four textures. Hard solids required 19.0 versus 12.8 chews per bite (P=0.037). Time for five bites was 114.1 versus 76.4 seconds (P=0.034). | Observational. Soft solids and chewable foods also differed. Eating behavior did not significantly differ by active versus inactive disease. Hard solid consumption time correlated with lower distensibility (r=−0.82). No paired jaw endurance test or daily intake was established. |
 | [hEDS/JHS referral cohort](https://pubmed.ncbi.nlm.nih.gov/38747032/) | Retrospective review of 435 patients aged 5 to 28. Dysphagia was reported in 32%. EoE was reported in 33% with dysphagia versus 16% without (P<0.001). | Single center referral and testing selection. Only 80 underwent motility studies. Historical hEDS/JHS labels do not establish molecular cEDS. No paired texture and jaw performance outcome. |
 | [Prior jaw assessment](issue-219-chewing-fatigue.md) | hEDS referrals reported more temporomandibular pain. Bite force did not differ significantly from healthy controls. | Unblinded examination and maximum force cannot measure declining performance during meals. |
 
+Baseline oral motor screening was normal. All participants completed five bites per texture.
+This screening did not measure declining jaw endurance.
 Healthy controls did not undergo endoscopy or distensibility testing.
 The association with hard solid consumption time remained significant after age adjustment (P=0.007).
 Chew counts yielded AUCs of 0.681, 0.667 and 0.675 for soft solid, chewable and hard solid foods.
@@ -40,4 +42,4 @@ Clinical review remains necessary before translation.
 Public abstracts and indexed article text checked January 1, 2027.
 The [EoE paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11150094/) describes the texture protocol.
 No individual records or source text are redistributed. Reuse rights for full texts remain unverified.
-Independent review pending.
+Independent AI review verified the reported values and clarified the five bite timing and baseline screening. Qualified clinical review remains necessary.

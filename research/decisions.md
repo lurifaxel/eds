@@ -1792,3 +1792,9 @@ Neither lead establishes benefit in cEDS. Require independent assessment and cli
 #231 supports separate measurement of fullness, pain and intake.
 The observed subgroup changes do not establish treatment effect modification.
 Reassess with controlled comparisons and measured intake. Independent AI review completed.
+
+## D156 Keep chewing and swallowing measures separate
+
+#232 found indirect evidence of eating adaptations in pediatric EoE.
+The available studies cannot distinguish jaw fatigue within the same participants.
+Revisit with paired measures and actual intake. Independent AI review completed.
