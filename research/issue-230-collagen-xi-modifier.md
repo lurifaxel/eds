@@ -14,7 +14,7 @@ The ratio-scale version is also reported: expected retained fraction under indep
 
 Decision thresholds:
 - Retain a structural interaction only if the interaction term's 95% confidence interval excludes zero in the same tissue and age context, with replication in an independent dataset.
-- Downgrade if an adequately powered, same-context comparison has an interval that excludes any interaction larger than the prespecified margin.
+- Downgrade requires an adequately powered, same-context comparison and a justified equivalence margin. No numeric margin was specified.
 - Otherwise mark unresolved.
 - A ranking of genotypes is not evidence of synergy.
 - Functional protection requires matched functional data. None is assessed here.
@@ -28,9 +28,9 @@ Decision thresholds:
 | Ye et al. 2025, J Biomech Eng 147(1), [DOI 10.1115/1.4066570](https://doi.org/10.1115/1.4066570) (the plan's "multi-tissue" paper, PMC11500803) | Read by the analyst from the author's downloaded PDF. PMC ID matched by content, not by a PMC page | Tendon-targeted Col11a1 knockout (Col11a1 DTen/DTen) in ACH, FDL, SST and ACL. XI only. Col5a1 comparisons are cited from earlier studies, not from this experiment |
 | Cohen et al. 2024, Connect Tissue Res 65(6):497-510, [doi 10.1080/03008207.2024.2432324](https://doi.org/10.1080/03008207.2024.2432324) (the plan's "patellar/Achilles" paper, PMC11759649) | Read by the analyst from the author's downloaded manuscript. PMC ID matched by content, not by a PMC page | Scx-Cre Col11a1 knockout (heterozygous and homozygous) in patellar and Achilles tendon, P0 to P30. XI only, no Col5a1 arm |
 
-Both papers came from the project owner's downloads, after the bot-challenge failure. Neither tests a collagen V by collagen XI interaction, so neither changes the contrast. They are relevant to the XI-only part of the decomposition.
+Both manuscripts were available for local source review. Neither tests a collagen V by collagen XI interaction, so neither changes the contrast. They are relevant to the XI-only part of the decomposition.
 
-Overlap: both papers come from the same laboratory (McKay Orthopaedic Research Laboratory) as PMC7722227 (the Scx-Cre knockout paper). The Cohen et al. paper states it uses the Scx-Cre Col11a1 model described in that earlier work. The Ye et al. paper's model citation does not clearly point to PMC7722227 in the extracted text, so its line overlap is unverified. Their XI-only effects are not independent replications of one another and may overlap with PMC7722227. They are not the same model as S569, which is a germline heterozygous Col5a1 and cho line. No cohort overlap with S569 is claimed.
+Overlap: both papers come from the same laboratory (McKay Orthopaedic Research Laboratory) as PMC7722227 (the Scx-Cre knockout paper). The Cohen et al. paper states it uses the Scx-Cre Col11a1 model described in that earlier work. The Ye et al. paper's model citation does not clearly point to PMC7722227 in the extracted text, so its line overlap is unverified. Shared models and laboratories do not establish independent replication or shared animals. Cohort overlap remains unverified. They are not the same model as S569, which is a germline heterozygous Col5a1 and cho line. No cohort overlap with S569 is claimed.
 
 Unverified: any contradictory or human evidence, and quantitative per-genotype n and intervals (the extraction did not capture them).
 
@@ -57,10 +57,12 @@ The upper tail broadens in the compound groups. Q4 depends on the sampled maximu
 
 ## Additive check on reported point estimates
 
-Using rounded percentages, density contrast D = compound − XI alone − V alone + WT, in percentage points of WT. This reverses the loss-scale sign above. Negative D would favor the prespecified buffering prediction in #230.
+Using rounded percentages, density contrast D = compound − XI alone − V alone + WT, in percentage points of WT. This reverses the loss-scale sign above. Positive D indicates less loss than additive expectation. Negative D indicates excess loss.
 
 - XI heterozygous: 26% loss versus 20 + 29 = 49% additive or 100 × (1 − 0.80 × 0.71) = 43.2% multiplicative. D ≈ +23 points.
 - XI null: 44% loss versus 20 + 28 = 48% additive or 100 × (1 − 0.80 × 0.72) = 42.4% multiplicative. D ≈ +4 points.
+
+Assuming percentages were rounded to the nearest integer, rounding alone permits approximately +21.5 to +24.5 points for XI heterozygotes and +2.5 to +5.5 for XI nulls. These are rounding bounds, not sampling intervals.
 
 Neither point estimate favors excess loss on the additive scale. The authors describe synergy. The V-only comparison with WT was nonsignificant, other mutants differed from WT at p < 0.001. The compound null differed from the other mutants at p < 0.001. These pairwise comparisons cannot establish or exclude interaction.
 
@@ -94,3 +96,20 @@ Missing data needed to resolve:
 ## Next decision
 
 The original compound genotypes and published correspondence details are already available in S569. Seek per-mouse diameter distributions and densities, animal and tendon counts by group, field selection and aggregation rules, and the analysis unit. Estimate uncertainty separately by XI dosage if recoverable. Otherwise leave the interaction unresolved and prioritize #224. Keep any unpublished material local.
+
+## Additional public leads
+
+The [2025 ORS abstract](https://www.ors.org/wp-content/uploads/AM25/1769.pdf) reports a developmental patellar comparison with a different Col5a1 knockout and Col11a1 knockdown design.
+It suggests structural changes but does not supply a comparable animal level factorial interval for the prespecified contrast.
+It lacks an XI-only arm and cannot estimate the factorial interaction.
+Its P30 patellar knockout design also differs from the E18 FDL comparison.
+
+A [human Achilles association study](https://bjsm.bmj.com/content/47/9/569) reports common variant haplotype associations.
+These are not cEDS null allele comparisons and do not establish causal buffering.
+
+For either XI dose, estimate the contrast from mouse level densities with uncertainty accounting for litter and nested fields.
+If using WT normalized values, propagate uncertainty from the shared WT denominator.
+The published percentages do not supply the required animal level variances or covariance.
+No confidence interval or interaction significance can be reconstructed from them.
+
+Independent AI review supports the unresolved verdict. Full verification of every image count remains incomplete.
