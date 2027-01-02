@@ -7,6 +7,7 @@ Start #255 through #257. Private Atlas v26 verified owner-only. Reconcile hosted
 ## Dermal measurement context (D163)
 
 Start #252 through #254. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+[#254](research/issue-254-audit.md) Account for steroid exposure. Reopen for paired outcomes with time and indication. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#253](research/issue-253-audit.md) Nailfold hemorrhages occur in controls. Reopen for reliable paired bruise assessment. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#252](research/issue-252-audit.md) Anatomical differences only. Reopen for within-subtype same-site bruise outcomes with measured exposure. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 
