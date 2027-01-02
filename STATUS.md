@@ -1,13 +1,14 @@
 # Status
 ## Collagen and hemostasis (D164)
 
-Start #255 through #257. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+Completed #255 through #257. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+[#257](research/issue-257-audit.md) Residual histories do not prove a structural cause. Reopen for complete subtype-specific phenotype and testing denominators. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#256](research/issue-256-audit.md) No direct binding attribution. Reopen for reconciled coordinates, dosage and functional evidence. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#255](research/issue-255-audit.md) Static adhesion and flow diverge. Reopen for matched human matrix and platelet comparisons. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 
 ## Dermal measurement context (D163)
 
-Start #252 through #254. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+Completed #252 through #254. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
 [#254](research/issue-254-audit.md) Account for steroid exposure. Reopen for paired outcomes with time and indication. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#253](research/issue-253-audit.md) Nailfold hemorrhages occur in controls. Reopen for reliable paired bruise assessment. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#252](research/issue-252-audit.md) Anatomical differences only. Reopen for within-subtype same-site bruise outcomes with measured exposure. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
