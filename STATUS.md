@@ -1,4 +1,8 @@
 # Status
+
+## Swedish validation partners (D165)
+
+[#258](research/issue-258-swedish-partners.md) ranks Linköping first for dermal tissue engineering. Verify permission and donor eligibility before further planning. Native collagen V assembly is unqualified. Keep #36 and #38 blocked. Independent AI review cleared preliminary integration. Expert confirmation pending. No contact. Private backup unavailable due to missing installer environment and helper.
 ## Collagen and hemostasis (D164)
 
 Completed #255 through #257. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
