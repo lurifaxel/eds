@@ -1832,3 +1832,7 @@ T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-dermal-measurement-cont
 ## D164 Collagen and hemostasis, 2027-01-01
 
 T03 M3/M4, Luna. [Screen](lead-exploration.md#2027-01-01-collagen-and-hemostasis). Provisional #255 P1 2/2/3/3/2/3 first. Remaining P2 in listed order 2/2/2/2/2/3 each. Challenge the direct collagen V substrate assumption before attributing bleeding to intrinsic platelet changes. Without matched controls keep only context-specific observations. Separate a binding hypothesis from patient evidence and residual bleeding from proof of structural cause. Reassess after audit or by 2027-04-01. No reallocation.
+
+## D165 Swedish pilot capabilities, 2027-01-02
+
+Owner-selected [#258](issue-258-swedish-partners.md), T01/T03 M1–M3, Luna P1. Provisional 2/2/3/3/2/2 (14/18). Public evidence can redirect model qualification, but the roles are indirect and access is uncertain. Linköping leads Swedish tissue engineering feasibility. Retain the #172 international alternatives for disease-specific experience. No reallocation or change to #36 and #38. Reassess upon documented eligible donors or native assembly validation, or by 2027-04-02.
