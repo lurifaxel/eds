@@ -2,6 +2,7 @@
 ## Collagen and hemostasis (D164)
 
 Start #255 through #257. Private Atlas v26 verified owner-only. Reconcile hosted Academy and map before replacing the hosted version.
+[#256](research/issue-256-audit.md) No direct binding attribution. Reopen for reconciled coordinates, dosage and functional evidence. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 [#255](research/issue-255-audit.md) Static adhesion and flow diverge. Reopen for matched human matrix and platelet comparisons. Independent AI review cleared preliminary integration. Expert review pending. Private backup unavailable due to missing interpreter.
 
 ## Dermal measurement context (D163)
